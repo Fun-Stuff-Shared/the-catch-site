@@ -23,7 +23,7 @@ export const event = {
   dek: "The board cites input from senior government officials, which it does not describe, and says its own investigation of whether Huang was targeted by a foreign intelligence effort continues.",
   name: "Nvidia's reinstatement of Jensen Huang as chief executive",
   date: "2026-11-23",
-  updated: "2026-11-24",
+  updated: "2026-11-28",
   kpis: [
     { value: String(daysOut), unit: "days", label: "From the board accepting Huang's resignation to its vote to bring him back", cites: [{ c: "resigned-nov-12" }, { c: "board-vote-nov-22" }] },
     { value: n.stockUp, label: "Change in Nvidia's stock in Monday's trading, November 23, the day of the announcement", cites: [{ c: "stock-up-31" }] },
@@ -52,13 +52,18 @@ export const words = [
   { who: "Trump, on CNBC, asked what the attorney general told him", on: "On the record", said: "\"they felt that he himself was was exonerated. I don't know what word you want to use.\"", c: "trump-exonerated" },
   { who: "Trump's post, the morning of the announcement", on: "On the record", said: "The attorney general \"has confirmed that the U.S. Government does not possess evidence that he has engaged in any unlawful conduct.\"", c: "trump-post-no-evidence" },
   { who: "Attorney General Todd Blanche, on Fox News, asked whether the investigation was closed", on: "On the record", said: "\"That assumes there’s an investigation that’s open.\" \"And that’s never been discussed publicly.\"", c: "blanche-fox" },
+  { who: "Blanche, at a Justice Department news conference, November 24, asked whether Huang had been investigated", on: "On the record", said: "\"What does that mean? Had Huang been investigated? For what?\"", c: "blanche-for-what" },
+  { who: "Blanche, the same day, on what he told Trump", on: "On the record", said: "If the department had information Huang was committing crimes, \"that's something that I would have certainly told the president had it been true.\"", c: "blanche-told-president" },
+  { who: "Vice President JD Vance, to reporters, November 25", on: "On the record", said: "\"We were told that he was under no investigation.\"", c: "vance-no-investigation" },
   { who: "U.S. officials, to The Wall Street Journal", on: "Anonymous", said: "Blanche told Trump and Vance that Huang \"wasn't the target or the subject of any Justice Department investigation.\"", c: "wsj-not-target" },
   { who: "A law-enforcement source, to the Washington Examiner", on: "Anonymous", said: "The department \"never opened an investigation into Jensen Huang or Nvidia as part of the Megaspeed case.\"", c: "examiner-never-opened" },
+  { who: "Three people familiar with the matter, to Reuters", on: "Anonymous", said: "The department did not conduct a formal investigation into Huang before Trump pushed for his return.", c: "reuters-no-formal-probe" },
 ];
 
 // What is still open, and into what.
 export const inquiries = [
   { who: "Justice Department", into: "A criminal investigation of Megaspeed, which it took over after Commerce's 2024 export-control investigation; \"still going strong,\" a law-enforcement source told the Examiner", c: ["doj-megaspeed-case", "examiner-never-opened"] },
+  { who: "Justice Department", into: "An investigation of Super Micro Computer, another Nvidia customer, according to people cited by Reuters", c: ["reuters-basis"] },
   { who: "Nvidia's board", into: "Whether Huang was the target of a foreign intelligence effort; it will \"proceed to conclusion\"", c: ["board-probe-continues"] },
   { who: "Securities and Exchange Commission", into: "Nvidia's accounting, according to two people cited by Reuters", c: ["sec-probe"] },
   { who: "California attorney general", into: "Whether Nvidia's chips or confidential information went to China, and whether it misled investors", c: ["california-probe"] },
@@ -70,6 +75,8 @@ export const steps = [
   { when: "Dec. 1", what: "Huang sits for a transcribed interview with three House committees", href: "/events/ai-chip-exports/2026-11-19-house-committee-releases-china-chip-license-data/", c: ["house-interviews"] },
   { when: "Dec. 2", what: "Nvidia's general counsel does the same", c: ["house-interviews"] },
   { when: "Dec. 3", what: "Huang testifies publicly before the Senate Banking Committee, the only witness", c: ["senate-hearing"] },
+  { when: "Dec. 8", what: "Deadline for Trump to answer four House Democratic ranking members: when he learned of Huang's relationship, who told him, whether it is under investigation", c: ["house-dems-letter"] },
+  { when: "Dec. 16", what: "Deadline for Nvidia's board chair to answer Sen. Booker: which officials talked to the company, and what Trump assured the board", c: ["booker-letter"] },
   { when: "No date", what: "Nvidia's search for a chief compliance officer who reports to the board's Nominating and Corporate Governance Committee", c: ["cco"] },
 ];
 
@@ -83,7 +90,7 @@ export const explanations = [
     summary: ["No Justice Department finding about Huang has been made public, and the attorney general, asked on air, described none.", c("no-doj-statement"), c("blanche-fox")],
     claim: [["Trump said they \"felt that he himself was was exonerated,\" adding \"I don't know what word you want to use.\"", c("trump-exonerated")]],
     evidenceFor: [["Trump's post says the attorney general confirmed the government does not possess evidence of unlawful conduct by Huang.", c("trump-post-no-evidence")]],
-    evidenceAgainst: [["Blanche, asked whether the investigation was closed: \"That assumes there’s an investigation that’s open.\" U.S. officials told the Journal Huang was not a target or subject of any Justice Department investigation.", c("blanche-fox"), c("wsj-not-target")]],
+    evidenceAgainst: [["Blanche, asked whether the investigation was closed: \"That assumes there’s an investigation that’s open.\" U.S. officials told the Journal Huang was not a target or subject of any Justice Department investigation, and three people told Reuters the department did not conduct a formal investigation of him before his return.", c("blanche-fox"), c("wsj-not-target"), c("reuters-no-formal-probe")]],
     conclusion: [["Trump relays a statement about evidence the government does not have; no record holds a finding that cleared Huang.", c("trump-post-no-evidence"), c("no-doj-statement")]],
   },
   {
@@ -100,13 +107,13 @@ export const explanations = [
   {
     id: "never-investigated",
     name: "There was never a Justice Department case against Huang to clear",
-    holders: "U.S. officials, to The Wall Street Journal; a law-enforcement source, to the Washington Examiner",
+    holders: "U.S. officials, to The Wall Street Journal; a law-enforcement source, to the Washington Examiner; three people, to Reuters; Vice President Vance",
     verdict: "partly",
-    summary: ["Two anonymous accounts say so; the attorney general on the record neither confirms nor denies it.", c("wsj-not-target"), c("examiner-never-opened"), c("blanche-fox")],
+    summary: ["Anonymous officials and sources say no case was opened on Huang, and Vance told reporters on November 25 that officials told him so; at his November 24 news conference, Blanche said the reporting he had seen did not suggest Huang himself was under investigation.", c("wsj-not-target"), c("examiner-never-opened"), c("reuters-no-formal-probe"), c("vance-no-investigation"), c("blanche-for-what")],
     claim: [["Blanche told Trump and Vance that Huang was not the target or subject of any Justice Department investigation, according to U.S. officials.", c("wsj-not-target")]],
-    evidenceFor: [["A law-enforcement source says the department never opened an investigation into Huang or Nvidia in the Megaspeed case.", c("examiner-never-opened")]],
-    evidenceAgainst: [["Reuters could not determine the status of federal criminal probes, and the department declined to comment.", c("federal-status-unknown")]],
-    conclusion: [["Two anonymous accounts say it and no record contradicts it; the attorney general has not said it on the record.", c("wsj-not-target"), c("examiner-never-opened"), c("federal-status-unknown")]],
+    evidenceFor: [["A law-enforcement source says the department never opened an investigation into Huang or Nvidia in the Megaspeed case; three people told Reuters it did not conduct a formal investigation of him before his return; Vance: \"We were told that he was under no investigation.\"", c("examiner-never-opened"), c("reuters-no-formal-probe"), c("vance-no-investigation")]],
+    evidenceAgainst: [["Asked directly on November 24, Blanche answered: \"What does that mean? Had Huang been investigated? For what?\"", c("blanche-for-what")]],
+    conclusion: [["U.S. officials told the Journal Huang was not a target or subject of any Justice Department investigation; three people told Reuters no formal investigation of him was conducted before his return; Vance told reporters on November 25 that officials told him Huang was under no investigation. At his November 24 news conference, Blanche answered \"For what?\" and said the reporting he had seen did not suggest Huang himself was under investigation.", c("wsj-not-target"), c("reuters-no-formal-probe"), c("vance-no-investigation"), c("blanche-for-what")]],
   },
   {
     id: "still-investigated",
@@ -116,8 +123,8 @@ export const explanations = [
     summary: ["No record places Huang under investigation; the remark sometimes read that way was about Alice Huang.", c("blanche-alice-earlier")],
     claim: [["Earlier in November Blanche said \"of course DOJ is investigating or looking at it.\"", c("blanche-alice-earlier")]],
     evidenceFor: [["Blanche would not say on Fox whether any investigation was open or closed.", c("blanche-fox")]],
-    evidenceAgainst: [["That remark was about whether Alice Huang was a Chinese spy, and officials told the Journal Huang was not a target or subject.", c("blanche-alice-earlier"), c("wsj-not-target")]],
-    conclusion: [["No record supports it; no on-record government source rules it out.", c("blanche-alice-earlier"), c("federal-status-unknown")]],
+    evidenceAgainst: [["That remark was about whether Alice Huang was a Chinese spy, and Blanche says looking into something \"doesn't necessarily become a criminal investigation.\" Vance says officials told him Huang was under no investigation before his return.", c("blanche-alice-earlier"), c("blanche-looking-into"), c("vance-no-investigation")]],
+    conclusion: [["Blanche's earlier remark was about Alice Huang, and his no-evidence determination is subject to change as the customer investigations continue, according to the people Reuters cites.", c("blanche-alice-earlier"), c("reuters-basis")]],
   },
   {
     id: "cover",
