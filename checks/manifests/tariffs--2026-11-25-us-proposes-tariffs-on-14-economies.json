@@ -7,8 +7,37 @@
   "v2_subjects": [
     "development-us-prepares-higher-tariffs"
   ],
-  "story_title": "US proposes new tariffs on China, EU and 12 other economies",
-  "sub_events": [],
+  "story_title": "US proposes tariffs that would restore most 2025 rates on China, EU and 12 others",
+  "sub_events": [
+    {
+      "id": "scotus-ruling-2026-02-20",
+      "date": "2026-02-20",
+      "label": "The Supreme Court rules IEEPA does not authorize tariffs",
+      "section_anchor": "why-now",
+      "records": [
+        "scotus-learning-resources-2026-02-20"
+      ]
+    },
+    {
+      "id": "investigations-opened-2026-03-11",
+      "date": "2026-03-11",
+      "label": "USTR opens the excess-capacity investigations",
+      "section_anchor": "why-now",
+      "records": [
+        "ustr-release-2026-03-11",
+        "ustr-initiation-notice-2026-03-17"
+      ]
+    },
+    {
+      "id": "forced-labor-tariffs-2026-07-24",
+      "date": "2026-07-24",
+      "label": "Forced-labor tariffs take effect",
+      "section_anchor": "the-rates",
+      "records": [
+        "ustr-forced-labor-action-2026-07-28"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "ustr-release-2026-11-25",
@@ -837,6 +866,55 @@
       "label": "The White House, Executive Order 14326 and Annex I",
       "meta": " · published 2025-07-31",
       "usage": "the 2025 rates for economies without a replacement rate"
+    }
+  ],
+  "event_record": "/events/tariffs/",
+  "completed_by": "claude (tariffs author session, worktree 2026-11-24-us-prepares-higher-tariffs)",
+  "date_completed": "2026-11-28",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "Every record the page cites is pinned under data/sources/tariffs and data/sources/coverage with its text and hash; EO 14326's Annex I was admitted from the saved page and its table text, because capture drops HTML tables."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "Every rate in the table is printed on an admitted record (CBP's Feb. 10, 2026 overview, EO 14326 Annex I, the July 28 forced-labor notice, and the 14 USTR notices); the page computes only the 19 days from Feb. 20 to March 11 and the count of 12 of 14 rows at or below the 2025 rate, both read off the table."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "PBS NewsHour's 'brought back tariffs' and Al Jazeera's 'slapped new tariffs' are checked against the notices' type and hearing dates; France 24's Vietnam 20 and India 17 and Al Jazeera's Vietnam 20 against the Vietnam and India notices; AP's 45 percent against the China notice's 'net of' clause and the first-term tariffs."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live element; the notices and coverage are saved copies dated in the records list."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new tariffs subject page and data module list the 14 economies and the Jan. 25, 2027 hearing date, with a listing description."
+    }
+  },
+  "figures": [
+    {
+      "figure": "economies",
+      "label": "Economies USTR found against and proposed tariffs on",
+      "value": "14",
+      "unit": "economies",
+      "kind": "sourced",
+      "source": {
+        "source_id": "ustr-release-2026-11-25",
+        "quote_span": "The 14 economies covered by today’s determinations are China, the European Union, Singapore, Switzerland, Indonesia, Malaysia, Cambodia, Thailand, Korea, Vietnam, Taiwan, Bangladesh, Japan, and India."
+      }
+    },
+    {
+      "figure": "vietnam_rate",
+      "label": "Vietnam's proposed rate, the highest of the 14",
+      "value": "35",
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "ustr-notice-vietnam",
+        "quote_span": "includes considering to apply tariffs of up to 35 percent, net of existing Section 301 tariffs, on all goods of Vietnam"
+      }
     }
   ]
 }

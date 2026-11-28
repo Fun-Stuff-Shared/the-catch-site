@@ -60,7 +60,7 @@ Sources for the table: before the ruling, CBP's Feb. 10, 2026 overview for China
 
 Survives: C, with B for 12 of 14 economies. A is ruled out against the 2025 baseline for 12 economies (at or below the deal rate) and survives only against today's lower forced-labor rates, which every row exceeds. B is ruled out for Vietnam and Singapore, whose proposed rates exceed what they paid before the ruling unless they sign agreements. The result turns on the "before" column. Two rows could be wrong: Taiwan and Bangladesh signed agreements on Feb. 12 and Feb. 9, 2026 [ustr-notice-taiwan: "Taiwan"] whose rates may have been applied in the days before the ruling, which would lower their "before" figure; and the Annex I page is the July 2025 text, amended later for some economies. If either is wrong, those rows still sit at or below the deal rate, so the result holds.
 
-AP's "total rate of 45%" for some Chinese goods [ap-2026-11-25-plans: "For some Chinese goods, the new 20% tariff will be stacked on top of other import taxes for a total rate of 45%."] is the official's own account: 20 on top of the first-term technology-transfer tariffs of about 25 [cnbc-2026-11-25-greer: "the 20% rate will come on top of the so-called forced technology transfer-related tariffs of roughly 25%"]. "Net of" in the China notice nets only the forced-labor duty [ustr-notice-china: "net of the rate of duty applied to the good under the Section 301 investigation related to China’s failure to impose and effectively enforce a prohibition on the importation of goods produced with forced labor"], so the first-term duties stay. The 45 is not wrong for goods on the 25 percent lists. Those goods pay 12.5 + 25 = 37.5 today and paid 20 + 25 = 45 before the ruling, so 45 is a return, not a new high.
+AP's "total rate of 45%" for some Chinese goods [ap-2026-11-25-plans: "For some Chinese goods, the new 20% tariff will be stacked on top of other import taxes for a total rate of 45%."] is the official's own account: 20 on top of the first-term technology-transfer tariffs of about 25 [cnbc-2026-11-25-greer: "the 20% rate will come on top of the so-called forced technology transfer-related tariffs of roughly 25%"]. "Net of" in the China notice nets only the forced-labor duty [ustr-notice-china: "net of the rate of duty applied to the good under the Section 301 investigation related to China’s failure to impose and effectively enforce a prohibition on the importation of goods produced with forced labor"], so the first-term duties stay. The 45 is not wrong for goods on the 25 percent lists. Whether those goods also paid 20 + 25 = 45 before the ruling is not in any admitted record (CBP's overview lists the 20 percent emergency rate but not how it combined with the first-term duties), so the page says only that the 45 counts the first-term tariffs.
 
 Question 3: why now?
 - A. USTR's reason: the practices create excess capacity, and talks at the G7, G20 and WTO have not fixed it (Greer). If true: the record of findings; nothing forcing the date.
@@ -85,7 +85,7 @@ The U.S. trade representative, Jamieson Greer, on Nov. 25 found that 14 economie
 Nothing has taken effect: the rates are proposals, open for comment until Jan. 5, with hearings from Jan. 25.
 For 12 of the 14, the proposed rate equals or falls below what they paid under the 2025 tariffs the Supreme Court struck down in February, rebuilt now under a trade law the ruling left standing.
 Coverage called them new tariffs already imposed, and gave Vietnam and India the lower rates they get only if they sign deals; Vietnam's proposal is 35 percent and India's 25.
-The final rates come after the hearings; when the same office used this law for forced-labor tariffs this year, they took effect about seven weeks after its proposal.
+The final rates come after the hearings; when the same office used this law for forced-labor tariffs this year, it made its findings June 2, published its proposal June 5, and the tariffs took effect July 24.
 
 ## The plan
 
@@ -122,6 +122,8 @@ What happens next (sentence 5):
 1. Comments Jan. 5, hearings Jan. 25, then a final notice.
 2. Precedent: forced-labor proposal June, hearings July 7, effective July 24.
 3. Mexico and Norway still open; China truce talks and the G20.
+
+Review r1 (RECORD INCOMPLETE) judged: (1) alternatives above the 2025 rate: verified, already in the table; the 12-of-14 claim now says it compares the proposed rate, not the alternative. (3) MFN comparability: verified; the forced-labor claim and page now say the EU, Taiwan, Japan, Korea and Switzerland rates count the MFN duty and are zero where MFN is already that high. (4) 'beyond demand' paraphrase: fixed, USTR's term quoted. (5) Singapore's 'or other negotiations': verified in the notice, added. Held without change to the five sentences: (2) the EU's 15 percent ceiling dispute, (5) Gan Kim Yong's Nov. 26-27 remarks, (6) Vietnam's Nov. 21 resolution, (7) the Court of International Trade challenge to the forced-labor tariffs (WSJ notes it), (8) EO 14257 and the 2018 China actions, (9) the September truce extension and Nov. 10 USTR extensions, (10) Wyden's and the USW's full statements. Unverified leads among these are listed below.
 
 Background held: Brazil's separate Section 301 modification (Nov. 25 release, publishing Nov. 30); Greer's WSJ letter; the He Lifeng call readout; the 1,070 comments and 140 witnesses; Section 232 exemptions in each notice; Annex A and B product lists; the forced-labor lawsuit; the midterm results.
 
@@ -196,3 +198,7 @@ See The sides. Further: the small-business group We Pay the Tariffs [ap-2026-11-
 - USW statement, https://usw.org/press-release/usw-welcomes-ustr-efforts-to-address-overcapacity/: from grok; not yet captured.
 - X post treating the step as taken, https://x.com/CalvinMaga/status/2126583367722483712: not an outlet; not admitted.
 - Benzinga on the WSJ diversion line: the WSJ text itself is admitted.
+
+- Singapore DPM Gan Kim Yong, Nov. 26 and 27, https://www.meti.gov.sg/newsroom/: from review r1; not captured.
+- Vietnam MOIT on the Nov. 21 resolution, https://moit.gov.vn/: from review r1; not captured.
+- CIT forced-labor cases docket, https://dockets.justia.com/docket/circuit-courts/cit/1%3A2026cv03555: from review r1; not captured.
