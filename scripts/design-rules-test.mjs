@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headingCitations } from './design-rules.mjs';
+import { catchHeadingLabels, headingCitations } from './design-rules.mjs';
 import { storyDate, storyISO } from '../src/lib/story-date.mjs';
 
 test('heading gate rejects superscripts and citation links, including nested markers', () => {
@@ -12,6 +12,13 @@ test('heading gate rejects superscripts and citation links, including nested mar
 });
 test('ordinary heading links and body citations remain valid', () => {
   assert.deepEqual(headingCitations('<h2><a href="#timeline">Timeline</a></h2><p>Fact.<sup><a href="#src-7">7</a></sup></p>'), []);
+});
+test('Catch labels remain level-two headings above their subsections', () => {
+  const story = label => `<section><h2>What the 14 say</h2></section><section id="the-catch"><aside class="the-catch" data-layer="fact">${label}<ol><li><h3>Proposed, not imposed</h3></li></ol></aside></section>`;
+  assert.deepEqual(catchHeadingLabels(story('<p class="tt-label">The Catch</p>')), ['p']);
+  assert.deepEqual(catchHeadingLabels(story('<h3 class="tt-label">The Catch</h3>')), ['h3']);
+  assert.deepEqual(catchHeadingLabels(story('<h2 class="tt-label">The Catch</h2>')), []);
+  assert.deepEqual(catchHeadingLabels('<aside class="three-things"><p class="tt-label">Three things to know</p></aside>'), []);
 });
 test('publication and update dates share the same calendar format', () => {
   assert.equal(storyDate('2026-11-20'), 'Nov. 20, 2026');

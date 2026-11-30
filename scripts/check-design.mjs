@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { parse } from 'parse5';
-import { headingCitations } from './design-rules.mjs';
+import { catchHeadingLabels, headingCitations } from './design-rules.mjs';
 
 function* files(path) {
   for (const item of readdirSync(path, { withFileTypes: true })) {
@@ -15,7 +15,11 @@ function* nodes(node) { yield node; for (const child of node.childNodes ?? []) y
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
 const enabled = process.env.CATCH_DESIGN_PREVIEW === '1';
 for (const file of files('dist')) {
-  assert.deepEqual(headingCitations(readFileSync(file, 'utf8')), [], `${file}: headings h1–h4 must not contain superscripts or citation links; cite the first factual sentence instead`);
+  const html = readFileSync(file, 'utf8');
+  assert.deepEqual(headingCitations(html), [], `${file}: headings h1–h4 must not contain superscripts or citation links; cite the first factual sentence instead`);
+  if (file.startsWith(join('dist', 'events') + sep)) {
+    assert.deepEqual(catchHeadingLabels(html), [], `${file}: the Catch label must be an h2 so heading navigation includes the section`);
+  }
 }
 assert.equal(existsSync('dist/design'), enabled, 'Design routes must only exist in an opt-in preview build');
 for (const path of ['dist/index.html', 'dist/search-index.json']) {
