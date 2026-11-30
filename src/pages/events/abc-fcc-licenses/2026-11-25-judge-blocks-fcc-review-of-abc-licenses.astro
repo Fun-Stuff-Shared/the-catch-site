@@ -1,4 +1,5 @@
 ---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import "../../../styles/story.css";
 import ReadingModes from "../../../components/ReadingModes.astro";
@@ -9,10 +10,10 @@ import StorySources from "../../../components/StorySources.astro";
 import { event, n, licenses, stillOpen, chronology } from "../../../data/abc-fcc-licenses-2026-11-25-judge-blocks-fcc-review-of-abc-licenses.mjs";
 ---
 <BaseLayout title={`${event.title} | The Catch`} current="Events">
-  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/abc-fcc-licenses/">ABC and the FCC</a><span>November 25, 2026</span></div>
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
   <div class="content">
     <main class="story" id="story-root">
-      <p class="story-kicker" data-layer="fact">ABC and the FCC &middot; November 25, 2026 &middot; updated {event.updated}</p>
+      <StoryKicker series="ABC and the FCC" href="/events/abc-fcc-licenses/" published="2026-11-25" updated={event.updated} />
       <h1 data-layer="fact" data-claims="injunction-early-renewal investigations-untouched">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="likely-to-succeed" /><Cite c="declined-threat-ban" /></p>
       <ReadingModes />
@@ -78,10 +79,10 @@ import { event, n, licenses, stillOpen, chronology } from "../../../data/abc-fcc
 
       <section id="the-catch">
         <aside class="the-catch" data-layer="fact">
-          <p class="tt-label">The Catch</p>
+          <h2 class="tt-label">The Catch</h2>
           <ol>
             <li>
-              <h3>The ruling stops one FCC review, not the FCC<Cite c="declined-threat-ban" /></h3>
+              <h3>The ruling stops one FCC review, not the FCC</h3>
               <p data-layer="narrative">The version of Reuters' report that USA Today and CBC published said the judge barred the FCC from revoking ABC's licenses, and USA Today's headline said she blocked the FCC from threatening the stations. NPR said she blocked Trump and his administration from challenging the licenses.<Cite c="reuters-barred-revoking" /><Cite c="npr-blocked-trump" /></p>
               <p data-layer="narrative">ABC asked for two things: a halt to the early review, and an order barring the FCC from any action, formal or informal, to coerce or threaten it over its editorial choices. The judge granted the first and refused the second.<Cite c="injunction-early-renewal" /><Cite c="declined-threat-ban" /></p>
               <QuoteCard speaker="Judge Loren AliKhan" when="Nov. 25, 2026" where="Memorandum opinion">

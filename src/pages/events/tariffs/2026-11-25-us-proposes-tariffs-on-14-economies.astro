@@ -1,4 +1,5 @@
 ---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import "../../../styles/story.css";
 import ReadingModes from "../../../components/ReadingModes.astro";
@@ -9,10 +10,10 @@ import StorySources from "../../../components/StorySources.astro";
 import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-proposes-tariffs-on-14-economies.mjs";
 ---
 <BaseLayout title={`${event.title} | The Catch`} current="Events">
-  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/tariffs/">Tariffs</a><span>November 25, 2026</span></div>
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
   <div class="content">
     <main class="story" id="story-root">
-      <p class="story-kicker" data-layer="fact">Tariffs &middot; November 25, 2026 &middot; updated {event.updated}</p>
+      <StoryKicker series="Tariffs" href="/events/tariffs/" published="2026-11-25" updated={event.updated} />
       <h1 data-layer="fact" data-claims="notice-type the-14 twelve-of-fourteen">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="notice-type" /><Cite c="hearings-jan-25" /><Cite c="twelve-of-fourteen" /><Cite c="scotus-ruling" /><Cite c="vietnam-rate" /><Cite c="singapore-rate" /></p>
       <ReadingModes />
@@ -72,9 +73,18 @@ import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-prop
       </section>
 
       <section id="the-catch">
-        <h2 data-layer="fact">The Catch</h2>
-        <p data-layer="narrative">Some coverage put it as tariffs already in place. An Al Jazeera headline on Nov. 27 said Trump "slapped new tariffs on China," and the same day Nick Schifrin, moderating PBS NewsHour's weekly segment with David Brooks and Jonathan Capehart, set up a question by saying that "this week he brought back tariffs on China, the E.U.," and others.<Cite c="aj-slapped" /><Cite c="pbs-brought-back" /> The notices only propose them, with the rates still open for comment.<Cite c="notice-type" /></p>
-        <p data-layer="narrative">Other coverage gave Vietnam and India the rates they would get only with a trade deal. France 24 reported that Vietnam faces 20 percent and India 17, "according to the USTR's office," and Al Jazeera wrote that Vietnam "also faces a proposed rate of 20 percent."<Cite c="f24-rates" /><Cite c="aj-vietnam-20" /> USTR's notices propose up to 35 percent for Vietnam and 25 for India; 20 and 17 are the rates USTR would consider if they reached deals.<Cite c="vietnam-rate" /><Cite c="india-rate" /> The Associated Press had Vietnam at up to 35 percent.<Cite c="ap-vietnam-35" /></p>
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>Proposed, not imposed</h3>
+              <p data-layer="narrative">Some coverage put it as tariffs already in place. An Al Jazeera headline on Nov. 27 said Trump "slapped new tariffs on China," and the same day Nick Schifrin, moderating PBS NewsHour's weekly segment with David Brooks and Jonathan Capehart, set up a question by saying that "this week he brought back tariffs on China, the E.U.," and others.<Cite c="aj-slapped" /><Cite c="pbs-brought-back" /> The notices only propose them, with the rates still open for comment.<Cite c="notice-type" /></p>
+            </li>
+            <li>
+              <p data-layer="narrative">Other coverage gave Vietnam and India the rates they would get only with a trade deal. France 24 reported that Vietnam faces 20 percent and India 17, "according to the USTR's office," and Al Jazeera wrote that Vietnam "also faces a proposed rate of 20 percent."<Cite c="f24-rates" /><Cite c="aj-vietnam-20" /> USTR's notices propose up to 35 percent for Vietnam and 25 for India; 20 and 17 are the rates USTR would consider if they reached deals.<Cite c="vietnam-rate" /><Cite c="india-rate" /> The Associated Press had Vietnam at up to 35 percent.<Cite c="ap-vietnam-35" /></p>
+            </li>
+          </ol>
+        </aside>
       </section>
 
       <section id="next">
