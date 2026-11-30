@@ -43,15 +43,15 @@ import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-prop
         <p data-layer="narrative">Measured against today, the proposed rate is higher in every row. Measured against the 2025 rates, 12 of the 14 rows come back to where they were or below.<Cite c="before-china-india-replacement" /><Cite c="before-annex-i" /><Cite c="twelve-of-fourteen" /> Greer told CNBC that once everything nets out, "it really will just top up a few percentage points," with China the exception, where "it will go up some."<Cite c="greer-top-up" /></p>
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>Tariff rates in percent: before the Supreme Court ruling, today, and proposed</strong></figcaption>
-          <table class="rate-table">
-            <thead><tr><th scope="col">Economy</th><th scope="col">Before Feb. 2026</th><th scope="col">Today</th><th scope="col">Proposed, up to</th><th scope="col">The notice's other rate</th></tr></thead>
+          <div class="table-scroll"><table class="rate-table">
+            <thead><tr><th scope="col">Economy</th><th scope="col">Before Feb. 2026</th><th scope="col">Today</th><th scope="col">Proposed, up to</th><th scope="col">Would consider</th></tr></thead>
             <tbody>
-              {rates.map((r) => <tr class={r.higher ? "is-higher" : ""}><th scope="row">{r.economy}</th><td>{r.before}<Cite c={r.beforeC} /></td><td>{r.today}<Cite c="now-forced-labor" /></td><td>{r.proposed}<Cite c={r.rateC} /></td><td>{r.alt}<Cite c={r.altC} /></td></tr>)}
+              {rates.map((r) => <tr class={r.higher ? "is-higher" : ""}><th scope="row">{r.economy}</th><td data-label="Before Feb. 2026"><span>{r.before}<Cite c={r.beforeC} /></span></td><td data-label="Today"><span>{r.today}<Cite c="now-forced-labor" /></span></td><td data-label="Proposed, up to"><span>{r.proposed}<Cite c={r.rateC} /></span></td><td data-label="Would consider"><span>{r.alt}<Cite c={r.altC} /></span></td></tr>)}
             </tbody>
-          </table>
+          </table></div>
           <p class="chart-source">Proposed is the combined rate of the new tariff and the forced-labor tariff, not an amount added on top of it. Before: CBP's tariff overview of Feb. 10, 2026, and the July 2025 tariff order. Today: the forced-labor tariffs since July 24. Proposed: USTR's notices of Nov. 25. All-in counts the ordinary import duty. Shaded rows would pay more than before the ruling. *Taiwan and Bangladesh signed trade deals in the days before the ruling; the table shows the rate in the 2025 order.<Cite c="tw-bd-agreements" /><Cite c="twelve-of-fourteen" /></p>
         </figure>
-        <p data-layer="narrative">China's proposal is up to 20 percent on goods outside the notice's two annexes and up to 10 percent on a list in Annex A, with no new tariff on the goods in Annex B, the U.S. imports on a 30-for-30 list of products the two countries' trade board recommended for lower tariffs.<Cite c="china-20" /><Cite c="china-annex-b" /> USTR says the 20 percent matches the rate in the arrangement Trump and Xi Jinping reached in Kuala Lumpur on Oct. 30, 2025.<Cite c="china-kl-20" /> China's rate is net only of the forced-labor tariff, so it comes on top of Trump's first-term tariffs of about 25 percent on many Chinese goods, a senior official said; the Associated Press put the total for some of those goods at 45 percent.<Cite c="china-20" /><Cite c="china-45" /> Those first-term tariffs survived in court and remain in place, and the 45 percent counts them.<Cite c="first-term-stay" /><Cite c="china-45" /></p>
+        <p data-layer="narrative">China's proposal is up to 20 percent on goods outside the notice's two annexes and up to 10 percent on a list in Annex A, with no new tariff on the goods in Annex B, the U.S. imports on a 30-for-30 list of products the two countries' trade board recommended for lower tariffs.<Cite c="china-20" /><Cite c="china-annex-b" /> USTR says the 20 percent matches the rate in the arrangement Trump and Xi Jinping reached in Kuala Lumpur on Oct. 30, 2025.<Cite c="china-kl-20" /> China's rate is net only of the forced-labor tariff, so it comes on top of Trump's first-term tariffs of about 25 percent on many Chinese goods, a senior official said; the Associated Press put the total for some of those goods at 45 percent, a figure that counts the first-term tariffs, which survived court challenges and remain in place.<Cite c="china-20" /><Cite c="china-45" /><Cite c="first-term-stay" /></p>
         <p data-layer="narrative">The notices for Vietnam, India and Singapore carry a second, lower rate that USTR would consider if they reach a trade agreement (for Singapore, an agreement or other negotiations): Vietnam's proposed 35 percent would fall to 20, India's 25 to 17, and Singapore's 20 to 10.<Cite c="vietnam-rate" /><Cite c="india-rate" /><Cite c="singapore-rate" /> For the other 11 economies, the notices name a higher rate instead, up to 40 percent for China, that USTR would consider if it finds talks or commitments unsatisfactory.<Cite c="china-40" /><Cite c="eu-rate" /><Cite c="japan-rate" /><Cite c="korea-rate" /><Cite c="switzerland-rate" /><Cite c="taiwan-rate" /><Cite c="indonesia-rate" /><Cite c="malaysia-rate" /><Cite c="thailand-rate" /><Cite c="cambodia-rate" /><Cite c="bangladesh-rate" /></p>
       </section>
 
@@ -61,7 +61,7 @@ import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-prop
         <QuoteCard speaker="Jamieson Greer, U.S. trade representative" when="Nov. 25, 2026" where="USTR announcement">
           <p>"President Trump is proposing to take action to bring about the elimination of these unfair acts, policies, and practices."<Cite c="greer-reason" /></p>
         </QuoteCard>
-        <p data-layer="narrative">The investigations began 19 days after the Supreme Court ruled on Feb. 20 that the emergency-powers law Trump had used for his 2025 tariffs, IEEPA, does not let a president impose tariffs.<Cite c="scotus-ruling" /><Cite c="opened-march-11" /> In between, Trump used another trade law, Section 122, to impose a 10 percent surcharge on imports for 150 days; when it expired, the forced-labor tariffs replaced it.<Cite c="section-122" /><Cite c="now-forced-labor" /></p>
+        <p data-layer="narrative">The investigations began 19 days after the Feb. 20 ruling.<Cite c="scotus-ruling" /><Cite c="opened-march-11" /> In between, Trump used another trade law, Section 122, to impose a 10 percent surcharge on imports for 150 days; when it expired, the forced-labor tariffs replaced it.<Cite c="section-122" /><Cite c="now-forced-labor" /></p>
         <DecisionTimeline heading="What happened" entries={timeline} />
         <p data-layer="narrative">Sen. Ron Wyden of Oregon, a Democrat who will take over the Senate Finance Committee next year, called the proposal "another blatant attempt by Donald Trump to reconstruct his illegal global tariffs."<Cite c="wyden" /> Goldman Sachs calculates that it would return most tariffs on the 14 to where they were before the ruling and, if carried out, raise the overall U.S. tariff rate from 7.8 percent to 9.2 percent.<Cite c="goldman" /></p>
       </section>
@@ -73,7 +73,7 @@ import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-prop
 
       <section id="the-catch">
         <h2 data-layer="fact">The Catch</h2>
-        <p data-layer="narrative">Two outlets reported the proposal as tariffs already in place. On Nov. 27, PBS NewsHour told viewers that "this week he brought back tariffs on China, the E.U.," and an Al Jazeera headline the same day said Trump "slapped new tariffs on China."<Cite c="pbs-brought-back" /><Cite c="aj-slapped" /> The notices only propose them, with the rates still open for comment.<Cite c="notice-type" /></p>
+        <p data-layer="narrative">Some coverage put it as tariffs already in place. An Al Jazeera headline on Nov. 27 said Trump "slapped new tariffs on China," and the same day Nick Schifrin, moderating PBS NewsHour's weekly segment with David Brooks and Jonathan Capehart, set up a question by saying that "this week he brought back tariffs on China, the E.U.," and others.<Cite c="aj-slapped" /><Cite c="pbs-brought-back" /> The notices only propose them, with the rates still open for comment.<Cite c="notice-type" /></p>
         <p data-layer="narrative">Other coverage gave Vietnam and India the rates they would get only with a trade deal. France 24 reported that Vietnam faces 20 percent and India 17, "according to the USTR's office," and Al Jazeera wrote that Vietnam "also faces a proposed rate of 20 percent."<Cite c="f24-rates" /><Cite c="aj-vietnam-20" /> USTR's notices propose up to 35 percent for Vietnam and 25 for India; 20 and 17 are the rates USTR would consider if they reached deals.<Cite c="vietnam-rate" /><Cite c="india-rate" /> The Associated Press had Vietnam at up to 35 percent.<Cite c="ap-vietnam-35" /></p>
       </section>
 
@@ -90,8 +90,17 @@ import { event, rates, timeline } from "../../../data/tariffs-2026-11-25-us-prop
 </BaseLayout>
 
 <style>
-  .rate-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rate-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; }
   .rate-table th, .rate-table td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); }
   .rate-table thead th { font-size: 0.78rem; color: var(--slate); font-weight: 600; }
+  @media (max-width: 600px) {
+    .rate-table { min-width: 0; }
+    .rate-table thead { display: none; }
+    .rate-table tr { display: block; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--rule); }
+    .rate-table th[scope="row"] { display: block; border: 0; padding: 0 0 0.25rem; }
+    .rate-table td { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; border: 0; padding: 0.1rem 0; }
+    .rate-table td::before { content: attr(data-label); color: var(--slate); font-size: 0.8rem; }
+  }
   .rate-table tr.is-higher th, .rate-table tr.is-higher td { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 </style>

@@ -2,20 +2,20 @@
 // Before: cbp-tariff-overview-2026-02-10 and eo-14326-annex-2025-07-31. Today: ustr-forced-labor-action-2026-07-28.
 // Proposed and alternative: each economy's ustr-notice-* record.
 export const rates = [
-  { economy: "China", before: "20", today: "12.5", proposed: "20 outside the annexes", alt: "would consider up to 40 if talks fail", beforeC: "before-china-india-replacement", rateC: "china-20", altC: "china-40" },
-  { economy: "European Union", before: "15 all-in", today: "10 all-in", proposed: "15 all-in", alt: "would consider up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "eu-rate", altC: "eu-rate" },
-  { economy: "Japan", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "would consider up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "japan-rate", altC: "japan-rate" },
-  { economy: "South Korea", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "would consider up to 25 if talks fail", beforeC: "before-china-india-replacement", rateC: "korea-rate", altC: "korea-rate" },
-  { economy: "Switzerland", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "would consider up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "switzerland-rate", altC: "switzerland-rate" },
-  { economy: "Taiwan", before: "20*", today: "10 all-in", proposed: "15 all-in", alt: "would consider up to 25 if talks fail", beforeC: "before-annex-i", rateC: "taiwan-rate", altC: "taiwan-rate" },
-  { economy: "India", before: "25", today: "10", proposed: "25", alt: "would consider 17 with a deal", beforeC: "before-china-india-replacement", rateC: "india-rate", altC: "india-rate" },
-  { economy: "Vietnam", before: "20", today: "12.5", proposed: "35", alt: "would consider 20 with a deal", beforeC: "before-annex-i", rateC: "vietnam-rate", altC: "vietnam-rate", higher: true },
-  { economy: "Singapore", before: "10", today: "12.5", proposed: "20", alt: "would consider 10 with a deal", beforeC: "before-annex-i", rateC: "singapore-rate", altC: "singapore-rate", higher: true },
-  { economy: "Indonesia", before: "19", today: "10", proposed: "18", alt: "would consider up to 25 if talks fail", beforeC: "before-annex-i", rateC: "indonesia-rate", altC: "indonesia-rate" },
-  { economy: "Malaysia", before: "19", today: "10", proposed: "18", alt: "would consider up to 25 if talks fail", beforeC: "before-annex-i", rateC: "malaysia-rate", altC: "malaysia-rate" },
-  { economy: "Thailand", before: "19", today: "12.5", proposed: "18", alt: "would consider up to 25 if talks fail", beforeC: "before-annex-i", rateC: "thailand-rate", altC: "thailand-rate" },
-  { economy: "Cambodia", before: "19", today: "10", proposed: "18", alt: "would consider up to 25 if talks fail", beforeC: "before-annex-i", rateC: "cambodia-rate", altC: "cambodia-rate" },
-  { economy: "Bangladesh", before: "20*", today: "10", proposed: "18", alt: "would consider up to 20 if talks fail", beforeC: "before-annex-i", rateC: "bangladesh-rate", altC: "bangladesh-rate" },
+  { economy: "China", before: "20", today: "12.5", proposed: "20 outside the annexes", alt: "up to 40 if talks fail", beforeC: "before-china-india-replacement", rateC: "china-20", altC: "china-40" },
+  { economy: "European Union", before: "15 all-in", today: "10 all-in", proposed: "15 all-in", alt: "up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "eu-rate", altC: "eu-rate" },
+  { economy: "Japan", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "japan-rate", altC: "japan-rate" },
+  { economy: "South Korea", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "up to 25 if talks fail", beforeC: "before-china-india-replacement", rateC: "korea-rate", altC: "korea-rate" },
+  { economy: "Switzerland", before: "15 all-in", today: "12.5 all-in", proposed: "15 all-in", alt: "up to 20 if talks fail", beforeC: "before-china-india-replacement", rateC: "switzerland-rate", altC: "switzerland-rate" },
+  { economy: "Taiwan", before: "20*", today: "10 all-in", proposed: "15 all-in", alt: "up to 25 if talks fail", beforeC: "before-annex-i", rateC: "taiwan-rate", altC: "taiwan-rate" },
+  { economy: "India", before: "25", today: "10", proposed: "25", alt: "17 with a deal", beforeC: "before-china-india-replacement", rateC: "india-rate", altC: "india-rate" },
+  { economy: "Vietnam", before: "20", today: "12.5", proposed: "35", alt: "20 with a deal", beforeC: "before-annex-i", rateC: "vietnam-rate", altC: "vietnam-rate", higher: true },
+  { economy: "Singapore", before: "10", today: "12.5", proposed: "20", alt: "10 with a deal", beforeC: "before-annex-i", rateC: "singapore-rate", altC: "singapore-rate", higher: true },
+  { economy: "Indonesia", before: "19", today: "10", proposed: "18", alt: "up to 25 if talks fail", beforeC: "before-annex-i", rateC: "indonesia-rate", altC: "indonesia-rate" },
+  { economy: "Malaysia", before: "19", today: "10", proposed: "18", alt: "up to 25 if talks fail", beforeC: "before-annex-i", rateC: "malaysia-rate", altC: "malaysia-rate" },
+  { economy: "Thailand", before: "19", today: "12.5", proposed: "18", alt: "up to 25 if talks fail", beforeC: "before-annex-i", rateC: "thailand-rate", altC: "thailand-rate" },
+  { economy: "Cambodia", before: "19", today: "10", proposed: "18", alt: "up to 25 if talks fail", beforeC: "before-annex-i", rateC: "cambodia-rate", altC: "cambodia-rate" },
+  { economy: "Bangladesh", before: "20*", today: "10", proposed: "18", alt: "up to 20 if talks fail", beforeC: "before-annex-i", rateC: "bangladesh-rate", altC: "bangladesh-rate" },
 ];
 
 export const timeline = [
