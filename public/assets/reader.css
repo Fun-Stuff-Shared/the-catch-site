@@ -1,11 +1,12 @@
-html { background: var(--canvas); scrollbar-gutter: stable; }
+html { background: var(--paper); scrollbar-gutter: stable; }
 [hidden] { display: none !important; }
 button, input { font: inherit; }
 button, summary { cursor: pointer; }
 a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-.sheet { width: calc(100% - 2 * var(--sheet-margin)); max-width: var(--sheet-max); min-height: 100vh; margin-inline: auto; border: 1px solid var(--sheet-edge); display: flex; flex-direction: column; }
+.sheet { width: 100%; max-width: none; min-height: 100vh; border: 0; background: var(--paper); display: flex; flex-direction: column; }
 .sheet > * { flex: 0 0 auto; }
+.band-inner, .sheet > .content, .sheet > .discovery, .sheet > main { width: 100%; max-width: var(--page-max); margin-inline: auto; box-sizing: border-box; }
 .band-inner { padding: 1.3rem var(--gutter); align-items: center; gap: 2rem; }
 .wordmark { font-size: 2rem; line-height: 1; }
 .wordmark-highlight { display: inline-block; padding: .12em .16em .02em; background: var(--brand-highlight); color: var(--brand-ink); }
@@ -18,7 +19,7 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 100; background: var(--paper); color: var(--ink); padding: .8rem 1rem; }
 .skip-link:focus { top: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.locator { border-bottom: 1px solid var(--rule); letter-spacing: 0; padding: 0 var(--gutter); }
+.locator { border-bottom: 1px solid var(--rule); letter-spacing: 0; padding: 0 max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); }
 .locator > :first-child { padding-left: 0; }
 .locator span, .locator a { font-size: .7rem; border: 0; padding: .65rem 1rem .65rem 0; white-space: normal; }
 .locator > * + *::before { content: '/'; margin-right: 1rem; color: var(--slate); }
@@ -29,7 +30,7 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .sheet .content .rail { width: 100%; }
 .sheet main { overflow-wrap: break-word; }
 .sheet main img, .sheet main svg { max-width: 100%; }
-footer.colophon { padding: 2rem var(--gutter); margin-top: auto; font-size: .75rem; }
+footer.colophon { padding: 2rem max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); margin-top: auto; font-size: .75rem; }
 footer.colophon p + p { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
 .discovery { padding: 0 var(--gutter) 4rem; }
 .discovery-intro { padding: 4.5rem 0 3rem; display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 4rem; }
@@ -432,9 +433,9 @@ nav.story-toc { background: var(--paper); padding: 0; }
 }
 @media (min-width: 1440px) {
   .story nav.story-toc {
-    left: max(calc(var(--sheet-margin) + 1rem), calc((100vw - var(--sheet-max)) / 2 + 1rem));
+    left: max(1rem, calc((100vw - var(--page-max)) / 2 + 1rem));
     width: 13.5rem;
-    max-width: calc((min(calc(100vw - 2 * var(--sheet-margin)), var(--sheet-max)) - var(--reading)) / 2 - 2rem);
+    max-width: calc((min(100vw, var(--page-max)) - var(--reading)) / 2 - 2rem);
     max-height: calc(100vh - 15rem);
     overflow-y: auto;
     background: transparent;
@@ -503,5 +504,5 @@ input::placeholder { color: var(--slate); opacity: 1; }
 @media (max-width: 760px) {
   .sheet main h1, .story-link h2 { letter-spacing: -.015em; }
   .wordmark { font-size: clamp(1.4rem, 6.5vw, 1.7rem); white-space: nowrap; }
-  .band-inner { padding-left: 0 !important; padding-right: 0 !important; }
+  .band-inner { padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
 }
