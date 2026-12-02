@@ -1,9 +1,10 @@
 ---
 import { citeNumber } from "../lib/record-manifests.mjs";
 import { claim, ledger, storyId } from "../lib/claims.mjs";
-const { c, s, passage } = Astro.props;
+const { c, s, passage, event } = Astro.props;
 // The footnote number is the page's own list; a source shared with another story keeps this page's numbering.
-const pageEvent = (Astro.url.pathname.match(/^\/events\/(.+?)\/?$/) || [])[1];
+// A page outside /events/ that carries a story's ledger names that story with `event`.
+const pageEvent = event ?? (Astro.url.pathname.match(/^\/events\/(.+?)\/?$/) || [])[1];
 const story = pageEvent && storyId(pageEvent);
 // A story with a claim ledger cites claims; each claim's evidence becomes its citations.
 if (story && ledger(story) && !c) throw new Error(`cite_needs_claim:${story}:${s}`);

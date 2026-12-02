@@ -1,0 +1,334 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import "../../../styles/officials-story.css";
+import Cite from "../../../components/Cite.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { allRubioVotes, voteStoreMeta } from "../../../lib/official-votes.mjs";
+import { record as warRecord } from "../../../data/congress-war-powers-2026-12-01-rubio-war-powers-libya-iran.mjs";
+
+// Format mockup for the figure exposé. The war powers pattern cites the checked ledger of the
+// held war powers story; every other block is sample or placeholder content, labeled on the page.
+const wp = "congress-war-powers/2026-12-01-rubio-war-powers-libya-iran";
+const wpStory = "congress-war-powers--2026-12-01-rubio-war-powers-libya-iran";
+const short = (id) => claim(wpStory, id).short;
+const vote = (congress, session, rc) => {
+  const row = allRubioVotes.find((v) => v.congress === congress && v.session === session && v.rc === rc);
+  if (!row) throw new Error(`expose mockup: no roll call ${congress}-${session}-${rc}`);
+  return row;
+};
+const castClass = (v) => (v.cast === "Yea" ? "yes" : v.cast === "Nay" ? "no" : "not-voting");
+const warVotes = [
+  { v: vote(116, 1, 189), text: "on an amendment to prohibit unauthorized military operations in or against Iran." },
+  { v: vote(116, 2, 52), text: "on S.J. Res. 68, directing the removal of U.S. forces from hostilities against Iran not authorized by Congress." },
+  { v: vote(116, 2, 84), text: "on overriding President Trump's veto of S.J. Res. 68." },
+];
+const immVotes = [
+  { v: vote(113, 1, 148), text: "on setting aside an amendment that would have withheld provisional legal status until six months of effective border control." },
+  { v: vote(113, 1, 168), text: "on final passage of S. 744, the Senate's comprehensive immigration bill, which included a path to citizenship." },
+];
+const timeline = warRecord.map((r) => ({ date: r.date, title: short(r.c), current: r.current, cites: [{ c: r.c }] }));
+const votesFirst = allRubioVotes.map((v) => v.date).sort()[0].slice(0, 4);
+const kpis = [
+  { value: allRubioVotes.length.toLocaleString(), label: `Senate roll calls, ${votesFirst} to ${voteStoreMeta.tenure_end.slice(0, 4)}` },
+  { value: "454", label: "public statements in the record" },
+  { value: "2", label: "patterns on this page" },
+  { value: "6", label: "positions tested against his votes" },
+];
+const nvidiaStory = "/events/ai-chip-exports/2026-11-23-nvidia-reinstates-huang/";
+
+// The patterns layer is data: a fingerprint run on the compiled record fills these slots without
+// touching the page. Each entry must stand on three or more of his own quotes from at least two
+// kinds of source other than State Department transcripts.
+const howHeArgues = [1, 2, 3].map((n) => ({
+  name: `Pattern ${n}: its name, in plain words`,
+  plain: "What he does, in one sentence a reader can check against the quotes below.",
+  quotes: [
+    { kind: "Floor speech", text: "His own words, checked against the Congressional Record." },
+    { kind: "Hearing", text: "His own words, with the speaker confirmed." },
+    { kind: "Interview or debate", text: "His own words, from the transcript." },
+  ],
+}));
+
+// Positions from the December 1 rerun of the record, with the retired patterns page's
+// candidates rechecked against it. Pairs that rest only on procedural motions or missed votes
+// are filtered out.
+const positions = [
+  { position: "Congress checks the president on war with Iran", against: "2019 and 2020 votes against Iran war powers measures", status: "On this page", tone: "run", link: "#war-powers", linkText: "Pattern 1" },
+  { position: "An earned path to citizenship is amnesty", against: "2013 vote for final passage of S. 744", status: "On this page", tone: "run", link: "#immigration", linkText: "Pattern 2" },
+  { position: "Border security comes before legal status", against: "2013 vote to set aside a six-month border-control condition, then for S. 744", status: "Not a contradiction", tone: "held", link: "/officials/marco-rubio/immigration-2013/", linkText: "Episode: his five S. 744 votes", note: "Saying security is essential does not promise that condition, and his votes kept security ahead of green cards." },
+  { position: "Programs are judged by what they deliver", against: "2023 vote against one inspector general for Ukraine aid", status: "Set aside", tone: "aside", note: "He voted for a different inspector general. No statement of his is contradicted." },
+  { position: "Full funding for the Zika response", against: "2016 votes on a smaller funding bill", status: "Holds", tone: "held", link: "/officials/marco-rubio/zika-2016/", linkText: "Episode: Zika funding", note: "He backed the full request and called the smaller bill better than nothing; his votes fit." },
+  { position: "Refugee flows can be exploited by terrorists", against: "No matching vote found yet", status: "Not resolved", tone: "open", note: "His 2016 statements are on record; the search for a matching vote is not finished." },
+];
+const steady = [
+  { title: "Cuba", href: "/officials/marco-rubio/cuba/" },
+  { title: "Iran", href: "/officials/marco-rubio/iran/" },
+  { title: "Zika funding, 2016", href: "/officials/marco-rubio/zika-2016/" },
+  { title: "Immigration, 2013", href: "/officials/marco-rubio/immigration-2013/" },
+];
+---
+<BaseLayout title="Marco Rubio: the record | Format mockup | The Catch" current="Officials" noindex>
+  <div slot="locator" class="locator"><a href="/officials/">People</a><a href="/officials/marco-rubio/">Marco Rubio</a><span>Exposé (mockup)</span></div>
+  <div class="content">
+    <main class="story expose">
+      <p class="mock-banner">Format mockup for review, not published. Blocks marked <span class="mock-tag">Placeholder</span> are not reported yet. Blocks marked <span class="mock-tag mock-tag-sample">Sample</span> use research-draft wording that has not been checked against the source. The war powers pattern is lifted from the checked war powers story and keeps its citations. Notes in dashed boxes describe the format and would not appear on the published page.</p>
+
+      <p class="story-kicker" data-layer="fact"><a href="/officials/marco-rubio/">Marco Rubio</a> &middot; The record &middot; <time datetime="2026-12-02">Dec. 2, 2026</time></p>
+      <h1 data-layer="fact"><span class="mock-tag mock-tag-sample">Sample</span> Marco Rubio says his record speaks for itself. Here is the record.</h1>
+      <p class="story-dek" data-layer="fact"><span class="mock-tag">Placeholder</span> One sentence on why he is in the news this week, then the finding: two places where his account of his own record and the record itself part ways, out of 14 years of votes and statements.</p>
+
+      <div class="figure-card" data-layer="fact">
+        <div class="fc-who">
+          <p class="fc-name">Marco Rubio</p>
+          <p class="fc-role">Secretary of State since January 2025. U.S. senator from Florida, 2011 to 2025.</p>
+          <p class="fc-links"><a href="/officials/marco-rubio/votes/">Every Senate vote</a> &middot; <a href="/officials/marco-rubio/">Episodes</a></p>
+        </div>
+        <KpiStrip kpis={kpis} />
+      </div>
+      <p class="mock-note">Format: a figure card replaces the event story's series kicker. It says who he is and how much record the page draws on, and links to the standing record pages that already exist.</p>
+
+      <div class="mock-note page-map"><p><strong>Format: the page in five layers.</strong></p><ol><li><strong>Why he matters now</strong>: the news peg. Changes week to week.</li><li><strong>The Catch</strong>: one line per finding, each a link.</li><li><strong>The catches</strong>: one section per finding, his words set against his votes, with his explanation.</li><li><strong>His patterns</strong>: how he argues and what he holds steady, from the whole record. Context for judging the catches, after them, never before. The checked-and-set-aside leads live here.</li><li><strong>What the record covers</strong>: the limits, then the records.</li></ol><p>The mockup leaves out the reading-mode switch; the published page registers as an article and keeps it.</p></div>
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#now">Why he matters now</a></li>
+          <li><a href="#the-record">The record</a></li>
+          <li><a href="#war-powers">1. War powers</a></li>
+          <li><a href="#immigration">2. Immigration</a></li>
+          <li><a href="#patterns">His patterns: how he argues, what he holds</a></li>
+          <li><a href="#coverage">What the record covers</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="now">
+        <h2 data-layer="fact">Why he matters now</h2>
+        <div class="placeholder-block" data-layer="narrative">
+          <p class="ph-label"><span class="mock-tag">Placeholder</span> The news peg: the Nvidia scandal</p>
+          <p>Two or three paragraphs, reported and checked like any event story. What he is reported to have done, what he says he did, and what is still unknown. Coverage to check against the primary record:</p>
+          <ul>
+            <li>Wall Street Journal, Dec. 1: "How Marco Rubio Lit the Match on the Nvidia Scandal"</li>
+            <li>CBS News: "Rubio says he had no involvement with Huang's return"</li>
+            <li>The Hill: the chip-diversion investigation</li>
+            <li>Washington Post opinion: "It's time for Marco Rubio to resign"</li>
+          </ul>
+          <p>Links into our own series, starting with <a href={nvidiaStory}>Nvidia brings Jensen Huang back as CEO</a> and the <a href="/events/ai-chip-exports/">AI chip exports</a> series.</p>
+          <p>The last paragraph turns from the news to the page: his public account of himself is the thread, and his record is how a reader can test it.</p>
+        </div>
+        <p class="mock-note">Format: an exposé opens on the current news, not on the oldest record. This section is the only part of the page that changes from week to week; the patterns below stay until the record changes.</p>
+      </section>
+
+      <section id="the-record">
+        <h2 data-layer="fact">The record</h2>
+        <p data-layer="narrative">The Catch holds every roll call Rubio cast in the Senate, {allRubioVotes.length.toLocaleString()} of them, and 454 of his public statements as a senator, candidate and secretary of state. Software searched them for positions he states repeatedly and set each one against his votes. We checked the strongest leads against the original records, setting aside votes on procedural motions alone and votes he missed. Two hold up. Each is laid out the same way: what he said, what he did, his explanation in his own words, and what the record supports.</p>
+        <aside class="the-catch pattern-index" data-layer="fact">
+          <h2 class="tt-label">What the record shows</h2>
+          <ol>
+            <li><h3><a href="#war-powers">War powers</a></h3><p>He says his view of the War Powers Act has not changed since the Senate. On the law itself, that is so. On whether U.S. forces are in hostilities, he has moved to the side he once attacked.</p></li>
+            <li><h3><a href="#immigration">Immigration</a> <span class="mock-tag">Placeholder</span></h3><p>One sentence, written once the reporting is done.</p></li>
+          </ol>
+        </aside>
+        <p class="mock-note">Format: the event story's "The Catch" box becomes the index of findings, one line per pattern, each a link. A reader who stops here has the whole result.</p>
+      </section>
+
+      <section id="war-powers" class="pattern">
+        <p class="sec-kicker" data-layer="narrative">Pattern 1 &middot; War powers</p>
+        <h2 data-layer="fact">In 2011 he said U.S. forces were in hostilities. On Iran, he says they ended.</h2>
+        <p class="pattern-finding" data-layer="fact"><span class="pf-label">Changed</span> whether U.S. forces are in "hostilities," the word that starts the law's 60-day clock.<Cite event={wp} c="rubio-2011-we-are" /><Cite event={wp} c="rubio-2026-05-05-concluded" /> <span class="pf-label pf-held">Unchanged</span> his view that the War Powers Act is unconstitutional.<Cite event={wp} c="rubio-2019-floor" /><Cite event={wp} c="rubio-2026-even-as-senator" /></p>
+
+        <div class="said-did">
+          <div class="sd-col">
+            <h3 class="sd-head" data-layer="fact">What he said</h3>
+            <QuoteCard speaker="Rubio and Sen. Joe Lieberman" when="June 23, 2011" where="Wall Street Journal op-ed">The White House should stop denying "we are" in hostilities in Libya.<Cite event={wp} c="rubio-2011-we-are" /></QuoteCard>
+            <QuoteCard speaker="Rubio" when="May 5, 2026" where="Asked about the War Powers Act">Operation Epic Fury "is concluded."<Cite event={wp} c="rubio-2026-05-05-concluded" /></QuoteCard>
+          </div>
+          <div class="sd-col">
+            <h3 class="sd-head" data-layer="fact">What he did</h3>
+            <ol class="vote-flow">
+              {warVotes.map(({ v, text }) => <li><span class="v-date">{v.date}</span><span class:list={["cast", castClass(v)]}>{v.reader_cast}</span><span class="v-text">{text} {v.reader_result}. <a class="src" href={v.url} rel="noreferrer">Roll call {v.rc}</a></span></li>)}
+            </ol>
+          </div>
+        </div>
+        <p class="mock-note">Format: the said/did pair from the officials episodes, side by side on a wide screen and stacked on a phone. Votes come straight from the roll-call data.</p>
+
+        <p data-layer="narrative">In 2011 the Obama administration told Congress that the air war in Libya was not "hostilities" under the War Powers Act, citing among four reasons that there were no active exchanges of fire.<Cite event={wp} c="koh-2011-test" /> Rubio rejected that on the Senate floor and in print.<Cite event={wp} c="rubio-2011-floor-hostilities" /><Cite event={wp} c="rubio-2011-we-are" /> On May 1, 2026, day 60 of the clock for the Iran war, the White House told Congress the hostilities had ended because there had been no exchange of fire since the April 7 ceasefire, and four days later Rubio called the operation concluded.<Cite event={wp} c="letter-2026-05-01" /><Cite event={wp} c="rubio-2026-05-05-concluded" /> The two claims differ: Obama's lawyer said Libya never reached hostilities; the Iran letter said they had ended.<Cite event={wp} c="koh-2011-test" /><Cite event={wp} c="letter-2026-05-01" /></p>
+
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>Rubio on the War Powers Act and on hostilities, 2011 to 2026</strong></figcaption>
+          <DecisionTimeline heading="What he said or did" entries={timeline} event={wp} />
+        </figure>
+
+        <h3 class="pattern-sub" data-layer="fact">His explanation</h3>
+        <QuoteCard speaker="Rubio" when="Dec. 19, 2025" where="On the War Powers Act">"I was very consistent on this position because it was my position when I was in the Senate."<Cite event={wp} c="rubio-2025-consistent" /></QuoteCard>
+        <QuoteCard speaker="Rubio" when="May 5, 2026" where="Asked about the War Powers Act">"But even as a senator I would say that the War Powers Act is 100 percent unconstitutional."<Cite event={wp} c="rubio-2026-even-as-senator" /></QuoteCard>
+
+        <h3 class="pattern-sub" data-layer="fact">What the record supports</h3>
+        <p data-layer="narrative">On the law, he is consistent: in 2014 he said Obama did not need Congress's approval to fight the Islamic State, and in 2019 he told the Senate that no president had admitted the law was constitutional, "and I share that view."<Cite event={wp} c="rubio-2014-isil" /><Cite event={wp} c="rubio-2019-floor" /> On hostilities, he is not. In 2020 he proposed that the Senate find U.S. forces "not currently engaged in hostilities" with Iran, and in 2026 he backed the White House's claim that they had ended.<Cite event={wp} c="rubio-2020-sa1320" /><Cite event={wp} c="rubio-2026-05-05-concluded" /> Congress has never authorized the war.<Cite event={wp} c="no-authorization" /></p>
+        <p class="pattern-more" data-layer="fact"><a href={`/events/${wp}/`}>The full war powers story</a>, with the White House's case, its critics and what Congress can still do.</p>
+        <p class="mock-note">Format: each pattern ends on what the record supports, then links the full event story where one exists. The event story keeps the news detail (votes in Congress, Massie, the blockade); the exposé keeps only what bears on him.</p>
+      </section>
+
+      <section id="immigration" class="pattern">
+        <p class="sec-kicker" data-layer="narrative">Pattern 2 &middot; Immigration</p>
+        <h2 data-layer="fact"><span class="mock-tag mock-tag-sample">Sample</span> In 2010 he called an earned path to citizenship "code for amnesty." In 2013 he voted for one.</h2>
+        <p class="pattern-finding" data-layer="fact"><span class="mock-tag">Placeholder</span> The finding in one line, with what changed and what did not.</p>
+
+        <div class="said-did">
+          <div class="sd-col">
+            <h3 class="sd-head" data-layer="fact">What he said</h3>
+            <QuoteCard speaker="Rubio" when="Oct. 24, 2010" where="Florida Senate debate, CNN"><span class="mock-tag mock-tag-sample">Sample</span> "earned path to citizenship is basically code for amnesty."</QuoteCard>
+            <QuoteCard speaker="Rubio" when="Dec. 15, 2015" where="Republican presidential debate, CNN"><span class="mock-tag mock-tag-sample">Sample</span> After ten years in probationary status, "I personally am open to allowing people to apply for a green card."</QuoteCard>
+          </div>
+          <div class="sd-col">
+            <h3 class="sd-head" data-layer="fact">What he did</h3>
+            <ol class="vote-flow">
+              {immVotes.map(({ v, text }) => <li><span class="v-date">{v.date}</span><span class:list={["cast", castClass(v)]}>{v.reader_cast}</span><span class="v-text">{text} {v.reader_result}. <a class="src" href={v.url} rel="noreferrer">Roll call {v.rc}</a></span></li>)}
+            </ol>
+            <p class="sd-note">The bill passed the Senate. The House never took it up, and it did not become law.</p>
+          </div>
+        </div>
+
+        <div class="placeholder-block" data-layer="narrative">
+          <p class="ph-label"><span class="mock-tag">Placeholder</span> The story of the pattern</p>
+          <p>Two paragraphs: what his 2010 opponent proposed, with its conditions, and what S. 744 required before a green card and citizenship. The 2013 order of security and status is already reported in <a href="/officials/marco-rubio/immigration-2013/">our episode on his five S. 744 votes</a>, which this section links rather than repeats.</p>
+        </div>
+
+        <h3 class="pattern-sub" data-layer="fact">His explanation</h3>
+        <div class="placeholder-block" data-layer="narrative">
+          <p class="ph-label"><span class="mock-tag">Placeholder</span> In his words, from the January 2016 Des Moines debate</p>
+          <p>His distinction between blanket or immediate legalization and a delayed, conditional process with enforcement first, quoted from the transcript.</p>
+        </div>
+
+        <h3 class="pattern-sub" data-layer="fact">What the record supports</h3>
+        <div class="placeholder-block" data-layer="narrative">
+          <p class="ph-label"><span class="mock-tag">Placeholder</span> The verdict, with its limits</p>
+          <p>The 2010 proposal also had conditions; a green card is not citizenship; Senate passage is not law. The verdict says how far the record goes and no further.</p>
+        </div>
+      </section>
+
+      <section id="patterns" class="patterns-layer">
+        <p class="sec-kicker" data-layer="narrative">From the whole record</p>
+        <h2 data-layer="fact">His patterns</h2>
+        <p data-layer="narrative">The catches above are where his words and his record part ways. Most of the record does not. These are the ways of arguing and the positions that recur across his speeches, hearings, interviews and votes, so a reader can see the catches against everything else he has said and done.</p>
+
+        <h3 class="layer-head" data-layer="fact">How he argues</h3>
+        <p class="mock-note">Format: each card is one pattern of how he argues, in his own words, with the kinds of source it appears in. A pattern runs only if it holds across at least two kinds of source besides State Department transcripts: floor speeches, hearings with the speaker confirmed, interviews and debates, votes. No claims about motive. The cards are filled from data, so a fingerprint run on the compiled record slots in without changing the page. Until that run exists, these are empty slots.</p>
+        <div class="argue-grid">
+          {howHeArgues.map((p) => (
+            <article class="argue-card" data-layer="fact">
+              <p class="ph-label"><span class="mock-tag">Placeholder</span></p>
+              <h4>{p.name}</h4>
+              <p class="ac-plain">{p.plain}</p>
+              <ul class="ac-quotes">{p.quotes.map((q) => <li><span class="ac-kind">{q.kind}</span>"{q.text}"</li>)}</ul>
+              <p class="ac-kinds">{new Set(p.quotes.map((q) => q.kind)).size} kinds of source</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="layer-head" data-layer="fact">What he holds, and what we tested</h3>
+        <p data-layer="narrative">A search of the record flagged positions he states often where a vote seemed to pull the other way. We checked each against the original records. Two became catches; the rest did not hold up as contradictions, or are not settled yet. Votes on procedural motions alone, and votes he missed, are left out.</p>
+        <div class="table-scroll">
+          <table class="data-table positions-table" data-layer="fact">
+            <thead><tr><th>Position he states</th><th>The record that seemed to cut against it</th><th>After checking</th></tr></thead>
+            <tbody>
+              {positions.map((r) => <tr><th scope="row">{r.position}</th><td>{r.against}{r.note && <p class="pt-note">{r.note}</p>}</td><td><span class:list={["pt-status", `pt-${r.tone}`]}>{r.status}</span>{r.link && <Fragment> <a href={r.link}>{r.linkText}</a></Fragment>}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="steady-line" data-layer="fact">Positions where his words and votes line up are told in full on their own pages: {steady.map((e, i) => <Fragment>{i > 0 && " · "}<a href={e.href}>{e.title}</a></Fragment>)}. <a href="/officials/marco-rubio/votes/">Every Senate vote</a>.</p>
+        <p class="mock-note">Format: this table replaces the retired patterns page. It shows the December 1 rerun's candidates, with the retired page's rechecked against it, and only what they became after checking. A pair resting only on a procedural motion (the 2015 watch-list votes) or on a missed vote is filtered out. Rows are research-draft wording, rechecked against records before publishing. The existing episode pages are linked, not repeated.</p>
+      </section>
+
+      <section id="coverage">
+        <h2 data-layer="fact">What the record covers, and what it doesn't</h2>
+        <div class="coverage-grid" data-layer="fact">
+          <div>
+            <h3>Covered</h3>
+            <ul>
+              <li>Every Senate roll call he cast, {allRubioVotes.length.toLocaleString()} votes from {votesFirst} until he left the Senate in January {voteStoreMeta.tenure_end.slice(0, 4)}, read from the Senate's own records. <a href="/officials/marco-rubio/votes/">See them all</a>.</li>
+              <li><span class="mock-tag mock-tag-sample">Sample</span> About 300 bills he sponsored, from Congress.gov.</li>
+              <li>454 statements: floor speeches, hearings, interviews, debates, State Department briefings and his own posts.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not covered</h3>
+            <ul>
+              <li>His decisions as secretary of state. Since 2025 the record holds what he has said in public, not what the department decided or what he signed.</li>
+              <li>Votes cast by voice or by unanimous consent, which record no individual vote.</li>
+              <li>83 quoted passages from C-SPAN video and 69 posts on X, held back until we confirm who was speaking or posting.</li>
+              <li>Topic labels for 3,469 of his votes. Those votes were searched by the bill they belong to.</li>
+              <li><span class="mock-tag">Placeholder</span> Three blocks of votes not yet compared with his statements; the count of votes in them goes here.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mock-note">Format: the limits of the record are part of the finding. Figures here come from the research bank and are pinned to records before publishing.</p>
+      </section>
+
+      <p class="mock-note">Format: the records list below is the war powers story's, so the pattern's citations resolve. The published page lists every record the page cites.</p>
+      <StorySources event={wp} />
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .mock-banner { font: 500 .86rem/1.5 var(--sans); background: var(--highlight); color: var(--on-highlight); padding: .75rem 1rem; margin: 0 0 1.5rem; }
+  .mock-tag { display: inline-block; font: 700 .62rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .05rem .4rem; margin-right: .35rem; vertical-align: .2em; background: var(--alert-tint); color: var(--red); border: 1px solid var(--red); }
+  .mock-tag-sample { background: var(--blue-tint); color: var(--blue); border-color: var(--blue); }
+  .mock-note { font: 400 .8rem/1.5 var(--sans); color: var(--slate); border: 1px dashed var(--rule-strong); padding: .5rem .75rem; margin: 1rem 0 1.75rem; }
+  .figure-card { border: 1px solid var(--rule); margin: 1.5rem 0 .5rem; }
+  .figure-card .fc-who { padding: 1rem 1.1rem .75rem; }
+  .figure-card .fc-name { font: 800 1.2rem/1.2 var(--display, var(--sans)); margin: 0; }
+  .figure-card .fc-role { font: 400 1rem/1.5 var(--serif); margin: .25rem 0; }
+  .figure-card .fc-links { font: 500 .8rem/1.5 var(--sans); margin: .25rem 0 0; }
+  .figure-card :global(.kpi-strip) { margin: 0; border-left: none; border-right: none; border-bottom: none; grid-template-columns: repeat(4, 1fr); }
+  .pattern { border-top: 3px solid var(--ink); padding-top: 1rem; margin-top: 2.5rem; }
+  .pattern-finding { font: 500 1rem/1.6 var(--sans); background: var(--surface); padding: .75rem 1rem; }
+  .pf-label { font: 700 .66rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .2rem .45rem; margin-right: .35rem; background: var(--alert-tint); color: var(--red); }
+  .pf-held { background: var(--success-tint); color: var(--success); margin-left: .35rem; }
+  .said-did { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0 0; }
+  .sd-head { font: 700 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: .4rem; margin: 0 0 .25rem; }
+  .sd-col :global(.vote-flow li) { flex-wrap: wrap; }
+  .sd-note { font: 400 .85rem/1.5 var(--sans); color: var(--slate); }
+  .pattern-sub { font: 700 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin: 2rem 0 .25rem; }
+  .pattern-more { font: 600 .9rem/1.5 var(--sans); }
+  .placeholder-block { border: 1px dashed var(--red); padding: .25rem 1rem; margin: 1rem 0; }
+  .placeholder-block .ph-label { font: 700 .9rem/1.4 var(--sans); }
+  .placeholder-block p, .placeholder-block li { font-size: .95rem; }
+  .pattern-index h3 a { color: inherit; }
+  .coverage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .coverage-grid h3 { font: 700 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--rule); padding-bottom: .4rem; }
+  .coverage-grid li { font: 400 .98rem/1.5 var(--serif); margin-bottom: .6rem; }
+  .page-map ol { margin: .25rem 0 0; padding-left: 1.25rem; }
+  .page-map p { margin: 0; }
+  .patterns-layer { border-top: 3px double var(--ink); padding-top: 1rem; margin-top: 3rem; }
+  .layer-head { font: 800 1.15rem/1.3 var(--display, var(--sans)); margin: 2rem 0 .5rem; }
+  .argue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .argue-card { border: 1px dashed var(--red); padding: .9rem 1rem; }
+  .argue-card .ph-label { margin: 0 0 .4rem; }
+  .argue-card h4 { font: 700 1rem/1.3 var(--sans); margin: 0 0 .35rem; }
+  .ac-plain { font: 400 .92rem/1.5 var(--serif); margin: 0 0 .6rem; }
+  .ac-quotes { list-style: none; padding: 0; margin: 0; }
+  .ac-quotes li { font: 400 .9rem/1.45 var(--serif); border-top: 1px solid var(--rule); padding: .5rem 0; }
+  .ac-kind { display: block; font: 600 .64rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--slate); margin-bottom: .15rem; }
+  .ac-kinds { font: 600 .7rem/1.4 var(--mono); color: var(--success); margin: .4rem 0 0; }
+  .table-scroll { overflow-x: auto; }
+  .positions-table th[scope="row"] { font-weight: 600; }
+  .pt-note { color: var(--slate); margin: .3rem 0 0; font-size: .9em; }
+  .pt-status { display: inline-block; font: 700 .64rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .1rem .4rem; }
+  .pt-run { background: var(--alert-tint); color: var(--red); }
+  .pt-held { background: var(--success-tint); color: var(--success); }
+  .pt-aside { background: var(--surface); color: var(--slate); }
+  .pt-open { background: var(--blue-tint); color: var(--blue); }
+  .steady-line { font: 500 .92rem/1.6 var(--sans); }
+  @media (max-width: 720px) {
+    .argue-grid { grid-template-columns: 1fr; }
+    .said-did, .coverage-grid { grid-template-columns: 1fr; }
+    .figure-card :global(.kpi-strip) { grid-template-columns: 1fr 1fr; }
+  }
+</style>
