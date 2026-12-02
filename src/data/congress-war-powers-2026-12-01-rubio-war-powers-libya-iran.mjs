@@ -17,7 +17,7 @@ export const n = {
 export const event = {
   slug: "congress-war-powers/2026-12-01-rubio-war-powers-libya-iran",
   title: "In 2011 Rubio said U.S. forces were in “hostilities.” On Iran, he says they ended.",
-  dek: "He faulted Obama for telling Congress U.S. forces in Libya were not in hostilities; 60 days after notifying Congress of the Iran war, the White House said Iran’s had ended, and Rubio backed it.",
+  dek: "He faulted Obama for telling Congress U.S. forces in Libya were not in hostilities; 60 days after notifying Congress of the Iran war, the White House said those hostilities had ended, and Rubio backed it.",
   name: "Marco Rubio and the War Powers clock, Libya 2011 and Iran 2026",
   date: "2026-12-01",
   updated: "2026-12-01",
