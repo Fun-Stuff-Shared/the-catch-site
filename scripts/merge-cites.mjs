@@ -6,7 +6,7 @@
 // marked src-ref-more so the comma separating them is drawn there and nowhere else (a CSS
 // sibling selector cannot see the sentence text between two citations). Runs on the built
 // pages after astro build.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { readingPages } from './article-pages.mjs';
 
 const sup = /<sup class="src-ref(?: src-ref-more)?"><a href="#src-(\d+)"([^>]*)>\d+<\/a><\/sup>/g;
@@ -60,7 +60,9 @@ function markRuns(html) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   let merged = 0;
-  for (const { file } of readingPages({ input: process.argv[2] })) {
+  // Figure pages under /officials/ cite story ledgers too, without being reading-mode articles.
+  const officials = !process.argv[2] && existsSync("dist/officials") ? readingPages({ input: "dist/officials" }) : [];
+  for (const { file } of [...readingPages({ input: process.argv[2] }), ...officials]) {
     const html = readFileSync(file, "utf8");
     const next = mergeCites(html);
     if (next !== html) { writeFileSync(file, next); merged++; }

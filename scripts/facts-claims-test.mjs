@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { claims, factsClaims } from "./facts-claims.mjs";
+import { claims, factsClaims, ledgerClaims } from "./facts-claims.mjs";
 
 const cite = (n, passage = "x") => `<sup class="src-ref"><a href="#src-${n}" data-record-href="/records/r${n}/" data-passage="${passage}">${n}</a></sup>`;
 
@@ -69,4 +69,13 @@ test("a claim cited again later in the same section is listed once; a new sectio
   assert.equal((out.match(/<li>The rule took effect\./g) || []).length, 4);
   assert.equal((out.split("<h2>Two</h2>")[0].match(/<li>The rule took effect\./g) || []).length, 1);
   assert.equal((out.match(/<li>Comments close in January\./g) || []).length, 1);
+});
+
+test("a claim cited twice in one paragraph lists each source once", () => {
+  const sup = (n, claim) => `<sup class="src-ref"><a href="#src-${n}" data-record-href="/records/r${n}/" data-passage="x" data-claim="${claim}">${n}</a></sup>`;
+  const inner = `First.${sup(20, "a")} Second.${sup(20, "a")}${sup(3, "a b")}`;
+  const [a, b] = ledgerClaims(inner, (id) => `Claim ${id}`);
+  assert.equal((a.match(/#src-20/g) || []).length, 1);
+  assert.equal((a.match(/#src-3"/g) || []).length, 1);
+  assert.match(b, /^Claim b<sup class="src-ref"><a href="#src-3"/);
 });

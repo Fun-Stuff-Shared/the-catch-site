@@ -50,7 +50,14 @@ export function ledgerClaims(inner, says, seen = new Set()) {
   for (const [sup] of inner.matchAll(/<sup class="src-ref[^"]*">[\s\S]*?<\/sup>/g)) {
     const ids = ((sup.match(/data-claim="([^"]*)"/) || [])[1] ?? "").split(" ").filter(Boolean);
     const plain = sup.replace('class="src-ref src-ref-more"', 'class="src-ref"');
-    for (const id of ids) if (!seen.has(id)) byClaim.set(id, [...(byClaim.get(id) ?? []), plain]);
+    const source = (sup.match(/href="#src-(\d+)"/) || [])[1];
+    for (const id of ids) {
+      if (seen.has(id)) continue;
+      const list = byClaim.get(id) ?? [];
+      // A claim cited twice in one paragraph lists each source once.
+      if (!list.some((s) => s.includes(`href="#src-${source}"`))) list.push(plain);
+      byClaim.set(id, list);
+    }
   }
   for (const id of byClaim.keys()) seen.add(id);
   const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

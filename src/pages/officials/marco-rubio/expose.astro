@@ -35,7 +35,7 @@ const timeline = warRecord.map((r) => ({ date: r.date, title: short(r.c), curren
 const votesFirst = allRubioVotes.map((v) => v.date).sort()[0].slice(0, 4);
 const kpis = [
   { value: allRubioVotes.length.toLocaleString(), label: `Senate roll calls, ${votesFirst} to ${voteStoreMeta.tenure_end.slice(0, 4)}` },
-  { value: "454", label: "public statements in the record" },
+  { value: "1,855", label: "times he spoke, with every speaker labeled" },
   { value: "2", label: "patterns on this page" },
   { value: "6", label: "positions tested against his votes" },
 ];
@@ -126,7 +126,7 @@ const steady = [
 
       <section id="the-record">
         <h2 data-layer="fact">The record</h2>
-        <p data-layer="narrative">The Catch holds every roll call Rubio cast in the Senate, {allRubioVotes.length.toLocaleString()} of them, and 454 of his public statements as a senator, candidate and secretary of state. Software searched them for positions he states repeatedly and set each one against his votes. We checked the strongest leads against the original records, setting aside votes on procedural motions alone and votes he missed. Two hold up. Each is laid out the same way: what he said, what he did, his explanation in his own words, and what the record supports.</p>
+        <p data-layer="narrative">The Catch holds every roll call Rubio cast in the Senate, {allRubioVotes.length.toLocaleString()} of them, and the record of 1,855 times he spoke as a senator, candidate and secretary of state, about 1.6 million of his words. Software searched them for positions he states repeatedly and set each one against his votes. We checked the strongest leads against the original records, setting aside votes on procedural motions alone and votes he missed. Two hold up. Each is laid out the same way: what he said, what he did, his explanation in his own words, and what the record supports.</p>
         <aside class="the-catch pattern-index" data-layer="fact">
           <h2 class="tt-label">What the record shows</h2>
           <ol>
@@ -252,8 +252,8 @@ const steady = [
             <h3>Covered</h3>
             <ul>
               <li>Every Senate roll call he cast, {allRubioVotes.length.toLocaleString()} votes from {votesFirst} until he left the Senate in January {voteStoreMeta.tenure_end.slice(0, 4)}, read from the Senate's own records. <a href="/officials/marco-rubio/votes/">See them all</a>.</li>
-              <li><span class="mock-tag mock-tag-sample">Sample</span> About 300 bills he sponsored, from Congress.gov.</li>
-              <li>454 statements: floor speeches, hearings, interviews, debates, State Department briefings and his own posts.</li>
+              <li>The 1,476 bills he sponsored and 3,308 he cosponsored, from Congress.gov.</li>
+              <li>1,855 times he spoke, about 1.6 million of his words, with every speaker labeled: 434 Senate floor speeches, 242 hearings, 12 presidential debates, 81 State Department briefings, 558 C-SPAN programs and 528 video clips matched to his voice.</li>
             </ul>
           </div>
           <div>
@@ -261,13 +261,15 @@ const steady = [
             <ul>
               <li>His decisions as secretary of state. Since 2025 the record holds what he has said in public, not what the department decided or what he signed.</li>
               <li>Votes cast by voice or by unanimous consent, which record no individual vote.</li>
-              <li>83 quoted passages from C-SPAN video and 69 posts on X, held back until we confirm who was speaking or posting.</li>
+              <li><strong>His Senate floor speeches from 2017 to 2024.</strong> The 434 speeches on record are all from 2011 to 2016. The rest are being added from the Congressional Record.</li>
+              <li>His posts on X and Truth Social. There is no complete collection yet.</li>
+              <li>C-SPAN's speaker labels are its own. We check the video before quoting him from C-SPAN.</li>
               <li>Topic labels for 3,469 of his votes. Those votes were searched by the bill they belong to.</li>
               <li><span class="mock-tag">Placeholder</span> Three blocks of votes not yet compared with his statements; the count of votes in them goes here.</li>
             </ul>
           </div>
         </div>
-        <p class="mock-note">Format: the limits of the record are part of the finding. Figures here come from the research bank and are pinned to records before publishing.</p>
+        <p class="mock-note">Format: the limits of the record are part of the finding. Figures here come from the Rubio corpus counts (December 2026) and are pinned to records before publishing.</p>
       </section>
 
       <p class="mock-note">Format: the records list below is the war powers story's, so the pattern's citations resolve. The published page lists every record the page cites.</p>
