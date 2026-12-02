@@ -4,8 +4,61 @@
   "story": "/events/congress-war-powers/2026-12-01-rubio-war-powers-libya-iran/",
   "date": "2026-12-01",
   "v2": true,
-  "v2_subjects": [],
-  "sub_events": [],
+  "v2_subjects": [
+    "development-iran-war-powers-resolution-vote"
+  ],
+  "sub_events": [
+    {
+      "id": "koh-libya-2011-06-28",
+      "date": "2011-06-28",
+      "label": "Obama's legal adviser tells the Senate Libya is not 'hostilities'; Rubio rejects it on the floor",
+      "section_anchor": "libya",
+      "records": [
+        "shrg-112-89",
+        "crec-2011-06-28-s4143",
+        "srpt-112-27"
+      ]
+    },
+    {
+      "id": "sa1320-2020-02-12",
+      "date": "2020-02-12",
+      "label": "Rubio proposes a finding that U.S. forces are not in hostilities with Iran",
+      "section_anchor": "the-catch",
+      "records": [
+        "crec-2020-02-12-sa1320",
+        "rc-116-2-50"
+      ]
+    },
+    {
+      "id": "terminated-2026-05-01",
+      "date": "2026-05-01",
+      "label": "Day 60: the White House says the Iran hostilities have terminated",
+      "section_anchor": "what-happened",
+      "records": [
+        "war-powers-letter-2026-05-01",
+        "cbs-terminated-2026-05-01"
+      ]
+    },
+    {
+      "id": "concluded-2026-05-05",
+      "date": "2026-05-05",
+      "label": "Rubio, asked about the War Powers Act, says Epic Fury is concluded",
+      "section_anchor": "what-happened",
+      "records": [
+        "state-rubio-2026-05-05"
+      ]
+    },
+    {
+      "id": "senate-2026-11-19",
+      "date": "2026-11-19",
+      "label": "Senate rejects the Iran withdrawal resolution 48-51",
+      "section_anchor": "next",
+      "records": [
+        "rc-119-2-269",
+        "rollcall-2026-11-19"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "rubio-letter-2011-03-30",
@@ -1285,6 +1338,78 @@
       "label": "Senate roll call 84 (2020)",
       "meta": " · 2020-05-07",
       "usage": "the 2020 precedent: a binding resolution vetoed"
+    }
+  ],
+  "story_title": "In 2011 Rubio said U.S. forces were in “hostilities.” On Iran, he says they ended.",
+  "completed_by": "claude (author session @rubio-warpowers, worktree ah-rubio-warpowers)",
+  "date_completed": "2026-12-01",
+  "event_record": "congress-war-powers--2026-12-01-rubio-war-powers-libya-iran",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "56 records pinned under data/sources/congress-war-powers and data/sources/coverage with text and hash: the Congressional Record pages for 2011, 2019, 2020 and 2026, Senate roll calls, the State Department's transcripts, the White House War Powers letters, and the 1980 and 1993 Justice Department documents; two Rubio posts were read on X through fxtwitter."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "Day 60 is the March 2 notice plus 60 days, May 1, as CBS and Lawfare compute it; every vote tally is read from the Senate roll call or the committee report; no number on the page is computed by the author."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "The starting lead's line that Rubio called the War Powers Act unconstitutional in the February 12, 2020 Record was checked and is Senator Graham's; The Hill's report of Rubio's 'every single president' is attributed to him and tested against the 1980 and 1993 Justice Department documents."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page dates every vote and statement, names November 19 as the latest Senate vote and mid-December as Massie's target, and the kicker carries the updated date; the claim check rereads any line changed later."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new subject page, Congress and war powers, lists the 60-day clock and the November 19 Senate vote as figures, and its description reads from the subject data module."
+    }
+  },
+  "figures": [
+    {
+      "figure": "clock_days",
+      "label": "Days the War Powers Act allows before Congress must approve",
+      "value": 60,
+      "unit": "days",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cbs-terminated-2026-05-01",
+        "quote_span": "That 60-day clock, triggered by the president's notification to lawmakers on March 2, reached its deadline on Friday"
+      }
+    },
+    {
+      "figure": "committee_yes",
+      "label": "Foreign Relations votes to report S.J. Res. 20, June 28, 2011",
+      "value": 14,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "srpt-112-27",
+        "quote_span": "by a roll call vote of 14 to 5"
+      }
+    },
+    {
+      "figure": "nov19_yes",
+      "label": "Senate yes votes on the Iran withdrawal resolution, Nov. 19, 2026",
+      "value": 48,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "rollcall-2026-11-19",
+        "quote_span": "Senators voted 48-51 against adopting the Iran war powers resolution that the House previously adopted in mid-September"
+      }
+    },
+    {
+      "figure": "override_2020_yes",
+      "label": "Senate votes to override the 2020 veto",
+      "value": 49,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "rc-116-2-84",
+        "quote_span": "YEAs ---49"
+      }
     }
   ]
 }
