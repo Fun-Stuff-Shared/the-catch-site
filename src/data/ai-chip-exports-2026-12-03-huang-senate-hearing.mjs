@@ -22,15 +22,15 @@ export const n = {
 
 export const event = {
   slug: "ai-chip-exports/2026-12-03-huang-senate-hearing",
-  title: "Huang says chips are being smuggled; Nvidia stopped selling directly to Megaspeed in 2025 and kept saying it found 'no evidence of diversion'",
-  dek: "Nvidia did not publicly disclose its block on Megaspeed until November 2026, The New York Times reports; at the December 3 hearing, Huang said he believes Megaspeed did not divert chips to China.",
+  title: "Nvidia didn't disclose its 2025 Megaspeed block while saying it found no diversion",
+  dek: "At a December 3 Senate hearing, Nvidia chief executive Jensen Huang said he believes chips are being smuggled, but that Megaspeed did not divert any to China.",
   name: "Jensen Huang's Senate Banking Committee testimony",
   date: "2026-12-03",
   updated: "2026-12-03",
   kpis: [
     { value: String(months), unit: "months", label: "From the June 2025 block Nvidia gives to its first public word of it, in November 2026", cites: [{ c: "months-block-to-disclosure" }] },
     { value: "Dec. 17", label: "Commerce Secretary Lutnick's hearing; a subpoena is authorized if he does not appear", cites: [{ c: "lutnick-subpoena-vote" }] },
-    { value: String(30), unit: "days", label: "For Huang's written answers to senators' follow-up questions, due December 10", cites: [{ c: "written-answers" }] },
+    { value: String(30), unit: "days", label: "For Huang's written answers, after senators' follow-up questions are due December 10", cites: [{ c: "written-answers" }] },
   ],
 };
 
