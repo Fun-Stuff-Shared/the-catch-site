@@ -22,8 +22,8 @@ export const n = {
 
 export const event = {
   slug: "ai-chip-exports/2026-12-03-huang-senate-hearing",
-  title: "Nvidia didn't disclose its 2025 Megaspeed block while saying it found no diversion",
-  dek: "At a December 3 Senate hearing, Nvidia chief executive Jensen Huang said he believes chips are being smuggled, but that Megaspeed did not divert any to China.",
+  title: "Nvidia stopped selling directly to Megaspeed in 2025 and disclosed it 17 months later",
+  dek: "Megaspeed is a Singapore data center company under investigation there since February 2025. At a December 3 Senate hearing, Jensen Huang said he believes Nvidia chips are being smuggled, but that Megaspeed did not divert any to China.",
   name: "Jensen Huang's Senate Banking Committee testimony",
   date: "2026-12-03",
   updated: "2026-12-03",
