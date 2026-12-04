@@ -7,7 +7,63 @@
   "v2_subjects": [
     "development-jensen-huang-senate-testimony"
   ],
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "block-2025-06",
+      "date": "2025-06-01",
+      "label": "Nvidia blocks direct sales to Megaspeed (Nvidia's and the government's date)",
+      "section_anchor": "the-catch",
+      "records": [
+        "commerce-doj-megaspeed-2026-11-16",
+        "wsj-spiraled-2026-11-10"
+      ]
+    },
+    {
+      "id": "dec-2025-statement",
+      "date": "2025-12-25",
+      "label": "Nvidia: visits found 'no evidence of diversion'",
+      "section_anchor": "the-catch",
+      "records": [
+        "toms-megaspeed-2025-12-25"
+      ]
+    },
+    {
+      "id": "block-disclosed-2026-11-10",
+      "date": "2026-11-10",
+      "label": "Nvidia first discloses the June 2025 block",
+      "section_anchor": "the-catch",
+      "records": [
+        "wsj-spiraled-2026-11-10"
+      ]
+    },
+    {
+      "id": "house-interview-2026-12-01",
+      "date": "2026-12-01",
+      "label": "Huang's closed House interview",
+      "section_anchor": "house",
+      "records": [
+        "hfac-huang-2026-12-01"
+      ]
+    },
+    {
+      "id": "senate-hearing-2026-12-03",
+      "date": "2026-12-03",
+      "label": "Huang testifies to the Senate Banking Committee",
+      "section_anchor": "what-happened",
+      "records": [
+        "hearing-audio-2026-12-03"
+      ]
+    },
+    {
+      "id": "lutnick-hearing-2026-12-17",
+      "date": "2026-12-17",
+      "label": "Lutnick's hearing; subpoena authorized if he does not appear",
+      "section_anchor": "next",
+      "records": [
+        "hearing-audio-2026-12-03"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "lutnick-x-2026-12-02",
@@ -2201,5 +2257,50 @@
       "meta": " · published 2025-12-08",
       "usage": "Diversion of Nvidia chips proven in court during the period of Huang's statements"
     }
-  ]
+  ],
+  "story_title": "Huang says chips are being smuggled; Nvidia stopped selling directly to Megaspeed in 2025 and kept saying it found 'no evidence of diversion'",
+  "completed_by": "claude (ai-chip-exports author session, worktree ah-huang-hearing)",
+  "date_completed": "2026-12-03",
+  "figures": [
+    {
+      "figure": "months_block_to_disclosure",
+      "label": "Months from Nvidia's June 2025 Megaspeed block to its first public word of it",
+      "value": "17",
+      "unit": "months",
+      "kind": "computed",
+      "formula": "month_difference",
+      "inputs": [
+        {
+          "source_id": "wsj-spiraled-2026-11-10",
+          "quote_span": "An Nvidia spokesman said the company prohibited all sales and shipments to Megaspeed in June 2025, and that ban is still in place."
+        },
+        {
+          "source_id": "nyt-warning-signs-2026-12-01",
+          "quote_span": "Nvidia disclosed only last month that it had put a block on chip sales to Megaspeed in June 2025."
+        }
+      ]
+    }
+  ],
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "96 records pinned under data/sources/ai-chip-exports and data/sources/coverage, led by the hearing audio transcribed and timestamped in the catch-media undertone database, the committee's hearing page, Huang's written testimony, the Commerce and Justice Megaspeed statement, Nvidia's 10-K and 10-Q filings and the House committees' readouts."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes one number: 17 months from June 2025, the block month Nvidia's spokesman gave the Wall Street Journal, to November 2026, the month the Times says Nvidia first disclosed it; the data module refuses to build if the count differs."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "USA Today's live coverage of the 'not a lie' answer was checked against the hearing audio (the answer was about the October 2026 remark); ABC's report that Huang left the relationship off on his lawyers' advice was checked against his testimony that the advice came after the article. Bloomberg's 50,000 and 17,544 figures and anonymous Teter account are attributed to Bloomberg."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; dates ahead (December 10, December 17, February 12, 2027) come from the hearing audio and the Lee docket."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "The ai-chip-exports subject data module's description now covers the December 3 hearing and the Megaspeed block, and its current figures add the 17 months from the block to Nvidia's first public word of it."
+    }
+  }
 }

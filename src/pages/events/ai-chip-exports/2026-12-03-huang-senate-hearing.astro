@@ -1,0 +1,130 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { event, n, chronology, resignation } from "../../../data/ai-chip-exports-2026-12-03-huang-senate-hearing.mjs";
+const story = "ai-chip-exports--2026-12-03-huang-senate-hearing";
+const short = (id) => claim(story, id).short.replace(/^(?:[A-Z][a-z]{2,3}\.?)[ 0-9,]*[0-9]{0,4}: /, "");
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), current: e.current, cites: [{ c: e.c }] }));
+const reinstated = "/events/ai-chip-exports/2026-11-23-nvidia-reinstates-huang/";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="AI chip exports" href="/events/ai-chip-exports/" published="2026-12-03" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="huang-believes-smuggled catch-megaspeed">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="cutoff-disclosed-november-2026" /><Cite c="hearing-held-dec-3" /><Cite c="huang-megaspeed-not-diverted" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#then-and-now">What Huang said before, and what he says now</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#house">The closed House interview</a></li>
+          <li><a href="#resignation">How he left the company, and came back</a></li>
+          <li><a href="#disclosure">Did he have to report the relationship?</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <KpiStrip kpis={event.kpis} />
+        <p data-layer="narrative">Nvidia chief executive Jensen Huang told the Senate Banking Committee on December 3, at a public hearing where he was the only witness, that he believes computers containing Nvidia chips are being smuggled.<Cite c="hearing-held-dec-3" /><Cite c="huang-believes-smuggled" /> It was his first public testimony since <a href={reinstated}>his reinstatement as Nvidia's chief executive</a>.<Cite c="first-since-reinstatement" /> The leakage, he said, happens downstream of Nvidia's customers, not in Nvidia's own shipments, and he said he believes Megaspeed did not divert chips to China.<Cite c="huang-leakage-downstream" /><Cite c="huang-megaspeed-not-diverted" /> Megaspeed is a Singapore-based data center company that advertises its partnership with Nvidia, CBS News reported, and Singapore's police have investigated it since February 2025.<Cite c="alice-megaspeed-exec" /><Cite c="singapore-investigation" /></p>
+        <p data-layer="narrative">Alice Huang was an executive at Megaspeed, according to CBS News, and U.S. intelligence officials have determined that she gave Chinese intelligence officers information during her affair with Huang, according to The New York Times.<Cite c="alice-megaspeed-exec" /><Cite c="alice-intel-finding" /> Nvidia's filing says its board accepted his resignation on November 11.<Cite c="board-voluntary" /> Huang testified that the relationship began in the second half of 2024 and ended around early 2026, and he said he never gave her sensitive or confidential information.<Cite c="affair-dates" /><Cite c="never-shared-info" /> Asked whether he had also had a sexual affair with a senior Nvidia employee, he said he did.<Cite c="employee-affair" /></p>
+        <p data-layer="narrative">Commerce added Megaspeed and six other companies to the Entity List, its export blacklist, in a rule effective November 23, and Singapore's investigation of Megaspeed continues.<Cite c="entity-list" /><Cite c="singapore-investigation" /> California's attorney general subpoenaed Nvidia on November 19, asking whether its chips or confidential information went to China and whether it misled investors.<Cite c="california-subpoena" /> Nvidia itself had stopped selling directly to Megaspeed in 2025, while it kept saying it had found no evidence of diversion.<Cite c="catch-megaspeed" /></p>
+      </section>
+
+      <section id="then-and-now">
+        <h2 data-layer="fact">What Huang said before, and what he says now</h2>
+        <p data-layer="narrative">In May 2025 he told Bloomberg there was no evidence of any AI chip diversion, and in November 2025 he said on Bloomberg that Nvidia had chased down every concern and found no diversion.<Cite c="may-2025-no-evidence" /><Cite c="nov-2025-found-no-diversion" /> In October 2026 he told Bloomberg that Nvidia had studied all of Megaspeed's deployments of its chips and counted every one. On Thursday, under oath, he said he believes chips are being smuggled.<Cite c="oct-2026-counted-every-one" /><Cite c="huang-believes-smuggled" /></p>
+        <QuoteCard speaker="Jensen Huang" when="October 2026" where="To Bloomberg">
+          <p>"We've studied all their deployments of our GPUs and counted every one."<Cite c="oct-2026-counted-every-one" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">Asked whether the October remark was a lie, Huang said it was not, and he told Sen. Elizabeth Warren that he made statements that were truthful.<Cite c="not-a-lie-october" /><Cite c="huang-statements-truthful" /> Warren said he had repeatedly lied to the American people, to his investors and perhaps to government regulators.<Cite c="warren-lied" /> USA Today's live coverage reported his "not a lie" answer as a denial about his 2025 statements; the question he answered was about the October 2026 remark.<Cite c="usatoday-misplaces" /><Cite c="not-a-lie-october" /></p>
+        <p data-layer="narrative">Asked about his 2025 statements, he said the investigations he knew of then largely concerned Megaspeed.<Cite c="huang-2025-probes-megaspeed" /> He testified that he knew of the Commerce investigation into Megaspeed sometime in 2024, and asked whether he knew before June 2025 that Megaspeed was suspected of diversion, he said he believed so.<Cite c="knew-of-probe-2024" /><Cite c="knew-suspicion-before-june" /> The only diversion case he knows of, he said, involved employees of a system maker who sent computer systems with Nvidia chips to China, a case that ended in an indictment.<Cite c="huang-system-maker-instance" /></p>
+        <p data-layer="narrative">Nvidia's annual report of February 2025 listed no risk of diversion among the risks to its business, but its quarterly report of May 28, 2025 warned investors that reports of diversion of controlled products may hurt its business and reputation.<Cite c="filing-2025-02-no-risk-factor" /><Cite c="filing-2025-05-risk-factor" /> Its November 2025 report and later filings add "even when unsubstantiated and untrue," and from May 2026 they say Nvidia does "not have physical control of our products after sale."<Cite c="filing-2025-11-untrue" /><Cite c="filing-2026-05-no-control" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>Nvidia stopped selling directly to Megaspeed in 2025, and said nothing of it while it told reporters it had found no diversion</h3>
+              <p data-layer="narrative">The Commerce and Justice departments said Nvidia placed Megaspeed on its no-sell list in June 2025, a month after Commerce investigators requested Nvidia's records on sales to Megaspeed.<Cite c="block-june-2025-government" /> In November 2026, an Nvidia spokesperson gave the same month, saying the company had put Megaspeed on an internal block list and prohibited further direct sales or shipments.<Cite c="block-june-2025-nvidia" /> Nvidia's general counsel, Tim Teter, gives a later date: according to the House Foreign Affairs Committee's Republican majority, he said he directed Nvidia to block sales to Megaspeed in October 2025.<Cite c="block-october-2025-teter" /></p>
+              <p data-layer="narrative">Huang testified that Teter put Megaspeed on that list after Megaspeed, in one case, did not want Nvidia to inspect some boxes, and that Nvidia still does not know why.<Cite c="block-reason-refused-inspection" /></p>
+              <figure class="story-figure" data-layer="fact">
+                <figcaption><strong>The block, and what Nvidia said after it</strong></figcaption>
+                <DecisionTimeline entries={timeline} heading="What happened" />
+              </figure>
+              <p data-layer="narrative">After the block, Nvidia went on telling reporters it had visited Megaspeed and found no evidence of diversion: to The New York Times in late 2025, and in a December 2025 statement that its visits "confirmed the GPUs are where they are supposed to be."<Cite c="nvidia-late-2025-to-nyt" /><Cite c="nvidia-dec-2025-statement" /> In October 2026 it called the allegations "thoroughly investigated and debunked."<Cite c="nvidia-oct-2026-debunked" /></p>
+              <p data-layer="narrative">Nvidia has its own explanation. Its November 2025 statement to Bloomberg was about the chips its partners shipped: its visits, it said, confirmed those GPUs were where they were supposed to be, and the U.S. had not asked it to stop doing business with Megaspeed.<Cite c="nvidia-nov-2025-partners" /> It says it asked the government whether it needed to cut off business with Megaspeed and was told no, and that it had Commerce Department permission for the parts and replacement components it sent after the June 2025 ban.<Cite c="nvidia-asked-told-no" /><Cite c="parts-permission" /> Teter told a White House official, about three months before November 9, 2026, that Nvidia had stopped doing business with Megaspeed because of the bad publicity surrounding Alice Huang, according to a person familiar with the call who spoke to Bloomberg.<Cite c="teter-bad-publicity" /> And Huang says he believes Megaspeed did not divert chips to China; Megaspeed denies diverting any.<Cite c="huang-megaspeed-not-diverted" /><Cite c="megaspeed-denies" /></p>
+              <p data-layer="narrative">While it kept telling reporters it had found no evidence of diversion, Nvidia did not say that it had itself stopped selling directly to Megaspeed.<Cite c="catch-megaspeed" /> It did not disclose the block publicly until November 2026, according to The New York Times; the earliest Nvidia statement of it on record is a spokesman's comment to The Wall Street Journal, published November 10.<Cite c="cutoff-disclosed-november-2026" /></p>
+              <p data-layer="narrative">That leaves about {n.months} months, from the June 2025 date Nvidia gives to November 2026, in which its public account of Megaspeed was site visits, no evidence of diversion, partners' chips where they were supposed to be and a government that had not asked it to stop.<Cite c="months-block-to-disclosure" /><Cite c="catch-megaspeed" /><Cite c="nvidia-nov-2025-partners" /> Shipments to Megaspeed continued: it imported at least {n.gb300} Nvidia GB300 processors in November 2025, according to Malaysian trade records analyzed by Bloomberg.<Cite c="gb300-nov-2025" /> Trade records cited by The New York Times show a Megaspeed subsidiary in Malaysia received more than {n.shipped} in Nvidia AI hardware from October 2025 through February 2026; the Times says Nvidia has not explained why.<Cite c="shipments-continued" /> By Bloomberg's analysis of trade records, Nvidia's tabulations to the U.S. government undercounted the chips it sold to Megaspeed through hardware partners by {n.undercount} chips.<Cite c="undercount-50000" /></p>
+              <p data-layer="narrative">Huang testified that a refused inspection was the reason Nvidia stopped; the person Bloomberg cites says Teter gave the bad publicity around Alice Huang.<Cite c="block-reason-refused-inspection" /><Cite c="teter-bad-publicity" /> The month is disputed: June 2025 by Nvidia's and the government's account, October 2025 by Teter's account as the House majority describes it. On either date, the block came before Nvidia's November and December 2025 statements.<Cite c="block-june-2025-government" /><Cite c="block-june-2025-nvidia" /><Cite c="block-october-2025-teter" /><Cite c="nvidia-nov-2025-partners" /><Cite c="nvidia-dec-2025-statement" /></p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="house">
+        <h2 data-layer="fact">The closed House interview</h2>
+        <p data-layer="narrative">Two days before the hearing, Huang sat for a closed interview with House committees that lasted about 12 hours.<Cite c="house-session-12-hours" /> According to the Foreign Affairs Committee's Republican majority, he did not recall why Nvidia stopped selling chips to Megaspeed.<Cite c="house-did-not-recall-why" /> On Thursday he gave the refused inspection as the reason, and said he had learned it recently, after the House interview.<Cite c="block-reason-refused-inspection" /><Cite c="learned-reason-recently" /></p>
+        <p data-layer="narrative">Teter also testified behind closed doors, and the committee's chairman, Rep. Brian Mast, said Teter's testimony contradicted what Huang told the committees.<Cite c="mast-contradicted" /></p>
+      </section>
+
+      <section id="resignation">
+        <h2 data-layer="fact">How he left the company, and came back</h2>
+        <p data-layer="narrative">Huang testified that the board did not ask him to leave, while reporting at the time said the board had been preparing to oust him.<Cite c="board-did-not-ask" /><Cite c="reports-preparing-oust" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>Who says what about how Huang left</strong></figcaption>
+          <table class="data-table words-table">
+            <thead><tr><th>Who</th><th>Says</th></tr></thead>
+            <tbody>{resignation.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative">Huang also testified that Vice President JD Vance called him and offered that the administration could give Nvidia's board assurances that his return would not pose a national security risk.<Cite c="vance-offer" /></p>
+      </section>
+
+      <section id="disclosure">
+        <h2 data-layer="fact">Did he have to report the relationship?</h2>
+        <p data-layer="narrative">The federal reporting rule for people with access to classified information, contractors included, requires them to report continuing association with known foreign nationals involving bonds of affection or intimate contact.<Cite c="sead3-rule" /> Huang testified that he understood he did not have to list Alice Huang on the reporting form, and that his lawyers had told him so.<Cite c="disclosure-form" /></p>
+        <QuoteCard speaker="Jensen Huang" when="December 3, 2026" where="Senate Banking Committee">
+          <p>"my understanding is that I did not have to disclose Alice in the form. I had a conversation with my attorneys and they had advised me so."<Cite c="disclosure-form" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">Asked when that advice came, he said recently, "After the article," and that the lawyers advised "that the forms were filled out properly"; he said he did not recall filling out the forms.<Cite c="advice-after-article" /> ABC News reported that Huang did not disclose the relationship to the government on advice of his lawyers; in his testimony, that advice came after the news article.<Cite c="abc-lawyers-framing" /><Cite c="advice-after-article" /></p>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">Senators' follow-up questions are due December 10, and Huang is to answer in writing within {n.answerDays} days.<Cite c="written-answers" /> The committee approved by voice vote a motion authorizing its chairman to subpoena Commerce Secretary Howard Lutnick if he does not appear on December 17; Lutnick said he will be at the public hearing that day.<Cite c="lutnick-subpoena-vote" /><Cite c="lutnick-will-appear" /></p>
+        <p data-layer="narrative">A shareholder class action filed November 18 in federal court quotes Huang's "counted every one" remark; its central claim is the undisclosed relationship with Alice Huang.<Cite c="lee-suit" /> A summons was issued to Huang and Nvidia on December 3, and a first case conference is set for February 12, 2027.<Cite c="lee-docket" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .story-figure .data-table td, .story-figure .data-table th { word-break: normal; overflow-wrap: normal; hyphens: none; }
+  .words-table th:first-child, .words-table td:first-child { width: 34%; }
+  @media (max-width: 480px) {
+    .story-figure .data-table td, .story-figure .data-table th { overflow-wrap: anywhere; }
+  }
+</style>
