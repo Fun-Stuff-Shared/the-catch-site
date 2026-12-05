@@ -21,7 +21,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
     <main class="story" id="story-root">
       <StoryKicker series="AR-15 bans" href="/events/ar-15-bans/" published="2026-12-05" updated={event.updated} />
       <h1 data-layer="fact" data-claims="argued-dec-2 question-presented states-list">{event.title}</h1>
-      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="states-list" /><Cite c="argued-dec-2" /><Cite c="challengers-test" /></p>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="challengers-test" /><Cite c="respondents-test" /><Cite c="states-list" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
         <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
@@ -31,7 +31,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
           <li><a href="#history">How the law got here</a></li>
           <li><a href="#reach">Which laws a ruling would reach</a></li>
           <li><a href="#the-catch">The Catch</a></li>
-          <li><a href="#do-bans-work">What the studies of the federal ban found</a></li>
+          <li><a href="#do-bans-work">Do bans work?</a></li>
           <li><a href="#federal">Where the federal government stands</a></li>
           <li><a href="#next">What happens next</a></li>
           <li><a href="#records">The records</a></li>
@@ -50,7 +50,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
       <section id="two-tests">
         <h2 data-layer="fact">Popular, or unusually dangerous</h2>
         <p data-layer="narrative">Since its 2022 Bruen decision, the Court has judged gun laws by whether they fit the nation's historical tradition of firearm regulation, and both sides argued over what that tradition allows.<Cite c="bruen-test" /></p>
-        <p data-layer="narrative">The gun owners' case rests on the Court's 2008 decision in District of Columbia v. Heller, which struck down Washington's handgun ban.<Cite c="heller-struck-handgun-ban" /> They read it to say that a weapon in common use cannot be banned, and they say a law may regulate such a rifle but not forbid it outright.<Cite c="challengers-test" /><Cite c="challengers-categorical" /> The federal government put it the same way: legislatures may not ban arms that law-abiding citizens commonly use for lawful purposes.<Cite c="sg-test" /> Handguns, the gun owners point out, are used in killings more than 16 times as often as rifles of every kind.<Cite c="handgun-16-times" /></p>
+        <p data-layer="narrative">The gun owners' case rests on the Court's 2008 decision in District of Columbia v. Heller, which struck down Washington's handgun ban.<Cite c="heller-struck-handgun-ban" /> They read it to say that a weapon in common use cannot be banned, and they say a law may regulate such a rifle but not forbid it outright.<Cite c="challengers-test" /><Cite c="challengers-categorical" /> The federal government put it the same way: legislatures may not ban arms that law-abiding citizens commonly use for lawful purposes.<Cite c="sg-test" /> Handguns, the gun owners say, are used in killings more than 16 times as often as rifles of every kind, a comparison drawn from FBI averages.<Cite c="handgun-16-times" /> Many killings have no recorded gun type: Fox News, citing FBI data, reported 5,062 murder victims killed with handguns in 2025 and 357 with rifles of any kind, while the type of gun was not specified in another 3,837 deaths.<Cite c="fbi-unrecorded" /></p>
         <QuoteCard speaker="The gun owners" when="August 28, 2026" where="Their brief to the Court">
           <p>"Heller stands for the proposition that arms in common use cannot be banned."<Cite c="challengers-test" /></p>
         </QuoteCard>
@@ -69,12 +69,15 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
           <p>"regulate these weapons up the wazoo as long as it doesn't ban their possession entirely"<Cite c="kagan-wazoo" /></p>
         </QuoteCard>
         <p data-layer="narrative">Justice Ketanji Brown Jackson told Sauer she was surprised the federal government had come into the case at all, and called its position, given the danger she said these rifles pose to police, pretty stunning.<Cite c="jackson-stunning" /></p>
+        <p data-layer="narrative">The other justices pressed both tests. Chief Justice John Roberts told Patterson that if a weapon need not be in common use to be protected, "then common use doesn't seem to make much sense," and Kagan told Sauer that making common use a safe harbor would be "giving every incentive to the government to just ban everything on day one."<Cite c="roberts-common-use" /><Cite c="kagan-day-one" /> Justice Neil Gorsuch asked whether the AR-15 is "a linear descendant of something that was recognized in common use," noting that a rifle might once have seemed "unusually lethal compared to a musket."<Cite c="gorsuch-lineage" /> Justice Clarence Thomas asked Prelogar for "a single instance in the 18th or 19th Century in which a state banned the ownership of a firearm in the home," and said of her slungshot example: "A slungshot is basically a rock in a sock."<Cite c="thomas-home" /> Justice Samuel Alito asked whether the AR-15's wounds were "a hotly disputed empirical point," and Kavanaugh, saying "All guns can be dangerous," asked "what makes it unusually dangerous?"<Cite c="alito-disputed" /><Cite c="kavanaugh-unusual" /> Sotomayor told Patterson: "The vast majority of Americans have not chosen these arms."<Cite c="sotomayor-chosen" /></p>
         <p data-layer="narrative">Police groups split. Big-city chiefs told the Court their officers are often out-gunned, while the National Sheriffs' Association, filing for the gun owners, said officers cannot be everywhere at once.<Cite c="police-both-sides" /></p>
       </section>
 
       <section id="history">
         <h2 data-layer="fact">How the law got here</h2>
-        <p data-layer="narrative">In June 2025 the Court declined to hear a challenge to Maryland's ban, with Justice Brett Kavanaugh writing that it should take up the question in the next term or two. It agreed on June 30, 2026, to hear the Cook County and Connecticut cases together, after the Seventh, Fourth and Second Circuits had upheld bans; the Third Circuit held New Jersey's ban unconstitutional as applied to all semiautomatic rifles in July, after the Supreme Court had already agreed to hear the Cook County and Connecticut cases.<Cite c="snope-kavanaugh" /><Cite c="grant-before-split" /><Cite c="third-circuit-nj" /></p>
+        <p data-layer="narrative">In June 2025 the Court declined to hear a challenge to Maryland's ban, with Justice Brett Kavanaugh writing that it should take up the question in the next term or two. It agreed on June 30, 2026, to hear the Cook County and Connecticut cases together, after the Seventh, Fourth and Second Circuits had upheld bans. Weeks later, in July, the Third Circuit held New Jersey's ban unconstitutional as applied to all semiautomatic rifles.<Cite c="snope-kavanaugh" /><Cite c="grant-before-split" /><Cite c="third-circuit-nj" /></p>
+        <p data-layer="narrative">Cook County passed its ban in 1993, and from 1994 to 2004 a federal law banned new assault weapons; President Bill Clinton signed it, saying "we will finally ban these assault weapons from our street."<Cite c="cook-county-1993" /><Cite c="federal-ban-1994-2004" /><Cite c="clinton-1994" /> On December 14, 2012, a gunman armed with an AR-15-style rifle killed twenty first-graders and six educators at Sandy Hook Elementary School in Newtown, Connecticut; within months, Connecticut passed a bipartisan law that added the AR-15 to its ban by name.<Cite c="sandy-hook" /><Cite c="ct-2013-law" /></p>
+        <p data-layer="narrative">The legal tests came in steps. Congress has regulated machine guns since the National Firearms Act of 1934, and in 1939 the Court upheld that law as applied to a short-barreled shotgun, writing that militiamen were expected to bring arms "of the kind in common use at the time."<Cite c="nfa-1934" /><Cite c="miller-1939" /> Heller in 2008 protected handguns but said M-16s and the like may be banned; McDonald in 2010 applied the right to the states; Bruen in 2022 tied gun laws to the nation's historical tradition; and Rahimi in 2024 said the Court's precedents "were not meant to suggest a law trapped in amber."<Cite c="heller-m16" /><Cite c="mcdonald-2010" /><Cite c="bruen-2022" /><Cite c="rahimi-2024" /></p>
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>From an English treatise to the argument</strong></figcaption>
           <DecisionTimeline entries={timeline} heading="What happened" />
@@ -84,15 +87,15 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
 
       <section id="reach">
         <h2 data-layer="fact">Which laws a ruling would reach</h2>
-        <p data-layer="narrative">Eleven states have these laws: California, Connecticut, Delaware, Illinois, Maryland, Massachusetts, New Jersey, New York, Rhode Island, Virginia and Washington.<Cite c="states-list" /> The laws in Connecticut, Rhode Island, Virginia and New Jersey show how much they differ.</p>
+        <p data-layer="narrative">Eleven states have these laws: California, Connecticut, Delaware, Illinois, Maryland, Massachusetts, New Jersey, New York, Rhode Island, Virginia and Washington.<Cite c="states-list" /> They differ in whether they ban owning the rifles or only selling them, and in whether people who already had one may keep it.<Cite c="states-list" /></p>
         <figure class="story-figure" data-layer="fact">
-          <figcaption><strong>Where the state laws differ</strong></figcaption>
+          <figcaption><strong>The 11 state laws and D.C.'s</strong></figcaption>
           <table class="data-table words-table">
-            <thead><tr><th>State</th><th>How its law stands</th></tr></thead>
+            <thead><tr><th>State</th><th>What it bans, and who may keep one</th></tr></thead>
             <tbody>{states.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
           </table>
         </figure>
-        <p data-layer="narrative">Limits on large magazines, which many of the same states also have, are not before the Court in this case.<Cite c="magazines-not-before-court" /></p>
+        <p data-layer="narrative">How far a ruling reaches depends on its reasoning. Asked by Barrett what states could still do about mass shootings if the gun owners win, Patterson said "Rahimi would suggest that a red flag law would be okay" with due process protections, and "This Court has suggested that schools could be sensitive places."<Cite c="patterson-what-remains" /> Prelogar, for her part, said an AR-15 with a fixed magazine holding fewer than 10 rounds is not regulated under Connecticut's or Cook County's law, and limits on large magazines are not before the Court.<Cite c="prelogar-fixed-magazine" /><Cite c="magazines-not-before-court" /></p>
       </section>
 
       <section id="the-catch">
@@ -100,8 +103,8 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
           <h2 class="tt-label">The Catch</h2>
           <ol>
             <li>
-              <h3>How many AR-15s? The figures count different things</h3>
-              <p data-layer="narrative">The gun owners' case depends on how many people own these rifles. Their 26 million counts people who told a 2026 online survey they own an AR-15 or a similar rifle; for AR-15s alone the survey's figure is 22 million.<Cite c="ownership-26m" /> The survey asked the question after telling gun owners that some have argued few of them want such guns, and social scientists filing for Cook County and Connecticut say that wording pushes people toward yes and that the survey has not been peer reviewed.<Cite c="survey-prime" /><Cite c="survey-criticized" /></p>
+              <h3>How many AR-15s are there?</h3>
+              <p data-layer="narrative">The gun owners' 26 million counts people who told a 2026 survey they own an AR-15 or a similar rifle; for AR-15s alone the survey's figure is 22 million.<Cite c="ownership-26m" /> The survey asked the question after telling gun owners that some have argued few of them want such guns, and social scientists filing on the other side say that wording pushes people toward yes and that the survey has not been peer reviewed.<Cite c="survey-prime" /><Cite c="survey-criticized" /></p>
               <figure class="story-figure" data-layer="fact">
                 <figcaption><strong>Five ownership figures, and what each one counts</strong></figcaption>
                 <table class="data-table words-table">
@@ -112,8 +115,8 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
               <p data-layer="narrative">Two outlets reported these figures as something else. NPR described the 16 million, a count of owners from a 2022 poll, as weapons in circulation, and PBS stated the survey's projection as a fact: some 40 million AR-15s in civilian hands.<Cite c="npr-16m-weapons" /><Cite c="ipsos-16m" /><Cite c="pbs-40m" /><Cite c="ownership-40m" /></p>
             </li>
             <li>
-              <h3>Both sides' numbers on danger are true for what they measure</h3>
-              <p data-layer="narrative">Rifles of any type were used in 401 of the 15,795 gun homicides in 2024 where police knew the kind of gun, yet the Seventh Circuit, summarizing expert data in a case over Illinois's ban, said guns classed as assault weapons were used in 53 percent of the shootings that killed six or more people from 2019 through 2022.<Cite c="rand-401" /><Cite c="high-fatality-share" /> Prelogar told the Court these rifles are about 4 to 5 percent of guns but are used in about 24 percent of mass shootings.<Cite c="prelogar-share" /></p>
+              <h3>Rare in gun homicides, common in the deadliest shootings</h3>
+              <p data-layer="narrative">Rifles of any type were used in 401 of the 15,795 gun homicides in 2024 where police knew the kind of gun. Yet the Seventh Circuit, summarizing expert data in a case over Illinois's ban, said guns classed as assault weapons were used in 53 percent of the shootings that killed six or more people from 2019 through 2022.<Cite c="rand-401" /><Cite c="high-fatality-share" /> Prelogar said AR-15s are about 4 to 5 percent of guns but are used in about 24 percent of mass shootings.<Cite c="prelogar-share" /></p>
               <figure class="story-figure" data-layer="fact">
                 <figcaption><strong>The deadliest shootings, and all gun homicides</strong></figcaption>
                 <table class="data-table words-table">
@@ -122,27 +125,28 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
                 </table>
               </figure>
               <p data-layer="narrative">ABC reported Connecticut's twelve as twelve AR-15s, dropping the brief's words "or similar."<Cite c="abc-12" /><Cite c="ct-12-of-17" /> On defense, the two sides draw on different records: rifles appear in 2 to 4 percent of recorded defensive gun uses by the states' count, and in 16.4 percent by the gun owners' survey.<Cite c="defensive-use" /></p>
-              <p data-layer="narrative">A few figures given at the bench differ from the official counts. Prelogar said the Las Vegas gunman killed 40 people, where police counted 58 and later 60, and said 40 died at the Pulse nightclub, where the FBI counts 49.<Cite c="prelogar-las-vegas" /><Cite c="prelogar-pulse" /> Justice Sonia Sotomayor said 13 states prohibit owning the rifles, and Patterson answered that it is 11, one of them blocked by a court; she also said AR-15s are 60 percent of the weapons used in modern mass shootings, while one dataset counts assault weapons in 60 percent of mass shootings in the 2020s, a different measure.<Cite c="sotomayor-13" /><Cite c="sotomayor-60" /> The federal government's brief says ten states and D.C. ban the rifles while its own footnote cites eleven state laws.<Cite c="sg-ten-states" /></p>
+              <p data-layer="narrative">At the bench, Prelogar said the Las Vegas gunman killed 40 people, where police counted 58 and later 60, and said 40 died at the Pulse nightclub, where the FBI counts 49.<Cite c="prelogar-las-vegas" /><Cite c="prelogar-pulse" /> Justice Sonia Sotomayor said 13 states prohibit owning the rifles, and Patterson answered that it is 11, one of them blocked by a court. She also said AR-15s are 60 percent of the weapons used in modern mass shootings, while one dataset counts assault weapons in 60 percent of mass shootings in the 2020s, a different measure.<Cite c="sotomayor-13" /><Cite c="sotomayor-60" /> The federal government's brief says ten states and D.C. ban the rifles while its own footnote cites eleven state laws.<Cite c="sg-ten-states" /></p>
             </li>
           </ol>
         </aside>
       </section>
 
       <section id="do-bans-work">
-        <h2 data-layer="fact">What the studies of the federal ban found</h2>
+        <h2 data-layer="fact">Do bans work?</h2>
         <p data-layer="narrative">From 1994 to 2004 a federal law banned new guns of the kind it called assault weapons, and about 1.5 million that already existed stayed legal.<Cite c="federal-ban-1994-2004" /><Cite c="koper-grandfathered" /></p>
         <figure class="story-figure" data-layer="fact">
-          <figcaption><strong>Three studies of the 1994 to 2004 ban, and what each found</strong></figcaption>
+          <figcaption><strong>What the studies found</strong></figcaption>
           <table class="data-table words-table">
             <thead><tr><th>Study</th><th>Finding</th></tr></thead>
             <tbody>{studies.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
           </table>
         </figure>
+        <p data-layer="narrative">Each has limits. RAND left the 2019 study out of its review because it had no comparison group, and rifles of any kind are a small share of gun killings: 401 of the 15,795 in 2024 where police knew the gun type.<Cite c="dimaggio-no-comparison" /><Cite c="rand-401" /> The Crime Prevention Research Center's finding of no difference covers rifles' share of firearm murders, not mass shootings.<Cite c="cprc-no-change" /></p>
       </section>
 
       <section id="federal">
         <h2 data-layer="fact">Where the federal government stands</h2>
-        <p data-layer="narrative">In 2008, the federal government warned the Court in Heller that a categorical rule would cast doubt on Congress's power to outlaw particularly dangerous weapons.<Cite c="us-heller-2008" /> In June 2025, the Justice Department told the Seventh Circuit that Illinois's law is flatly unconstitutional.<Cite c="us-barnett-2025" /> At the argument, Sauer said the federal government had experimented with restricting these rifles and abandoned the experiment.<Cite c="sauer-abandoned" /></p>
+        <p data-layer="narrative">The federal government once backed a ban: Congress passed the 1994 law and President Clinton signed it.<Cite c="federal-ban-1994-2004" /><Cite c="clinton-1994" /> In 2008, the federal government warned the Court in Heller that a categorical rule would cast doubt on Congress's power to outlaw particularly dangerous weapons.<Cite c="us-heller-2008" /> In June 2025, the Justice Department told the Seventh Circuit that Illinois's law is flatly unconstitutional.<Cite c="us-barnett-2025" /> At the argument, Sauer said the federal government had experimented with restricting these rifles and abandoned the experiment.<Cite c="sauer-abandoned" /> The federal government filed nothing at the Supreme Court in the two earlier challenges the Court turned away, Naperville's in 2024 and Maryland's in 2025.<Cite c="no-us-filing-earlier" /></p>
       </section>
 
       <section id="next">

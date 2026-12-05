@@ -20,7 +20,7 @@ export const n = {
 export const event = {
   slug: "ar-15-bans/2026-12-02-supreme-court-hears-ar-15-ban-challenge",
   title: "Supreme Court weighs whether states can ban AR-15s",
-  dek: "The justices heard Cook County's and Connecticut's cases on December 2; 11 states have similar laws, and the gun owners say a rifle this common cannot be banned.",
+  dek: "The gun owners say a rifle this common cannot be banned; Cook County and Connecticut say the nation's history permits bans on unusually dangerous weapons. The answer bears on 11 states with similar laws.",
   name: "Supreme Court argument in the Cook County and Connecticut AR-15 ban cases",
   date: "2026-12-02",
   updated: "2026-12-05",
@@ -36,11 +36,18 @@ export const subjectFigure = { label: "States with laws banning AR-15-style rifl
 // From Blackstone to the argument; each label is its claim's short form.
 export const chronology = [
   { date: "1769", c: "blackstone-or" },
+  { date: "1934", c: "nfa-1934" },
+  { date: "1939", c: "miller-1939" },
   { date: "1993", c: "cook-county-1993" },
   { date: "1994", c: "federal-ban-1994-2004" },
   { date: "1994", c: "staples-ar15" },
   { date: "2008", c: "heller-m16" },
-  { date: "2024", c: "fourth-circuit-md" },
+  { date: "2010", c: "mcdonald-2010" },
+  { date: "Dec. 2012", c: "sandy-hook" },
+  { date: "2013", c: "ct-2013-law" },
+  { date: "2022", c: "bruen-2022" },
+  { date: "June 2024", c: "rahimi-2024" },
+  { date: "Aug. 2024", c: "fourth-circuit-md" },
   { date: "June 2025", c: "snope-kavanaugh" },
   { date: "June 2025", c: "seventh-circuit-record" },
   { date: "Aug. 2025", c: "second-circuit-ct" },
@@ -49,12 +56,20 @@ export const chronology = [
   { date: "Dec. 2, 2026", c: "argued-dec-2", current: true },
 ];
 
-// The states whose laws differ from a plain possession ban.
+// Every state law, plus D.C.: what it bans and who may keep a rifle they already had.
 export const states = [
-  { who: "Connecticut", c: "ct-grandfather" },
+  { who: "California", c: "ca-possession" },
+  { who: "Connecticut", c: "ct-possession" },
+  { who: "Delaware", c: "de-possession" },
+  { who: "Illinois", c: "il-possession" },
+  { who: "Maryland", c: "md-possession" },
+  { who: "Massachusetts", c: "ma-possession" },
+  { who: "New Jersey", c: "nj-possession" },
+  { who: "New York", c: "ny-possession" },
   { who: "Rhode Island", c: "ri-sale-ban" },
-  { who: "Virginia", c: "virginia-enjoined" },
-  { who: "New Jersey", c: "third-circuit-nj" },
+  { who: "Virginia", c: "va-sale" },
+  { who: "Washington", c: "wa-sale" },
+  { who: "District of Columbia", c: "dc-registration" },
 ];
 
 // Each ownership figure and what it counts.
@@ -74,9 +89,11 @@ export const lethality = [
   { who: "FBI data, via RAND", c: "rand-401" },
 ];
 
-// What the studies of the 1994 to 2004 federal ban found.
+// What the studies of the 1994 to 2004 federal ban, and of bans generally, found.
 export const studies = [
   { who: "Christopher Koper, for the Justice Department (2004)", c: "koper-small" },
   { who: "DiMaggio and others (2019)", c: "dimaggio-70" },
-  { who: "RAND review (2026)", c: "rand-limited" },
+  { who: "Crime Prevention Research Center (2026)", c: "cprc-no-change" },
+  { who: "RAND review of assault weapon bans", c: "rand-inconclusive" },
+  { who: "RAND review of magazine bans", c: "rand-limited" },
 ];
