@@ -20,7 +20,7 @@ export const n = {
 export const event = {
   slug: "ar-15-bans/2026-12-02-supreme-court-hears-ar-15-ban-challenge",
   title: "Supreme Court weighs whether states can ban AR-15s",
-  dek: "The gun owners say a rifle this common cannot be banned; Cook County and Connecticut say the nation's history permits bans on unusually dangerous weapons. The answer bears on 11 states with similar laws.",
+  dek: "The gun owners say a rifle this common cannot be banned; Cook County and Connecticut say the nation's history permits bans on unusually dangerous weapons. Eleven states have similar laws.",
   name: "Supreme Court argument in the Cook County and Connecticut AR-15 ban cases",
   date: "2026-12-02",
   updated: "2026-12-05",
@@ -86,7 +86,6 @@ export const lethality = [
   { who: "Cook County: 7 of the 8 deadliest attacks since 9/11", c: "klarevas-7-of-8" },
   { who: "Connecticut: 12 of the 17 deadliest mass killings since 2012", c: "ct-12-of-17" },
   { who: "Expert data in the Illinois case", c: "high-fatality-share" },
-  { who: "FBI data, via RAND", c: "rand-401" },
 ];
 
 // What the studies of the 1994 to 2004 federal ban, and of bans generally, found.
