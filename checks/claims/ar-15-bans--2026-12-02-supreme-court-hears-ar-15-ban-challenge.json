@@ -3,9 +3,9 @@
  "claims": [
   {
    "id": "argued-dec-2",
-   "says": "The Supreme Court heard argument on December 2, 2026, in Khaya v. Cook County, consolidated with Grant v. Higgins.",
+   "says": "The Supreme Court heard argument on December 2, 2026, in Khaya v. Cook County, the challenge to Cook County's ban, consolidated with Grant v. Higgins, the challenge to Connecticut's.",
    "status": "fact",
-   "short": "Argued Dec. 2, 2026",
+   "short": "Supreme Court hears argument",
    "load": [],
    "evidence": [
     {
@@ -15,6 +15,14 @@
     {
      "record": "argument-transcript-2026-12-02",
      "passage": "We will hear argument this morning in Case 25-238, Khaya versus Cook County, and the consolidated case."
+    },
+    {
+     "record": "connecticut-merits-brief",
+     "passage": "Petitioners in Grant v. Higgins, No. 25-566, are nonprofit organizations"
+    },
+    {
+     "record": "connecticut-merits-brief",
+     "passage": "Connecticut’s ban is consistent with nearly eight"
     }
    ]
   },
@@ -34,14 +42,18 @@
   },
   {
    "id": "cert-granted",
-   "says": "The Court agreed to hear the case on June 30, 2026.",
+   "says": "On June 30, 2026, the Court agreed to hear the Cook County and Connecticut cases together.",
    "status": "fact",
-   "short": "Review granted June 30, 2026",
+   "short": "Court agrees to hear the Cook County and Connecticut cases",
    "load": [],
    "evidence": [
     {
      "record": "question-presented-25-238",
      "passage": "CERT. GRANTED 6/30/2026"
+    },
+    {
+     "record": "docket-25-238",
+     "passage": "The cases are consolidated"
     }
    ]
   },
@@ -123,7 +135,7 @@
   },
   {
    "id": "challengers-test",
-   "says": "The challengers argue that Heller already held that arms in common use cannot be banned.",
+   "says": "The challengers argue that Heller already settled the question: \"Heller stands for the proposition that arms in common use cannot be banned.\"",
    "status": "said",
    "by": "the challengers",
    "load": [
@@ -168,7 +180,7 @@
   },
   {
    "id": "respondents-test",
-   "says": "Prelogar told the Court that the nation's history permits bans on unusually dangerous weapons.",
+   "says": "Prelogar opened by telling the Court: \"Our nation's history of arms regulation permits bans on unusually dangerous weapons.\"",
    "status": "said",
    "by": "Elizabeth Prelogar for Cook County and Connecticut",
    "load": [
@@ -230,12 +242,16 @@
   },
   {
    "id": "barrett-regulate",
-   "says": "Justice Barrett asked whether states could regulate AR-15s heavily without banning them.",
+   "says": "Justice Barrett asked Solicitor General Sauer whether states could regulate AR-15s heavily without banning them: \"But you could perhaps regulate the heck out of it in all kinds of other ways, right?\"",
    "status": "fact",
    "load": [
     "person"
    ],
    "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "But you could maybe regulate the heck out of it. GENERAL SAUER: What's that?"
+    },
     {
      "record": "argument-transcript-2026-12-02",
      "passage": "But you could perhaps regulate the heck out of it in all kinds of other ways, right?"
@@ -244,12 +260,16 @@
   },
   {
    "id": "barrett-handgun-problem",
-   "says": "Justice Barrett told Prelogar she did not see how the respondents' test could get around Heller's protection of handguns.",
+   "says": "Justice Barrett told Prelogar that semiautomatic handguns have also been responsible for mass shootings and that she did not see how the respondents' test could get around Heller's protection of handguns.",
    "status": "fact",
    "load": [
     "person"
    ],
    "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "It is true that semiautomatic handguns have been responsible for mass shootings"
+    },
     {
      "record": "argument-transcript-2026-12-02",
      "passage": "My problem with your -- your test is I don't understand how you can get around Heller"
@@ -258,7 +278,7 @@
   },
   {
    "id": "kagan-wazoo",
-   "says": "Justice Kagan raised the possibility that Connecticut could regulate the rifles heavily as long as it did not ban possession.",
+   "says": "Justice Kagan raised with Prelogar the possibility that Connecticut could \"regulate these weapons up the wazoo as long as it doesn't ban their possession entirely.\"",
    "status": "fact",
    "load": [
     "person"
@@ -286,6 +306,7 @@
    "id": "heller-m16",
    "says": "Heller said weapons most useful in military service, M-16 rifles and the like, may be banned, while handguns may not.",
    "status": "fact",
+   "short": "Heller: handguns protected; M-16s and the like may be banned",
    "load": [
     "spine"
    ],
@@ -304,6 +325,7 @@
    "id": "staples-ar15",
    "says": "In 1994 the Supreme Court described the AR-15 as the civilian version of the military's M-16 rifle.",
    "status": "fact",
+   "short": "Court calls the AR-15 the civilian version of the M-16",
    "load": [],
    "evidence": [
     {
@@ -314,8 +336,9 @@
   },
   {
    "id": "blackstone-or",
-   "says": "Blackstone wrote of going armed with dangerous or unusual weapons; Heller's phrase is dangerous and unusual.",
+   "says": "Blackstone wrote of going armed with \"dangerous or unusual weapons\" (printed in his 1769 spelling as unufual); Heller described a tradition of prohibiting \"dangerous and unusual\" weapons.",
    "status": "fact",
+   "short": "Blackstone writes of going armed with \"dangerous or unusual weapons\"",
    "load": [
     "catch"
    ],
@@ -323,6 +346,10 @@
     {
      "record": "blackstone-commentaries-bk4-ch11",
      "passage": "with dangerous or unufual weapons, is a crime againft the public peace"
+    },
+    {
+     "record": "heller-2008",
+     "passage": "historical tradition of prohibiting the carrying of dangerous and unusual weapons"
     },
     {
      "record": "petition-25-566",
@@ -334,6 +361,7 @@
    "id": "snope-kavanaugh",
    "says": "In June 2025, when the Court declined Maryland's case, Justice Kavanaugh wrote that it should take up the AR-15 issue in the next Term or two.",
    "status": "fact",
+   "short": "Court turns away Maryland's case; Kavanaugh: take it up in the next term or two",
    "load": [],
    "evidence": [
     {
@@ -344,8 +372,9 @@
   },
   {
    "id": "third-circuit-nj",
-   "says": "In July 2026 the Third Circuit, sitting en banc, struck New Jersey's ban as applied to all semiautomatic rifles.",
+   "says": "In July 2026 the Third Circuit, sitting en banc, held New Jersey's ban unconstitutional as applied to all semiautomatic rifles.",
    "status": "fact",
+   "short": "Third Circuit, en banc, holds New Jersey's ban unconstitutional as applied to all semiautomatic rifles",
    "load": [
     "spine"
    ],
@@ -360,6 +389,7 @@
    "id": "fourth-circuit-md",
    "says": "In 2024 the Fourth Circuit held Maryland's covered firearms are outside the Second Amendment right.",
    "status": "fact",
+   "short": "Fourth Circuit upholds Maryland's ban",
    "load": [],
    "evidence": [
     {
@@ -372,6 +402,7 @@
    "id": "second-circuit-ct",
    "says": "In August 2025 the Second Circuit upheld Connecticut's law as a targeted restriction on unusually dangerous weapons.",
    "status": "fact",
+   "short": "Second Circuit upholds Connecticut's law",
    "load": [],
    "evidence": [
     {
@@ -384,6 +415,7 @@
    "id": "seventh-circuit-record",
    "says": "The Seventh Circuit ruled against the Cook County challengers because they had not built a record to justify departing from its precedent.",
    "status": "fact",
+   "short": "Seventh Circuit rules against the Cook County challengers",
    "load": [],
    "evidence": [
     {
@@ -448,7 +480,7 @@
    "id": "ownership-26m",
    "says": "The challengers' 26 million figure counts people who say they currently own an AR-15 or a similar rifle in a 2026 survey; for AR-15s alone it is about 22 million.",
    "status": "fact",
-   "short": "26M owners (22M AR-15 only), one survey",
+   "short": "People who say they own an AR-15 or similar rifle (22 million for AR-15s alone), in one 2026 survey",
    "load": [
     "catch",
     "figure"
@@ -497,6 +529,7 @@
    "id": "ownership-40m",
    "says": "The 40 million rifles figure is the same survey's projection of rifles owned.",
    "status": "fact",
+   "short": "The same survey's projection of AR-15-type rifles",
    "load": [
     "catch",
     "figure"
@@ -512,6 +545,7 @@
    "id": "nssf-32m",
    "says": "The gun industry's 32 million counts AR- and AK-type rifles produced or imported for the U.S. market since 1990.",
    "status": "fact",
+   "short": "AR- and AK-type rifles made or imported for the U.S. market since 1990",
    "load": [
     "figure"
    ],
@@ -526,6 +560,7 @@
    "id": "ipsos-16m",
    "says": "The 16 million figure comes from a Post-Ipsos poll of 2,104 gun owners, 399 of whom owned an AR-15-style rifle; it counts owners.",
    "status": "fact",
+   "short": "Owners, from a 2022 Post-Ipsos poll of 2,104 gun owners",
    "load": [
     "figure"
    ],
@@ -568,6 +603,7 @@
    "id": "kavanaugh-20-30m",
    "says": "Justice Kavanaugh estimated in 2025 that Americans possess 20 to 30 million AR-15s.",
    "status": "fact",
+   "short": "Justice Kavanaugh's 2025 estimate of AR-15s",
    "load": [
     "figure"
    ],
@@ -602,7 +638,7 @@
    "id": "rand-401",
    "says": "In 2024 rifles of any type were used in 401 of 15,795 firearm homicides where police identified the gun type.",
    "status": "fact",
-   "short": "2024: rifles 401 of 15,795",
+   "short": "Rifles of any type: 401 of 15,795 firearm homicides with a known gun, 2024",
    "load": [
     "figure",
     "spine"
@@ -618,6 +654,7 @@
    "id": "klarevas-7-of-8",
    "says": "Cook County's seven of the eight deadliest attacks since 9/11 rests on an expert table of assault weapons that counts El Paso's AK-47.",
    "status": "fact",
+   "short": "Counts assault weapons, including El Paso's AK-47",
    "load": [
     "catch",
     "figure"
@@ -635,8 +672,9 @@
   },
   {
    "id": "ct-12-of-17",
-   "says": "Connecticut's twelve of the 17 deadliest mass killings since 2012 counts AR-15s or similar rifles; the Washington Post chart it cites marks ten as AR-15s.",
+   "says": "Connecticut's twelve of the 17 deadliest mass killings since 2012 counts \"AR-15s or similar rifles\"; the Washington Post chart it cites marks ten as AR-15s.",
    "status": "fact",
+   "short": "Counts AR-15s or similar rifles; the cited chart marks ten as AR-15s",
    "load": [
     "catch",
     "figure"
@@ -685,6 +723,7 @@
    "id": "high-fatality-share",
    "says": "In an Illinois case, the Seventh Circuit summarized expert data that assault weapons were used in 53 percent of shootings with six or more deaths from 2019 to 2022.",
    "status": "fact",
+   "short": "53% of shootings with six or more deaths, 2019 to 2022",
    "load": [
     "figure",
     "spine"
@@ -740,7 +779,7 @@
   },
   {
    "id": "sotomayor-60",
-   "says": "Justice Sotomayor said AR-15s are 60 percent of the weapons used in modern mass shootings; one dataset cited by public-health researchers puts assault weapons at 60 percent of mass shootings in the 2020s.",
+   "says": "Justice Sotomayor said AR-15s are 60 percent of the weapons used in modern mass shootings; one dataset cited by public-health researchers counts assault weapons in 60 percent of mass shootings in the 2020s, a different measure.",
    "status": "fact",
    "load": [
     "catch",
@@ -777,8 +816,9 @@
   },
   {
    "id": "koper-small",
-   "says": "The Justice Department-funded evaluation of the 1994 ban found the banned guns' share of gun crime fell but its effect on gun violence was likely small at best.",
+   "says": "Christopher Koper's 2004 evaluation of the 1994 ban, for the Justice Department, found the banned guns' share of gun crime fell by 17% to 72% across the places studied, but judged the effect on gun violence likely small at best and perhaps too small to measure reliably.",
    "status": "fact",
+   "short": "Banned guns' share of gun crime fell 17% to 72% in the places studied; effect on gun violence likely small at best",
    "load": [
     "spine"
    ],
@@ -811,6 +851,7 @@
    "id": "rand-limited",
    "says": "RAND rates the evidence that magazine bans reduce mass shootings as limited.",
    "status": "fact",
+   "short": "Limited evidence that magazine bans reduce mass shootings",
    "load": [],
    "evidence": [
     {
@@ -823,6 +864,7 @@
    "id": "dimaggio-70",
    "says": "A 2019 study found mass-shooting deaths were 70 percent less likely during the federal ban period.",
    "status": "fact",
+   "short": "Mass-shooting deaths 70% less likely during the ban years",
    "load": [],
    "evidence": [
     {
@@ -835,7 +877,7 @@
    "id": "federal-ban-1994-2004",
    "says": "Congress banned new assault weapons in 1994; the law expired in 2004.",
    "status": "fact",
-   "short": "Federal ban 1994-2004",
+   "short": "Federal ban on new assault weapons, until 2004",
    "load": [],
    "evidence": [
     {
@@ -852,6 +894,7 @@
    "id": "cook-county-1993",
    "says": "Cook County first enacted its ban in 1993 and renamed it the Blair Holt Assault Weapons Ban in 2007.",
    "status": "fact",
+   "short": "Cook County enacts its ban; renamed for Blair Holt in 2007",
    "load": [],
    "evidence": [
     {
@@ -868,6 +911,7 @@
    "id": "ct-grandfather",
    "says": "Connecticut lets owners of existing weapons keep them with a certificate of possession.",
    "status": "fact",
+   "short": "Owners of existing rifles may keep them with a certificate",
    "load": [],
    "evidence": [
     {
@@ -892,7 +936,7 @@
   },
   {
    "id": "us-heller-2008",
-   "says": "In 2008 the federal government told the Court a categorical approach would cast doubt on Congress's authority to proscribe particularly dangerous weapons.",
+   "says": "In 2008, in District of Columbia v. Heller, the federal government told the Court a categorical approach would cast doubt on Congress's authority to proscribe particularly dangerous weapons.",
    "status": "fact",
    "load": [
     "spine"
@@ -919,12 +963,16 @@
   },
   {
    "id": "jackson-stunning",
-   "says": "Justice Jackson called the federal government's position pretty stunning.",
+   "says": "Justice Jackson told Sauer she was surprised the federal government came into the case and called its position, given the risk she described to police, pretty stunning.",
    "status": "fact",
    "load": [
     "person"
    ],
    "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "I was actually pretty surprised that the federal government came into this case as an amicus"
+    },
     {
      "record": "argument-transcript-2026-12-02",
      "passage": "is pretty stunning from my perspective"
@@ -965,6 +1013,7 @@
    "id": "ri-sale-ban",
    "says": "Rhode Island's law bans the sale and purchase of the rifles, not possession.",
    "status": "fact",
+   "short": "Bans sale and purchase, not possession",
    "load": [],
    "evidence": [
     {
@@ -991,7 +1040,7 @@
   },
   {
    "id": "grant-before-split",
-   "says": "The Court agreed to hear the case on June 30, 2026, before the Third Circuit struck New Jersey's ban on July 17, 2026; the Seventh, Fourth and Second Circuits had already upheld bans.",
+   "says": "The Court agreed on June 30, 2026, to hear the Cook County and Connecticut cases together, before the Third Circuit ruled on New Jersey's ban on July 17, 2026; the Seventh, Fourth and Second Circuits had already upheld bans.",
    "status": "fact",
    "load": [
     "spine"
@@ -1000,6 +1049,10 @@
     {
      "record": "question-presented-25-238",
      "passage": "CERT. GRANTED 6/30/2026"
+    },
+    {
+     "record": "docket-25-238",
+     "passage": "The cases are consolidated"
     },
     {
      "record": "bevis-7th-cir-2023",
@@ -1017,7 +1070,7 @@
   },
   {
    "id": "no-ruling-yet",
-   "says": "As of December 5 the Court had not ruled, and Cook County's mootness request remained deferred.",
+   "says": "Cook County's request to dismiss the case as moot is still deferred, and the Court has not decided the case.",
    "status": "fact",
    "scope": "as of December 5, 2026",
    "load": [],
@@ -1025,6 +1078,158 @@
     {
      "record": "docket-25-238",
      "passage": "Respondents' request that the Court dismiss the case as moot is deferred pending oral argument."
+    }
+   ]
+  },
+  {
+   "id": "states-list",
+   "says": "Eleven states ban the sale or possession of the rifles: California, Connecticut, Delaware, Illinois, Maryland, Massachusetts, New Jersey, New York, Rhode Island, Virginia and Washington, and the District of Columbia bans them too; the laws vary in what they cover, whether they ban possession as well as sale, and whether older guns are grandfathered.",
+   "status": "fact",
+   "load": [
+    "figure"
+   ],
+   "evidence": [
+    {
+     "record": "petitioners-merits-brief",
+     "passage": "Only 11 states generally ban the sale or possession of AR-15 platform and similar semiautomatic rifles, with some variation in how the class of banned rifles is defined, whether both possession and sale are banned, and whether possession of pre-ban firearms is grandfathered."
+    },
+    {
+     "record": "petitioners-merits-brief",
+     "passage": "CAL. PENAL CODE"
+    },
+    {
+     "record": "united-states-amicus-brief",
+     "passage": "only ten States and the District of Columbia have banned them"
+    }
+   ]
+  },
+  {
+   "id": "virginia-enjoined",
+   "says": "Virginia's ban is blocked statewide by a state court order.",
+   "status": "fact",
+   "short": "Blocked statewide by a state court",
+   "load": [],
+   "evidence": [
+    {
+     "record": "petitioners-merits-brief",
+     "passage": "Virginia’s ban is enjoined statewide"
+    }
+   ]
+  },
+  {
+   "id": "decision-expected",
+   "says": "A decision is expected by the end of June 2027.",
+   "status": "expected",
+   "short": "Decision expected by the end of June",
+   "load": [],
+   "evidence": [
+    {
+     "record": "abc-2026-12-02-argument",
+     "passage": "A ruling in the case is expected by the end of June 2027."
+    },
+    {
+     "record": "ap-2026-11-28-preview",
+     "passage": "The Supreme Court’s decision is expected around the end of June."
+    }
+   ]
+  },
+  {
+   "id": "semiauto-one-round",
+   "says": "A semiautomatic rifle such as the AR-15 fires one round each time the trigger is pulled.",
+   "status": "said",
+   "by": "the gun owners",
+   "load": [],
+   "evidence": [
+    {
+     "record": "petitioners-merits-brief",
+     "passage": "semiautomatic AR-15, like all other semiautomatic firearms, fires just one round per pull of the trigger."
+    }
+   ]
+  },
+  {
+   "id": "respondents-analogs",
+   "says": "Prelogar said lawmakers have for centuries restricted specific weapons that stood apart for their lethality, from launcegays to Bowie knives to machine guns, and that many were restricted even though they were commonly owned.",
+   "status": "said",
+   "by": "Prelogar",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "from launcegays to Bowie knives to machine guns"
+    },
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "restricted even though they were commonly owned"
+    }
+   ]
+  },
+  {
+   "id": "prelogar-handgun-answer",
+   "says": "Prelogar answered that semiautomatic firing alone is commonplace and would not make a weapon an outlier, and said the AR-15 differs from handguns in sustained fire, range and wounds.",
+   "status": "said",
+   "by": "Prelogar",
+   "load": [
+    "spine",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "semiautomatic firing is not outlier status"
+    },
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "in a way that a handgun would not"
+    }
+   ]
+  },
+  {
+   "id": "bruen-test",
+   "says": "Under the Court's 2022 Bruen decision, a gun law must be consistent with the nation's historical tradition of firearm regulation.",
+   "status": "fact",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "bruen-2022",
+     "passage": "historical tradition of firearm regulation"
+    }
+   ]
+  },
+  {
+   "id": "sotomayor-or",
+   "says": "Justice Sotomayor said the historical sources Heller cited used \"or,\" and that this made the gun owners' reading hard to defend; Justice Barrett said she read those sources as saying both.",
+   "status": "fact",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "The historical sources that Justice Scalia cited used"
+    },
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "So it's going to be hard to defend your argument on that basis."
+    },
+    {
+     "record": "argument-transcript-2026-12-02",
+     "passage": "I think they were both"
+    }
+   ]
+  },
+  {
+   "id": "heller-struck-handgun-ban",
+   "says": "In District of Columbia v. Heller, decided June 26, 2008, the Court held that Washington, D.C.'s handgun ban violates the Second Amendment.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "heller-2008",
+     "passage": "The handgun ban and the trigger-lock requirement (as applied to self-defense) violate the Second Amendment."
     }
    ]
   }

@@ -8,7 +8,55 @@
     "subject-event-b25b2e25-2f10-4e5f-8f28-b5a81af6e2c0"
   ],
   "story_title": "Supreme Court weighs whether states can ban AR-15s",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "snope-2025-06-02",
+      "date": "2025-06-02",
+      "label": "Court turns away Maryland's ban; Kavanaugh: next term or two",
+      "section_anchor": "history",
+      "records": [
+        "snope-v-brown-2025"
+      ]
+    },
+    {
+      "id": "cert-granted-2026-06-30",
+      "date": "2026-06-30",
+      "label": "Court agrees to hear the Cook County and Connecticut cases",
+      "section_anchor": "history",
+      "records": [
+        "question-presented-25-238",
+        "docket-25-238"
+      ]
+    },
+    {
+      "id": "third-circuit-2026-07-17",
+      "date": "2026-07-17",
+      "label": "Third Circuit strikes New Jersey's ban",
+      "section_anchor": "history",
+      "records": [
+        "anjrpc-3d-cir-2026"
+      ]
+    },
+    {
+      "id": "mootness-deferred-2026-11-24",
+      "date": "2026-11-24",
+      "label": "Court defers Cook County's mootness request",
+      "section_anchor": "what-happened",
+      "records": [
+        "docket-25-238"
+      ]
+    },
+    {
+      "id": "argument-2026-12-02",
+      "date": "2026-12-02",
+      "label": "Supreme Court hears argument",
+      "section_anchor": "what-happened",
+      "records": [
+        "argument-transcript-2026-12-02",
+        "docket-25-238"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "argument-transcript-2026-12-02",
@@ -1960,6 +2008,44 @@
       "label": "Census Bureau",
       "meta": " · Vintage 2025",
       "usage": "the share of the country living in states with bans"
+    }
+  ],
+  "completed_by": "claude (ar-15-bans author session, worktree 2026-12-02-supreme-court-hears-ar-15-ban-challenge)",
+  "date_completed": "2026-12-05",
+  "event_record": "argument-transcript-2026-12-02",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "86 records pinned under data/sources/ar-15-bans and data/sources/coverage, led by the argument transcript (checked against the Court's audio for Prelogar's casualty figures), both dockets, every merits brief, the Solicitor General's brief, 18 amicus briefs and the precedents from Miller to Wolford."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes one number: the 11 states' 34.5 percent share of the U.S. population, from the Census Bureau's Vintage 2025 state estimates; the data module refuses to build if the share differs."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "NPR's 16 million weapons was checked against the Post-Ipsos poll (it counts owners), PBS's 40 million AR-15s against the survey brief (a projection), and ABC's twelve of 17 against the Washington Post chart Connecticut cites (ten marked AR-15s)."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; the state of the case (no ruling, mootness deferred) was checked on both dockets and the order lists through December 5, 2026."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "The new ar-15-bans subject has its page and data module with the 11-state figure from the petitioners' brief, and a listing for /events/ and the homepage."
+    }
+  },
+  "figures": [
+    {
+      "figure": "states_with_bans",
+      "label": "States with laws banning the sale or possession of AR-15-style rifles",
+      "value": "11",
+      "unit": "states",
+      "kind": "sourced",
+      "source": {
+        "source_id": "petitioners-merits-brief",
+        "quote_span": "Only 11 states generally ban the sale or possession of AR-15 platform and similar semiautomatic rifles, with some variation in how the class of banned rifles is defined, whether both possession and sale are banned, and whether possession of pre-ban firearms is grandfathered."
+      }
     }
   ]
 }
