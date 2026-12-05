@@ -100,11 +100,11 @@ Population: the 11 states hold about 35% of the country [connecticut-merits-brie
 
 ## The story
 
-1. The Supreme Court heard argument on December 2 over whether Cook County and Connecticut may ban AR-15-style rifles, a ruling that could reach 11 states with similar laws.
+1. The Supreme Court heard argument on December 2 over whether Cook County and Connecticut may ban AR-15-style rifles, in a case that bears on every state with a similar law.
 2. The challengers, backed by the Trump administration, say a rifle owned by tens of millions of Americans cannot be banned; Cook County and Connecticut say states have always been able to outlaw unusually dangerous weapons, however popular.
-3. The Court took the case after declining it for years, once lower courts split: the Third Circuit struck New Jersey's ban in July while three other circuits upheld bans.
-4. Several justices doubted both tests, and the numbers each side cites count different things: ownership estimates come from a contested survey, and both sides misstated some figures.
-5. A decision is expected by the end of June, and a narrow ruling could strike flat bans while leaving states room to regulate sales, carry and magazines.
+3. The Court turned away Maryland's case in 2025, with Justice Kavanaugh writing that it should take up the issue in the next term or two, and agreed to this one in June 2026, after the Seventh, Fourth and Second Circuits had upheld bans.
+4. Several justices doubted both sides' tests, and Justices Barrett and Kagan asked whether states could regulate the rifles heavily without banning them.
+5. The numbers each side cites for how many people own the rifles and how often they are used in mass shootings count different things, and coverage repeated them as if they did not; a decision is expected by the end of June.
 
 ## The plan
 
@@ -113,8 +113,8 @@ Headline: Supreme Court weighs whether states can ban AR-15s
 What happened (sentence 1):
 1. What did the Court hear? Whether the Second Amendment protects "AR-15 platform and similar semiautomatic rifles" [question-presented-25-238: "guarantee the right to possess AR-15 platform and similar semiautomatic rifles"], in Cook County's and Connecticut's cases, argued December 2 [docket-25-238: "SET FOR ARGUMENT on Wednesday, December 2, 2026."]
 2. Who argued? Patterson for gun owners, Solicitor General Sauer for the United States backing them, Prelogar for Cook County and Connecticut [docket-25-238: "Argued. For petitioners: Peter A. Patterson"]
-3. Who does it reach? Eleven states and D.C., about a third of the country [connecticut-merits-brief: "the 11 States that regulate AR-15s make up 35% of the Nation’s population."]
-4. Where it stands: no ruling; mootness deferred; decision expected by end of June.
+3. Who does it reach? Eleven states and D.C. have such laws, though they differ (see the state table): eight and D.C. ban possession, Rhode Island and Washington ban sales, Virginia's is enjoined and New Jersey's was struck down. The 11 states held 34.5% of the U.S. population on July 1, 2025, by the Census Bureau's Vintage 2025 estimates (117,788,619 of 341,784,857; computed from the table) [census-state-population-2025: "010,0,0,00,United States"]
+4. Where it stands: no ruling. The dockets show no post-argument filing or order, and the order lists of December 1 through 5 name neither case (checked December 5); the mootness request remains deferred [docket-25-238: "deferred pending oral argument"]. Ballotpedia says the Court "denied" the request; the docket shows a deferral only [lead: https://ballotpedia.org/Khaya_v._Cook_County, behind a bot wall, not admitted].
 
 The two tests (sentence 2): opens on what each side asked the Court to hold.
 1. Challengers in their words [petitioners-merits-brief: "Heller stands for the proposition that arms in common use cannot be banned."]; the SG [united-states-amicus-brief: "Legislatures may not ban arms in common use among law-abiding citizens for lawful purposes."]
@@ -122,7 +122,7 @@ The two tests (sentence 2): opens on what each side asked the Court to hold.
 3. What the justices pressed: Roberts, Kagan and Gorsuch on counting; Barrett on handguns and on regulation; Kagan's "up the wazoo"; Alito on wounding evidence.
 4. The amicus camps, a table: who filed on each side, including police groups on both sides.
 
-The history (sentence 3): a timeline. Blackstone 1769 ("dangerous or unusual"), Bowie-knife and slungshot laws, 1920s-30s machine-gun laws, 1934 NFA, Miller 1939, Cook County 1993, federal ban 1994-2004, Staples 1994, Heller 2008, McDonald 2010, Connecticut 2013, Caetano 2016, Bruen 2022, Bevis 2023, Bianchi 2024, Rahimi 2024, Snope 2025, Wolford 2026, Barnett and ANJRPC July 2026, grant June 30, 2026, argument. The "and or or" dispute in one row.
+The history (sentence 3): a timeline. The grant (June 30, 2026) came before the Third Circuit split (July 17, 2026); the page does not say the split caused the grant. Blackstone 1769 ("dangerous or unusual"), Bowie-knife and slungshot laws, 1920s-30s machine-gun laws, 1934 NFA, Miller 1939, Cook County 1993, federal ban 1994-2004, Staples 1994, Heller 2008, McDonald 2010, Connecticut 2013, Caetano 2016, Bruen 2022, Bevis 2023, Bianchi 2024, Rahimi 2024, Snope 2025, Wolford 2026, Barnett and ANJRPC July 2026, grant June 30, 2026, argument. The "and or or" dispute in one row.
 
 Who a ruling reaches (sentence 1 and 5): the state table (possession or sales, grandfathering, status) and what a narrow versus broad ruling does, including magazine limits, which are not before the Court [argument-transcript-2026-12-02: "the magazine issue is distinct and is not before us, correct?"]
 
@@ -227,6 +227,9 @@ Leads from the grok sweep (checks/records/ar-15-bans--2026-12-02-supreme-court-h
 - How the justices will vote. Why Viramontes left (no filing says). The Las Vegas shooter's distance from the crowd (Prelogar said "400 feet"); not in the admitted police report text.
 
 ## Leads not admitted
+
+- Grok said Kagan's "up the wazoo" was unconfirmed; it is in the transcript [argument-transcript-2026-12-02: "regulate these weapons up the wazoo"]. Grok also could not find Patterson's "the American people disagree with you"; it is there [argument-transcript-2026-12-02: "the American people disagree with you"].
+- Record review: rounds 1 and 1-retry failed before sending (ChatGPT model 6 could not be selected; submitted False). Handed to the human; no review verdict yet.
 
 - Grok's "fabricated Heller citation": the Times piece exists and reports that Heller wrote "and" where Blackstone wrote "or" [nyt-heller-misquote: "Blackstone"]; rebutted by Adler [volokh-adler-misquote: "See"]. Not fabrication; admitted as the and-or dispute.
 - Gallup, NCES and other argument-day figures are admitted for checking and held as background.
