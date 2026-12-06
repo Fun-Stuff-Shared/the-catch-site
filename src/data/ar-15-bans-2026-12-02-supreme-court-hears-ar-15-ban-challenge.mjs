@@ -100,5 +100,5 @@ export const studies = [
   { who: "DiMaggio and others (2019)", c: "dimaggio-70" },
   { who: "Crime Prevention Research Center (2026)", c: "cprc-no-change" },
   { who: "RAND review of assault weapon bans", c: "rand-inconclusive" },
-  { who: "RAND review of magazine bans", c: "rand-limited" },
+  { who: "RAND review of high-capacity magazine bans", c: "rand-limited" },
 ];
