@@ -5,9 +5,14 @@ const banStatesPop = 117788619;
 const usPop = 341784857;
 const share = Math.round((banStatesPop / usPop) * 1000) / 10;
 if (share !== 34.5) throw new Error("population share does not match the Census table");
+// In force: the ten states other than Virginia (enjoined) plus D.C. (693645).
+const inForcePop = banStatesPop - 8880107 + 693645;
+const shareInForce = Math.round((inForcePop / usPop) * 1000) / 10;
+if (shareInForce !== 32.1) throw new Error("in-force population share does not match the Census table");
 
 export const n = {
   share,
+  shareInForce,
   states: 11,
   owners: "26 million",
   ownersAr: "22 million",
