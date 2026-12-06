@@ -53,6 +53,7 @@ export const chronology = [
   { date: "Aug. 2025", c: "second-circuit-ct" },
   { date: "June 30, 2026", c: "cert-granted" },
   { date: "July 2026", c: "third-circuit-nj" },
+  { date: "Aug. 4, 2026", c: "nj-stay" },
   { date: "Dec. 2, 2026", c: "argued-dec-2", current: true },
 ];
 
