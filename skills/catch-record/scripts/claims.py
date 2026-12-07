@@ -161,7 +161,7 @@ def check(story):
 
 def pack(story, out, records_out):
     found, ledger = problems(story)
-    if found:
+    if found or ledger is None:
         sys.exit(f"the ledger has failures; run claims.py check {story}")
     held = read_json(held_path(story), {})
     todo = [c for c in ledger["claims"] if held.get(c["id"]) != claim_hash(c)]
@@ -250,6 +250,8 @@ class Blocks(HTMLParser):
 
 def blocks(story):
     ledger = read_json(ledger_path(story))
+    if ledger is None:
+        sys.exit(f"no ledger at {ledger_path(story)}")
     by_id = {c["id"]: c for c in ledger["claims"]}
     p = Blocks()
     p.feed(page_path(story).read_text(encoding="utf-8"))
@@ -294,8 +296,7 @@ def verify(story):
 
 
 NUMBER_WORDS = {w: i for i, w in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
-    "sixteen seventeen eighteen nineteen twenty".split())}
+    ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"])}
 NUMBER_WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80,
                      "ninety": 90, "hundred": 100, "dozen": 12, "once": 1, "twice": 2})
 SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12,
@@ -307,10 +308,7 @@ MONTHS = {m: i for i, names in enumerate(
 WEEKDAYS = {d: i for i, names in enumerate(
     [("mon", "monday"), ("tue", "tues", "tuesday"), ("wed", "wednesday"), ("thu", "thur", "thurs", "thursday"),
      ("fri", "friday"), ("sat", "saturday"), ("sun", "sunday")]) for d in names}
-QUALIFIERS = set("""all every each any entire whole only sole solely just never always none no not nobody nothing
-    first last new most least more less fewer record nationwide worldwide permanent permanently total totally
-    complete completely fully already still final finally officially confirmed will must unanimous unanimously
-    except excepted unless without""".split())
+QUALIFIERS = {"all", "every", "each", "any", "entire", "whole", "only", "sole", "solely", "just", "never", "always", "none", "no", "not", "nobody", "nothing", "first", "last", "new", "most", "least", "more", "less", "fewer", "record", "nationwide", "worldwide", "permanent", "permanently", "total", "totally", "complete", "completely", "fully", "already", "still", "final", "finally", "officially", "confirmed", "will", "must", "unanimous", "unanimously", "except", "excepted", "unless", "without"}
 # Qualifiers that say the same thing: "all 21" holds where says has "every one of the 21".
 KIN = [{"all", "every", "each", "any", "entire", "whole"}, {"only", "sole", "solely", "just"},
        {"no", "not", "none", "nothing", "nobody", "never", "without"}, {"will", "would"}]
@@ -319,10 +317,10 @@ ALIASES = {"us": {"united states", "america"}, "uk": {"united kingdom", "britain
 SUFFIXES = ("ians", "ian", "ese", "ings", "ing", "ly", "ed", "es", "ic", "s", "e", "a", "n")
 SMALL = {"of", "the", "and", "for", "on", "in", "to", "a", "an", "&"}
 NUMBER = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?:\s*(thousand|million|billion|trillion)\b|(k|m|mn|b|bn|tn)\b)?",
-                    re.I)
+                    re.IGNORECASE)
 TENS = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
 WORD_NUMBER = re.compile(rf"\b(?:({TENS})[- ](one|two|three|four|five|six|seven|eight|nine)|({'|'.join(NUMBER_WORDS)}))"
-                         r"(?:\s+(thousand|million|billion|trillion)\b)?\b", re.I)
+                         r"(?:\s+(thousand|million|billion|trillion)\b)?\b", re.IGNORECASE)
 WORD = re.compile(r"[A-Za-z](?:[A-Za-z]|\.(?=[A-Za-z])|['’](?=[a-z]))*")
 
 
@@ -337,7 +335,7 @@ def numbers(text):
             values.add(n * SCALES[scale])
     for words_, value in word_numbers(text):
         values.add(value)
-    if re.search(r"\bsingle\b", text, re.I):
+    if re.search(r"\bsingle\b", text, re.IGNORECASE):
         values.add(1.0)
     return values
 
@@ -489,8 +487,7 @@ def folded(text):
     return "".join(out), where
 
 
-ABBREVIATIONS = set("jan feb mar apr jun jul aug sep sept oct nov dec mr mrs ms dr st sen rep gov gen lt sgt "
-                    "no vs inc co jr mont".split())
+ABBREVIATIONS = {"jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "mr", "mrs", "ms", "dr", "st", "sen", "rep", "gov", "gen", "lt", "sgt", "no", "vs", "inc", "co", "jr", "mont"}
 
 
 def sentence_ends(t):
@@ -610,7 +607,7 @@ def add(story, argv):
         print(f'no passage in {o.record or "the admitted records"} holds "{o.find}" or most of its words')
         return False
     if found[0]["match"] == "near":
-        print(f'no exact passage; the closest sentences:')
+        print('no exact passage; the closest sentences:')
     show(story, found)
     if not o.id:
         return True
@@ -673,10 +670,12 @@ if __name__ == "__main__":
     if len(a) in (2, 3) and a[0] == "arith" and (len(a) == 2 or a[2] == "--strict"):
         try:
             spec = importlib.util.spec_from_file_location("claim_arith", Path(__file__).with_name("arith.py"))
+            if spec is None or spec.loader is None:
+                raise ImportError("arith.py could not be loaded")
             arith = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(arith)
             mismatches = arith.report(read_json(ledger_path(a[1])), *record_texts(a[1]))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any pre-check failure is reported, not raised
             error = " ".join(str(exc).splitlines())
             print(f"arith pre-check failed: {type(exc).__name__}: {error}", file=sys.stderr)
             sys.exit(1 if "--strict" in a else 0)
