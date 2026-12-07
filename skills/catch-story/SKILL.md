@@ -248,13 +248,16 @@ reason, what would a stranger misread, what do they need to know first, what do 
 away with, is every name identified, and the questions its type adds (for a court case: the
 recipe's sections, what each outcome changes, the terms the case turns on). Every answer
 quotes the page, and a program checks each quote against the page word for word; an answer
-with nothing quoted is sent back once and then fails the read. Every problem it names is a
-finding in `checks/reads/<story>-editor-r<N>.md`.
+with nothing quoted is sent back once and then fails the read. It writes
+`checks/reads/<story>-editor-r<N>.md` in two lists. "Must fix" holds what would leave a reader
+with the story wrong or missing (its main question), a false or self-contradicting statement,
+or broken text, ranked by impact, at most twelve. "Notes" holds the rest; fix the ones worth
+it, and nothing waits on them.
 
-Each finding is a lead, not an order: you are the reporter. Check it against the page and
+Each must-fix finding is a lead, not an order: you are the reporter. Check it against the page and
 the record before changing anything. A gap may be answered further down the page, held in
 the brief's "Background held", or not this story; a misreading may be the reader's alone.
-Then mark it in the read, replacing `open` with `fixed` or `declined: <the reason>`. A
+Then mark each must-fix finding in the read, replacing `open` with `fixed` or `declined: <the reason>`. A
 finding on a sentence marked fixed must have changed that sentence (the check reads it).
 Where a break is real, the fix is never inserting text where the reader stalled:
 - A gap the reader names that a stranger needs first: it goes where the plan's "What a
@@ -297,12 +300,13 @@ The order matters for the editor read, which costs a run and draws new findings 
 rewrite: look at the page (section 4), run round 1, mark and fix its findings, and then send
 it to the orchestrator for its read and to the human for theirs, before round 2. Two rounds,
 then the human; the script refuses a third. After round 2, fix only what changes what a
-reader takes away, and decline the rest with the reason ("wording, for the human"). Then
+reader takes away, and decline the rest of the must-fix list with the reason ("wording, for
+the human"). Then
 rebuild and run `python3 skills/catch-story/scripts/editor_read.py close <story>`: it records
 in the read every line of the story view that changed since it was read, for the
 orchestrator to read. Run it again after any later edit, the human's notes included.
 `publish.sh` refuses a story whose latest read does not cover the page as it reads now, or
-has a finding left open.
+has a must-fix finding left open.
 
 ## 6. Show the human, in the story viewer
 

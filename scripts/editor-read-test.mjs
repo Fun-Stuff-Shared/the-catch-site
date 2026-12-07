@@ -29,8 +29,8 @@ function build(root, body) {
 function read(root, findings) {
   const out = py(root, `p = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html"); print(e.digest(p)); open("checks/reads/${story}-editor-r1.txt", "w").write(p)`);
   const hash = out.stdout.trim();
-  const blocks = findings.map(([kind, quote, disp], i) => `### E${i + 1} (question 2, ${kind})\n\nA problem.\n\n> ${quote}\n\nDisposition: ${disp}\n`).join("\n");
-  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- page: ${hash}\n- read: now\n\n## Answers\n\n## Findings\n\nIntro.\n\n${blocks}`);
+  const blocks = findings.map(([kind, quote, disp], i) => `### E${i + 1} (question 2, ${kind}, impact 4)\n\nA problem.\n\n> ${quote}\n\nDisposition: ${disp}\n`).join("\n");
+  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- page: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
 }
 
 test("publish check: no read, open findings, unchanged fixed sentence and bare declines all fail", () => {
@@ -78,12 +78,32 @@ test("close refuses while a finding is open; a third round is refused", () => {
 test("an answer without a quote from the page is rejected", () => {
   const root = site("<p>The court heard the case on Tuesday morning.</p>");
   const out = py(root, `page = "The court heard the case on Tuesday morning."
-ok = {"answers": [{"q": 1, "answer": "fine", "quotes": ["court heard the case on Tuesday"]}, {"q": 2, "answer": "gap", "findings": [{"kind": "gap", "quote": "", "problem": "no lean"}]}]}
-bad = {"answers": [{"q": 1, "answer": "fine", "quotes": ["The"]}, {"q": 2, "answer": "x", "quotes": ["words not on the page at all"], "findings": [{"kind": "sentence", "quote": "", "problem": "p"}]}]}
+ok = {"answers": [{"q": 1, "answer": "fine", "quotes": ["court heard the case on Tuesday"]}, {"q": 2, "answer": "gap", "findings": [{"kind": "gap", "tier": "must", "impact": 5, "quote": "", "problem": "no lean"}]}]}
+bad = {"answers": [{"q": 1, "answer": "fine", "quotes": ["The"]}, {"q": 2, "answer": "x", "quotes": ["words not on the page at all"], "findings": [{"kind": "sentence", "tier": "must", "impact": 3, "quote": "", "problem": "p"}, {"kind": "gap", "tier": "maybe", "impact": 3, "problem": "p"}]}]}
 print(e.problems(ok, page, 2)); print(e.problems(bad, page, 2))`);
   const [ok, bad] = out.stdout.trim().split("\n");
   assert.equal(ok, "[]");
   assert.match(bad, /question 1: an answer with no finding must quote the page/);
   assert.match(bad, /question 2: quote not on the page/);
   assert.match(bad, /question 2: a sentence finding must quote the page word for word: ''/);
+  assert.match(bad, /question 2: each finding needs tier must or note and impact 1 to 5/);
+});
+
+test("must-fix findings are ranked by impact and capped; the rest are notes that publish does not wait on", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p>");
+  const out = py(root, `import json
+page = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html")
+fs = [{"kind": "gap", "tier": "must", "impact": 3 + (i % 3), "quote": "", "problem": f"must {i}"} for i in range(15)]
+fs.append({"kind": "gap", "tier": "note", "impact": 1, "quote": "", "problem": "a side point"})
+reply = {"retell": [], "about": "", "answers": [{"q": 1, "answer": "a", "quotes": [], "findings": fs}]}
+md, counts = e.render("${story}", 1, reply, ["Q one."], page, {"story_type": "court"})
+print(json.dumps({"counts": counts, "md": md}))`);
+  const { counts, md } = JSON.parse(out.stdout);
+  assert.deepEqual(counts, [12, 4]);
+  const must = md.split("## Must fix")[1].split("## Notes")[0];
+  assert.equal((must.match(/^Disposition: open$/gm) ?? []).length, 12);
+  assert.equal((md.match(/over the must-fix limit/g) ?? []).length, 3);
+  assert.doesNotMatch(md, /impact [45], over the must-fix limit/);
+  assert.match(md, /- N\d+ \(question 1, impact 3, over the must-fix limit\): must/);
+  assert.match(md, /- N4 \(question 1, impact 1\): a side point/);
 });

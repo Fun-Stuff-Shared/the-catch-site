@@ -22,6 +22,7 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_ROUNDS = 2
+MAX_MUST = 12
 MODEL = os.environ.get("CATCH_EDITOR_MODEL", "opus")
 CLAUDE = shutil.which("claude") or shutil.which("claude", path=os.path.expanduser("~/.local/bin")) or "claude"
 
@@ -169,6 +170,8 @@ def problems(reply, page, count):
         for f in findings:
             if f.get("kind") not in ("sentence", "gap") or not (f.get("problem") or "").strip():
                 errs.append(f"question {n}: each finding needs kind sentence or gap and a problem")
+            elif f.get("tier") not in ("must", "note") or f.get("impact") not in (1, 2, 3, 4, 5):
+                errs.append(f"question {n}: each finding needs tier must or note and impact 1 to 5")
             elif f.get("kind") == "sentence" and (len(norm(f.get("quote") or "").split()) < 3 or norm(f.get("quote")) not in flat):
                 errs.append(f"question {n}: a sentence finding must quote the page word for word: {f.get('quote')!r}")
     return errs
@@ -190,15 +193,23 @@ def render(story, rnd, reply, qs, page, manifest):
         out += [""]
         for f in a.get("findings") or []:
             findings.append((n, f))
-    out += ["## Findings", "",
-            "Each finding is a lead. Check it against the page and the record before changing anything, then",
-            "replace `open` with `fixed` or `declined: <the reason>`.", ""]
-    for i, (n, f) in enumerate(findings, 1):
-        out += [f"### E{i} (question {n}, {f['kind']})", "", f["problem"].strip(), ""]
+    ranked = sorted((x for x in findings if x[1]["tier"] == "must"), key=lambda x: -x[1]["impact"])
+    must, over = ranked[:MAX_MUST], ranked[MAX_MUST:]
+    notes = sorted([x for x in findings if x[1]["tier"] == "note"] + over, key=lambda x: (-x[1]["impact"], x[0]))
+    out += ["## Must fix", "",
+            "Each is a lead. Check it against the page and the record before changing anything, then",
+            "replace `open` with `fixed` or `declined: <the reason>`. Publishing waits on these.", ""]
+    for i, (n, f) in enumerate(must, 1):
+        out += [f"### E{i} (question {n}, {f['kind']}, impact {f['impact']})", "", f["problem"].strip(), ""]
         if f.get("quote"):
             out += [f"> {f['quote']}", ""]
         out += ["Disposition: open", ""]
-    return "\n".join(out), len(findings)
+    out += ["## Notes", "", "Smaller points, most reader impact first. Fix the ones worth it; nothing waits on them.", ""]
+    for i, (n, f) in enumerate(notes, 1):
+        quote = f" (\"{f['quote']}\")" if f.get("quote") else ""
+        demoted = ", over the must-fix limit" if (n, f) in over else ""
+        out.append(f"- N{i} (question {n}, impact {f['impact']}{demoted}): {f['problem'].strip()}{quote}")
+    return "\n".join(out) + "\n", (len(must), len(notes))
 
 
 def run(story, rnd):
@@ -226,11 +237,11 @@ def run(story, rnd):
         errs = problems(reply, page, len(qs))
     if errs:
         sys.exit("the editor read gave answers without evidence:\n" + "\n".join(f"  - {e}" for e in errs))
-    md, count = render(story, rnd, reply, qs, page, manifest)
+    md, (must, notes) = render(story, rnd, reply, qs, page, manifest)
     os.makedirs("checks/reads", exist_ok=True)
     Path(f"checks/reads/{story}-editor-r{rnd}.md").write_text(md)
     Path(f"checks/reads/{story}-editor-r{rnd}.txt").write_text(page)
-    print(f"editor read: {count} finding(s) -> checks/reads/{story}-editor-r{rnd}.md")
+    print(f"editor read: {must} to fix, {notes} note(s) -> checks/reads/{story}-editor-r{rnd}.md")
 
 
 def latest(story):
@@ -242,13 +253,14 @@ DISPOSITION = re.compile(r"^Disposition: (.*)$", re.MULTILINE)
 
 
 def findings_of(md):
-    part = md.split("\n## Findings\n", 1)[-1]
+    part = md.split("\n## Must fix\n", 1)[-1].split("\n## Notes\n", 1)[0]
     rows = []
     for block in re.split(r"\n(?=### E\d+ )", part)[1:]:
-        head = re.match(r"### (E\d+) \(question \d+, (\w+)\)", block)
+        head = re.match(r"### (E\d+) \(question \d+, (\w+)", block)
         quote = re.search(r"^> (.*)$", block, re.MULTILINE)
         disp = DISPOSITION.search(block)
-        rows.append((head.group(1), head.group(2), quote.group(1) if quote else "", disp.group(1).strip() if disp else ""))
+        fid, kind = (head.group(1), head.group(2)) if head else (block.split("\n", 1)[0].strip(), "sentence")
+        rows.append((fid, kind, quote.group(1) if quote else "", disp.group(1).strip() if disp else ""))
     return rows
 
 
