@@ -56,7 +56,7 @@ def sha(b):
 
 
 def sources(command, paths):
-    """Stores files with their pointers, or pulls pointed-at files this copy lacks."""
+    """Stores files with their pointers, or pulls pointed-at files, replacing any that are missing or stale."""
     if paths:
         r = subprocess.run(["node", "scripts/sources-r2.mjs", command, *sorted(set(paths))], cwd=WT, capture_output=True, text=True, check=False)
         if r.returncode:

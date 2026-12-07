@@ -215,8 +215,8 @@ export async function adopt({ base = root, log = console.error } = {}) {
   const counts = await store(tracked, { base, log });
   for (let i = 0; i < tracked.length; i += 500) {
     const batch = tracked.slice(i, i + 500);
-    git(base, "rm", "-q", "--cached", "--", ...batch);
     git(base, "add", "-f", "--", ...batch.map((path) => `${path}${SUFFIX}`));
+    git(base, "rm", "-q", "--cached", "--", ...batch);
   }
   return { tracked: tracked.length, ...counts };
 }

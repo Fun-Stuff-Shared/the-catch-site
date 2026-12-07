@@ -12,7 +12,8 @@ export function filesUnder(root) {
 export function projectFile(root, path, prefix) {
   if (typeof path !== 'string' || !path.startsWith(prefix) || path.includes('\\') || path.split('/').includes('..')) throw new Error(`article_path_invalid:${path}`);
   const file = resolve(root, path);
-  const inside = relative(realpathSync(root), realpathSync(file));
+  const present = existsSync(file) || !existsSync(`${file}.sha256`) ? file : `${file}.sha256`;
+  const inside = relative(realpathSync(root), realpathSync(present));
   if (inside.startsWith(`..${sep}`) || inside === '..' || inside.startsWith(sep)) throw new Error(`article_path_outside_project:${path}`);
   return file;
 }

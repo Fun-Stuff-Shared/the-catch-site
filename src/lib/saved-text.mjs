@@ -21,7 +21,7 @@ function local(root, path) {
 
 function size(root, path) {
   const full = join(root, path);
-  if (existsSync(full) || !existsSync(`${full}.sha256`)) return statSync(local(root, path)).size;
+  if (!existsSync(`${full}.sha256`)) return statSync(local(root, path)).size;
   const m = /^[0-9a-f]{64} (\d+)$/.exec(readFileSync(`${full}.sha256`, "utf8").trim());
   if (!m) throw new Error(`${path}.sha256 does not hold a sha256 and a size`);
   return Number(m[1]);
