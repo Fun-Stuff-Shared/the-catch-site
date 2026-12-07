@@ -52,12 +52,15 @@ test("a recipe's required sections for the stage must be on the page", () => {
     { id: "bench-lean", kicker: "Where the bench leaned", required: true, stages: ["argument"] },
     { id: "what-next", kicker: "What happens now", required: true, stages: ["ruling"] },
     { id: "markets", kicker: "Markets", required: false },
+    { id: "outlets", kicker: "Coverage", required: true, stages: ["argument"], needs: ["outlet-check", "outlet-check-fold"] },
   ] }));
   const words = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen";
   const html = page(`<section id="what-happened"><p>${words}</p></section>`);
   const manifest = { recipe: "court", recipe_stage: "argument" };
   assert.match(recipeFindings(root, "m.json", manifest, html).join(), /requires the section "Where the bench leaned" \(bench-lean\)/);
-  const full = page(`<section id="what-happened"><p>${words}</p></section><section data-recipe-section="bench-lean"><p>${words}</p></section>`);
+  const prose = page(`<section id="what-happened"><p>${words}</p></section><section data-recipe-section="bench-lean"><p>${words}</p></section><section data-recipe-section="outlets"><p>${words}</p></section>`);
+  assert.match(recipeFindings(root, "m.json", manifest, prose).join(), /"outlets" section has none of outlet-check, outlet-check-fold/);
+  const full = prose.replace(`<section data-recipe-section="outlets"><p>`, `<section data-recipe-section="outlets"><article class="outlet-check ok"><p>`).replace(/<\/p><\/section><\/main>/, "</p></article></section></main>");
   assert.deepEqual(recipeFindings(root, "m.json", manifest, full), []);
   assert.match(recipeFindings(root, "m.json", { recipe: "court", recipe_stage: "trial" }, full).join(), /recipe_stage must be one of ruling, argument/);
   assert.match(recipeFindings(root, "m.json", { recipe: "nope" }, full).join(), /not in recipes/);

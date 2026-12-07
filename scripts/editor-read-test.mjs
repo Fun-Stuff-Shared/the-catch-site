@@ -30,6 +30,7 @@ function read(root, findings) {
   const out = py(root, `p = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html"); print(e.digest(p)); open("checks/reads/${story}-editor-r1.txt", "w").write(p)`);
   const hash = out.stdout.trim();
   const blocks = findings.map(([kind, quote, disp], i) => `### E${i + 1} (question 2, ${kind}, impact 4)\n\nA problem.\n\n> ${quote}\n\nDisposition: ${disp}\n`).join("\n");
+  writeFileSync(join(root, `checks/reads/${story}-editor-r1.json`), JSON.stringify(findings.map(([kind, quote], i) => ({ id: `E${i + 1}`, kind, quote }))));
   writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- must fix: ${findings.length}\n- page: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
 }
 
@@ -96,7 +97,7 @@ page = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html")
 fs = [{"kind": "gap", "tier": "must", "impact": 3 + (i % 3), "quote": "", "problem": f"must {i}"} for i in range(15)]
 fs.append({"kind": "gap", "tier": "note", "impact": 1, "quote": "", "problem": "a side point"})
 reply = {"retell": [], "about": "", "answers": [{"q": 1, "answer": "a", "quotes": [], "findings": fs}]}
-md, counts = e.render("${story}", 1, reply, ["Q one."], page, {"story_type": "court"})
+md, counts, _ = e.render("${story}", 1, reply, ["Q one."], page, {"story_type": "court"})
 print(json.dumps({"counts": counts, "md": md}))`);
   const { counts, md } = JSON.parse(out.stdout);
   assert.deepEqual(counts, [12, 4]);
@@ -108,14 +109,22 @@ print(json.dumps({"counts": counts, "md": md}))`);
   assert.match(md, /- N4 \(question 1, impact 1\): a side point/);
 });
 
-test("an edited or deleted must-fix finding still blocks publishing", () => {
+test("hand edits to the read cannot hide or change a must-fix finding", () => {
   const root = site("<p>The court heard the case on Tuesday morning.</p>");
-  read(root, [["gap", "heard the case", "open"], ["gap", "heard the case", "fixed"]]);
   const path = join(root, `checks/reads/${story}-editor-r1.md`);
-  writeFileSync(path, readFileSync(path, "utf8").replace("### E1 (", "### E1: ("));
-  assert.match(run(root, "check", story).stderr, /E1 is open/);
-  writeFileSync(path, readFileSync(path, "utf8").replace(/### E1: [\s\S]*?Disposition: open\n/, ""));
-  assert.match(run(root, "check", story).stderr, /lists 2 must-fix finding\(s\) but 1 carry a Disposition line/);
+  read(root, [["gap", "heard the case", "open"], ["sentence", "The court heard the case", "fixed"]]);
+  writeFileSync(path, readFileSync(path, "utf8").replace("### E1 (", "### E1: (").replace("question 2, sentence", "question 2, sentence, a gap in context"));
+  const edited = run(root, "check", story).stderr;
+  assert.match(edited, /E1 is open/);
+  assert.match(edited, /E2 is marked fixed but the page still reads/);
+  read(root, [["gap", "heard the case", "open"], ["gap", "heard the case", "fixed"]]);
+  writeFileSync(path, readFileSync(path, "utf8").replace(/### E1 [\s\S]*?Disposition: open\n/, "").replace("- N1 (", "Disposition: fixed\n- N1 ("));
+  assert.match(run(root, "check", story).stderr, /wrote 2 must-fix finding\(s\) but its Must fix list has 1 Disposition line/);
+  read(root, [["gap", "heard the case", "fixed"]]);
+  writeFileSync(path, readFileSync(path, "utf8").replace("- N1 (", "Disposition: open\n- N1 ("));
+  assert.equal(run(root, "check", story).status, 0);
+  writeFileSync(path, readFileSync(path, "utf8").replace("## Must fix", "## Fix"));
+  assert.match(run(root, "check", story).stderr, /has no section Disposition/);
 });
 
 test("impact must be a whole number from 1 to 5, and equal-impact findings keep the order they came in", () => {
@@ -127,7 +136,7 @@ print(json.dumps([bool(e.problems(b, page, 1)) for b in bad]))
 fs = [{"kind": "gap", "tier": "must", "impact": 2, "problem": f"must {i}"} for i in range(13)]
 fs.insert(5, {"kind": "gap", "tier": "note", "impact": 2, "problem": "early note"})
 reply = {"retell": [], "about": "", "answers": [{"q": 1, "answer": "a", "quotes": [], "findings": fs}]}
-md, counts = e.render("${story}", 1, reply, ["Q one."], page, {"story_type": "court"})
+md, counts, _ = e.render("${story}", 1, reply, ["Q one."], page, {"story_type": "court"})
 print(json.dumps(md))`);
   const [flags, md] = out.stdout.trim().split("\n").map((l) => JSON.parse(l));
   assert.deepEqual(flags, [true, true, true]);

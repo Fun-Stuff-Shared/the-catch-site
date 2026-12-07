@@ -179,7 +179,7 @@ def problems(reply, page, count):
 
 def render(story, rnd, reply, qs, page, manifest):
     out = [f"# Editor read, round {rnd}: {story}", "",
-           f"- page: {digest(page)}", f"- read: {datetime.datetime.now(datetime.UTC).isoformat(timespec='seconds')}",
+           f"- page: {digest(page)}", f"- read: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
            f"- model: {MODEL}", f"- story type: {manifest.get('story_type')}" + (f", recipe {manifest['recipe']}" + (f" ({manifest['recipe_stage']})" if manifest.get("recipe_stage") else "") if manifest.get("recipe") else ""),
            "", "## Retell", ""]
     out += [f"{i}. {s}" for i, s in enumerate(reply.get("retell", []), 1)]
@@ -212,7 +212,8 @@ def render(story, rnd, reply, qs, page, manifest):
         quote = f" (\"{f['quote']}\")" if f.get("quote") else ""
         demoted = ", over the must-fix limit" if any(f is g for _, g in over) else ""
         out.append(f"- N{i} (question {n}, impact {f['impact']}{demoted}): {f['problem'].strip()}{quote}")
-    return "\n".join(out) + "\n", (len(must), len(notes))
+    sidecar = [{"id": f"E{i}", "kind": f["kind"], "quote": f.get("quote") or ""} for i, (_, f) in enumerate(must, 1)]
+    return "\n".join(out) + "\n", (len(must), len(notes)), sidecar
 
 
 def run(story, rnd):
@@ -229,7 +230,7 @@ def run(story, rnd):
     prompt = (read(os.path.join(HERE, "..", "assets", "editor-prompt.txt"))
               .replace("{TYPE}", manifest["story_type"]).replace("{RECIPE}", recipe_text(manifest))
               .replace("{COVERED}", covered(p["route"])).replace("{NEWEST}", newest(manifest))
-              .replace("{TODAY}", datetime.datetime.now(datetime.UTC).date().isoformat())
+              .replace("{TODAY}", datetime.datetime.now(datetime.timezone.utc).date().isoformat())
               .replace("{QUESTIONS}", "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1))))
     prompt += "\n---\n\n" + page
     reply = ask(prompt)
@@ -240,10 +241,11 @@ def run(story, rnd):
         errs = problems(reply, page, len(qs))
     if errs:
         sys.exit("the editor read gave answers without evidence:\n" + "\n".join(f"  - {e}" for e in errs))
-    md, (must, notes) = render(story, rnd, reply, qs, page, manifest)
+    md, (must, notes), sidecar = render(story, rnd, reply, qs, page, manifest)
     os.makedirs("checks/reads", exist_ok=True)
     Path(f"checks/reads/{story}-editor-r{rnd}.md").write_text(md)
     Path(f"checks/reads/{story}-editor-r{rnd}.txt").write_text(page)
+    Path(f"checks/reads/{story}-editor-r{rnd}.json").write_text(json.dumps(sidecar, indent=1) + "\n")
     print(f"editor read: {must} to fix, {notes} note(s) -> checks/reads/{story}-editor-r{rnd}.md")
 
 
@@ -255,33 +257,26 @@ def latest(story):
 DISPOSITION = re.compile(r"^Disposition: (.*)$", re.MULTILINE)
 
 
-def findings_of(md):
+def dispositions(md):
     start = md.find("\n## Must fix\n")
-    body = md[start:] if start >= 0 else md
-    rows, prev = [], 0
-    for i, m in enumerate(DISPOSITION.finditer(body), 1):
-        block = body[prev:m.start()]
-        prev = m.end()
-        heads = re.findall(r"^### (.*)$", block, re.MULTILINE)
-        head = heads[-1] if heads else ""
-        fid = (re.search(r"\bE\d+\b", head) or re.search(r".+", head or f"finding {i}")).group(0)
-        kind = "gap" if re.search(r"\bgap\b", head) else "sentence"
-        quotes = re.findall(r"^> (.*)$", block, re.MULTILINE)
-        rows.append((fid, kind, quotes[-1] if quotes else "", m.group(1).strip()))
-    return rows
+    if start < 0:
+        return None
+    body = md[start + 1:]
+    end = body.find("\n## ")
+    return [m.group(1).strip() for m in DISPOSITION.finditer(body if end < 0 else body[:end])]
 
 
-def disposition_errors(md, page):
+def disposition_errors(md, findings, page):
     errs, flat = [], norm(page)
-    expected = re.search(r"^- must fix: (\d+)$", md, re.MULTILINE)
-    found = len(findings_of(md))
-    if not expected or int(expected.group(1)) != found:
-        errs.append(f"the read lists {expected.group(1) if expected else 'an unknown number of'} must-fix finding(s) but {found} carry a Disposition line; restore the list as the read wrote it")
-    for fid, kind, quote, disp in findings_of(md):
+    marks = dispositions(md)
+    if marks is None or len(marks) != len(findings):
+        return [f"the read wrote {len(findings)} must-fix finding(s) but its Must fix list has {'no section' if marks is None else len(marks)} Disposition line(s); restore the list as the read wrote it"]
+    for f, disp in zip(findings, marks):
+        fid, quote = f["id"], f["quote"]
         if disp == "fixed":
-            if kind == "sentence" and not quote.strip():
+            if f["kind"] == "sentence" and not quote.strip():
                 errs.append(f"{fid} is a sentence finding with no quote; it cannot be checked as fixed")
-            elif kind == "sentence" and norm(quote) in flat:
+            elif f["kind"] == "sentence" and norm(quote) in flat:
                 errs.append(f"{fid} is marked fixed but the page still reads, word for word: {quote!r}")
         elif disp.startswith("declined:"):
             if len(disp.split(":", 1)[1].strip()) < 10:
@@ -289,6 +284,11 @@ def disposition_errors(md, page):
         else:
             errs.append(f"{fid} is {disp or 'unmarked'}: mark it fixed or declined: <reason>")
     return errs
+
+
+def must_findings(story, rnd):
+    path = f"checks/reads/{story}-editor-r{rnd}.json"
+    return json.loads(read(path)) if os.path.exists(path) else None
 
 
 def check(story):
@@ -305,8 +305,11 @@ def check(story):
     errs = []
     if now not in covered_hashes:
         errs.append(f"{story}: the page changed after editor read r{rnd}; mark its findings, rebuild and run `editor_read.py close {story}` (or round {rnd + 1} if one is left)")
-    errs += [f"{story}: {e}" for e in disposition_errors(md, page)]
-    declined = [(fid, disp) for fid, _, _, disp in findings_of(md) if disp.startswith("declined:")]
+    findings = must_findings(story, rnd)
+    if findings is None:
+        return [*errs, f"{story}: checks/reads/{story}-editor-r{rnd}.json is missing; it lists the must-fix findings the read wrote"], []
+    errs += [f"{story}: {e}" for e in disposition_errors(md, findings, page)]
+    declined = [(f["id"], d) for f, d in zip(findings, dispositions(md) or []) if d.startswith("declined:")]
     return errs, declined
 
 
@@ -320,7 +323,10 @@ def close(story):
     path = f"checks/reads/{story}-editor-r{rnd}.md"
     md = read(path)
     page = story_text(p["html"])
-    errs = disposition_errors(md, page)
+    findings = must_findings(story, rnd)
+    if findings is None:
+        sys.exit(f"checks/reads/{story}-editor-r{rnd}.json is missing")
+    errs = disposition_errors(md, findings, page)
     if errs:
         sys.exit("\n".join(errs))
     md = md.split("\n## Changes after this read\n", 1)[0].rstrip() + "\n"

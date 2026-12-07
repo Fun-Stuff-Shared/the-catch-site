@@ -93,7 +93,7 @@
     { "id": "what-happened", "kicker": "The decision", "required": true },
     { "id": "where-this-sits", "kicker": "History", "required": true, "components": ["StepChart"] },
     { "id": "the-projections", "kicker": "The real signal", "required": false, "note": "Only for SEP meetings (Mar/Jun/Sep/Dec)" },
-    { "id": "outlets", "kicker": "Cross-source check", "required": true, "components": ["OutletCheck"] },
+    { "id": "outlets", "kicker": "Cross-source check", "required": true, "components": ["OutletCheck"], "needs": ["outlet-check", "outlet-check-fold"] },
     { "id": "claim-check", "kicker": "Verified", "required": true, "components": ["CheckedBlock"] },
     { "id": "who-feels-it", "kicker": "On the ground", "required": true },
     { "id": "what-next", "kicker": "Aftermath", "required": true, "components": ["LiveCounter"] },

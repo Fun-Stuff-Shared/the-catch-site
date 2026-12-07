@@ -101,6 +101,7 @@ export function recipeFindings(root, mPath, manifest, html) {
     const node = [...nodes(doc)].find((n) => attr(n, "data-recipe-section") === section.id || attr(n, "id") === section.id);
     if (!node) fail.push(`${mPath}: recipe ${manifest.recipe}${stage ? ` (${stage})` : ""} requires the section "${section.kicker}" (${section.id}); mark it data-recipe-section="${section.id}"`);
     else if (normalize(text(node)).split(" ").length < 15) fail.push(`${mPath}: the "${section.id}" section is nearly empty`);
+    else if (section.needs && ![...nodes(node)].some((n) => section.needs.some((c) => classes(n).includes(c)))) fail.push(`${mPath}: the "${section.id}" section has none of ${section.needs.join(", ")}`);
   }
   return fail;
 }
