@@ -28,6 +28,11 @@ A section starts where the top left off; it does not retell it.
 
 Headline: {headline}
 
+What a stranger needs first (each: what, where on the page it goes):
+- {the earlier attempt, the history, the motive, the shift, who held power}: {where} [record-id: "words"]
+
+Recipe sections for this stage (when the manifest names a recipe): {id: the layer that carries it}
+
 What happened (sentence 1; the event in plain words, what it means, where it stands):
 1. {the question the headline raises}: {answer} [record-id: "words"]
 2. ...

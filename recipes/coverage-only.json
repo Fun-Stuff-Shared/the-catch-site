@@ -35,7 +35,7 @@
 
   "sections": [
     { "id": "what-happened", "kicker": "What is being reported", "required": true },
-    { "id": "outlets", "kicker": "What each outlet says", "required": true, "components": ["OutletCheck"] },
+    { "id": "outlets", "kicker": "What each outlet says", "required": true, "components": ["OutletCheck"], "needs": ["outlet-check", "outlet-check-fold"] },
     { "id": "agreement", "kicker": "Where they agree", "required": true },
     { "id": "disagreement", "kicker": "Where they disagree", "required": true },
     { "id": "single-source", "kicker": "Single-source claims", "required": false },

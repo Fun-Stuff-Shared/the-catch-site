@@ -1,0 +1,54 @@
+You are an editor at a news site. You did not write this story and know nothing about it beyond
+the page below. Read the page once, top to bottom, as a stranger who has never heard of the event,
+then answer the questions. The page is the story view: headings, paragraphs, table cells and
+captions in reading order. A link to another story on the site shows as [link: /events/...].
+Citation numbers are left out.
+
+Story type: {TYPE}
+{RECIPE}
+
+Stories the site has already published (title, route):
+{COVERED}
+
+Newest source the story rests on: {NEWEST}. Today is {TODAY}.
+
+First, without looking back at the page, retell it to a friend in five sentences, and say in
+one sentence what it is really about.
+
+Then answer every question below. The rule for each answer:
+- Quote the page. "quotes" holds the exact words from the page that your answer rests on,
+  copied character for character, each at least five words long. A program checks every quote
+  against the page, and an answer that says the page is fine with nothing quoted is rejected.
+- A problem is a finding. Each finding is one problem a reader would hit, said plainly, with
+  "quote" holding the exact sentence or phrase at fault (or the sentence after which something
+  is missing), and "kind": "sentence" when those words themselves are the problem (they would
+  be cut, moved or rewritten), or "gap" when something is missing.
+- Report what a reader would actually stumble on: a wrong impression, a question left open, a
+  detail with no reason to be there. Not wording preferences, not style you would have chosen.
+  A finding has to change what a reader understands or how easily they follow it.
+- Sort every finding into one of two tiers, and give it "impact" from 5 (a reader leaves with
+  the story wrong) down to 1 (a reader would barely notice).
+  "must": a reader would come away with a wrong or missing understanding of what the story is
+  about (the question in its headline and What happened), the page states something false or
+  contradicts itself, or text reads broken. A draft usually has about five to twelve of these.
+  "note": everything else, however true: a side detail, a better order, a term a reader can
+  get past, a visual that would help, a repeat that does not mislead.
+- Report each problem once, under the question it fits best; another question that touches it
+  quotes the page and says where it was reported.
+- Do not invent facts. You know only the page. Where a reader needs something the page does
+  not say, say what they need, not what the answer is.
+
+Questions:
+{QUESTIONS}
+
+Answer with one JSON object and nothing else:
+{
+  "retell": ["five sentences"],
+  "about": "one sentence",
+  "answers": [
+    {"q": 1, "answer": "what you found, in plain words",
+     "quotes": ["exact page words"],
+     "findings": [{"quote": "exact page words", "kind": "sentence|gap", "tier": "must|note", "impact": 5, "problem": "what a reader gets wrong or needs, and why"}]}
+  ]
+}
+Give one entry in "answers" per question, in order, using the question's number.

@@ -5,6 +5,7 @@
  * Usage:
  *   node scripts/new-event.mjs --recipe fomc --date 2026-09-17 --moment rates-held
  *   node scripts/new-event.mjs --recipe jobs-report --date 2026-10-02 --moment september-payrolls
+ *   node scripts/new-event.mjs --recipe court-ruling --stage argument --slug ar-15-bans --date 2026-12-02 --moment supreme-court-hears-challenge
  *   node scripts/new-event.mjs --recipe coverage-only --slug ukraine-ceasefire --date 2026-09-20 --moment ceasefire-signed --title "..."
  *
  * What it does:
@@ -59,6 +60,12 @@ if (!existsSync(recipePath)) {
 }
 
 const recipe = JSON.parse(readFileSync(recipePath, "utf8"));
+const stage = flag("stage") ?? recipe.stages?.[0];
+if (recipe.stages && !recipe.stages.includes(stage)) {
+  console.error(`--stage must be one of ${recipe.stages.join(", ")}`);
+  process.exit(1);
+}
+recipe.sections = (recipe.sections || []).filter((s) => !s.stages || s.stages.includes(stage));
 // Recipe strings land in generated source: a name goes in a comment, section ids in HTML ids
 // and anchors, kickers in an attribute. Each is checked for its target grammar before any write.
 const oneLine = (value) => typeof value === "string" && !/[\r\n\u2028\u2029]/.test(value);
@@ -246,6 +253,9 @@ if (existsSync(manifestPath)) {
     completed_by: "",
     date: dateStr,
     event: `${subject}/${storySlug}`,
+    story_type: { "court-ruling": "court", fomc: "data", "jobs-report": "data" }[recipeType] ?? "other",
+    recipe: recipeType,
+    ...(recipe.stages ? { recipe_stage: stage } : {}),
     sub_events: [],
     records: [],
     steps,

@@ -70,3 +70,10 @@ test("a claim cited again later in the same section is listed once; a new sectio
   assert.equal((out.split("<h2>Two</h2>")[0].match(/<li>The rule took effect\./g) || []).length, 1);
   assert.equal((out.match(/<li>Comments close in January\./g) || []).length, 1);
 });
+
+test("citations listed together in Just the facts show each source once", () => {
+  const page = `<main id="story-root"><p data-layer="narrative">Crowley trailed in later polls.${cite(31, "a")}${cite(31, "b")}</p></main>`;
+  const out = factsClaims(page);
+  const list = out.slice(out.indexOf('data-layer="claims"'));
+  assert.equal((list.match(/href="#src-31"/g) ?? []).length, 1);
+});

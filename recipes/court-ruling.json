@@ -1,9 +1,8 @@
 {
   "type": "court-ruling",
-  "name": "Court ruling or judicial decision",
+  "name": "Court case: ruling, argument or order",
   "cadence": "As decisions are issued",
   "story_slug_pattern": "{yyyy-mm-dd}-{moment} (the day it happened, then a few words naming what happened)",
-
   "primary_sources": [
     {
       "name": "Opinion / order",
@@ -12,7 +11,14 @@
         "https://www.cadc.uscourts.gov/internet/opinions.nsf",
         "PACER for federal district/circuit opinions"
       ],
-      "extract": ["holding", "vote/split", "majority reasoning", "dissent reasoning", "concurrences", "remedy/injunction scope"],
+      "extract": [
+        "holding",
+        "vote/split",
+        "majority reasoning",
+        "dissent reasoning",
+        "concurrences",
+        "remedy/injunction scope"
+      ],
       "pin_as": "opinion-{court}-{docket}-{YYYY}.pdf",
       "note": "PDF is the authoritative format; extract text and pin both"
     },
@@ -21,9 +27,13 @@
       "url_template_examples": [
         "https://www.supremecourt.gov/oral_arguments/argument_transcript/{year}"
       ],
-      "extract": ["key exchanges", "hypotheticals posed by justices", "concessions by counsel"],
+      "extract": [
+        "key exchanges",
+        "hypotheticals posed by justices",
+        "concessions by counsel"
+      ],
       "pin_as": "oral-arg-{docket}-{YYYY}.pdf",
-      "note": "Only for appellate courts; not always available before ruling"
+      "note": "Required for the argument stage: the transcript is the record of what each justice asked and what counsel conceded. For a ruling, use it only where the opinion turns on an exchange."
     },
     {
       "name": "Underlying statute or regulation",
@@ -31,45 +41,168 @@
         "https://uscode.house.gov/",
         "https://www.ecfr.gov/"
       ],
-      "extract": ["statutory text at issue", "regulatory provision challenged"],
+      "extract": [
+        "statutory text at issue",
+        "regulatory provision challenged"
+      ],
       "pin_as": "statute-{title}-{section}.txt",
       "note": "Pin the specific provision the ruling interprets"
     }
   ],
-
   "data_series": [],
-
   "computations": [
     {
       "id": "vote_split",
       "description": "Parse the vote from the opinion (e.g. 6-3, per curiam, unanimous) and identify who joined which opinion",
-      "inputs": ["opinion PDF"],
-      "output_kpi": true
+      "inputs": [
+        "opinion PDF"
+      ],
+      "output_kpi": true,
+      "stages": [
+        "ruling",
+        "order"
+      ]
     },
     {
       "id": "procedural_history",
       "description": "Trace the case path: district court ruling, circuit court ruling, cert grant, oral argument, decision",
-      "inputs": ["opinion PDF", "docket"],
+      "inputs": [
+        "opinion PDF",
+        "docket"
+      ],
       "output_timeline": true
+    },
+    {
+      "id": "bench_lean",
+      "stages": [
+        "argument"
+      ],
+      "description": "From the transcript, which justices' questions pressed which side, quoted; set against what coverage of the argument says about the lean. A lean is how the questioning went, never a vote.",
+      "inputs": [
+        "argument transcript",
+        "coverage of the argument"
+      ]
     }
   ],
-
   "outlet_check": {
     "method": "Compare each outlet's characterization of the holding against the opinion's actual language",
-    "chip_vocabulary": ["checks out", "consistent", "mislabeled", "wrong", "single outlet", "oversimplified"],
-    "rule": "Legal holdings are precise; check whether the outlet's summary captures the actual scope of the ruling or broadens/narrows it"
+    "chip_vocabulary": [
+      "checks out",
+      "consistent",
+      "mislabeled",
+      "wrong",
+      "single outlet",
+      "oversimplified"
+    ],
+    "rule": "Legal holdings are precise; check whether the outlet's summary captures the actual scope of the ruling or broadens/narrows it For an argument, check whether an outlet reports a lean as an outcome."
   },
-
   "sections": [
-    { "id": "what-happened", "kicker": "The ruling", "required": true },
-    { "id": "what-it-says", "kicker": "The opinion", "required": true, "note": "Key passages from majority and dissent, quoted" },
-    { "id": "where-this-sits", "kicker": "History", "required": false, "note": "Procedural timeline if the case has a significant path", "components": ["DecisionTimeline"] },
-    { "id": "outlets", "kicker": "Cross-source check", "required": true, "components": ["OutletCheck"] },
-    { "id": "claim-check", "kicker": "Verified", "required": false, "components": ["CheckedBlock"] },
-    { "id": "what-next", "kicker": "What happens now", "required": true, "note": "Remedy, enforcement timeline, downstream cases" },
-    { "id": "records", "kicker": "Sources", "required": true, "components": ["RecordsList"] }
+    {
+      "id": "what-happened",
+      "kicker": "What happened",
+      "required": true
+    },
+    {
+      "id": "where-this-sits",
+      "kicker": "How it got here",
+      "required": true,
+      "stages": [
+        "ruling",
+        "argument"
+      ],
+      "note": "What a stranger needs first: the law and why it was passed, the earlier attempts and rulings, the case's path through the courts, and for a government position that changed, which administration took which side",
+      "components": [
+        "DecisionTimeline"
+      ]
+    },
+    {
+      "id": "where-this-sits",
+      "kicker": "How it got here",
+      "required": false,
+      "stages": [
+        "order"
+      ],
+      "components": [
+        "DecisionTimeline"
+      ]
+    },
+    {
+      "id": "what-it-says",
+      "kicker": "The opinion",
+      "required": true,
+      "stages": [
+        "ruling",
+        "order"
+      ],
+      "note": "Key passages from majority and dissent, quoted; the vote split and who joined which opinion"
+    },
+    {
+      "id": "the-argument",
+      "kicker": "The argument",
+      "required": true,
+      "stages": [
+        "argument"
+      ],
+      "note": "Each side's case in its counsel's words, and the legal terms it turns on defined as the law defines them"
+    },
+    {
+      "id": "bench-lean",
+      "kicker": "Where the bench leaned",
+      "required": true,
+      "stages": [
+        "argument"
+      ],
+      "note": "Which justices pressed which side, in their own words from the transcript, and what coverage read into it; a lean is not a vote"
+    },
+    {
+      "id": "outlets",
+      "kicker": "What the coverage got right and wrong",
+      "required": true,
+      "components": [
+        "OutletCheck",
+        "OutletCheckFold"
+      ],
+      "needs": [
+        "outlet-check",
+        "outlet-check-fold"
+      ]
+    },
+    {
+      "id": "claim-check",
+      "kicker": "Verified",
+      "required": false,
+      "components": [
+        "CheckedBlock"
+      ]
+    },
+    {
+      "id": "what-each-outcome-changes",
+      "kicker": "What a ruling would change",
+      "required": true,
+      "stages": [
+        "argument"
+      ],
+      "note": "Under each way the court could rule: which laws fall or stand, in which places, for whom, and when a decision is due"
+    },
+    {
+      "id": "what-next",
+      "kicker": "What happens now",
+      "required": true,
+      "stages": [
+        "ruling",
+        "order"
+      ],
+      "note": "Remedy, enforcement timeline, downstream cases"
+    },
+    {
+      "id": "records",
+      "kicker": "Sources",
+      "required": true,
+      "components": [
+        "RecordsList"
+      ]
+    }
   ],
-
   "grok_scope": [
     {
       "purpose": "Amicus briefs or related filings",
@@ -82,12 +215,10 @@
       "example": "Search for [party name] statement on [case name] ruling"
     }
   ],
-
   "subject_page_updates": [
     "Court rulings may not have a standing subject page unless they are part of a series (e.g. abortion rights, immigration enforcement)",
     "If a subject page exists, append the new ruling to its timeline"
   ],
-
   "manifest_template": {
     "steps": [
       "sources_admitted",
@@ -97,5 +228,11 @@
       "section_grammar_followed",
       "chip_vocabulary_closed"
     ]
-  }
+  },
+  "stages": [
+    "ruling",
+    "argument",
+    "order"
+  ],
+  "stage_note": "ruling: a decided case with an opinion. argument: the court has heard the case and not ruled. order: an emergency or interim order, often unsigned and short. The manifest names the stage as recipe_stage."
 }

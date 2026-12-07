@@ -91,6 +91,24 @@ for b in $merges; do
     git merge --abort || true; cd $site; git worktree remove --force $wt; git branch -q -D ${wt:t}
     print "merge of $b conflicts with $base or an earlier --merge branch. In $b's worktree, merge $base, resolve, commit, and rerun." >&2; exit 1 }
 done
+changed=()
+for f in ${(f)"$(git diff --name-only $base HEAD -- checks/manifests checks/claims src/pages/events src/data)"}; do
+  s=
+  case $f in
+    src/pages/events/*/index.astro) ;;
+    src/pages/events/*/*.astro) s=${${f#src/pages/events/}%.astro}; s=${s%%/*}--${s#*/} ;;
+    checks/manifests/*--*.json|checks/claims/*--*.json) s=${${f:t}%.json} ;;
+    src/data/*.mjs)
+      for page in ${(f)"$(command rg -l --fixed-strings "data/${f:t:r}.mjs" src/pages/events -g '*.astro' -g '!index.astro' || true)"}; do
+        p=${${page#src/pages/events/}%.astro}; changed+=${p%%/*}--${p#*/}
+      done ;;
+  esac
+  [[ -n $s && -e src/pages/events/${s%%--*}/${s#*--}.astro ]] && changed+=$s
+done
+missing=(${${(u)changed}:|stories})
+(( ${#missing} == 0 )) || {
+  cd $site; git worktree remove --force $wt; git branch -q -D ${wt:t}
+  print "the merges change stories not named for publishing, so their checks would not run: ${missing}. Name each one." >&2; exit 1 }
 npm ci --no-progress --silent
 zsh $here/fetch-pinned.sh >/dev/null
 
@@ -113,6 +131,7 @@ big=$(fd -t f -S +25mi . dist --no-ignore)
 [[ -z $big ]] || { print "files over Cloudflare's 25 MiB asset limit; the deploy would fail:\n$big" >&2; exit 1 }
 for s in $stories; do
   python3 -I skills/catch-record/scripts/claims.py verify $s || { print "$s: its claims or its page have not passed their checks as they read now" >&2; exit 1 }
+  python3 -I skills/catch-story/scripts/editor_read.py check $s || { print "$s: no editor read covers the page as it reads now, or a finding is still open" >&2; exit 1 }
 done
 
 before=$(git -C $site rev-parse $base)

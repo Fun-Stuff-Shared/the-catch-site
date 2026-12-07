@@ -75,9 +75,12 @@ reader of the five sentences needs it, in the fewest words that hold; otherwise 
 the record. A plan change you accept becomes a claim the author adds to the ledger and runs
 through the claim check before the page cites it. Stage two does not grow the story. When
 the author reports a bind finding it declined, read the claim against the sentence
-yourself. Hold the author to catch-story's two rounds of reader reads, and read the page
-yourself after the first, so your notes and the human's land before the second; the bind
-check runs on every edit and needs no limit. Then read the served page top to
+yourself. Hold the author to catch-story's two editor reads, and read the page yourself after
+the first, so your notes and the human's land before the second; the bind check runs on every
+edit and needs no limit. Read each editor read (`checks/reads/<story>-editor-r<N>.md`) with the
+author's marks: a decline whose reason the page or the record does not bear out goes back to
+the author, and so does a "fixed" whose fix you cannot find. After the author closes the last
+read, read its "Changes after this read". Then read the served page top to
 bottom yourself, in the story view, as the editor. Read What happened alone first: it tells
 the event plainly in about three paragraphs and argues no side's claim. Then where the
 thread breaks, what is said three times, what a reader will ask that the records answer.
@@ -114,8 +117,8 @@ you check:
 ## 5. Publish
 
 The human decides what goes live. Before you ask for their word, give them each story's open
-gaps, in plain words: everything the author listed as left, every stall in the last retell
-the page does not answer, and every bind finding the author declined, with why. A story with a content gap
+gaps, in plain words: everything the author listed as left, every must-fix editor-read finding the author
+declined (publish prints them), and every bind finding the author declined, with why. A story with a content gap
 publishes only after the human has seen that gap and said to publish anyway. "Push once
 done" is not that. Then, on their word:
 
@@ -123,7 +126,7 @@ done" is not that. Then, on their word:
 zsh skills/catch-orchestrate/scripts/publish.sh --merge author/<slug> [--merge <other branch>]... <story-id>...
 ```
 
-It cuts a publish worktree from main, merges the branches, fetches the pinned snapshot, refuses a manifest that is not v2 or has no figures, runs the full build and gate (which refuses missing attestations and a `v2_subjects` entry the snapshot cannot resolve), refuses a story whose cited claims have not held in the claim check or whose citing blocks have not passed the bind check as they read now (`claims.py verify`), refuses a build with any file over Cloudflare's 25 MiB asset limit (Cloudflare would refuse the whole deploy after the push), and only then fast-forwards main and pushes it. A failure anywhere before that leaves main where it was. It then follows the Cloudflare build of the pushed commit (`scripts/deploy-wait.mjs`) until it deploys, up to an hour however long it queues, ignoring any build of that commit from an earlier attempt; a failed build stops the publish with the end of its log, and one still going after the hour stops it with the build's last state, and when the build cannot be followed (no token, the API down, its earlier builds unreadable before the push, or no new build of the commit, as after a push that changed nothing) it says so and goes on to the live check. It then polls each live URL until it serves the pushed commit's build (every page carries the build as `<meta name="catch-build">`, since a story can keep its headline across builds), counts em dashes on the page, and runs `scripts/live-audit.mjs`. `--no-push` stops before the push. Main may carry other stories' unpushed commits: list them for the human before the first push of the day. `CATCH_BASE=<branch> CATCH_LIVE=<that branch's preview URL>` publishes to a branch instead; a non-main branch builds a preview and takes no production traffic.
+It cuts a publish worktree from main, merges the branches, refuses when the merges change a story not named on the command line (its checks would not run), fetches the pinned snapshot, refuses a manifest that is not v2 or has no figures, runs the full build and gate (which refuses missing attestations and a `v2_subjects` entry the snapshot cannot resolve), refuses a story whose cited claims have not held in the claim check or whose citing blocks have not passed the bind check as they read now (`claims.py verify`), refuses a story whose latest editor read does not cover the page as it reads now or has a must-fix finding not marked fixed or declined with a reason (`editor_read.py check`), refuses a build with any file over Cloudflare's 25 MiB asset limit (Cloudflare would refuse the whole deploy after the push), and only then fast-forwards main and pushes it. A failure anywhere before that leaves main where it was. It then follows the Cloudflare build of the pushed commit (`scripts/deploy-wait.mjs`) until it deploys, up to an hour however long it queues, ignoring any build of that commit from an earlier attempt; a failed build stops the publish with the end of its log, and one still going after the hour stops it with the build's last state, and when the build cannot be followed (no token, the API down, its earlier builds unreadable before the push, or no new build of the commit, as after a push that changed nothing) it says so and goes on to the live check. It then polls each live URL until it serves the pushed commit's build (every page carries the build as `<meta name="catch-build">`, since a story can keep its headline across builds), counts em dashes on the page, and runs `scripts/live-audit.mjs`. `--no-push` stops before the push. Main may carry other stories' unpushed commits: list them for the human before the first push of the day. `CATCH_BASE=<branch> CATCH_LIVE=<that branch's preview URL>` publishes to a branch instead; a non-main branch builds a preview and takes no production traffic.
 
 Then open the live page in the story view and look at it, at 100 percent.
 
@@ -132,7 +135,7 @@ Then open the live page in the story view and look at it, at 100 percent.
 A published story that needs more than wording (a missing why, numbers a reader cannot
 reconcile, a claim the page leaves unresolved) goes back through both stages, not a voice
 pass. Cut `.worktrees/<subject>-revision` from main on `author/<subject>-revision`, write a
-kickoff from `assets/kickoff.md` that names the gaps with the retell's own words, and launch
+kickoff from `assets/kickoff.md` that names the gaps with the editor read's own words, and launch
 the author as in step 1. The author tops up the record (catch-record steps 3 to 10 for what is
 missing, after naming the explanations as in step 1 and rescoring them in step 8, with a
 new ledger: the old page's citations name records, and the rewrite cites claims), sends you the revised five sentences and plan, and rewrites the page from the plan

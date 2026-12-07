@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "parse5";
 import { readingPages, claimText } from './article-pages.mjs';
+import { mergeCites } from './merge-cites.mjs';
 
 const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
 
@@ -85,7 +86,8 @@ export function factsClaims(html, says = null) {
   }
   let out = html;
   for (const { at, text } of inserts.sort((a, b) => b.at - a.at)) out = out.slice(0, at) + text + out.slice(at);
-  return out;
+  // Claims listed together can share a record; their citations merge as the story's do.
+  return inserts.length ? mergeCites(out) : out;
 }
 
 
