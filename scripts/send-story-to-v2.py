@@ -79,6 +79,16 @@ def utf8(data: bytes) -> bytes:
         return data.decode("cp1252", "replace").encode("utf-8")
 
 
+def pull_saved(records):
+    """Saved sources kept in object storage (data/sources/r2/<sha256>.<ext>) are fetched when this copy lacks them."""
+    missing = sorted({p for r in records for p in (r.get("pinned_path"), r.get("text_path"))
+                      if p and p.startswith("data/sources/r2/") and not Path(p).exists()})
+    if missing:
+        run = subprocess.run(["node", "scripts/sources-r2.mjs", "pull", *missing], capture_output=True, text=True, check=False)
+        if run.returncode:
+            raise SystemExit(f"saved sources could not be fetched: {run.stderr.strip() or run.stdout.strip()}")
+
+
 def document(record: dict, story: str, label: str, lede: str, published: str, mentions: list[dict], files: dict[str, bytes]) -> dict:
     payload = {"label": label, "lede": lede, "published": published, "mentions": mentions}
     attributes = {"url": record.get("url"), "publisher": record.get("publisher"), "title": record.get("title"), "published_at": record.get("date"), "story": story, "authored": json.dumps(payload, ensure_ascii=False)}
@@ -105,6 +115,7 @@ def send(story: str) -> dict:
     if unknown := sorted(set(held) - known):
         raise SystemExit(f"{story}: figures or claims cite records the manifest lacks: {', '.join(unknown)}")
     sendable = [record for record in manifest["records"] if record.get("text_path")]
+    pull_saved(sendable)
     if unread := sorted(set(held) - {record["id"] for record in sendable}):
         raise SystemExit(f"{story}: figures or claims cite records with no saved text: {', '.join(unread)}")
     files: dict[str, bytes] = {}

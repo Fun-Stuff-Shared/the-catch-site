@@ -40,6 +40,7 @@ import html
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -91,9 +92,20 @@ def loose(passage):
     return re.compile(r"\s+".join(map(re.escape, passage.split())))
 
 
+def pull_saved(records):
+    """Saved sources kept in object storage (data/sources/r2/<sha256>.<ext>) are fetched when this copy lacks them."""
+    missing = sorted({p for r in records for p in (r.get("pinned_path"), r.get("text_path"))
+                      if p and p.startswith("data/sources/r2/") and not Path(p).exists()})
+    if missing:
+        run = subprocess.run(["node", "scripts/sources-r2.mjs", "pull", *missing], capture_output=True, text=True, check=False)
+        if run.returncode:
+            raise SystemExit(f"saved sources could not be fetched: {run.stderr.strip() or run.stdout.strip()}")
+
+
 def record_texts(story):
     manifest = json.loads((Path("checks/manifests") / f"{story}.json").read_text())
     records = {r["id"]: r for r in manifest["records"]}
+    pull_saved(records.values())
     return records, {rid: Path(r["text_path"]).read_text() for rid, r in records.items() if r.get("text_path")}
 
 

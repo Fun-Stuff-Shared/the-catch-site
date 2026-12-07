@@ -39,7 +39,9 @@ Outputs, all committed together at the end:
 - `checks/claims/<story>.json`: the claim ledger the page cites, and
   `checks/reads/<story>-claims-held.json`, the claims that held
 - `checks/manifests/<story>.json`: one record per admitted source
-- `data/sources/<subject>/` and `data/sources/coverage/`: the pinned bytes and their text
+- the pinned bytes and their text, which admit stores in object storage by sha256 and keeps
+  out of git: the manifest names each as `data/sources/r2/<sha256>.<ext>`, a gitignored local
+  copy that `node scripts/sources-r2.mjs pull` (and every build) fetches where it is missing
 - `checks/records/<story>-grok.md`, `checks/records/<story>-review-r<N>.md` and
   `checks/records/<story>-claims-r<N>.md`
 
@@ -263,7 +265,7 @@ To find a claim's passage, `claims.py add <story> --find "<words>"` lists the pa
 the admitted records that hold the words, with their record ids; given `--id`, `--says`,
 `--status` (and `--by`, `--scope`, `--short`, `--load` as the claim needs) it writes the
 chosen passage into the ledger byte-exact from the saved text, or adds it as more evidence
-to an existing claim. Commit the brief, manifest, ledger, pins and grok output
+to an existing claim. Commit the brief, manifest, ledger and grok output
 by path with a `record: <story>` message.
 
 ### 9. Review until the record holds

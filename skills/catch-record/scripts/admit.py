@@ -28,8 +28,11 @@ admitted from local files instead of "run" and "url":
    "source_url": "https://x.com/...",          where it was published
    "capture_status": "how it was obtained and why capture could not"
 
-Every spec is validated before anything is written. check verifies every record (pin
-exists, hash recomputes, quote present, registry route) and every brief citation,
+Every spec is validated before anything is written. The saved file and its text are stored
+in object storage by sha256 and kept out of git: the record's pinned_path and text_path read
+data/sources/r2/<sha256>.<ext>, a gitignored local copy that scripts/sources-r2.mjs pull
+restores anywhere. check verifies every record (pin exists, hashes recompute, quote present,
+registry route) and every brief citation,
 written [record-id: "passage"] or, when the passage holds straight double quotes,
 [record-id: “passage”], against that record's text. Exit 1 on any failure.
 """
@@ -39,16 +42,30 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 WT = Path.cwd()
 RUNS = Path(os.environ.get("CAPTURE_RUNS", "/Volumes/4/CF/capture/runs"))
+STORE = "data/sources/r2"
 CITE = re.compile(r'\[([a-z0-9-]+): (?:"([^"]+)"|“([^”]+)”)\]')
 
 
 def sha(b):
     return "sha256:" + hashlib.sha256(b).hexdigest()
+
+
+def sources(command, paths):
+    """Pulls stored copies into data/sources/r2, or stores the ones admit wrote there."""
+    if paths:
+        r = subprocess.run(["node", "scripts/sources-r2.mjs", command, *sorted(set(paths))], cwd=WT, capture_output=True, text=True, check=False)
+        if r.returncode:
+            sys.exit(f"saved sources {command} failed: {r.stderr.strip() or r.stdout.strip()}")
+
+
+def stored(path):
+    return re.fullmatch(STORE + r"/[0-9a-f]{64}\.[A-Za-z0-9]+", path or "") is not None
 
 
 def loose(q):
@@ -95,7 +112,7 @@ def prepare(s, subject):
     for k in ("title", "publisher", "quote", "about", "group", "label", "meta", "usage"):
         if not s.get(k):
             return None, f"{i}: missing {k}"
-    dest = WT / "data/sources" / ("coverage" if s["group"] == "coverage" else subject)
+    dest = WT / STORE
     status = s.get("capture_status")
     if s.get("file"):
         if not status or not s.get("source_url"):
@@ -105,8 +122,7 @@ def prepare(s, subject):
             text = Path(s.get("text_file") or s["file"]).read_text()
         except UnicodeDecodeError as e:
             return None, f"{i}: text_file is not UTF-8 ({e.reason} at byte {e.start}); recode it before admitting"
-        ext = Path(s["file"]).suffix or ".txt"
-        pinned = dest / f"{i}.source{ext}" if ext == ".txt" else dest / f"{i}{ext}"
+        ext = (Path(s["file"]).suffix or ".txt").lower()
         cap, url = {}, s["source_url"]
     else:
         try:
@@ -115,7 +131,7 @@ def prepare(s, subject):
             return None, f"{i}: {e}"
         raw = (RUNS / s["run"] / rc["raw_path"]).read_bytes()
         text = (RUNS / s["run"] / rc["text_path"]).read_text()
-        pinned = dest / f"{i}.{'pdf' if raw[:5] == b'%PDF-' else 'html'}"
+        ext = ".pdf" if raw[:5] == b"%PDF-" else ".html"
         cap = {"capture_run": s["run"], "capture_raw_sha256": rc.get("raw_sha256") or sha(raw),
                "captured_at": rc.get("completed_at")}
         url = rc["item_url"]
@@ -129,9 +145,11 @@ def prepare(s, subject):
     missing = [p for p in s.get("passages", []) if not loose(p).search(text)]
     if missing:
         return None, f"{i}: passages not found: {missing}"
+    pinned_sha = sha(raw)
     rec = {"id": i, "title": s["title"], "publisher": s["publisher"], "date": s["date"], "url": url,
-           "pinned_path": str(pinned.relative_to(WT)), "text_path": str((dest / f"{i}.txt").relative_to(WT)),
-           "text_sha256": sha(text.encode()), "quote": s["quote"], "quote_span_check": "byte_exact",
+           "pinned_path": str((dest / f"{pinned_sha[7:]}{ext}").relative_to(WT)),
+           "text_path": str((dest / f"{sha(text.encode())[7:]}.txt").relative_to(WT)),
+           "pinned_sha256": pinned_sha, "text_sha256": sha(text.encode()), "quote": s["quote"], "quote_span_check": "byte_exact",
            "about": s["about"], **cap}
     if status:
         rec["capture_status"] = status
@@ -156,14 +174,12 @@ def admit(story, specs_path):
     if errors:
         sys.exit("nothing admitted:\n" + "\n".join(errors))
     m = load_manifest(story, man_path)
-    own = {path for r in m["records"] for path in (r.get("pinned_path"), r.get("text_path"))}
-    taken = [path for rec, *_ in ready for path in (rec["pinned_path"], rec["text_path"]) if (WT / path).exists() and path not in own]
-    if taken:
-        sys.exit("nothing admitted: these paths hold another story's records, so choose other ids:\n" + "\n".join(sorted(set(taken))))
     for rec, source, raw, text in ready:
-        (WT / rec["pinned_path"]).parent.mkdir(parents=True, exist_ok=True)
+        (WT / STORE).mkdir(parents=True, exist_ok=True)
         (WT / rec["pinned_path"]).write_bytes(raw)
         (WT / rec["text_path"]).write_bytes(text.encode())
+    sources("put", [path for rec, *_ in ready for path in (rec["pinned_path"], rec["text_path"])])
+    for rec, source, raw, text in ready:
         m["records"] = [r for r in m["records"] if r["id"] != rec["id"]] + [rec]
         m["story_sources"] = [x for x in m.get("story_sources", []) if x["id"] != rec["id"]] + [source]
         print(f"admitted {rec['id']} -> {rec['pinned_path']}")
@@ -175,6 +191,7 @@ def check(story):
     _, _, man_path, brief = paths(story)
     m = json.loads(man_path.read_text())
     fails, texts = [], {}
+    sources("pull", [p for r in m["records"] for p in (r.get("pinned_path"), r.get("text_path")) if stored(p) and not (WT / p).exists()])
     for r in m["records"]:
         tp = WT / r["text_path"]
         if not tp.exists() or not (WT / r["pinned_path"]).exists():
@@ -182,6 +199,8 @@ def check(story):
             continue
         if sha(tp.read_bytes()) != r["text_sha256"]:
             fails.append(f"{r['id']}: text hash does not recompute")
+        if r.get("pinned_sha256") and sha((WT / r["pinned_path"]).read_bytes()) != r["pinned_sha256"]:
+            fails.append(f"{r['id']}: saved file hash does not recompute")
         texts[r["id"]] = tp.read_text()
         if r["quote"] not in texts[r["id"]]:
             fails.append(f"{r['id']}: quote absent from text")

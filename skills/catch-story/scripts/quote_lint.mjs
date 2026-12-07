@@ -16,6 +16,12 @@ const manifestPath = m && fs.existsSync(path.join(root, "checks/manifests", `${m
   ? path.join(root, "checks/manifests", `${m[1]}--${m[2]}.json`)
   : path.join(root, "checks/manifests", `${m[1]}--${m[2].replace(/-\d{4}$/, "")}.json`);
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+// Saved sources kept in object storage are fetched when this copy lacks them.
+const storedMissing = manifest.records.flatMap((r) => [r.pinned_path, r.text_path]).filter((p) => p?.startsWith("data/sources/r2/") && !fs.existsSync(path.join(root, p)));
+if (storedMissing.length) {
+  const { pull } = await import(path.join(root, "scripts/sources-r2.mjs"));
+  await pull([...new Set(storedMissing)], { base: root });
+}
 
 const norm = (s) => s
   .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
