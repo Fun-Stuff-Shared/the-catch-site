@@ -69,7 +69,7 @@ const objectUrl = (hex) => `${(process.env.CATCH_SOURCES_URL ?? BUCKET_URL).repl
 async function retrying(action) {
   for (let attempt = 1; ; attempt++) {
     try { return await action(); }
-    catch (error) { if (attempt >= 3) throw error; await new Promise((resolve) => setTimeout(resolve, 1000 * attempt)); }
+    catch (error) { if (attempt >= 3 || error.final) throw error; await new Promise((resolve) => setTimeout(resolve, 1000 * attempt)); }
   }
 }
 
@@ -89,7 +89,7 @@ export async function pull(paths = pointers(), { base = root } = {}) {
     s3 ??= client("read");
     const bytes = await retrying(async () => {
       const response = await s3.fetch(objectUrl(hex), { headers: IDENTITY });
-      if (!response.ok) throw new Error(`${path}: storage answered ${response.status}`);
+      if (!response.ok) throw Object.assign(new Error(`${path}: storage answered ${response.status}`), { final: response.status < 500 });
       return Buffer.from(await response.arrayBuffer());
     });
     if (sha256(bytes) !== hex) throw new Error(`${path}: the stored copy does not match its hash`);
@@ -102,7 +102,9 @@ export async function pull(paths = pointers(), { base = root } = {}) {
   return { pointers: paths.length, present, fetched };
 }
 
-// Content addressed, so a file already stored is never rewritten.
+// Content addressed, so an object is only ever created, never replaced: the PUT is conditional on the key
+// being absent, and storage refuses it (412) when another writer got there first. Either way the stored
+// bytes are read back and hashed before the caller may record a pointer to them.
 export async function put(paths, { base = root } = {}) {
   const s3 = client("write");
   let stored = 0, already = 0;
@@ -112,13 +114,20 @@ export async function put(paths, { base = root } = {}) {
     const bytes = readFileSync(join(base, path));
     if (sha256(bytes) !== m[1]) throw new Error(`${path}: the file does not match its hash`);
     const url = objectUrl(m[1]);
-    const head = await retrying(() => s3.fetch(url, { method: "HEAD", headers: IDENTITY }));
-    if (head.ok && Number(head.headers.get("content-length")) === bytes.length) { already++; continue; }
-    const response = await retrying(() => s3.fetch(url, { method: "PUT", body: bytes, headers: { "content-type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream" } }));
-    if (!response.ok) throw new Error(`${path}: storage refused the upload (${response.status}): ${(await response.text()).slice(0, 200)}`);
-    const check = await s3.fetch(url, { method: "HEAD", headers: IDENTITY });
-    if (!check.ok || Number(check.headers.get("content-length")) !== bytes.length) throw new Error(`${path}: upload did not land (${check.status})`);
-    stored++;
+    const response = await retrying(async () => {
+      const answer = await s3.fetch(url, { method: "PUT", body: bytes, headers: { "if-none-match": "*", "content-type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream" } });
+      if (!answer.ok && answer.status !== 412 && answer.status < 500) throw Object.assign(new Error(`${path}: storage refused the upload (${answer.status}): ${(await answer.text()).slice(0, 200)}`), { final: true });
+      if (answer.status >= 500) throw new Error(`${path}: storage answered ${answer.status}`);
+      return answer;
+    });
+    const check = await retrying(async () => {
+      const answer = await s3.fetch(url, { headers: IDENTITY });
+      if (!answer.ok) throw new Error(`${path}: reading the upload back answered ${answer.status}`);
+      return Buffer.from(await answer.arrayBuffer());
+    });
+    if (sha256(check) !== m[1]) throw new Error(`${path}: the stored object does not match its hash${response.status === 412 ? " (it was there before this upload and was not replaced)" : ""}`);
+    if (response.status === 412) already++;
+    else stored++;
   }
   return { stored, already };
 }

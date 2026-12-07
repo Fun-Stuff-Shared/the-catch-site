@@ -30,7 +30,12 @@ async function store(t, objects, { log = [] } = {}) {
     if (request.method === "PUT") {
       const chunks = [];
       request.on("data", (chunk) => chunks.push(chunk));
-      request.on("end", () => { objects.set(key, Buffer.concat(chunks)); response.end(); });
+      request.on("end", () => {
+        if (request.headers["if-none-match"] === "*" && objects.has(key)) { response.statusCode = 412; response.end(); return; }
+        objects.set(key, Buffer.concat(chunks));
+        log.push(`WRITE ${key}`);
+        response.end();
+      });
       return;
     }
     const body = objects.get(key);
@@ -99,7 +104,7 @@ test("put stores a file once and skips it when already stored", async (t) => {
   assert.deepEqual(await put([pdfPath], { base }), { stored: 1, already: 0 });
   assert.deepEqual(objects.get(hex(pdf)), pdf);
   assert.deepEqual(await put([pdfPath], { base }), { stored: 0, already: 1 });
-  assert.equal(log.filter((line) => line.startsWith("PUT")).length, 1);
+  assert.equal(log.filter((line) => line.startsWith("WRITE")).length, 1);
 });
 
 test("put refuses a file whose bytes do not match its name", async (t) => {
@@ -108,4 +113,29 @@ test("put refuses a file whose bytes do not match its name", async (t) => {
   mkdirSync(join(base, "data/sources/r2"), { recursive: true });
   writeFileSync(join(base, pdfPath), "other bytes");
   await assert.rejects(put([pdfPath], { base }), /does not match its hash/);
+});
+
+test("put never replaces an existing object, and fails when what is stored does not match", async (t) => {
+  const base = site(t);
+  for (const wrong of [Buffer.from("short"), Buffer.alloc(pdf.length, 0x41)]) {
+    const objects = new Map([[hex(pdf), wrong]]);
+    await store(t, objects);
+    mkdirSync(join(base, "data/sources/r2"), { recursive: true });
+    writeFileSync(join(base, pdfPath), pdf);
+    await assert.rejects(put([pdfPath], { base }), /stored object does not match its hash \(it was there before/);
+    assert.deepEqual(objects.get(hex(pdf)), wrong);
+  }
+});
+
+test("two writers of the same file store it once", async (t) => {
+  const base = site(t);
+  const objects = new Map();
+  const log = await store(t, objects);
+  mkdirSync(join(base, "data/sources/r2"), { recursive: true });
+  writeFileSync(join(base, pdfPath), pdf);
+  const results = await Promise.all([put([pdfPath], { base }), put([pdfPath], { base })]);
+  assert.deepEqual(results.map((r) => r.stored + r.already), [1, 1]);
+  assert.equal(results.reduce((n, r) => n + r.stored, 0), 1);
+  assert.deepEqual(objects.get(hex(pdf)), pdf);
+  assert.equal(log.filter((line) => line.startsWith("WRITE")).length, 1);
 });
