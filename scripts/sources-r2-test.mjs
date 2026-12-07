@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { isPointer, pointers, pull, put } from "./sources-r2.mjs";
+import { isPointer, pointers, pull, put, transient } from "./sources-r2.mjs";
 
 const hex = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const pdf = Buffer.from("%PDF-1.7 stored source\n");
@@ -138,4 +138,9 @@ test("two writers of the same file store it once", async (t) => {
   assert.equal(results.reduce((n, r) => n + r.stored, 0), 1);
   assert.deepEqual(objects.get(hex(pdf)), pdf);
   assert.equal(log.filter((line) => line.startsWith("WRITE")).length, 1);
+});
+
+test("rate limits and server errors are retried; other refusals are not", () => {
+  assert.deepEqual([429, 500, 503].map(transient), [true, true, true]);
+  assert.deepEqual([403, 404, 412].map(transient), [false, false, false]);
 });

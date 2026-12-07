@@ -66,6 +66,9 @@ function client(access) {
 const IDENTITY = { "accept-encoding": "identity" };
 const objectUrl = (hex) => `${(process.env.CATCH_SOURCES_URL ?? BUCKET_URL).replace(/\/$/, "")}/sha256/${hex}`;
 
+// Rate limits and server errors pass; any other refusal is the answer.
+export const transient = (status) => status === 429 || status >= 500;
+
 async function retrying(action) {
   for (let attempt = 1; ; attempt++) {
     try { return await action(); }
@@ -89,7 +92,7 @@ export async function pull(paths = pointers(), { base = root } = {}) {
     s3 ??= client("read");
     const bytes = await retrying(async () => {
       const response = await s3.fetch(objectUrl(hex), { headers: IDENTITY });
-      if (!response.ok) throw Object.assign(new Error(`${path}: storage answered ${response.status}`), { final: response.status < 500 });
+      if (!response.ok) throw Object.assign(new Error(`${path}: storage answered ${response.status}`), { final: !transient(response.status) });
       return Buffer.from(await response.arrayBuffer());
     });
     if (sha256(bytes) !== hex) throw new Error(`${path}: the stored copy does not match its hash`);
@@ -116,8 +119,8 @@ export async function put(paths, { base = root } = {}) {
     const url = objectUrl(m[1]);
     const response = await retrying(async () => {
       const answer = await s3.fetch(url, { method: "PUT", body: bytes, headers: { "if-none-match": "*", "content-type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream" } });
-      if (!answer.ok && answer.status !== 412 && answer.status < 500) throw Object.assign(new Error(`${path}: storage refused the upload (${answer.status}): ${(await answer.text()).slice(0, 200)}`), { final: true });
-      if (answer.status >= 500) throw new Error(`${path}: storage answered ${answer.status}`);
+      if (!answer.ok && answer.status !== 412 && !transient(answer.status)) throw Object.assign(new Error(`${path}: storage refused the upload (${answer.status}): ${(await answer.text()).slice(0, 200)}`), { final: true });
+      if (transient(answer.status)) throw new Error(`${path}: storage answered ${answer.status}`);
       return answer;
     });
     const check = await retrying(async () => {
