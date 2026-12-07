@@ -94,7 +94,7 @@ def story_text(html_path):
         out = subprocess.run([sys.executable, os.path.join(HERE, "page_text.py"), f.name], capture_output=True, text=True, check=True).stdout
     finally:
         os.unlink(f.name)
-    return out
+    return re.sub(r"(?<=\S) +([,.;:!?%)])", r"\1", out)
 
 
 def digest(text):
