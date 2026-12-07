@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 export const stages = [
   ["pull-state", "node", ["scripts/pull-state.mjs"]],
   ["pull-v2", "node", ["scripts/pull-v2.mjs"]],
-  ["pull-sources", "node", ["scripts/sources-r2.mjs", "pull"]],
+  ["pull-sources", "node", ["scripts/sources-r2.mjs", "pull", "--skip-media"]],
   ["build-news-records", "node", ["scripts/build-news-records.mjs"]],
   ["astro build", "astro", ["build"]],
   ["merge-cites", "node", ["scripts/merge-cites.mjs"]],

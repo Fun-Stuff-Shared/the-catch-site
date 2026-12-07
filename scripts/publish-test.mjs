@@ -65,7 +65,7 @@ function fixture(t, { reject = false, files = {}, editor = '', base = {}, adopte
   if (adopted) {
     for (const path of Object.keys(files).filter((path) => path.startsWith('data/sources/'))) {
       git('rm', '-q', path);
-      put(join(site, `${path}.sha256`), `${createHash('sha256').update(files[path]).digest('hex')}\n`);
+      put(join(site, `${path}.sha256`), `${createHash('sha256').update(files[path]).digest('hex')} ${Buffer.byteLength(files[path])}\n`);
     }
     git('add', '--all');
     git('commit', '-qm', 'adopt sources');
@@ -294,7 +294,7 @@ test('a merge that changes only the data module or claim ledger of an unnamed st
 });
 
 test('a branch that commits saved sources as files is refused before merging, naming adopt', (t) => {
-  const f = fixture(t, { files: { 'data/sources/story/new.pdf': '%PDF-1.7\n', 'data/sources/story/kept.txt.sha256': `${'a'.repeat(64)}\n` } });
+  const f = fixture(t, { files: { 'data/sources/story/new.pdf': '%PDF-1.7\n', 'data/sources/story/kept.txt.sha256': `${'a'.repeat(64)} 4\n` } });
   const r = f.run();
   assert.notEqual(r.status, 0);
   assert.equal(f.git('rev-parse', 'main'), f.before);

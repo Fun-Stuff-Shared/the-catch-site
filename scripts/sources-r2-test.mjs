@@ -14,6 +14,7 @@ const text = Buffer.from("Whether the Second and Fourteenth Amendments guarantee
 const pdfPath = "data/sources/ar-15-bans/qp.pdf";
 const textPath = "data/sources/ar-15-bans/qp.txt";
 
+const pointer = (bytes) => `${hex(bytes)} ${bytes.length}\n`;
 const write = (base, path, bytes) => { mkdirSync(dirname(join(base, path)), { recursive: true }); writeFileSync(join(base, path), bytes); };
 
 function site(t) {
@@ -23,8 +24,8 @@ function site(t) {
 }
 
 function pointed(base) {
-  write(base, `${pdfPath}.sha256`, `${hex(pdf)}\n`);
-  write(base, `${textPath}.sha256`, `${hex(text)}\n`);
+  write(base, `${pdfPath}.sha256`, pointer(pdf));
+  write(base, `${textPath}.sha256`, pointer(text));
   return base;
 }
 
@@ -66,9 +67,9 @@ test("pointers are the .sha256 files under data/sources, named by the path they 
   const base = pointed(site(t));
   write(base, "data/sources/ar-15-bans/raw.html", "<p>");
   assert.deepEqual(pointers(base), [pdfPath, textPath]);
-  assert.equal(readPointer(pdfPath, base), hex(pdf));
-  write(base, `${pdfPath}.sha256`, "not a hash\n");
-  assert.throws(() => readPointer(pdfPath, base), /does not hold a sha256/);
+  assert.deepEqual(readPointer(pdfPath, base), { hex: hex(pdf), size: pdf.length });
+  write(base, `${pdfPath}.sha256`, `${hex(pdf)}\n`);
+  assert.throws(() => readPointer(pdfPath, base), /does not hold a sha256 and a size/);
   assert.throws(() => readPointer("data/sources/../package.json", base), /not a saved source path/);
 });
 
@@ -94,6 +95,20 @@ test("a new worktree fills from the cache without going to storage, and a bad ca
   const third = pointed(site(t));
   assert.equal((await pull([pdfPath], { base: third })).fetched, 1);
   assert.deepEqual(readFileSync(join(third, pdfPath)), pdf);
+});
+
+test("the build's pull leaves out media, which pages show by the size in the pointer", async (t) => {
+  const base = pointed(site(t));
+  const s = await storage(t, new Map([[hex(pdf), pdf], [hex(text), text]]));
+  assert.deepEqual(await pull(pointers(base), { base, skipMedia: true }), { pointers: 1, skipped: 1, present: 0, cached: 0, fetched: 1, replaced: 0 });
+  assert.ok(!existsSync(join(base, pdfPath)));
+  assert.equal(s.gets(), 1);
+  const { savedText } = await import("../src/lib/saved-text.mjs");
+  const saved = savedText({ pinned_path: pdfPath, text_path: textPath }, base);
+  assert.equal(saved.text, text.toString());
+  assert.match(saved.note, new RegExp(`PDF document of ${(pdf.length / 1e6).toFixed(1).replace(/\.0$/, "")} MB`));
+  await pull([pdfPath], { base });
+  assert.deepEqual(savedText({ pinned_path: pdfPath, text_path: textPath }, base), saved);
 });
 
 test("a file an updated pointer left stale is replaced", async (t) => {
@@ -124,7 +139,7 @@ test("store uploads once, writes the pointer, and a rerun does nothing", async (
   const s = await storage(t);
   write(base, pdfPath, pdf);
   assert.deepEqual(await store([pdfPath], { base }), { stored: 1, already: 0, current: 0 });
-  assert.equal(readFileSync(join(base, `${pdfPath}.sha256`), "utf8"), `${hex(pdf)}\n`);
+  assert.equal(readFileSync(join(base, `${pdfPath}.sha256`), "utf8"), pointer(pdf));
   assert.deepEqual(s.objects.get(hex(pdf)), pdf);
   assert.deepEqual(await store([pdfPath], { base }), { stored: 0, already: 0, current: 1 });
   assert.equal(s.writes(), 1);
@@ -161,7 +176,7 @@ test("adopt turns tracked source files into pointers, keeps the files as cache, 
   write(base, pdfPath, pdf);
   write(base, textPath, text);
   git("add", "-f", ".gitignore", pdfPath, textPath);
-  write(base, `${pdfPath}.sha256`, `${hex(pdf)}\n`);
+  write(base, `${pdfPath}.sha256`, pointer(pdf));
   assert.deepEqual(await adopt({ base, log: () => {} }), { tracked: 2, stored: 1, already: 0, current: 1 });
   assert.deepEqual(git("ls-files", "data/sources").trim().split("\n"), [`${pdfPath}.sha256`, `${textPath}.sha256`]);
   assert.deepEqual(readFileSync(join(base, pdfPath)), pdf);

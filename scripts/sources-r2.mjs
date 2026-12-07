@@ -1,10 +1,12 @@
 // Saved sources live in the catch-sources bucket under sha256/<hex>, not in git. Git keeps a pointer beside
-// where each file belongs, data/sources/<path>.sha256, holding the file's sha256; the file itself is
+// where each file belongs, data/sources/<path>.sha256, holding "<sha256> <bytes>"; the file itself is
 // gitignored and is put back at <path> by `pull`, checked against its hash, so every reader finds the same
 // bytes at the same path it always used. On this machine fetched and stored bytes are also kept in a shared
 // cache outside the repo, CATCH_SOURCES_CACHE (default /Volumes/4/tmp/catch-sources-cache), so a new
 // worktree fills from disk and only goes to storage for what the cache lacks.
-// usage: node scripts/sources-r2.mjs pull [<path>...]    (no paths: every pointer under data/sources)
+// usage: node scripts/sources-r2.mjs pull [--skip-media] [<path>...]
+//                                       (no paths: every pointer under data/sources; --skip-media leaves out
+//                                       documents, images, audio and video, which pages show only by size)
 //        node scripts/sources-r2.mjs store <path>...     store files and write their pointers
 //        node scripts/sources-r2.mjs adopt               store every file git still tracks under data/sources
 //                                                        and untrack it, leaving its pointer (resumable)
@@ -14,12 +16,15 @@ import { constants, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSy
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { AwsClient } from "aws4fetch";
+import { KINDS } from "../src/lib/saved-text.mjs";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
 export const SOURCES = "data/sources";
 export const SUFFIX = ".sha256";
 const BUCKET_URL = "https://212dd811a7eecb00d4e98febf085486e.r2.cloudflarestorage.com/catch-sources";
-const HEX = /^[0-9a-f]{64}$/;
+const POINTER = /^([0-9a-f]{64}) (\d+)$/;
+// A page shows a file of these kinds by its size and its separate text version.
+export const MEDIA = new Set(Object.keys(KINDS));
 const TYPES = { ".pdf": "application/pdf", ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".txt": "text/plain; charset=utf-8",
   ".csv": "text/csv; charset=utf-8", ".json": "application/json", ".jsonl": "application/json", ".xml": "application/xml", ".md": "text/markdown; charset=utf-8",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif",
@@ -37,10 +42,12 @@ function sourcePath(path) {
 export function readPointer(path, base = root) {
   const file = join(base, `${sourcePath(path)}${SUFFIX}`);
   if (!existsSync(file)) return null;
-  const hex = readFileSync(file, "utf8").trim();
-  if (!HEX.test(hex)) throw new Error(`${path}${SUFFIX} does not hold a sha256`);
-  return hex;
+  const m = POINTER.exec(readFileSync(file, "utf8").trim());
+  if (!m) throw new Error(`${path}${SUFFIX} does not hold a sha256 and a size`);
+  return { hex: m[1], size: Number(m[2]) };
 }
+
+const pointerText = (bytes) => `${sha256(bytes)} ${bytes.length}\n`;
 
 // Every source that has a pointer, by the path it belongs at.
 export function pointers(base = root) {
@@ -134,13 +141,13 @@ function fromCache(hex) {
 
 // A file in place that matches its pointer stays; a missing one, or one an updated pointer left stale,
 // is fetched by hash, checked, then moved in.
-export async function pull(paths = pointers(), { base = root, concurrency = 8 } = {}) {
+export async function pull(paths = pointers(), { base = root, concurrency = 8, skipMedia = false } = {}) {
   let fetched = 0, present = 0, replaced = 0, fromDisk = 0, s3;
-  const wanted = paths.map((path) => {
+  const wanted = paths.filter((path) => !skipMedia || !MEDIA.has(extname(path).toLowerCase())).map((path) => {
     const normal = sourcePath(path);
-    const hex = readPointer(normal, base);
-    if (!hex) throw new Error(`${normal} has no pointer (${normal}${SUFFIX})`);
-    return { path: normal, hex };
+    const pointer = readPointer(normal, base);
+    if (!pointer) throw new Error(`${normal} has no pointer (${normal}${SUFFIX})`);
+    return { path: normal, hex: pointer.hex };
   });
   await eachLimited(wanted, concurrency, async ({ path, hex }) => {
     const local = join(base, path);
@@ -155,7 +162,7 @@ export async function pull(paths = pointers(), { base = root, concurrency = 8 } 
     writeAtomic(local, bytes);
     fetched++;
   });
-  return { pointers: wanted.length, present, cached: fromDisk, fetched, replaced };
+  return { pointers: wanted.length, ...(skipMedia ? { skipped: paths.length - wanted.length } : {}), present, cached: fromDisk, fetched, replaced };
 }
 
 // Content addressed, so an object is only ever created, never replaced: the PUT is conditional on the key
@@ -186,12 +193,12 @@ export async function store(paths, { base = root, concurrency = 8, log = () => {
   await eachLimited(paths.map(sourcePath), concurrency, async (path) => {
     const bytes = readFileSync(join(base, path));
     const hex = sha256(bytes);
-    if (readPointer(path, base) === hex) counts.current++;
+    if (readPointer(path, base)?.hex === hex) counts.current++;
     else {
       s3 ??= client("write");
       counts[await upload(s3, hex, bytes, path, TYPES[extname(path).toLowerCase()] ?? "application/octet-stream")]++;
       remember(hex, bytes);
-      writeFileSync(join(base, `${path}${SUFFIX}`), `${hex}\n`);
+      writeFileSync(join(base, `${path}${SUFFIX}`), pointerText(bytes));
     }
     if (++done % 250 === 0) log(`${done}/${paths.length}`);
   });
@@ -217,7 +224,11 @@ export async function adopt({ base = root, log = console.error } = {}) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [command, ...paths] = process.argv.slice(2);
   try {
-    if (command === "pull") console.log(JSON.stringify(await pull(paths.length ? paths : pointers())));
+    if (command === "pull") {
+      const skipMedia = paths[0] === "--skip-media";
+      const named = skipMedia ? paths.slice(1) : paths;
+      console.log(JSON.stringify(await pull(named.length ? named : pointers(), { skipMedia })));
+    }
     else if (command === "store" && paths.length) console.log(JSON.stringify(await store(paths)));
     else if (command === "adopt" && !paths.length) console.log(JSON.stringify(await adopt()));
     else { console.error("usage: sources-r2.mjs pull [<path>...] | store <path>... | adopt"); process.exitCode = 2; }
