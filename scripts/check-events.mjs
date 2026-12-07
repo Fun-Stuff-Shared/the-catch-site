@@ -16,6 +16,7 @@ import { checkV2Pages, formatV2Report } from "./check-v2-pages.mjs";
 import { REQUIRED_STEPS, recordManifestFindings, layerFindings, citationFindings, publicCopyFindings } from './article-checks.mjs';
 import { articleRegistrations } from './article-pages.mjs';
 import { checkArticlePages } from './check-article-pages.mjs';
+import { renderFindings, recordsColumnFindings, recipeFindings } from './story-render-checks.mjs';
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const fail = [];
@@ -319,6 +320,20 @@ for (const { subject, story } of storyPages) {
   const storyFile = join(dist, "events", subject, story, "index.html");
   if (existsSync(storyFile)) fail.push(...citationFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`, citationRecords, ROOT));
 }
+
+// Rendering defects (repeated source numbers, citations in headings, figure-only Just the facts,
+// a records number column too narrow) and the sections a story's recipe requires.
+const builtStories = [];
+for (const { subject, story, manifestPath } of storyPages) {
+  const storyFile = join(dist, "events", subject, story, "index.html");
+  const html = existsSync(storyFile) ? readFileSync(storyFile, "utf8") : null;
+  if (html) { builtStories.push({ html }); fail.push(...renderFindings(html, `/events/${subject}/${story}/`)); }
+  const mPath = manifestPath || join(ROOT, "checks/manifests", `${subject}--${story}.json`);
+  let manifest = null;
+  try { manifest = JSON.parse(readFileSync(mPath, "utf8")); } catch { /* reported with the manifest checks above */ }
+  if (manifest) fail.push(...recipeFindings(ROOT, mPath, manifest, html));
+}
+fail.push(...recordsColumnFindings(dist, builtStories));
 
 const allStateViews = readState();
 fail.push(...checkArticlePages({ root: ROOT, dist }));

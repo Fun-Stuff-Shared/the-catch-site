@@ -4,7 +4,7 @@ description: >
   Stage two of a Catch story: write the story page from a finished catch-record brief, as
   one thread a stranger can follow, laid out in layers they can stop after or dig into,
   every sentence citing the claims it states from the record's claim ledger, then check it
-  with a thread read, a cold retell and the bind check and revise with the human until it reads. Use when writing, rewriting or revising the prose of
+  with a cold editor read and the bind check and revise with the human until it reads. Use when writing, rewriting or revising the prose of
   a Catch story page, when a page reads as a dump of facts, or when the human gives notes
   on a story's wording. Requires the record brief from catch-record.
 license: CC BY-NC 4.0
@@ -58,6 +58,16 @@ each layer below goes deeper into one part of it, true enough to stop after. The
 layers a story can have, not a form to fill: use the ones this story has, under headings in
 its own words ("One man's case", "Who still owes barrels"), and leave out any with nothing
 to tell. Every story has What happened.
+
+Two parts of the plan shape the page before any layer. "What a stranger needs first" lists
+what a reader must know before the event makes sense (the earlier attempts, the history of
+the fight, why the actors are doing this, what shifted, and who held power when a position
+changed) and where each goes: a clause where a name or term first appears, or the section
+about how it came to this. Write each where the plan puts it; the editor read asks for every
+one. And when the manifest names a recipe, the plan carries the sections the recipe requires
+for the story's stage. Mark each on its element, `<section data-recipe-section="bench-lean">`;
+the build fails a page missing one. The recipe is a floor, not the outline: the story's own
+layers and headings go around it.
 
 1. **What happened.** Three paragraphs, in plain words: the event, what it means for
    the people it touches, and where it stands. A reader who stops here knows what happened
@@ -226,17 +236,41 @@ Run `python3 skills/catch-story/scripts/prebind.py <story>` before bind for a qu
 Fix a flagged block only when the cited claim truly does not hold the detail; bind decides.
 
 ```bash
-zsh skills/catch-story/scripts/thread.sh <story> <N>      # N = 1, 2, ...
-zsh skills/catch-story/scripts/reads.sh <story> <N>
+python3 skills/catch-story/scripts/editor_read.py run <story> <N>   # N = 1, 2
 python3 skills/catch-story/scripts/bind.py <story> <N>
 ```
 
-The reads are for the reader; the bind check is for the facts. The thread read comes
-first: a fresh reader (Haiku) reads the story one paragraph at a time, never seeing what
-comes next, and after each says whether it answered the question they had, whether they
-could see why it came now, which words lost them, and what they want to know next. A fresh
-reader (Claude, no context) then reads the whole story once and retells it in five
-sentences.
+The editor read is for the reader; the bind check is for the facts. In the editor read a
+fresh model (Opus) that did not write the page reads the built story view top to bottom as a
+stranger, retells it in five sentences, then answers the editor's questions for the story's
+type (the manifest's `story_type`, set in `catch-record` step 1): is each sentence there for a
+reason, what would a stranger misread, what do they need to know first, what do they walk
+away with, is every name identified, and the questions its type adds (for a court case: the
+recipe's sections, what each outcome changes, the terms the case turns on). Every answer
+quotes the page, and a program checks each quote against the page word for word; an answer
+with nothing quoted is sent back once and then fails the read. Every problem it names is a
+finding in `checks/reads/<story>-editor-r<N>.md`.
+
+Each finding is a lead, not an order: you are the reporter. Check it against the page and
+the record before changing anything. A gap may be answered further down the page, held in
+the brief's "Background held", or not this story; a misreading may be the reader's alone.
+Then mark it in the read, replacing `open` with `fixed` or `declined: <the reason>`. A
+finding on a sentence marked fixed must have changed that sentence (the check reads it).
+Where a break is real, the fix is never inserting text where the reader stalled:
+- A gap the reader names that a stranger needs first: it goes where the plan's "What a
+  stranger needs first" puts it, as a clause where the name or term first appears or in the
+  section about how it came to this, never as history poured into What happened. One the plan
+  lacks is a plan change.
+- A sentence that is there only because it is true: cut it, or move it one click down.
+- A section the reader calls a repeat retells the top instead of going deeper. Start it
+  where the top left off.
+- A paragraph the reader could not place: it is not the next step. Move it to the step
+  whose question it answers, or cut it.
+- Words that lost the reader, or that a stranger would take to mean something false: say it
+  in plain words.
+
+Compare the retelling with the brief's five sentences. Where they differ, the page failed
+to carry that sentence: fix the paragraph that should have carried it.
 
 The bind check reads every block of the built page against the claims it cites, and only
 the blocks whose text or cited claims' words, status, scope, speaker or strictness changed since they last passed: does the block say what its claims say, no
@@ -250,23 +284,6 @@ so there is no round limit to count: an edit is checked when it is made.
 
 Bind carries earlier findings into re-checks and reports, keeping them in `checks/reads/<story>-findings.json`.
 
-The thread read is one reader's reactions, not a list of orders: you are the reporter, and
-you judge each flag against what the story needs. Where a break is real, the fix is never
-inserting text where the reader stalled:
-- A question the reader carries unanswered through several paragraphs of one section: the
-  section answers it too late. Answer it where the section raises it, or say there that
-  nobody knows yet. A question What happened raises is answered by the section about that
-  thing, not by pulling the answer into What happened.
-- A section the reader calls a repeat retells the top instead of going deeper. Start it
-  where the top left off.
-- A paragraph the reader could not place: it is not the next step. Move it to the step
-  whose question it answers, or cut it.
-- Words that lost the reader: say it in plain words.
-
-Compare the retelling with the brief's five sentences. Where they differ, the page failed
-to carry that sentence: fix the paragraph that should have carried it. Every stall the
-reader quotes is fixed in the sentence or the sentence is cut.
-
 A bind finding is checked against the claim's own words before you act on it; the checker
 misreads too. One that holds is fixed in the sentence: it says what its claims say. When the
 sentence is right and the ledger lacks the fact, that is a plan change, not an edit. A
@@ -276,11 +293,16 @@ A finding in any read that needs a fact the plan does not hold is a plan change:
 the orchestrator with the answer and its record, and add it only on its word, as a claim
 checked in `catch-record` step 10. Stage two does not grow the story.
 
-The order matters for the reader reads, which cost a run each and draw new findings on every
-rewrite: look at the page (section 4), run the thread read and the retell, fix, and then
-send it to the orchestrator for its read and to the human for theirs, before a second
-thread read and retell. Two rounds of the reader reads, then the human. After round 2, fix
-only what changes what a reader takes away; wording notes go on a list for the human.
+The order matters for the editor read, which costs a run and draws new findings on every
+rewrite: look at the page (section 4), run round 1, mark and fix its findings, and then send
+it to the orchestrator for its read and to the human for theirs, before round 2. Two rounds,
+then the human; the script refuses a third. After round 2, fix only what changes what a
+reader takes away, and decline the rest with the reason ("wording, for the human"). Then
+rebuild and run `python3 skills/catch-story/scripts/editor_read.py close <story>`: it records
+in the read every line of the story view that changed since it was read, for the
+orchestrator to read. Run it again after any later edit, the human's notes included.
+`publish.sh` refuses a story whose latest read does not cover the page as it reads now, or
+has a finding left open.
 
 ## 6. Show the human, in the story viewer
 

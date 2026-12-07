@@ -21,6 +21,14 @@ Each recipe type specifies what to capture, compute, verify, and render.
    - Route regression (`checks/routes.txt`)
 5. **Ship** (manual push, then live audit)
 
+## Where recipes are used
+
+`catch-record` step 1 names the story's type and, when a recipe covers it, writes `recipe` (and
+`recipe_stage` for a recipe with stages) into the manifest. `catch-story` plans the page from the
+recipe's sections. The event gate fails a page that lacks a section its recipe marks required for
+that stage; the page marks each with `data-recipe-section="<id>"`. A recipe is a floor, not the
+page's outline: the story's own sections go around it.
+
 ## Recipe files
 
 Each `.json` recipe in this directory defines:
@@ -54,7 +62,7 @@ Each `.json` recipe in this directory defines:
   ],
   "grok_scope": [
     "Dissenter X/social posts (named officials only, dated URLs required)",
-    "Market pricing quotes (FedWatch, Polymarket, Kalshi — dated, never estimates)",
+    "Market pricing quotes (FedWatch, Polymarket, Kalshi; dated, never estimates)",
     "Blocked outlet articles (disclose recovery method)"
   ],
   "subject_page_updates": [
@@ -67,9 +75,10 @@ Each `.json` recipe in this directory defines:
 
 ## Current recipes
 
-- `fomc.json` — Federal Reserve rate decisions
-- `jobs-report.json` — BLS employment situation
-- `coverage-only.json` — events without a primary anchor document
+- `fomc.json`: Federal Reserve rate decisions
+- `jobs-report.json`: BLS employment situation
+- `court-ruling.json`: court cases, in three stages: ruling, argument, order
+- `coverage-only.json`: events without a primary anchor document
 
 ## Adding a new recipe
 

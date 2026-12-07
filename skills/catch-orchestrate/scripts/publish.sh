@@ -113,6 +113,7 @@ big=$(fd -t f -S +25mi . dist --no-ignore)
 [[ -z $big ]] || { print "files over Cloudflare's 25 MiB asset limit; the deploy would fail:\n$big" >&2; exit 1 }
 for s in $stories; do
   python3 -I skills/catch-record/scripts/claims.py verify $s || { print "$s: its claims or its page have not passed their checks as they read now" >&2; exit 1 }
+  python3 -I skills/catch-story/scripts/editor_read.py check $s || { print "$s: no editor read covers the page as it reads now, or a finding is still open" >&2; exit 1 }
 done
 
 before=$(git -C $site rev-parse $base)

@@ -55,6 +55,17 @@ opinions below, the statute or rule in dispute. For a policy it is the order, me
 itself, the law it cites, the agency's own statement. For a vote, the bill text and the
 roll call. Coverage tells you these exist; it is never a substitute for them.
 
+Name the story's type and write it into the manifest as `story_type`: `court` (a ruling, an
+argument or an emergency order), `data` (a jobs report, a Fed decision, prices, tariffs),
+`claim` (checking what someone said), `investigation` (our own measurement), `expose` (a
+public figure's pattern), or `other`. When `recipes/` covers it, write `recipe` too:
+`court-ruling` for every court case, with `recipe_stage` `ruling`, `argument` or `order`;
+`fomc`; `jobs-report`; `coverage-only`. Read the recipe now. Its primary sources join the list
+above (for an argument, the transcript is the record of what each justice asked), and its
+required sections for the stage are sections the plan must carry (step 8): for an argument,
+the argument itself, where the bench leaned, what each outcome changes, and the coverage
+graded. The editor read asks the questions of this type (`catch-story` section 5).
+
 Then write the brief's "The explanations" section. Name the question the story turns on:
 what the act is (new barrels, or ones already pledged?), why it happened (did the pressure
 produce it?), what a number means. Most stories have one or two. A story with none (an
@@ -205,6 +216,17 @@ answered by the section about that thing. A question raised inside a section is 
 that section, or the section says nobody knows yet. A fact no layer's question asks for
 stays in the record, one click from the page, however true it is.
 
+Before the layers, the plan lists what a stranger needs to know first for the five sentences
+to make sense: the earlier attempts, the history of the fight, why the actors are doing this,
+what shifted and when, and for a position that changed hands, who held power each time
+("the federal government" that backed a ban in 1994 and calls one unconstitutional now is
+two administrations). These come from the background you gathered; each one names where it
+goes on the page, as a clause where the name or term first appears or in the section about how
+it came to this, never as a history paragraph in What happened. This is how background
+reaches the page: the test is whether a stranger needs it to follow the story, not whether
+it changes the five sentences. When the manifest names a recipe, the plan also carries the
+sections the recipe requires for the story's stage.
+
 Two plans that failed on the fuel story. One listed answers under each sentence with nothing
 deciding what came next, and the page read as a dump. The next ran one chain from the
 headline, which carried the catch, and answered every question where it came up, so the
@@ -264,9 +286,9 @@ something, so the record grows without end unless you decide what the story need
 2. Decide what it does. A finding that names an answer the matrix lacks, or a camp's case
    stated weaker than its own filings state it, reopens the matrix: score it, and rewrite
    the five sentences if what survives changed. Context that explains why the event is happening belongs in the
-   record: admit it. It reaches the plan only when it changes the five sentences or answers
-   a question a reader of them would otherwise be left with, and then in the fewest words
-   that hold. A finding that deepens a section without changing what a reader takes from it
+   record: admit it. It reaches the plan when it changes the five sentences, answers
+   a question a reader of them would otherwise be left with, or is something a stranger
+   needs to know first (step 8), and then in the fewest words that hold. A finding that deepens a section without changing what a reader takes from it
    stays in the record, under "Background held". A finding that is not this story, or is wrong, is declined with the reason
    under "Leads not admitted".
 3. Check, commit, and run the next round.
