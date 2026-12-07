@@ -10,10 +10,10 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { readState, readPublishedState, eventPath } from "../src/lib/state.mjs";
-import { checkStatePages, checkPageFigures, checkAuthoredSections, emptyFactsSections } from "./check-state-pages.mjs";
-import { storyFindings } from "./story-copy-rules.mjs";
+import { checkStatePages, checkPageFigures } from "./check-state-pages.mjs";
 import { checkV2Pages, formatV2Report } from "./check-v2-pages.mjs";
-import { REQUIRED_STEPS, recordManifestFindings, layerFindings, citationFindings, publicCopyFindings } from './article-checks.mjs';
+import { recordManifestFindings, publicCopyFindings } from './article-checks.mjs';
+import { storyPageList, typedCellFindings, storyManifestFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings } from './story-gate.mjs';
 import { articleRegistrations } from './article-pages.mjs';
 import { checkArticlePages } from './check-article-pages.mjs';
 import { renderFindings, recordsColumnFindings, recipeFindings } from './story-render-checks.mjs';
@@ -24,83 +24,10 @@ const stateViews = readPublishedState();
 const articleRoutes = new Set(articleRegistrations(ROOT).map(page => page.route));
 
 // ---- 1. Manifests for story pages -------------------------------------------------
-const eventsDir = join(ROOT, "src/pages/events");
-const storyPages = [];
-for (const subject of readdirSync(eventsDir)) {
-  const p = join(eventsDir, subject);
-  if (!statSync(p).isDirectory() || subject.startsWith("[")) continue;
-  for (const f of readdirSync(p)) {
-    if (f.endsWith(".astro") && f !== "index.astro") storyPages.push({ subject, story: f.replace(/\.astro$/, "") });
-  }
-}
-
-for (const name of readdirSync(join(ROOT, 'checks/manifests')).filter((name) => name.endsWith('.json'))) {
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'checks/manifests', name), 'utf8'));
-  if (!manifest.state_event_id) continue;
-  const route = eventPath(manifest.state_event_id).replace(/^\/events\//, '').replace(/\/$/, '');
-  const parts = route.split('/');
-  const story = parts.pop();
-  const subject = parts.join('/');
-  if (!storyPages.some((row) => row.subject === subject && row.story === story)) storyPages.push({subject, story, manifestPath: join(ROOT, 'checks/manifests', name)});
-  // The figures block prints a figure's label; without one the reader sees the identifier.
-  const unlabeled = (manifest.figures ?? []).filter((figure) => !figure.label).map((figure) => figure.figure);
-  if (unlabeled.length) console.warn(`${name}: ${unlabeled.length} figure(s) without a reader label: ${unlabeled.join(', ')}`);
-}
-
-// A number in a story table is read from the data module, never typed into the page;
-// a typed cell is a second copy of the figure and the copy the auditor cannot recompute.
-for (const { subject, story } of storyPages) {
-  const src = join(eventsDir, subject, `${story}.astro`);
-  if (!existsSync(src)) continue;
-  const lines = readFileSync(src, "utf8").split("\n");
-  lines.forEach((line, i) => {
-    if (/<td[^>]*>\s*(?:[-−+]|\$|&minus;|&plus;)?\d/.test(line)) fail.push(`src/pages/events/${subject}/${story}.astro:${i + 1}: number typed into a table cell; render it from the data module`);
-  });
-}
-
-for (const { subject, story, manifestPath } of storyPages) {
-  const mPath = manifestPath || join(ROOT, "checks/manifests", `${subject}--${story}.json`);
-  if (!existsSync(mPath)) {
-    fail.push(`story /events/${subject}/${story}/ has no manifest at checks/manifests/${subject}--${story}.json`);
-    continue;
-  }
-  let m;
-  try { m = JSON.parse(readFileSync(mPath, "utf8")); }
-  catch (e) { fail.push(`${mPath}: unreadable JSON (${e.message})`); continue; }
-  if (m.state_event_id && stateViews.events.get(m.state_event_id)?.status === 'retired') continue;
-  validateRecordManifest(mPath, m);
-  if (m.authored_sections) {
-    try { checkAuthoredSections(readFileSync(join(ROOT, 'dist', m.story || `/events/${m.event}/`, 'index.html'), 'utf8'), m.authored_sections); }
-    catch (error) { fail.push(`${mPath}: ${error.message}`); }
-  }
-  if (m.schema === "event_dossier_v1") {
-    const primary = m.primary_sources ?? [];
-    const coverage = m.coverage_records ?? [];
-    const needs = m.needs_ledger ?? [];
-    if (!m.dossier_sha256) fail.push(`${mPath}: event dossier hash is required`);
-    if (m.event_class === "coverage_only" && primary.length) fail.push(`${mPath}: coverage_only event cannot claim a pinned primary source`);
-    if (m.event_class !== "coverage_only" && (!primary.length || primary.some((s) => !s.sha256 || !s.path))) fail.push(`${mPath}: every primary source needs a pinned path and sha256`);
-    for (const source of primary) {
-      if (!source.path || !existsSync(source.path)) { fail.push(`${mPath}: primary source is not present at ${source.path}`); continue; }
-      const actual = `sha256:${createHash("sha256").update(readFileSync(source.path)).digest("hex")}`;
-      if (actual !== source.sha256) fail.push(`${mPath}: primary source hash does not recompute for ${source.id}`);
-    }
-    if (!Number.isInteger(m.coverage_threshold) || m.coverage_threshold < 1) fail.push(`${mPath}: coverage_threshold must be recipe-defined positive integer`);
-    if (coverage.length < m.coverage_threshold) fail.push(`${mPath}: coverage records ${coverage.length} below recipe threshold ${m.coverage_threshold}`);
-    if (coverage.some((r) => !r.source_url || !r.admission_row_hash)) fail.push(`${mPath}: coverage must cite source_url plus admission_row_hash`);
-    if (m.event_class === "coverage_only" && new Set(coverage.map((r) => r.publisher)).size < m.coverage_threshold) fail.push(`${mPath}: coverage_only needs ${m.coverage_threshold} independent admitted outlets`);
-    if (!needs.length || needs.some((n) => !n.status || !n.plain || n.plain.trim().length < 10)) fail.push(`${mPath}: needs ledger requires typed, plain-language entries`);
-    if (m.event_class === "coverage_only" && !needs.some((n) => n.status !== "have" && /primary/i.test(n.need || ""))) fail.push(`${mPath}: coverage_only needs an open plain-language primary-record need`);
-    if ((m.model_claims ?? []).some((claim) => !claim.admitted_record_id)) fail.push(`${mPath}: model-generated claims require an admitted record id`);
-    continue;
-  }
-  if (!m.completed_by || !m.date) fail.push(`${mPath}: completed_by and date are required`);
-  for (const step of REQUIRED_STEPS) {
-    const s = m.steps?.[step];
-    if (!s || s.done !== true) fail.push(`${mPath}: step "${step}" is not attested done`);
-    else if (!s.evidence || s.evidence.trim().length < 10) fail.push(`${mPath}: step "${step}" needs a real evidence line, not a stub`);
-  }
-}
+const storyPages = storyPageList(ROOT);
+for (const page of storyPages) fail.push(...typedCellFindings(ROOT, page));
+const isRetired = (id) => stateViews.events.get(id)?.status === 'retired';
+for (const page of storyPages) fail.push(...storyManifestFindings(ROOT, join(ROOT, "dist"), page, isRetired));
 
 function validateRecordManifest(mPath, manifest) {
   fail.push(...recordManifestFindings(ROOT, mPath, manifest));
@@ -202,15 +129,7 @@ for (const exclusion of READER_EXCLUSIONS) {
   if (exclusion.expires && (!/^\d{4}-\d{2}-\d{2}$/.test(exclusion.expires) || exclusion.expires < TODAY)) fail.push(`reader exclusion ${exclusion.route} expired on ${exclusion.expires}`);
 }
 const SCOPE = ["events", "chains", "claims", "officials"].map((d) => join(dist, d)).concat(join(dist, "index.html"));
-const manifestRecordIds = new Set();
-const manifestRecords = new Map();
-for (const filename of readdirSync(join(ROOT, "checks/manifests")).filter((name) => name.endsWith(".json"))) {
-  const manifest = JSON.parse(readFileSync(join(ROOT, "checks/manifests", filename), "utf8"));
-  for (const record of manifest.records ?? []) { manifestRecordIds.add(record.id); manifestRecords.set(record.id, record); }
-}
-const outletRecordData = JSON.parse(readFileSync(join(ROOT, "src/data/news-records.json"), "utf8"));
-const outletByUrl = new Map(outletRecordData.records.map((record) => [record.url, record]));
-const outletById = new Map(outletRecordData.records.map((record) => [record.id, record]));
+const { manifestRecordIds, manifestRecords, outletRecordData, outletByUrl, citationRecords } = recordIndex(ROOT);
 for (const record of outletRecordData.records) {
   if (!record.pinned_path || record.text_path !== record.pinned_path) fail.push(`outlet record ${record.id} requires a repository pinned_path`);
   const textPath = record.pinned_path && join(ROOT, record.pinned_path);
@@ -243,18 +162,9 @@ else {
     if (!html.includes(`href="${route}"`)) fail.push(`/events/ index missing manifested route ${route}`);
   }
 }
-for (const file of htmlFiles(join(dist, "events"))) {
-  const html = readFileSync(file, "utf8");
-  const prose = html.replace(/<section[^>]*class="[^"]*revision-timeline[^"]*"[^>]*>[\s\S]*?<\/section>/g, "");
-  for (const [url, record] of outletByUrl) if (prose.includes(`href="${url}`)) fail.push(`${file.slice(dist.length)}: outlet citation must link to /records/${record.id}/`);
-}
+for (const file of htmlFiles(join(dist, "events"))) fail.push(...outletLinkFindings(readFileSync(file, "utf8"), file.slice(dist.length), outletByUrl));
 
-for (const record of outletRecordData.records) {
-  const page = join(dist, "records", record.id, "index.html");
-  const savedCopy = join(dist, "records", "pins", record.id, "index.html");
-  if (!existsSync(savedCopy)) fail.push(`outlet record ${record.id} saved-copy page is missing from dist`);
-  else if (!existsSync(page) || !readFileSync(page, "utf8").includes(`href="/records/pins/${record.id}/"`)) fail.push(`outlet record ${record.id} does not link to its saved copy`);
-}
+for (const record of outletRecordData.records) fail.push(...outletSavedCopyFindings(dist, record));
 
 function* htmlFiles(p) {
   if (!existsSync(p)) return;
@@ -284,41 +194,11 @@ if (existsSync(routesFile)) {
   fail.push("checks/routes.txt missing");
 }
 
-// ---- 3. Layer-typing check for three-projection pages -------------------------
-// Any story page using the mode-switcher (data-layer system) must have every
-// content element typed, either on itself or via an ancestor. Untyped blocks
-// render in every mode, which is the rot vector. No class exemptions: a block
-// that should always be visible is typed "fact", not skipped.
+// ---- 3. What each story page shows ---------------------------------------------
+// Layer typing, Just the facts, reader copy and citations; the rules live in story-gate.mjs.
 for (const { subject, story } of storyPages) {
   const storyFile = join(dist, "events", subject, story, "index.html");
-  if (existsSync(storyFile)) fail.push(...layerFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`));
-}
-// ---- 3a. Just the facts never shows a heading with nothing under it -----------
-// Just the facts lists each section's cited sentences; a section whose story has words but
-// whose facts view has none was written with citations that do not sit on its sentences.
-for (const { subject, story } of storyPages) {
-  const storyFile = join(dist, "events", subject, story, "index.html");
-  if (!existsSync(storyFile)) continue;
-  const html = readFileSync(storyFile, "utf8");
-  if (!html.includes("mode-switcher")) continue;
-  for (const heading of emptyFactsSections(html)) fail.push(`/events/${subject}/${story}/: "${heading}" is empty in Just the facts; cite its fact sentences one by one`);
-}
-
-// ---- 3b. What the reader sees in The story and Just the facts ------------------
-// Proof is excluded: the auditor register may name files and dates. Everything else
-// is the page talking to a stranger. The rules and their fixtures live in
-// scripts/story-copy-rules.mjs.
-for (const { subject, story } of storyPages) {
-  const storyFile = join(dist, "events", subject, story, "index.html");
-  if (!existsSync(storyFile)) continue;
-  fail.push(...storyFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`));
-}
-
-// Every source reference and saved passage is checked on event and article routes.
-const citationRecords = new Map([...outletById, ...manifestRecords]);
-for (const { subject, story } of storyPages) {
-  const storyFile = join(dist, "events", subject, story, "index.html");
-  if (existsSync(storyFile)) fail.push(...citationFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`, citationRecords, ROOT));
+  if (existsSync(storyFile)) fail.push(...storyPageFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`, citationRecords, ROOT));
 }
 
 // Rendering defects (repeated source numbers, citations in headings, figure-only Just the facts,

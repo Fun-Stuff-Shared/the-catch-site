@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { scopePlugin, storyScope } from "./build-story.mjs";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const story = "ar-15-bans--2026-12-02-supreme-court-hears-ar-15-ban-challenge";
+
+test("story scope keeps the story, its series page, the indexes and its records", () => {
+  const scope = storyScope(root, story);
+  assert.ok(scope.keep.has(join(root, "src/pages/events/ar-15-bans/2026-12-02-supreme-court-hears-ar-15-ban-challenge.astro")));
+  assert.ok(scope.keep.has(join(root, "src/pages/events/ar-15-bans/index.astro")));
+  assert.ok(scope.keep.has(join(root, "src/pages/events/index.astro")));
+  assert.ok(scope.recordIds.length > 0);
+  assert.ok(scope.routes.includes(`/records/${scope.recordIds[0]}/`));
+});
+
+test("story scope refuses a malformed or missing story", () => {
+  assert.throws(() => storyScope(root, "ar-15-bans"), /subject>--<slug/);
+  assert.throws(() => storyScope(root, "ar-15-bans--2026-01-01-no-such-story"), /no story source/);
+});
+
+test("pages outside the scope load empty; record pages keep only the story's paths", () => {
+  const scope = storyScope(root, story);
+  const plugin = scopePlugin({ root, ...scope });
+  const other = join(root, "src/pages/events/jobs/2026-08-07-july-payrolls-fall-23000.astro");
+  assert.equal(plugin.load(other), "");
+  assert.match(plugin.load(join(root, "src/pages/claims/[id]/index.astro")), /getStaticPaths\(\) \{ return \[\]; \}/);
+  assert.match(plugin.load(join(root, "src/pages/search-index.json.ts")), /export const GET/);
+  assert.equal(plugin.load(join(root, "src/pages/events/ar-15-bans/index.astro")), null);
+  assert.equal(plugin.load(join(root, "src/components/Cite.astro")), null);
+  const recordPage = join(root, "src/pages/records/[id].astro");
+  assert.equal(plugin.load(recordPage), null);
+  const code = plugin.transform("export function getStaticPaths() { return [{ params: { id: 'a' } }, { params: { id: 'b' } }]; }", recordPage);
+  const scoped = new Function(`${code.replace("export function", "function")}; return getStaticPaths();`)();
+  assert.deepEqual(scoped, []);
+  const keepA = scopePlugin({ root, ...scope, recordIds: ["a"] }).transform("export function getStaticPaths() { return [{ params: { id: 'a' } }, { params: { id: 'b' } }]; }", recordPage);
+  assert.deepEqual(new Function(`${keepA.replace("export function", "function")}; return getStaticPaths();`)(), [{ params: { id: "a" } }]);
+  assert.throws(() => plugin.transform("export const getStaticPaths = () => [];", recordPage), /cannot scope/);
+});

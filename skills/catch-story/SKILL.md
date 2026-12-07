@@ -203,11 +203,18 @@ reader needs joined, and let the rhythm vary the way a good news story's does.
 ## 4. Build and lint
 
 ```bash
-npm run build      # the full build; never astro build alone, it skips the record pages
+npm run build:story -- <story>   # after every edit: builds and gates this story in seconds
 zsh skills/catch-story/scripts/voice_lint.sh dist/events/<subject>/<slug>/index.html
 node skills/catch-story/scripts/lens_lint.mjs src/pages/events/<subject>/<slug>.astro
 node skills/catch-story/scripts/quote_lint.mjs src/pages/events/<subject>/<slug>.astro  # reads <Cite c="claim"> through the ledger; a computed c={...} it reports as unreadable, so check those by hand
 ```
+
+`build:story` renders the story, its series page, the series and home indexes and the
+record pages of the records it cites, runs the event gate's rules for this story on them,
+and copies them into `dist`, so the lints, the shots and bind read the fresh page. It does
+not check what spans every page (other stories, record archives, the officials pages, the
+v1 state views, the whole-site shell count); run the full `npm run build` once before you
+report the page done, and publish runs it again. Never run `astro build` alone.
 
 The build runs the gate. Every failure is a defect on the page, fixed on the page. The
 voice lint ends with a sentence-length profile; read the longest sentences and split the
@@ -332,7 +339,7 @@ so the story branch never carries a second copy of it.
 
 ## Gotchas
 
-- `astro build` alone skips `build-news-records.mjs` and the gate then fails on another story's record page. Use `npm run build`.
+- `astro build` alone skips `build-news-records.mjs` and the gate then fails on another story's record page. Use `npm run build:story -- <story>` while editing and `npm run build` before reporting done.
 - A passage holding an em dash cannot be printed. Cite and quote the clause on either side.
 - The gate fails a timestamped absence ("As of October 5, no one has..."). State what is true instead ("The Court has not acted on that petition") or cut it.
 - A page whose story has a ledger fails to build on any `<Cite s=... passage=...>`: cite the claim (`cite_needs_claim`). An unknown claim id fails as `claim_unknown`.

@@ -41,7 +41,7 @@ for (const source of [page, 'src/data/example-a-story.mjs', 'data/sources/exampl
     assert.notEqual(result.status, 0, result.stdout);
     assert.match(result.stderr, /bind: refusing stale built page dist\/events\/example\/a-story\/index.html/);
     assert.ok(result.stderr.includes(source), result.stderr);
-    assert.match(result.stderr, /Run npm run build, then rerun bind\. Nothing was recorded as bound\./);
+    assert.match(result.stderr, /Run npm run build:story -- example--a-story \(or npm run build\), then rerun bind\. Nothing was recorded as bound\./);
     assert.equal(existsSync(join(root, report)), false);
     assert.equal(existsSync(join(root, `checks/reads/${story}-bound.json`)), false);
   });

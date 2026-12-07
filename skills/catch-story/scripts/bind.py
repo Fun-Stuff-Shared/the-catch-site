@@ -5,8 +5,8 @@ Opus reads again each block that cites a strict claim; a finding from either cou
 on a strict claim, or a fact no claim holds (cited or not), blocks; one on a background claim is
 listed for the author. Passing blocks are recorded in checks/reads/<story>-bound.json; an answer
 that is not well-formed records nothing.
-Refuses stale builds; rebuild with npm run build before retrying.
-Usage: bind.py <subject>--<slug> <round> [--strict] [--lint all]   (from the worktree root, after npm run build)
+Refuses stale builds; rebuild with npm run build:story -- <story> (or npm run build) before retrying.
+Usage: bind.py <subject>--<slug> <round> [--strict] [--lint all]   (from the worktree root, after npm run build:story -- <story>)
 Quotes only by default; --lint all adds token and attribution checks.
 --strict stops before model review on pre-bind lint findings."""
 
@@ -91,7 +91,7 @@ def describe(n, block, previous=None):
 
 def require_fresh_page(story):
     built = ledger.page_path(story)
-    rebuild = "Run npm run build, then rerun bind. Nothing was recorded as bound."
+    rebuild = f"Run npm run build:story -- {story} (or npm run build), then rerun bind. Nothing was recorded as bound."
     if not built.is_file():
         sys.exit(f"bind: missing built page {built}. {rebuild}")
     subject, slug = story.split("--", 1)

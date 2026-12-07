@@ -165,7 +165,7 @@ Once the story is live, it refuses while anything still runs in the worktree, se
 
 ## Gotchas
 
-- `npm run build` is the only build. `astro build` alone skips the record pages and the checks of the committed v1 views in `data/state` (`scripts/pull-state.mjs`).
+- `npm run build` is the only build that publishes; authors loop on `npm run build:story -- <story>`, which builds and gates one story. `astro build` alone skips the record pages and the checks of the committed v1 views in `data/state` (`scripts/pull-state.mjs`).
 - The global git post-commit hook can hang on `git lfs`; scripts and authors commit with `git -c core.hooksPath=/dev/null`.
 - A build in any worktree overwrites `src/data/news-records.json`; never commit it it.
 - A story whose `v2_subjects` entry leaves the snapshot without a merge record fails the build; the last deploy keeps serving until the manifest names a subject that exists.
