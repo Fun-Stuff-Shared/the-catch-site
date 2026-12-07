@@ -16,7 +16,7 @@ function fixture(t, { reject = false, files = {}, editor = '', base = {} } = {})
   };
   const bin = join(root, 'bin');
   mkdirSync(bin);
-  for (const name of ['git', 'zsh', 'python3']) {
+  for (const name of ['git', 'zsh', 'python3', 'rg']) {
     const resolved = spawnSync('/bin/sh', ['-c', `command -v ${name}`], { encoding: 'utf8' });
     assert.equal(resolved.status, 0, `fixture requires ${name}: ${resolved.stderr}`);
     const executable = resolved.stdout.trim();
@@ -271,11 +271,15 @@ test('a merge that changes a story not named for publishing is refused', (t) => 
 });
 
 test('a merge that changes only the data module or claim ledger of an unnamed story is refused', (t) => {
-  for (const [path, text] of [['src/data/other-2026-12-01-thing.mjs', 'export const event = {dek: "new"};\n'], ['checks/claims/other--2026-12-01-thing.json', '{}']]) {
-    const f = fixture(t, { base: { 'src/pages/events/other/2026-12-01-thing.astro': 'page\n' }, files: { [path]: text } });
+  for (const [path, text] of [['src/data/other202612.mjs', 'export const event = {dek: "new"};\n'], ['checks/claims/other--2026-12-01-thing.json', '{}']]) {
+    const f = fixture(t, { base: {
+      'src/pages/events/other/2026-12-01-thing.astro': 'import { event } from "../../../data/other202612.mjs";\n',
+      'src/pages/events/other/index.astro': 'import { event } from "../../../data/other202612.mjs";\n',
+      'src/data/other202612.mjs': 'export const event = {dek: "old"};\n',
+    }, files: { [path]: text } });
     const r = f.run();
     assert.notEqual(r.status, 0, path);
-    assert.match(r.stderr, /change stories not named for publishing.*other--2026-12-01-thing/, path);
+    assert.match(r.stderr, /so their checks would not run: other--2026-12-01-thing\. Name/, path);
     assert.equal(f.git('rev-parse', 'main'), f.before);
   }
 });

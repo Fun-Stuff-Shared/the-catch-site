@@ -98,7 +98,10 @@ for f in ${(f)"$(git diff --name-only $base HEAD -- checks/manifests checks/clai
     src/pages/events/*/index.astro) ;;
     src/pages/events/*/*.astro) s=${${f#src/pages/events/}%.astro}; s=${s%%/*}--${s#*/} ;;
     checks/manifests/*--*.json|checks/claims/*--*.json) s=${${f:t}%.json} ;;
-    src/data/*.mjs) [[ ${f:t} =~ '^(.+)-([0-9]{4}-[0-9]{2}-[0-9]{2}-.+)\.mjs$' ]] && s=$match[1]--$match[2] ;;
+    src/data/*.mjs)
+      for page in ${(f)"$(command rg -l --fixed-strings "data/${f:t:r}.mjs" src/pages/events -g '*.astro' -g '!index.astro' || true)"}; do
+        p=${${page#src/pages/events/}%.astro}; changed+=${p%%/*}--${p#*/}
+      done ;;
   esac
   [[ -n $s && -e src/pages/events/${s%%--*}/${s#*--}.astro ]] && changed+=$s
 done
