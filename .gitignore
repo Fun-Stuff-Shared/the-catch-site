@@ -13,4 +13,7 @@ checks/records/*.log
 data/v2/snapshots/
 data/v2/site/
 .build-report.json
-data/sources/r2/
+# Saved sources live in object storage; git keeps only each file's .sha256 pointer (scripts/sources-r2.mjs).
+data/sources/**
+!data/sources/**/
+!data/sources/**/*.sha256

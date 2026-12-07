@@ -287,6 +287,10 @@ if (recipe.data_series?.length) {
   }
 }
 
+if (recipe.primary_sources?.length || recipe.data_series?.length) {
+  console.log("\n  Store each pinned file with node scripts/sources-r2.mjs store <path> and commit its .sha256 pointer; git ignores the file itself.");
+}
+
 if (recipe.computations?.length) {
   console.log("\n  Computations:");
   for (const c of recipe.computations) {

@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 const source = readFileSync(new URL('../skills/catch-orchestrate/scripts/publish.sh', import.meta.url), 'utf8');
-function fixture(t, { reject = false, files = {}, editor = '', base = {} } = {}) {
+function fixture(t, { reject = false, files = {}, editor = '', base = {}, adopted = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'catch-publish-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const site = join(root, 'site');
@@ -61,6 +62,14 @@ function fixture(t, { reject = false, files = {}, editor = '', base = {} } = {})
   for (const [path, text] of Object.entries(files)) put(join(site, path), text);
   git('add', '--all');
   git('commit', '-qm', 'story');
+  if (adopted) {
+    for (const path of Object.keys(files).filter((path) => path.startsWith('data/sources/'))) {
+      git('rm', '-q', path);
+      put(join(site, `${path}.sha256`), `${createHash('sha256').update(files[path]).digest('hex')}\n`);
+    }
+    git('add', '--all');
+    git('commit', '-qm', 'adopt sources');
+  }
   git('switch', '-q', 'main');
   const script = join(root, 'publish.sh');
   const assignment = 'site=/Volumes/4/GitHub/the-catch-site';
@@ -178,15 +187,15 @@ for (const [pattern, token] of patterns) {
 
 test('source scan override reports modified capture and preserves exact bytes', (t) => {
   const capture = `first\n${patterns[0][1]}\r\n`;
-  const f = fixture(t, { files: { 'data/sources/existing.txt': capture } });
+  const f = fixture(t, { files: { 'data/sources/existing.txt': capture }, adopted: true });
   const r = f.run([], { CATCH_SOURCE_SCAN_ALLOW: '1' });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stderr, /data\/sources\/existing.txt:2: Mapbox/);
-  assert.equal(readFileSync(join(f.site, 'data/sources/existing.txt'), 'utf8'), capture);
+  assert.equal(spawnSync(join(f.bin, 'git'), ['-C', f.site, 'show', 'story~1:data/sources/existing.txt'], { encoding: 'utf8' }).stdout, capture);
 });
 
 test('source scan ignores files outside sources and accepts clean changed captures', (t) => {
-  const f = fixture(t, { files: { 'outside.txt': patterns[0][1], 'data/sources/clean.txt': 'ordinary text\n' } });
+  const f = fixture(t, { files: { 'outside.txt': patterns[0][1], 'data/sources/clean.txt': 'ordinary text\n' }, adopted: true });
   const r = f.run();
   assert.equal(r.status, 0, r.stderr);
 });
@@ -212,7 +221,7 @@ test('source scan catches a key removed from the branch tip and deduplicates fin
 });
 
 test('merging main into a story does not rescan captures already on main', (t) => {
-  const f = fixture(t, { files: { 'data/sources/clean.txt': 'ordinary source\n' } });
+  const f = fixture(t, { files: { 'data/sources/clean.txt': 'ordinary source\n' }, adopted: true });
   writeFileSync(join(f.site, 'data/sources/existing.txt'), `${patterns[0][1]}\n`);
   f.git('commit', '-qam', 'capture already on main');
   f.git('push', '-q', 'origin', 'main');
@@ -282,4 +291,15 @@ test('a merge that changes only the data module or claim ledger of an unnamed st
     assert.match(r.stderr, /so their checks would not run: other--2026-12-01-thing\. Name/, path);
     assert.equal(f.git('rev-parse', 'main'), f.before);
   }
+});
+
+test('a branch that commits saved sources as files is refused before merging, naming adopt', (t) => {
+  const f = fixture(t, { files: { 'data/sources/story/new.pdf': '%PDF-1.7\n', 'data/sources/story/kept.txt.sha256': `${'a'.repeat(64)}\n` } });
+  const r = f.run();
+  assert.notEqual(r.status, 0);
+  assert.equal(f.git('rev-parse', 'main'), f.before);
+  assert.equal(f.git('branch', '--list', 'publish-*'), '');
+  assert.match(r.stderr, /data\/sources\/story\/new.pdf/);
+  assert.ok(!r.stderr.includes('kept.txt.sha256'), r.stderr);
+  assert.match(r.stderr, /sources-r2.mjs adopt/);
 });

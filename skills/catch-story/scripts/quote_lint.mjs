@@ -16,8 +16,8 @@ const manifestPath = m && fs.existsSync(path.join(root, "checks/manifests", `${m
   ? path.join(root, "checks/manifests", `${m[1]}--${m[2]}.json`)
   : path.join(root, "checks/manifests", `${m[1]}--${m[2].replace(/-\d{4}$/, "")}.json`);
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-// Saved sources kept in object storage are fetched when this copy lacks them.
-const storedMissing = manifest.records.flatMap((r) => [r.pinned_path, r.text_path]).filter((p) => p?.startsWith("data/sources/r2/") && !fs.existsSync(path.join(root, p)));
+// Saved sources live in object storage; any this copy lacks that have a .sha256 pointer are fetched.
+const storedMissing = manifest.records.flatMap((r) => [r.pinned_path, r.text_path]).filter((p) => p && !fs.existsSync(path.join(root, p)) && fs.existsSync(path.join(root, `${p}.sha256`)));
 if (storedMissing.length) {
   const { pull } = await import(path.join(root, "scripts/sources-r2.mjs"));
   await pull([...new Set(storedMissing)], { base: root });

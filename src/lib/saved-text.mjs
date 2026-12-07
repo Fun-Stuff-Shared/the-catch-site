@@ -11,10 +11,10 @@ const KINDS = {
 const article = (kind) => (/^[aeiou]/i.test(kind) ? "an" : "a");
 const megabytes = (bytes) => `${(bytes / 1_000_000).toFixed(1).replace(/\.0$/, "")} MB`;
 
-// A record admitted to object storage names data/sources/r2/<sha256>.<ext>; the build's pull-sources stage puts it there.
+// Saved sources live in object storage; the build's pull-sources stage puts each back beside its .sha256 pointer.
 function local(root, path) {
   const full = join(root, path);
-  if (path.startsWith("data/sources/r2/") && !existsSync(full)) throw new Error(`${path} is a stored source this copy has not fetched; run node scripts/sources-r2.mjs pull`);
+  if (!existsSync(full) && existsSync(`${full}.sha256`)) throw new Error(`${path} is a stored source this copy has not fetched; run node scripts/sources-r2.mjs pull`);
   return full;
 }
 

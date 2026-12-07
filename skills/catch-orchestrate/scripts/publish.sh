@@ -83,6 +83,13 @@ if found:
     print('CATCH_SOURCE_SCAN_ALLOW=1: continuing with reported source patterns unchanged; GitHub may still reject the push.', file=sys.stderr)
 EOF
 
+# Only .sha256 pointers to saved sources belong in git; a branch cut before that must adopt its sources first.
+for b in $merges; do
+  raw=(${(f)"$(git -C $site diff --name-only --diff-filter=ACMRT $base...$b -- data/sources)"})
+  raw=(${raw:#*.sha256})
+  (( ! ${#raw} )) || { print -l "$b commits saved sources as files instead of pointers:" $raw "In its worktree run: node scripts/sources-r2.mjs adopt, commit, and publish again." >&2; exit 1 }
+done
+
 wt=$site/.worktrees/publish-$(date +%Y%m%d-%H%M%S)
 git -C $site worktree add -q $wt -b ${wt:t} $base
 cd $wt

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { store } from "./sources-r2.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const captureDir = process.argv[2];
@@ -51,4 +52,5 @@ writeFileSync(`${ROOT}/data/sources/corroboration-pin-outcomes.json`, JSON.strin
   outcomes,
   records: recordsData.records.map((record) => ({ id: record.id, url: record.url, pinned_path: record.pinned_path, ...record.pin_capture })),
 }, null, 2) + "\n");
+await store([...recordsData.records.map((record) => record.pinned_path), "data/sources/corroboration-pin-outcomes.json"], { base: ROOT });
 console.log(`corroboration pins imported: ${recordsData.records.length} (${outcomes.body_captured ?? 0} full-body, ${recordsData.records.length - (outcomes.body_captured ?? 0)} saved excerpts)`);

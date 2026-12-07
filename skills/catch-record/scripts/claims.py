@@ -93,9 +93,9 @@ def loose(passage):
 
 
 def pull_saved(records):
-    """Saved sources kept in object storage (data/sources/r2/<sha256>.<ext>) are fetched when this copy lacks them."""
+    """Saved sources live in object storage; any this copy lacks that have a .sha256 pointer are fetched."""
     missing = sorted({p for r in records for p in (r.get("pinned_path"), r.get("text_path"))
-                      if p and p.startswith("data/sources/r2/") and not Path(p).exists()})
+                      if p and not Path(p).exists() and Path(f"{p}.sha256").exists()})
     if missing:
         run = subprocess.run(["node", "scripts/sources-r2.mjs", "pull", *missing], capture_output=True, text=True, check=False)
         if run.returncode:
