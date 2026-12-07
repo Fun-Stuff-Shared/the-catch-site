@@ -28,7 +28,7 @@ function fixture(t, { reject = false, files = {}, editor = '', base = {}, adopte
   const isolated = {
     HOME: root, ZDOTDIR: root, GIT_CONFIG_GLOBAL: join(root, '.gitconfig'),
     GIT_CONFIG_NOSYSTEM: '1', PATH: bin, LC_ALL: 'C',
-    CATCH_BASE: 'main', CATCH_SOURCE_SCAN_ALLOW: '',
+    CATCH_BASE: 'main',
   };
   for (const name of ['npm', 'fd', 'node']) put(join(bin, name), '#!/bin/sh\nexit 0\n', 0o755);
   put(join(bin, 'date'), '#!/bin/sh\nprintf "20990101-000000\\n"\n', 0o755);
@@ -159,80 +159,34 @@ test('--no-push keeps the local fast-forward without pushing', (t) => {
   assert.equal(f.git('rev-parse', 'origin/main'), f.before);
 });
 
-const patterns = [
-  ['Mapbox', 'pk.' + 'a'.repeat(30) + '.' + 'b'.repeat(22)],
-  ['Mapbox', 'sk.' + 'a'.repeat(30) + '.' + 'b'.repeat(22)],
-  ['AWS', 'AKIA' + 'A'.repeat(16)],
-  ['GitHub', 'ghp_' + 'a'.repeat(36)],
-  ['GitHub', 'github_pat_' + 'a'.repeat(40)],
-  ['Slack', 'xoxb-' + '1234567890-'.repeat(2) + 'a'.repeat(24)],
-  ['Google', 'AIza' + 'a'.repeat(35)],
-  ['Stripe', 'sk_live_' + 'a'.repeat(24)],
-  ['private key', '-----BEGIN RSA PRIVATE KEY-----'],
-];
-
-for (const [pattern, token] of patterns) {
-  test(`source scan blocks ${pattern} before merging without logging source bytes`, (t) => {
-    const f = fixture(t, { files: { 'data/sources/capture file.txt': `source\n${token}\n` } });
-    const r = f.run();
-    assert.notEqual(r.status, 0);
-    assert.equal(f.git('rev-parse', 'main'), f.before);
-    assert.equal(f.git('branch', '--list', 'publish-*'), '');
-    assert.match(r.stderr, /data\/sources\/capture file.txt:2:/);
-    assert.ok(r.stderr.includes(pattern), r.stderr);
-    assert.ok(!r.stderr.includes(token), r.stderr);
-    assert.match(r.stderr, /CATCH_SOURCE_SCAN_ALLOW=1/);
-  });
-}
-
-test('source scan override reports modified capture and preserves exact bytes', (t) => {
-  const capture = `first\n${patterns[0][1]}\r\n`;
-  const f = fixture(t, { files: { 'data/sources/existing.txt': capture }, adopted: true });
-  const r = f.run([], { CATCH_SOURCE_SCAN_ALLOW: '1' });
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stderr, /data\/sources\/existing.txt:2: Mapbox/);
-  assert.equal(spawnSync(join(f.bin, 'git'), ['-C', f.site, 'show', 'story~1:data/sources/existing.txt'], { encoding: 'utf8' }).stdout, capture);
-});
-
-test('source scan ignores files outside sources and accepts clean changed captures', (t) => {
-  const f = fixture(t, { files: { 'outside.txt': patterns[0][1], 'data/sources/clean.txt': 'ordinary text\n' }, adopted: true });
+test('a branch that committed source files and later adopted them is refused: its history still carries them', (t) => {
+  const f = fixture(t, { files: { 'data/sources/story/capture.html': '<p>capture</p>\n' }, adopted: true });
+  assert.equal(f.git('ls-tree', '-r', '--name-only', 'story', '--', 'data/sources/story'), 'data/sources/story/capture.html.sha256');
   const r = f.run();
-  assert.equal(r.status, 0, r.stderr);
-});
-
-test('source scan catches a key removed from the branch tip and deduplicates findings', (t) => {
-  const token = patterns[0][1];
-  const f = fixture(t, { files: { 'data/sources/existing.txt': `source\n${token}\n` } });
-  const introduced = f.git('rev-parse', '--short', 'story');
-  f.git('switch', '-q', 'story');
-  writeFileSync(join(f.site, 'data/sources/existing.txt'), `source\n${token}\nextra line\n`);
-  f.git('commit', '-qam', 'change capture with same token');
-  writeFileSync(join(f.site, 'data/sources/existing.txt'), 'ordinary source\n');
-  f.git('commit', '-qam', 'remove token');
-  f.git('switch', '-q', 'main');
-  const r = f.run(['--merge', 'story']);
   assert.notEqual(r.status, 0);
   assert.equal(f.git('rev-parse', 'main'), f.before);
   assert.equal(f.git('branch', '--list', 'publish-*'), '');
-  const findings = r.stderr.split('\n').filter((line) => line.includes('data/sources/existing.txt:2: Mapbox'));
-  assert.equal(findings.length, 1, r.stderr);
-  assert.ok(findings[0].includes(`commit ${introduced}`), r.stderr);
-  assert.ok(!r.stderr.includes(token), r.stderr);
+  assert.match(r.stderr, /data\/sources\/story\/capture.html\n/);
+  assert.match(r.stderr, /squash the branch onto main/);
 });
 
-test('merging main into a story does not rescan captures already on main', (t) => {
-  const f = fixture(t, { files: { 'data/sources/clean.txt': 'ordinary source\n' }, adopted: true });
-  writeFileSync(join(f.site, 'data/sources/existing.txt'), `${patterns[0][1]}\n`);
-  f.git('commit', '-qam', 'capture already on main');
+test('a branch that commits only source pointers publishes', (t) => {
+  const f = fixture(t, { files: { 'data/sources/story/capture.html.sha256': `${'a'.repeat(64)} 15\n` } });
+  const r = f.run();
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(f.git('rev-parse', 'main'), f.git('rev-parse', 'origin/main'));
+});
+
+test('source files already on main do not stop a story that merged main', (t) => {
+  const f = fixture(t, { files: { 'data/sources/story/capture.html.sha256': `${'a'.repeat(64)} 15\n` } });
+  writeFileSync(join(f.site, 'data/sources/existing.txt'), 'changed on main before the move\n');
+  f.git('commit', '-qam', 'source change already on main');
   f.git('push', '-q', 'origin', 'main');
-  const before = f.git('rev-parse', 'main');
   f.git('switch', '-q', 'story');
   f.git('merge', '-q', '--no-ff', '-m', 'merge main into story', 'main');
   f.git('switch', '-q', 'main');
   const r = f.run();
   assert.equal(r.status, 0, r.stderr);
-  assert.ok(!r.stderr.includes('Mapbox'), r.stderr);
-  assert.notEqual(f.git('rev-parse', 'main'), before);
   assert.equal(f.git('rev-parse', 'main'), f.git('rev-parse', 'origin/main'));
 });
 

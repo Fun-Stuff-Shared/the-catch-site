@@ -1,9 +1,6 @@
 #!/usr/bin/env zsh
 # usage: publish.sh [--merge <branch>]... [--no-push] <story-id>...
 # CATCH_BASE names the branch to publish to (main); CATCH_LIVE the site that branch serves.
-# Incoming data/sources/ captures are scanned before merging. CATCH_SOURCE_SCAN_ALLOW=1
-# allows reviewed public tokens to remain byte-exact; findings are still reported.
-# This heuristic is not GitHub push protection approval and never edits source bytes.
 set -euo pipefail
 publish_script=$0 publish_command=initialization publish_line=$LINENO
 trap 'publish_command=$ZSH_DEBUG_CMD publish_line=$LINENO' DEBUG
@@ -37,51 +34,6 @@ if (( push )) && [[ $base == main ]]; then
     git -C $site merge -q --ff-only origin/$base
   fi
 fi
-
-python3 -I - $site $base $merges <<'EOF'
-import os, re, subprocess, sys
-
-site, base, *branches = sys.argv[1:]
-def git(*args):
-    return subprocess.check_output(['git', '-C', site, *args])
-
-patterns = [(name, re.compile(pattern)) for name, pattern in [
-    ('Mapbox', rb'\b[ps]k\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}'),
-    ('AWS', rb'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b'),
-    ('GitHub', rb'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})'),
-    ('Slack', rb'\bxox[a-z]-[A-Za-z0-9-]{10,}'),
-    ('Google', rb'\bAIza[A-Za-z0-9_-]{35}'),
-    ('Stripe', rb'\b[rs]k_live_[A-Za-z0-9]{16,}'),
-    ('private key', rb'-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----'),
-]]
-found = False
-seen_commits = set()
-seen_findings = set()
-for branch in branches:
-    commits = git('rev-list', '--reverse', f'{base}..{branch}').decode().splitlines()
-    for commit in commits:
-        if commit in seen_commits:
-            continue
-        seen_commits.add(commit)
-        parents = git('rev-list', '--parents', '-n', '1', commit).split()[1:]
-        merge_diff = '-c' if len(parents) > 1 else '-m'
-        paths = git('diff-tree', '--root', merge_diff, '-r', '--no-commit-id', '--name-only', '-z', '--no-renames', '--diff-filter=ACMT', commit, '--', 'data/sources/')
-        short = git('rev-parse', '--short', commit).decode().strip()
-        for path in sorted(set(paths.split(b'\0')) - {b''}):
-            name = os.fsdecode(path)
-            content = git('show', f'{commit}:{name}')
-            for number, line in enumerate(content.split(b'\n'), 1):
-                for label, pattern in patterns:
-                    finding = (name, number, label, line)
-                    if pattern.search(line) and finding not in seen_findings:
-                        seen_findings.add(finding)
-                        found = True
-                        print(f'{name}:{number}: {label} pattern (commit {short}, branch {branch})', file=sys.stderr)
-if found:
-    if os.environ.get('CATCH_SOURCE_SCAN_ALLOW') != '1':
-        sys.exit('Source key scan stopped publication before merge. Review findings; for public tokens that must remain byte-exact, rerun with CATCH_SOURCE_SCAN_ALLOW=1. No source bytes were changed. GitHub may still reject the push.')
-    print('CATCH_SOURCE_SCAN_ALLOW=1: continuing with reported source patterns unchanged; GitHub may still reject the push.', file=sys.stderr)
-EOF
 
 # Only .sha256 pointers to saved sources belong in git history; a branch cut before that must adopt its sources first.
 for b in $merges; do

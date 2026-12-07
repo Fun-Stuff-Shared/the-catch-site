@@ -107,6 +107,8 @@ test("the build's pull leaves out media, which pages show by the size in the poi
   const saved = savedText({ pinned_path: pdfPath, text_path: textPath }, base);
   assert.equal(saved.text, text.toString());
   assert.match(saved.note, new RegExp(`PDF document of ${(pdf.length / 1e6).toFixed(1).replace(/\.0$/, "")} MB`));
+  write(base, pdfPath, "an older, longer capture of the same document");
+  assert.deepEqual(savedText({ pinned_path: pdfPath, text_path: textPath }, base), saved, "a stale skipped file never sets the size");
   await pull([pdfPath], { base });
   assert.deepEqual(savedText({ pinned_path: pdfPath, text_path: textPath }, base), saved);
 });
@@ -187,4 +189,19 @@ test("adopt turns tracked source files into pointers, keeps the files as cache, 
 test("rate limits and server errors are retried; other refusals are not", () => {
   assert.deepEqual([429, 500, 503].map(transient), [true, true, true]);
   assert.deepEqual([403, 404, 412].map(transient), [false, false, false]);
+});
+
+test("adopt interrupted after staging pointers but before untracking the files finishes on rerun", async (t) => {
+  const base = site(t);
+  await storage(t);
+  const git = (...args) => execFileSync("git", ["-C", base, ...args], { encoding: "utf8" });
+  git("init", "-q");
+  write(base, ".gitignore", "data/sources/**\n!data/sources/**/\n!data/sources/**/*.sha256\n");
+  write(base, pdfPath, pdf);
+  git("add", "-f", ".gitignore", pdfPath);
+  await store([pdfPath], { base });
+  git("add", "-f", `${pdfPath}.sha256`);
+  assert.deepEqual(git("ls-files", "data/sources").trim().split("\n"), [pdfPath, `${pdfPath}.sha256`]);
+  assert.deepEqual(await adopt({ base, log: () => {} }), { tracked: 1, stored: 0, already: 0, current: 1 });
+  assert.deepEqual(git("ls-files", "data/sources").trim().split("\n"), [`${pdfPath}.sha256`]);
 });
