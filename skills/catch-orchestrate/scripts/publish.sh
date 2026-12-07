@@ -92,12 +92,15 @@ for b in $merges; do
     print "merge of $b conflicts with $base or an earlier --merge branch. In $b's worktree, merge $base, resolve, commit, and rerun." >&2; exit 1 }
 done
 changed=()
-for f in ${(f)"$(git diff --name-only $base HEAD -- checks/manifests src/pages/events)"}; do
+for f in ${(f)"$(git diff --name-only $base HEAD -- checks/manifests checks/claims src/pages/events src/data)"}; do
+  s=
   case $f in
     src/pages/events/*/index.astro) ;;
-    src/pages/events/*/*.astro) s=${${f#src/pages/events/}%.astro}; changed+=${s%%/*}--${s#*/} ;;
-    checks/manifests/*--*.json) s=${${f#checks/manifests/}%.json}; [[ -e src/pages/events/${s%%--*}/${s#*--}.astro ]] && changed+=$s ;;
+    src/pages/events/*/*.astro) s=${${f#src/pages/events/}%.astro}; s=${s%%/*}--${s#*/} ;;
+    checks/manifests/*--*.json|checks/claims/*--*.json) s=${${f:t}%.json} ;;
+    src/data/*.mjs) [[ ${f:t} =~ '^(.+)-([0-9]{4}-[0-9]{2}-[0-9]{2}-.+)\.mjs$' ]] && s=$match[1]--$match[2] ;;
   esac
+  [[ -n $s && -e src/pages/events/${s%%--*}/${s#*--}.astro ]] && changed+=$s
 done
 missing=(${${(u)changed}:|stories})
 (( ${#missing} == 0 )) || {

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 const source = readFileSync(new URL('../skills/catch-orchestrate/scripts/publish.sh', import.meta.url), 'utf8');
-function fixture(t, { reject = false, files = {}, editor = '' } = {}) {
+function fixture(t, { reject = false, files = {}, editor = '', base = {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'catch-publish-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const site = join(root, 'site');
@@ -47,6 +47,7 @@ function fixture(t, { reject = false, files = {}, editor = '' } = {}) {
   put(join(site, 'skills/catch-story/scripts/editor_read.py'), editor);
   for (const name of ['deploy-wait', 'live-ready', 'live-audit']) put(join(site, `scripts/${name}.mjs`), '');
   put(join(site, 'data/sources/existing.txt'), 'ordinary source\n');
+  for (const [path, text] of Object.entries(base)) put(join(site, path), text);
   git('add', '--all');
   git('commit', '-qm', 'base');
   const before = git('rev-parse', 'main');
@@ -267,4 +268,14 @@ test('a merge that changes a story not named for publishing is refused', (t) => 
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /change stories not named for publishing.*other--2026-12-01-thing/);
   assert.equal(f.git('rev-parse', 'main'), f.before);
+});
+
+test('a merge that changes only the data module or claim ledger of an unnamed story is refused', (t) => {
+  for (const [path, text] of [['src/data/other-2026-12-01-thing.mjs', 'export const event = {dek: "new"};\n'], ['checks/claims/other--2026-12-01-thing.json', '{}']]) {
+    const f = fixture(t, { base: { 'src/pages/events/other/2026-12-01-thing.astro': 'page\n' }, files: { [path]: text } });
+    const r = f.run();
+    assert.notEqual(r.status, 0, path);
+    assert.match(r.stderr, /change stories not named for publishing.*other--2026-12-01-thing/, path);
+    assert.equal(f.git('rev-parse', 'main'), f.before);
+  }
 });
