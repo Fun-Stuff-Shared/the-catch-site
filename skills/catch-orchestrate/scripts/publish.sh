@@ -91,6 +91,18 @@ for b in $merges; do
     git merge --abort || true; cd $site; git worktree remove --force $wt; git branch -q -D ${wt:t}
     print "merge of $b conflicts with $base or an earlier --merge branch. In $b's worktree, merge $base, resolve, commit, and rerun." >&2; exit 1 }
 done
+changed=()
+for f in ${(f)"$(git diff --name-only $base HEAD -- checks/manifests src/pages/events)"}; do
+  case $f in
+    src/pages/events/*/index.astro) ;;
+    src/pages/events/*/*.astro) s=${${f#src/pages/events/}%.astro}; changed+=${s%%/*}--${s#*/} ;;
+    checks/manifests/*--*.json) s=${${f#checks/manifests/}%.json}; [[ -e src/pages/events/${s%%--*}/${s#*--}.astro ]] && changed+=$s ;;
+  esac
+done
+missing=(${${(u)changed}:|stories})
+(( ${#missing} == 0 )) || {
+  cd $site; git worktree remove --force $wt; git branch -q -D ${wt:t}
+  print "the merges change stories not named for publishing, so their checks would not run: ${missing}. Name each one." >&2; exit 1 }
 npm ci --no-progress --silent
 zsh $here/fetch-pinned.sh >/dev/null
 

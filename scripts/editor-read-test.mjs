@@ -43,6 +43,8 @@ test("publish check: no read, open findings, unchanged fixed sentence and bare d
   assert.match(r.stderr, /E2 is declined without a reason/);
   read(root, [["sentence", "The court heard the case", "fixed"]]);
   assert.match(run(root, "check", story).stderr, /E1 is marked fixed but the page still reads/);
+  read(root, [["sentence", "", "fixed"]]);
+  assert.match(run(root, "check", story).stderr, /E1 is a sentence finding with no quote/);
 });
 
 test("publish check passes when every finding is marked and the read covers the page; prints declines", () => {
@@ -77,10 +79,11 @@ test("an answer without a quote from the page is rejected", () => {
   const root = site("<p>The court heard the case on Tuesday morning.</p>");
   const out = py(root, `page = "The court heard the case on Tuesday morning."
 ok = {"answers": [{"q": 1, "answer": "fine", "quotes": ["court heard the case on Tuesday"]}, {"q": 2, "answer": "gap", "findings": [{"kind": "gap", "quote": "", "problem": "no lean"}]}]}
-bad = {"answers": [{"q": 1, "answer": "fine", "quotes": []}, {"q": 2, "answer": "x", "quotes": ["words not on the page at all"]}]}
+bad = {"answers": [{"q": 1, "answer": "fine", "quotes": ["The"]}, {"q": 2, "answer": "x", "quotes": ["words not on the page at all"], "findings": [{"kind": "sentence", "quote": "", "problem": "p"}]}]}
 print(e.problems(ok, page, 2)); print(e.problems(bad, page, 2))`);
   const [ok, bad] = out.stdout.trim().split("\n");
   assert.equal(ok, "[]");
   assert.match(bad, /question 1: an answer with no finding must quote the page/);
   assert.match(bad, /question 2: quote not on the page/);
+  assert.match(bad, /question 2: a sentence finding must quote the page word for word: ''/);
 });

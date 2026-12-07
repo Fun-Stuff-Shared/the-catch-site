@@ -160,7 +160,7 @@ def problems(reply, page, count):
         web = n == 16
         quotes = [q for q in a.get("quotes") or [] if isinstance(q, str) and q.strip()]
         findings = [f for f in a.get("findings") or [] if isinstance(f, dict)]
-        good = [q for q in quotes if web or norm(q) in flat]
+        good = [q for q in quotes if web or (len(norm(q).split()) >= 3 and norm(q) in flat)]
         for q in quotes:
             if q not in good:
                 errs.append(f"question {n}: quote not on the page, word for word: {q!r}")
@@ -169,7 +169,7 @@ def problems(reply, page, count):
         for f in findings:
             if f.get("kind") not in ("sentence", "gap") or not (f.get("problem") or "").strip():
                 errs.append(f"question {n}: each finding needs kind sentence or gap and a problem")
-            elif f.get("kind") == "sentence" and norm(f.get("quote") or "") not in flat:
+            elif f.get("kind") == "sentence" and (len(norm(f.get("quote") or "").split()) < 3 or norm(f.get("quote")) not in flat):
                 errs.append(f"question {n}: a sentence finding must quote the page word for word: {f.get('quote')!r}")
     return errs
 
@@ -256,7 +256,9 @@ def disposition_errors(md, page):
     errs, flat = [], norm(page)
     for fid, kind, quote, disp in findings_of(md):
         if disp == "fixed":
-            if kind == "sentence" and quote and norm(quote) in flat:
+            if kind == "sentence" and not quote.strip():
+                errs.append(f"{fid} is a sentence finding with no quote; it cannot be checked as fixed")
+            elif kind == "sentence" and norm(quote) in flat:
                 errs.append(f"{fid} is marked fixed but the page still reads, word for word: {quote!r}")
         elif disp.startswith("declined:"):
             if len(disp.split(":", 1)[1].strip()) < 10:

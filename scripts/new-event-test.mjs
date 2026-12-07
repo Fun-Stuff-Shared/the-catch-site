@@ -77,3 +77,24 @@ test('recipe strings that cannot land in generated source are refused', () => {
     assert.match(readFileSync(join(root, 'src/pages/events/ok/2027-03-01-m.astro'), 'utf8'), /text=\{"She said \\"so\\" \\\\ done"\}/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('a court argument scaffold names its recipe and stage, so the gate holds it to the argument sections', async () => {
+  const root = scratch();
+  try {
+    const result = run(root, ['--recipe', 'court-ruling', '--stage', 'argument', '--slug', 'guns', '--date', '2026-12-02', '--moment', 'court hears challenge']);
+    assert.equal(result.status, 0, result.stderr);
+    const manifest = JSON.parse(readFileSync(join(root, 'checks/manifests/guns--2026-12-02-court-hears-challenge.json'), 'utf8'));
+    assert.equal(manifest.recipe, 'court-ruling');
+    assert.equal(manifest.recipe_stage, 'argument');
+    assert.equal(manifest.story_type, 'court');
+    const page = readFileSync(join(root, 'src/pages/events/guns/2026-12-02-court-hears-challenge.astro'), 'utf8');
+    assert.match(page, /<section id="bench-lean">/);
+    assert.doesNotMatch(page, /<section id="what-next">/);
+    const { recipeFindings } = await import('./story-render-checks.mjs');
+    const found = recipeFindings(root, 'm.json', manifest, '<main><section id="what-happened"><p>x</p></section></main>');
+    assert.match(found.join('\n'), /requires the section "Where the bench leaned" \(bench-lean\)/);
+    assert.match(run(root, ['--recipe', 'court-ruling', '--stage', 'trial', '--slug', 'guns', '--date', '2026-12-03', '--moment', 'x']).stderr, /--stage must be one of ruling, argument, order/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
