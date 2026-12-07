@@ -7,6 +7,8 @@ import Cite from "../../../components/Cite.astro";
 import KpiStrip from "../../../components/story/KpiStrip.astro";
 import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
 import QuoteCard from "../../../components/story/QuoteCard.astro";
+import OutletCheck from "../../../components/story/OutletCheck.astro";
+import OutletCheckFold from "../../../components/story/OutletCheckFold.astro";
 import StorySources from "../../../components/StorySources.astro";
 import { claim } from "../../../lib/claims.mjs";
 import { event, n, chronology, states, ownership, lethality, studies } from "../../../data/ar-15-bans-2026-12-02-supreme-court-hears-ar-15-ban-challenge.mjs";
@@ -31,6 +33,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
           <li><a href="#history">How the law got here</a></li>
           <li><a href="#reach">Which laws a ruling would reach</a></li>
           <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#outlets">What the coverage got right, and what it got wrong</a></li>
           <li><a href="#do-bans-work">Do bans work?</a></li>
           <li><a href="#federal">Where the federal government stands</a></li>
           <li><a href="#next">What happens next</a></li>
@@ -115,7 +118,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
       <section id="the-catch">
         <aside class="the-catch" data-layer="fact">
           <h2 class="tt-label">The Catch</h2>
-          <p data-layer="narrative">The ownership and danger figures in this case each count something specific, and some coverage and some statements at the bench misstated them.<Cite c="ownership-26m" /><Cite c="ct-12-of-17" /><Cite c="npr-16m-weapons" /><Cite c="abc-12" /><Cite c="prelogar-las-vegas" /><Cite c="sotomayor-13" /></p>
+          <p data-layer="narrative">The ownership and danger figures in this case each count something specific, and some statements at the bench misstated them.<Cite c="ownership-26m" /><Cite c="ct-12-of-17" /><Cite c="prelogar-las-vegas" /><Cite c="sotomayor-13" /></p>
           <ol>
             <li>
               <h3>How many AR-15s are there?</h3>
@@ -127,7 +130,6 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
                   <tbody>{ownership.map((r) => <tr><td>{r.figure}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
                 </table>
               </figure>
-              <p data-layer="narrative">NPR reported "at least 16 million such weapons in circulation," the same number the Post-Ipsos polling gives for people who own at least one AR-15, and PBS stated the survey's projection as a fact: some 40 million AR-15s in civilian hands.<Cite c="npr-16m-weapons" /><Cite c="ipsos-16m" /><Cite c="pbs-40m" /><Cite c="ownership-40m" /></p>
             </li>
             <li>
               <h3>Rare in gun homicides, common in the deadliest shootings</h3>
@@ -139,11 +141,31 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
                   <tbody>{lethality.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
                 </table>
               </figure>
-              <p data-layer="narrative">ABC reported Connecticut's twelve as twelve AR-15s, dropping the brief's words "or similar."<Cite c="abc-12" /><Cite c="ct-12-of-17" /> On defense, the two sides draw on different records: rifles appear in 2 to 4 percent of recorded defensive gun uses by the states' count, and in 16.4 percent of incidents reported by respondents to the survey the gun owners cite.<Cite c="defensive-use" /></p>
+              <p data-layer="narrative">On defense, the two sides draw on different records: rifles appear in 2 to 4 percent of recorded defensive gun uses by the states' count, and in 16.4 percent of incidents reported by respondents to the survey the gun owners cite.<Cite c="defensive-use" /></p>
               <p data-layer="narrative">At the bench, Prelogar said the Las Vegas gunman killed 40 people, where police counted 58 and later 60, and said 40 died at the Pulse nightclub, where the FBI counts 49.<Cite c="prelogar-las-vegas" /><Cite c="prelogar-pulse" /> Justice Sotomayor said 13 states prohibit owning the rifles; Patterson put it at 11, one of them blocked by a court, and she accepted that: "Eleven -- eleven states." She also said AR-15s and similar rifles are 60 percent of the weapons used in modern mass shootings, while one study, of public mass shootings from 1966 to 2025, counts assault weapons in 60 percent of those in the 2020s, a different measure.<Cite c="sotomayor-13" /><Cite c="sotomayor-60" /> The federal government's brief says ten states and D.C. ban the rifles while its own footnote cites eleven state laws.<Cite c="sg-ten-states" /></p>
             </li>
           </ol>
         </aside>
+      </section>
+
+      <section id="outlets">
+        <p class="sec-kicker" data-layer="narrative">Checked against the records</p>
+        <h2 data-layer="fact">What the coverage got right, and what it got wrong</h2>
+        <p data-layer="fact">Nine reports follow, errors first.</p>
+        <p data-layer="proof">In these cards, mislabeled means the outlet gave a figure as something it does not count; consistent means the report matches the record it draws on; checks out means the record says it.</p>
+        <div data-layer="fact">
+          <OutletCheck outlet="PBS" claim={`wrote that "Some 40 million AR-15s are in civilian hands."`} verdict="That figure is one 2026 survey's projection of rifles owned, not a count." chip="mislabeled" status="warn" cites={[{ c: "pbs-40m" }, { c: "ownership-40m" }]} />
+          <OutletCheck outlet="NPR" claim={`reported "at least 16 million such weapons in circulation."`} verdict="Sixteen million is the Post-Ipsos poll's estimate of people who own an AR-15, not a count of weapons." chip="mislabeled" status="warn" cites={[{ c: "npr-16m-weapons" }, { c: "ipsos-16m" }]} />
+          <OutletCheck outlet="ABC News" claim={`wrote that twelve of the 17 deadliest American mass shootings since 2012 "have involved an AR-15."`} verdict={`Connecticut's brief counts twelve of the 17 as "AR-15s or similar rifles"; the Washington Post chart it cites marks ten as AR-15s.`} chip="mislabeled" status="warn" cites={[{ c: "abc-12" }, { c: "ct-12-of-17" }]} />
+          <OutletCheckFold count={6} method="against the argument transcript, the briefs and the surveys the figures come from.">
+            <OutletCheck folded outlet="Associated Press" claim={`wrote that Americans own "an estimated 40 million AR-15-type rifles, according to a 2026 survey cited by challengers."`} verdict="Checks out: it gives the figure as a survey estimate." chip="checks out" status="ok" cites={[{ c: "ap-40m-survey" }, { c: "ownership-40m" }]} />
+            <OutletCheck folded outlet="CBS News" claim={`attributed to the gun owners' lawyers both the roughly 16 million owners and the argument that handguns are used in homicides over 16 times more often than rifles.`} verdict="Checks out against their brief." chip="checks out" status="ok" cites={[{ c: "cbs-attributed" }, { c: "handgun-16-times" }]} />
+            <OutletCheck folded outlet="ABC News" claim={`wrote that the AR-15 is owned by an estimated 16 million Americans.`} verdict="Consistent with the Post-Ipsos estimate of owners." chip="consistent" status="ok" cites={[{ c: "abc-16m-owners" }, { c: "ipsos-16m" }]} />
+            <OutletCheck folded outlet="Fox News" claim={`gave the opponents of the bans' figure of an estimated 26 million owners.`} verdict="Consistent with the survey the gun owners cite, which estimates owners." chip="consistent" status="ok" cites={[{ c: "fox-26m-owners" }, { c: "ownership-26m" }]} />
+            <OutletCheck folded outlet="Associated Press" claim={`wrote that the gun rights groups have argued that about 20 million to 30 million people own the rifles.`} verdict="Consistent with the owner estimates in the record." chip="consistent" status="ok" cites={[{ c: "ap-20-30m" }, { c: "ownership-26m" }]} />
+            <OutletCheck folded outlet="Fox News" claim={`reported that Patterson answered Justice Sotomayor's 13 states with 11, one of them enjoined.`} verdict="Checks out against the transcript; Sotomayor accepted the 11." chip="checks out" status="ok" cites={[{ c: "fox-sotomayor-11" }, { c: "sotomayor-13" }]} />
+          </OutletCheckFold>
+        </div>
       </section>
 
       <section id="do-bans-work">
