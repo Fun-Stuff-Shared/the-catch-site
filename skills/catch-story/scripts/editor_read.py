@@ -258,19 +258,20 @@ DISPOSITION = re.compile(r"^Disposition: (.*)$", re.MULTILINE)
 
 
 def dispositions(md):
-    start = md.find("\n## Must fix\n")
-    if start < 0:
+    start, end = md.find("\n## Must fix\n"), md.find("\n## Notes\n")
+    if start < 0 or end < start:
         return None
-    body = md[start + 1:]
-    end = body.find("\n## ")
-    return [m.group(1).strip() for m in DISPOSITION.finditer(body if end < 0 else body[:end])]
+    section = md[start + 1:end]
+    if re.search(r"^## ", section[3:], re.MULTILINE):
+        return None
+    return [m.group(1).strip() for m in DISPOSITION.finditer(section)]
 
 
 def disposition_errors(md, findings, page):
     errs, flat = [], norm(page)
     marks = dispositions(md)
     if marks is None or len(marks) != len(findings):
-        return [f"the read wrote {len(findings)} must-fix finding(s) but its Must fix list has {'no section' if marks is None else len(marks)} Disposition line(s); restore the list as the read wrote it"]
+        return [f"the read wrote {len(findings)} must-fix finding(s) but its Must fix list has {'no section, or lost its Notes heading, with' if marks is None else len(marks)} Disposition line(s); restore the list as the read wrote it"]
     for f, disp in zip(findings, marks):
         fid, quote = f["id"], f["quote"]
         if disp == "fixed":

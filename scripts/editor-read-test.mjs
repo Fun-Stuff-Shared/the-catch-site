@@ -124,7 +124,10 @@ test("hand edits to the read cannot hide or change a must-fix finding", () => {
   writeFileSync(path, readFileSync(path, "utf8").replace("- N1 (", "Disposition: open\n- N1 ("));
   assert.equal(run(root, "check", story).status, 0);
   writeFileSync(path, readFileSync(path, "utf8").replace("## Must fix", "## Fix"));
-  assert.match(run(root, "check", story).stderr, /has no section Disposition/);
+  assert.match(run(root, "check", story).stderr, /has no section, or lost its Notes heading/);
+  read(root, [["gap", "heard the case", "open"]]);
+  writeFileSync(path, readFileSync(path, "utf8").replace(/### E1 [\s\S]*?Disposition: open\n/, "").replace("## Notes\n", "").replace("- N1 (", "Disposition: fixed\n- N1 ("));
+  assert.match(run(root, "check", story).stderr, /lost its Notes heading/);
 });
 
 test("impact must be a whole number from 1 to 5, and equal-impact findings keep the order they came in", () => {
