@@ -62,6 +62,8 @@ function client(access) {
   return new AwsClient({ accessKeyId, secretAccessKey, service: "s3", region: "auto" });
 }
 
+// Storage gzips text for a client that accepts it, and then reports no length; ask for the bytes as stored.
+const IDENTITY = { "accept-encoding": "identity" };
 const objectUrl = (hex) => `${(process.env.CATCH_SOURCES_URL ?? BUCKET_URL).replace(/\/$/, "")}/sha256/${hex}`;
 
 async function retrying(action) {
@@ -86,7 +88,7 @@ export async function pull(paths = pointers(), { base = root } = {}) {
     }
     s3 ??= client("read");
     const bytes = await retrying(async () => {
-      const response = await s3.fetch(objectUrl(hex));
+      const response = await s3.fetch(objectUrl(hex), { headers: IDENTITY });
       if (!response.ok) throw new Error(`${path}: storage answered ${response.status}`);
       return Buffer.from(await response.arrayBuffer());
     });
@@ -110,11 +112,11 @@ export async function put(paths, { base = root } = {}) {
     const bytes = readFileSync(join(base, path));
     if (sha256(bytes) !== m[1]) throw new Error(`${path}: the file does not match its hash`);
     const url = objectUrl(m[1]);
-    const head = await retrying(() => s3.fetch(url, { method: "HEAD" }));
+    const head = await retrying(() => s3.fetch(url, { method: "HEAD", headers: IDENTITY }));
     if (head.ok && Number(head.headers.get("content-length")) === bytes.length) { already++; continue; }
     const response = await retrying(() => s3.fetch(url, { method: "PUT", body: bytes, headers: { "content-type": TYPES[extname(path).toLowerCase()] ?? "application/octet-stream" } }));
     if (!response.ok) throw new Error(`${path}: storage refused the upload (${response.status}): ${(await response.text()).slice(0, 200)}`);
-    const check = await s3.fetch(url, { method: "HEAD" });
+    const check = await s3.fetch(url, { method: "HEAD", headers: IDENTITY });
     if (!check.ok || Number(check.headers.get("content-length")) !== bytes.length) throw new Error(`${path}: upload did not land (${check.status})`);
     stored++;
   }
