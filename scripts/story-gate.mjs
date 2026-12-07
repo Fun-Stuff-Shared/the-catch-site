@@ -8,6 +8,7 @@ import { eventPath } from "../src/lib/state.mjs";
 import { emptyFactsSections, checkAuthoredSections } from "./check-state-pages.mjs";
 import { storyFindings } from "./story-copy-rules.mjs";
 import { REQUIRED_STEPS, recordManifestFindings, layerFindings, citationFindings } from "./article-checks.mjs";
+import { renderFindings, recipeFindings } from "./story-render-checks.mjs";
 
 // Authored story sources, then stories a manifest routes to by state event id.
 export function storyPageList(root) {
@@ -91,6 +92,17 @@ export function storyManifestFindings(root, dist, { subject, story, manifestPath
   return fail;
 }
 
+// The sections the story's recipe requires, on its built page. Runs for retired and dossier
+// manifests too; an unreadable manifest is reported by storyManifestFindings.
+export function storyRecipeFindings(root, dist, { subject, story, manifestPath }) {
+  const storyFile = join(dist, "events", subject, story, "index.html");
+  const html = existsSync(storyFile) ? readFileSync(storyFile, "utf8") : null;
+  const mPath = manifestPath || join(root, "checks/manifests", `${subject}--${story}.json`);
+  let manifest = null;
+  try { manifest = JSON.parse(readFileSync(mPath, "utf8")); } catch { return []; }
+  return recipeFindings(root, mPath, manifest, html);
+}
+
 // Records every manifest holds, and the outlet records, for citation and record-chip checks.
 export function recordIndex(root) {
   const manifestRecordIds = new Set();
@@ -113,7 +125,8 @@ export function outletLinkFindings(html, rel, outletByUrl) {
   return fail;
 }
 
-// What the built story page shows: layer typing, Just the facts, reader copy and citations.
+// What the built story page shows: layer typing, Just the facts, reader copy, citations, and
+// rendering defects (repeated source numbers, citations in headings, figure-only Just the facts).
 export function storyPageFindings(html, route, citationRecords, root) {
   const fail = [...layerFindings(html, route)];
   if (html.includes("mode-switcher")) {
@@ -121,6 +134,7 @@ export function storyPageFindings(html, route, citationRecords, root) {
   }
   fail.push(...storyFindings(html, route));
   fail.push(...citationFindings(html, route, citationRecords, root));
+  fail.push(...renderFindings(html, route));
   return fail;
 }
 

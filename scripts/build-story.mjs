@@ -87,7 +87,8 @@ async function postProcess(out) {
 
 // The full gate's rules that concern this story, run on the story build's pages.
 export async function gateStory(root, out, scope) {
-  const { storyManifestFindings, typedCellFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings } = await import("./story-gate.mjs");
+  const { storyManifestFindings, typedCellFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings, storyRecipeFindings } = await import("./story-gate.mjs");
+  const { recordsColumnFindings } = await import("./story-render-checks.mjs");
   const { publicCopyFindings } = await import("./article-checks.mjs");
   const { articleRegistrations } = await import("./article-pages.mjs");
   const { shellInspector } = await import("./check-shell.mjs");
@@ -110,6 +111,8 @@ export async function gateStory(root, out, scope) {
   const retired = manifest.state_event_id && isRetired(manifest.state_event_id);
   const { manifestRecordIds, manifestRecords, outletByUrl, outletById, citationRecords } = recordIndex(root);
   fail.push(...storyPageFindings(html, route, citationRecords, root));
+  fail.push(...storyRecipeFindings(root, out, { subject, story: slug }));
+  fail.push(...recordsColumnFindings(out, [{ html }]));
   if (STANDING_SUBJECTS.includes(`${subject}.mjs`)) fail.push(...await standingValueFindings(root, `${subject}.mjs`, manifestRecords));
 
   const built = scope.routes.filter((r) => existsSync(page(r)));

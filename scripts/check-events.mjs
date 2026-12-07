@@ -13,10 +13,10 @@ import { readState, readPublishedState, eventPath } from "../src/lib/state.mjs";
 import { checkStatePages, checkPageFigures } from "./check-state-pages.mjs";
 import { checkV2Pages, formatV2Report } from "./check-v2-pages.mjs";
 import { recordManifestFindings, publicCopyFindings } from './article-checks.mjs';
-import { storyPageList, typedCellFindings, storyManifestFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings } from './story-gate.mjs';
+import { storyPageList, typedCellFindings, storyManifestFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings, storyRecipeFindings } from './story-gate.mjs';
 import { articleRegistrations } from './article-pages.mjs';
 import { checkArticlePages } from './check-article-pages.mjs';
-import { renderFindings, recordsColumnFindings, recipeFindings } from './story-render-checks.mjs';
+import { recordsColumnFindings } from './story-render-checks.mjs';
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const fail = [];
@@ -178,24 +178,16 @@ if (existsSync(routesFile)) {
 }
 
 // ---- 3. What each story page shows ---------------------------------------------
-// Layer typing, Just the facts, reader copy and citations; the rules live in story-gate.mjs.
+// Layer typing, Just the facts, reader copy, citations and rendering defects; the rules live
+// in story-gate.mjs.
 for (const { subject, story } of storyPages) {
   const storyFile = join(dist, "events", subject, story, "index.html");
   if (existsSync(storyFile)) fail.push(...storyPageFindings(readFileSync(storyFile, "utf8"), `/events/${subject}/${story}/`, citationRecords, ROOT));
 }
 
-// Rendering defects (repeated source numbers, citations in headings, figure-only Just the facts,
-// a records number column too narrow) and the sections a story's recipe requires.
-const builtStories = [];
-for (const { subject, story, manifestPath } of storyPages) {
-  const storyFile = join(dist, "events", subject, story, "index.html");
-  const html = existsSync(storyFile) ? readFileSync(storyFile, "utf8") : null;
-  if (html) { builtStories.push({ html }); fail.push(...renderFindings(html, `/events/${subject}/${story}/`)); }
-  const mPath = manifestPath || join(ROOT, "checks/manifests", `${subject}--${story}.json`);
-  let manifest = null;
-  try { manifest = JSON.parse(readFileSync(mPath, "utf8")); } catch { /* reported with the manifest checks above */ }
-  if (manifest) fail.push(...recipeFindings(ROOT, mPath, manifest, html));
-}
+// The records list's number column must fit the widest source number of any built story.
+const builtStories = storyPages.map(({ subject, story }) => join(dist, "events", subject, story, "index.html")).filter(existsSync).map((file) => ({ html: readFileSync(file, "utf8") }));
+for (const page of storyPages) fail.push(...storyRecipeFindings(ROOT, dist, page));
 fail.push(...recordsColumnFindings(dist, builtStories));
 
 const allStateViews = readState();
