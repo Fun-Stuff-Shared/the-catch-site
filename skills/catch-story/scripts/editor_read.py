@@ -170,7 +170,7 @@ def problems(reply, page, count):
         for f in findings:
             if f.get("kind") not in ("sentence", "gap") or not (f.get("problem") or "").strip():
                 errs.append(f"question {n}: each finding needs kind sentence or gap and a problem")
-            elif f.get("tier") not in ("must", "note") or f.get("impact") not in (1, 2, 3, 4, 5):
+            elif f.get("tier") not in ("must", "note") or type(f.get("impact")) is not int or not 1 <= f["impact"] <= 5:
                 errs.append(f"question {n}: each finding needs tier must or note and impact 1 to 5")
             elif f.get("kind") == "sentence" and (len(norm(f.get("quote") or "").split()) < 3 or norm(f.get("quote")) not in flat):
                 errs.append(f"question {n}: a sentence finding must quote the page word for word: {f.get('quote')!r}")
@@ -193,9 +193,12 @@ def render(story, rnd, reply, qs, page, manifest):
         out += [""]
         for f in a.get("findings") or []:
             findings.append((n, f))
-    ranked = sorted((x for x in findings if x[1]["tier"] == "must"), key=lambda x: -x[1]["impact"])
+    order = {id(f): i for i, (_, f) in enumerate(findings)}
+    rank = lambda x: (-x[1]["impact"], order[id(x[1])])
+    ranked = sorted((x for x in findings if x[1]["tier"] == "must"), key=rank)
     must, over = ranked[:MAX_MUST], ranked[MAX_MUST:]
-    notes = sorted([x for x in findings if x[1]["tier"] == "note"] + over, key=lambda x: (-x[1]["impact"], x[0]))
+    notes = sorted([x for x in findings if x[1]["tier"] == "note"] + over, key=rank)
+    out[2:2] = [f"- must fix: {len(must)}"]
     out += ["## Must fix", "",
             "Each is a lead. Check it against the page and the record before changing anything, then",
             "replace `open` with `fixed` or `declined: <the reason>`. Publishing waits on these.", ""]
@@ -207,7 +210,7 @@ def render(story, rnd, reply, qs, page, manifest):
     out += ["## Notes", "", "Smaller points, most reader impact first. Fix the ones worth it; nothing waits on them.", ""]
     for i, (n, f) in enumerate(notes, 1):
         quote = f" (\"{f['quote']}\")" if f.get("quote") else ""
-        demoted = ", over the must-fix limit" if (n, f) in over else ""
+        demoted = ", over the must-fix limit" if any(f is g for _, g in over) else ""
         out.append(f"- N{i} (question {n}, impact {f['impact']}{demoted}): {f['problem'].strip()}{quote}")
     return "\n".join(out) + "\n", (len(must), len(notes))
 
@@ -253,19 +256,27 @@ DISPOSITION = re.compile(r"^Disposition: (.*)$", re.MULTILINE)
 
 
 def findings_of(md):
-    part = md.split("\n## Must fix\n", 1)[-1].split("\n## Notes\n", 1)[0]
-    rows = []
-    for block in re.split(r"\n(?=### E\d+ )", part)[1:]:
-        head = re.match(r"### (E\d+) \(question \d+, (\w+)", block)
-        quote = re.search(r"^> (.*)$", block, re.MULTILINE)
-        disp = DISPOSITION.search(block)
-        fid, kind = (head.group(1), head.group(2)) if head else (block.split("\n", 1)[0].strip(), "sentence")
-        rows.append((fid, kind, quote.group(1) if quote else "", disp.group(1).strip() if disp else ""))
+    start = md.find("\n## Must fix\n")
+    body = md[start:] if start >= 0 else md
+    rows, prev = [], 0
+    for i, m in enumerate(DISPOSITION.finditer(body), 1):
+        block = body[prev:m.start()]
+        prev = m.end()
+        heads = re.findall(r"^### (.*)$", block, re.MULTILINE)
+        head = heads[-1] if heads else ""
+        fid = (re.search(r"\bE\d+\b", head) or re.search(r".+", head or f"finding {i}")).group(0)
+        kind = "gap" if re.search(r"\bgap\b", head) else "sentence"
+        quotes = re.findall(r"^> (.*)$", block, re.MULTILINE)
+        rows.append((fid, kind, quotes[-1] if quotes else "", m.group(1).strip()))
     return rows
 
 
 def disposition_errors(md, page):
     errs, flat = [], norm(page)
+    expected = re.search(r"^- must fix: (\d+)$", md, re.MULTILINE)
+    found = len(findings_of(md))
+    if not expected or int(expected.group(1)) != found:
+        errs.append(f"the read lists {expected.group(1) if expected else 'an unknown number of'} must-fix finding(s) but {found} carry a Disposition line; restore the list as the read wrote it")
     for fid, kind, quote, disp in findings_of(md):
         if disp == "fixed":
             if kind == "sentence" and not quote.strip():
