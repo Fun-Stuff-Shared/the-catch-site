@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # usage: ask.sh <prompt-file> <answer-file> [--inline FILE | -f FILE]...
-# Sends the prompt, with each --inline file pasted after it and each -f file attached, to GPT-6 Sol (high) in ChatGPT Web
+# Sends the prompt, with each --inline file pasted after it and each -f file attached, at high effort to the model ChatGPT Web has selected
 # through the running Codex Web GPT launcher (the chatgpt-web-ask skill), and writes the answer.
 # One ask at a time across all sessions: the launcher holds five ChatGPT tabs, shared with
 # Codex bridge tasks. A failure reports whether ChatGPT got the message (submitted). Exit 3
@@ -42,7 +42,7 @@ print -r -- "pid=$$ host=$(hostname) user=$(id -un) command=${0:t}" > $lock/hold
 cd $checkout
 [[ $(git branch --show-current) == feat/ask ]] || { print "ask: $checkout is not on feat/ask" >&2; exit 2 }
 code=0
-bun run src/cli.ts ask --model gpt-6-sol --effort high --detach --json \
+bun run src/cli.ts ask --effort high --detach --json \
   --prompt-file $prompt $files > $answer.sent 2> $answer.log || code=$?
 [[ -s $answer.sent ]] || { print "ask: the launcher wrote nothing, so nothing reached ChatGPT (exit $code): $(<$answer.log)" >&2; exit 1 }
 run=$(python3 - $answer.sent <<'PY'
