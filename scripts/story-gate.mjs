@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { eventPath } from "../src/lib/state.mjs";
 import { emptyFactsSections, checkAuthoredSections } from "./check-state-pages.mjs";
 import { storyFindings } from "./story-copy-rules.mjs";
@@ -130,4 +131,28 @@ export function outletSavedCopyFindings(dist, record) {
   if (!existsSync(savedCopy)) return [`outlet record ${record.id} saved-copy page is missing from dist`];
   if (!existsSync(page) || !readFileSync(page, "utf8").includes(`href="/records/pins/${record.id}/"`)) return [`outlet record ${record.id} does not link to its saved copy`];
   return [];
+}
+
+// Subject modules whose standing values the series page prints, each tied to a sentence of its record.
+export const STANDING_SUBJECTS = ["fed-rate.mjs", "jobs.mjs", "miami-cargo-crash.mjs", "missouri-house-map.mjs"];
+
+export async function standingValueFindings(root, filename, manifestRecords) {
+  const subjectPath = join(root, "src/data/subjects", filename);
+  if (!existsSync(subjectPath)) return [];
+  const fail = [];
+  const { subject } = await import(pathToFileURL(subjectPath).href);
+  for (const value of subject.current ?? []) {
+    if (!value.record_id) continue;
+    const record = manifestRecords.get(value.record_id);
+    if (!record) { fail.push(`standing value ${value.label}: unknown record ${value.record_id}`); continue; }
+    if (!value.source_sentence || !value.value) { fail.push(`standing value ${value.label}: needs value and source_sentence`); continue; }
+    const text = readFileSync(join(root, record.text_path), "utf8").replace(/\s+/g, " ");
+    const sentence = value.source_sentence.replace(/\s+/g, " ");
+    if (!text.includes(sentence)) fail.push(`standing value ${value.label}: source sentence is absent from ${value.record_id}`);
+    const sourceValue = value.source_value ?? value.value;
+    if (!sentence.includes(sourceValue)) fail.push(`standing value ${value.label}: source sentence does not contain ${sourceValue}`);
+    const sourceUnit = value.source_unit ?? (value.unit === "%" ? "percent" : value.unit);
+    if (sourceUnit && !sentence.toLowerCase().includes(sourceUnit.toLowerCase())) fail.push(`standing value ${value.label}: source sentence does not contain unit ${sourceUnit}`);
+  }
+  return fail;
 }

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Builds and gates one story for the author's edit loop, in seconds instead of the full
-// build's minute and more. Astro's production build renders only the story, its series
-// page, the series and home indexes, and the record pages of the records it cites; every
-// other page is replaced by an empty one. The built pages go through the same post-build
+// build's minute and more. It refreshes the inputs the full build does, then Astro's
+// production build renders only the story, its series page, the series and home indexes,
+// and the record pages of the records it cites; every other page is replaced by an empty one. The built pages go through the same post-build
 // passes and the event gate's per-story rules (story-gate.mjs), plus the shell and heading
 // rules, then are copied into dist so bind reads them. The full build (npm run build) stays
 // the gate for publishing: it alone checks what spans every page.
 // Usage: npm run build:story -- <subject>--<slug>
+import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -85,7 +86,7 @@ async function postProcess(out) {
 
 // The full gate's rules that concern this story, run on the story build's pages.
 export async function gateStory(root, out, scope) {
-  const { storyManifestFindings, typedCellFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings } = await import("./story-gate.mjs");
+  const { storyManifestFindings, typedCellFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings } = await import("./story-gate.mjs");
   const { publicCopyFindings } = await import("./article-checks.mjs");
   const { articleRegistrations } = await import("./article-pages.mjs");
   const { shellInspector } = await import("./check-shell.mjs");
@@ -106,8 +107,9 @@ export async function gateStory(root, out, scope) {
   fail.push(...typedCellFindings(root, { subject, story: slug }));
   fail.push(...storyManifestFindings(root, out, { subject, story: slug }, isRetired));
   const retired = manifest.state_event_id && isRetired(manifest.state_event_id);
-  const { manifestRecordIds, outletByUrl, outletById, citationRecords } = recordIndex(root);
+  const { manifestRecordIds, manifestRecords, outletByUrl, outletById, citationRecords } = recordIndex(root);
   fail.push(...storyPageFindings(html, route, citationRecords, root));
+  if (STANDING_SUBJECTS.includes(`${subject}.mjs`)) fail.push(...await standingValueFindings(root, `${subject}.mjs`, manifestRecords));
 
   const built = scope.routes.filter((r) => existsSync(page(r)));
   for (const r of scope.routes) if (!built.includes(r) && !r.startsWith("/records/pins/")) fail.push(`${r}: story build wrote no page`);
@@ -171,6 +173,14 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
   const scope = storyScope(root, story);
   const out = join(root, ".story-build", story);
   rmSync(out, { recursive: true, force: true });
+  // The full build's input stages: the pinned v2 snapshot and the outlet records derived from state.
+  for (const script of ["scripts/pull-v2.mjs", "scripts/build-news-records.mjs"]) {
+    const result = spawnSync(process.execPath, [join(root, script)], { cwd: root, stdio: ["inherit", "ignore", "inherit"] });
+    if (result.status !== 0) {
+      console.error(`build:story: ${script} failed; nothing was built.`);
+      return result.status || 1;
+    }
+  }
   const { build } = await import("astro");
   await build({ root, outDir: out, logLevel: "warn", vite: { plugins: [scopePlugin({ root, ...scope })] } });
   const built = performance.now();

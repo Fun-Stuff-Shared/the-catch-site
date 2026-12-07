@@ -13,7 +13,7 @@ import { readState, readPublishedState, eventPath } from "../src/lib/state.mjs";
 import { checkStatePages, checkPageFigures } from "./check-state-pages.mjs";
 import { checkV2Pages, formatV2Report } from "./check-v2-pages.mjs";
 import { recordManifestFindings, publicCopyFindings } from './article-checks.mjs';
-import { storyPageList, typedCellFindings, storyManifestFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings } from './story-gate.mjs';
+import { storyPageList, typedCellFindings, storyManifestFindings, recordIndex, outletLinkFindings, storyPageFindings, outletSavedCopyFindings, STANDING_SUBJECTS, standingValueFindings } from './story-gate.mjs';
 import { articleRegistrations } from './article-pages.mjs';
 import { checkArticlePages } from './check-article-pages.mjs';
 import { renderFindings, recordsColumnFindings, recipeFindings } from './story-render-checks.mjs';
@@ -136,24 +136,7 @@ for (const record of outletRecordData.records) {
   if (!textPath || !existsSync(textPath)) fail.push(`outlet record ${record.id} repository pin is missing`);
   else if (`sha256:${createHash("sha256").update(readFileSync(textPath)).digest("hex")}` !== record.text_sha256) fail.push(`outlet record ${record.id} repository pin hash does not recompute`);
 }
-for (const filename of ["fed-rate.mjs", "jobs.mjs", "miami-cargo-crash.mjs", "missouri-house-map.mjs"]) {
-  const subjectPath = join(ROOT, "src/data/subjects", filename);
-  if (!existsSync(subjectPath)) continue;
-  const { subject } = await import(pathToFileURL(subjectPath).href);
-  for (const value of subject.current ?? []) {
-    if (!value.record_id) continue;
-    const record = manifestRecords.get(value.record_id);
-    if (!record) { fail.push(`standing value ${value.label}: unknown record ${value.record_id}`); continue; }
-    if (!value.source_sentence || !value.value) { fail.push(`standing value ${value.label}: needs value and source_sentence`); continue; }
-    const text = readFileSync(join(ROOT, record.text_path), "utf8").replace(/\s+/g, " ");
-    const sentence = value.source_sentence.replace(/\s+/g, " ");
-    if (!text.includes(sentence)) fail.push(`standing value ${value.label}: source sentence is absent from ${value.record_id}`);
-    const sourceValue = value.source_value ?? value.value;
-    if (!sentence.includes(sourceValue)) fail.push(`standing value ${value.label}: source sentence does not contain ${sourceValue}`);
-    const sourceUnit = value.source_unit ?? (value.unit === "%" ? "percent" : value.unit);
-    if (sourceUnit && !sentence.toLowerCase().includes(sourceUnit.toLowerCase())) fail.push(`standing value ${value.label}: source sentence does not contain unit ${sourceUnit}`);
-  }
-}
+for (const filename of STANDING_SUBJECTS) fail.push(...await standingValueFindings(ROOT, filename, manifestRecords));
 const eventsIndex = join(dist, "events", "index.html");
 if (!existsSync(eventsIndex)) fail.push("/events/ index missing from dist");
 else {
