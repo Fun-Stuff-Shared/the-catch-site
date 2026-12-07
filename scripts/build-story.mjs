@@ -2,9 +2,10 @@
 // Builds and gates one story for the author's edit loop, in seconds instead of the full
 // build's minute and more. It refreshes the inputs the full build does, then Astro's
 // production build renders only the story, its series page, the series and home indexes,
-// and the record pages of the records it cites; every other page is replaced by an empty one. The built pages go through the same post-build
-// passes and the event gate's per-story rules (story-gate.mjs), plus the shell and heading
-// rules, then are copied into dist so bind reads them. The full build (npm run build) stays
+// and the record pages of the records it cites; every other page is replaced by an empty
+// one. The built pages go through the same post-build passes and the event gate's
+// per-story rules (story-gate.mjs), plus the shell and heading rules, then are copied
+// into dist so bind reads them. The full build (npm run build) stays
 // the gate for publishing: it alone checks what spans every page.
 // Usage: npm run build:story -- <subject>--<slug>
 import { spawnSync } from "node:child_process";
@@ -181,11 +182,13 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
       return result.status || 1;
     }
   }
+  const refreshed = performance.now();
   const { build } = await import("astro");
   await build({ root, outDir: out, logLevel: "warn", vite: { plugins: [scopePlugin({ root, ...scope })] } });
   const built = performance.now();
   await postProcess(out);
   const fail = await gateStory(root, out, scope);
+  const gated = performance.now();
   publish(out, scope.routes, dist);
   const seconds = (t) => ((t) / 1000).toFixed(1);
   if (fail.length) {
@@ -194,7 +197,7 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
   } else {
     console.log(`story gate passed: /events/${scope.subject}/${scope.slug}/ and ${scope.recordIds.length} record pages`);
   }
-  console.log(`build:story ${story}: astro ${seconds(built - started)} s, total ${seconds(performance.now() - started)} s; pages copied into dist. Publishing still needs npm run build.`);
+  console.log(`build:story ${story}: inputs ${seconds(refreshed - started)} s, astro ${seconds(built - refreshed)} s, gate ${seconds(gated - built)} s, total ${seconds(performance.now() - started)} s; pages copied into dist. Publishing still needs npm run build.`);
   return fail.length ? 1 : 0;
 }
 
