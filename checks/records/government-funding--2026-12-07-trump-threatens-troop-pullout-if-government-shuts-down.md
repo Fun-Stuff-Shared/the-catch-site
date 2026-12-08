@@ -38,7 +38,7 @@ The result turns on the plan rows and the 2025 row. Both are checked at the prim
 
 Question 2: Why now? Not contested: the actors state their reasons. Neither party had threatened a shutdown [investing-wsj-2026-12-07: "Neither the Democrats nor the Republicans have yet threatened to force a government shutdown"], and the split was also between House Republicans and the Senate [reuters-congress-2026-12-07: "readied a bare-bones stopgap spending package while the Senate pursued a sweeping mega bill."]; the threat came amid that negotiation, not only against Democratic demands (review r1, finding 7). Trump: Congress funds Ukraine and not U.S. munitions [trump-truth-2-2026-12-07: "Their priorities are totally misguided!"]. Democrats are pressing Iran limits and Ukraine aid in the talks [ap-iran-leverage-2026-12-07: "would prohibit funding for offensive military operations against Iran unless Congress authorizes them"] [politico-ukraine-2026-12-06: "Congressional Democrats are vying to expand American aid for Ukraine"]. The Pentagon is pushing its $1.5 trillion request [fox-80star-2026-12-04: "the president's $1.5 trillion defense budget request."].
 
-Question 3: What does a December 12 lapse mean for troops' pay? Answered from statute and Pentagon records. Troops work and are not paid until Congress appropriates [dod-lapse-guidance-2026-01-30: "Military personnel will not be paid until such time as Congress appropriates funds available to compensate them for this period of service."]. The first payday after the lapse would begin is December 15 [dfas-mpa-13-26: "December       AC            10-Dec-26                                 15-Dec-26"]. Their pay accounts are one-year money that lapses [crs-r48930-2026-05-01: "Military-personnel appropriations are typically one-year funds."]. The 2019 back-pay law covers furloughed and excepted employees "subject to the enactment of appropriations Acts ending the lapse" [usc-31-1341: "subject to the enactment of appropriations Acts ending the lapse"]; the Pentagon memo applies it by name to civilians [dod-lapse-guidance-2026-01-30: "Pursuant to the Government Employee Fair Treatment Act of 2019, all furloughed employees will be paid for the period of the lapse once Congress provides funding"]; for troops, CRS rests the obligation on title 37 [crs-r48930-2026-05-01: "apparently on the basis that title 37 of the U.S. Code entitles them to pay and other benefits, whether or not appropriations exist to incur such obligations."]. In 2025 the administration met the paydays from research money left from the prior year [crs-r48930-2026-05-01: "DOD used carryover balances from its multi-year “Research, Development, Test, and Evaluation” (RDT&E) appropriations."] and again on October 31 [militarytimes-pay-2025-10-31: "service members received their end-of-the-month pay, according to a spokesperson with the Office of Management and Budget."]. Two-year research money of the same kind exists now [pl-119-75: "lease, and operation of facilities and equipment, $16,705,760,000, to remain available for obligation until September 30, 2027."]. No record says whether it would be used again; the administration has not said.
+Question 3: What does a December 12 lapse mean for troops' pay? Answered from statute and Pentagon records. Troops work and are not paid until Congress appropriates [dod-lapse-guidance-2026-01-30: "Military personnel will not be paid until such time as Congress appropriates funds available to compensate them for this period of service."]. The pay office releases the December 15 mid-month pay on December 11, the last funded day, so the first payday a lapse reaches is not December 15 [dfas-mpa-13-26: "December       AC            9-Dec-26            11-Dec-26"] [dfas-mpa-13-26: "December       AC            10-Dec-26                                 15-Dec-26"]. Their pay accounts are one-year money that lapses [crs-r48930-2026-05-01: "Military-personnel appropriations are typically one-year funds."]. The 2019 back-pay law covers furloughed and excepted employees "subject to the enactment of appropriations Acts ending the lapse" [usc-31-1341: "subject to the enactment of appropriations Acts ending the lapse"]; the Pentagon memo applies it by name to civilians [dod-lapse-guidance-2026-01-30: "Pursuant to the Government Employee Fair Treatment Act of 2019, all furloughed employees will be paid for the period of the lapse once Congress provides funding"]; for troops, CRS rests the obligation on title 37 [crs-r48930-2026-05-01: "apparently on the basis that title 37 of the U.S. Code entitles them to pay and other benefits, whether or not appropriations exist to incur such obligations."]. In 2025 the administration met the paydays from research money left from the prior year [crs-r48930-2026-05-01: "DOD used carryover balances from its multi-year “Research, Development, Test, and Evaluation” (RDT&E) appropriations."] and again on October 31 [militarytimes-pay-2025-10-31: "service members received their end-of-the-month pay, according to a spokesperson with the Office of Management and Budget."]. Two-year research money of the same kind exists now [pl-119-75: "lease, and operation of facilities and equipment, $16,705,760,000, to remain available for obligation until September 30, 2027."]. No record says whether it would be used again; the administration has not said.
 
 ## The story
 
@@ -46,7 +46,7 @@ On December 7, President Trump said a government shutdown would force U.S. troop
 The memo names U.S. forces in Europe, which European Command put at about 78,000 on September 30, and Ukraine, which gets U.S. intelligence, weapons and logistics.
 The stopgap that funds the Pentagon runs out at the end of Friday, December 11, and Democrats are using the talks to push limits on the Iran war and new Ukraine aid while the Pentagon presses for Trump's $1.5 trillion budget.
 The Pentagon's own shutdown plan keeps every active-duty service member on duty and does not call for moving forces, Ukraine deliveries went on through last fall's 43-day shutdown, and the pullout the memo orders, as The Hill quotes it, is an option European Command drew up on September 18 for a review that began in June.
-If Congress passes a funding bill by Friday night the memo stays unsigned; if not, troops keep working without pay, the first payday the lapse would reach is December 15, and a Pentagon official told the Wall Street Journal the memo would be signed immediately.
+If Congress passes a funding bill by Friday night the memo stays unsigned; if not, troops keep working and are not paid for the lapse until Congress appropriates, and a Pentagon official told The Hill the memo would be signed immediately.
 
 ## The plan
 
@@ -80,13 +80,13 @@ Why now (sentence 3): opens on why this fight, this week.
 3. What does the Pentagon want? $1.5 trillion; the December 3 letter [fox-80star-2026-12-04]; Trump's second post [trump-truth-2-2026-12-07].
 4. Who holds the votes? Republicans until January, 60 in the Senate [kyivpost-2026-12-07] [abc-threat-2026-12-07].
 
-Troops' pay (Q3, the reader's first question): opens on "will troops be paid?" Work without pay; December 15; 2025 workaround and its legal doubt; same kind of money exists; no word on using it [dod-lapse-guidance-2026-01-30] [dfas-mpa-13-26] [crs-r48930-2026-05-01] [militarytimes-pay-2025-10-31] [pl-119-75].
+Troops' pay (Q3, the reader's first question): opens on "will troops be paid?" Work without pay; the December 15 mid-month pay released December 11, before the lapse; 2025 workaround and its legal doubt; same kind of money exists; no word on using it [dod-lapse-guidance-2026-01-30] [dfas-mpa-13-26] [crs-r48930-2026-05-01] [militarytimes-pay-2025-10-31] [pl-119-75].
 
 The coverage: what it got right (Axios, Kyiv Independent, Defence Blog, The Hill checked the guidance; the Telegraph on the 60-day wait) and wrong (USA Today's date; UPI on the NDAA; ABC's "did miss paychecks" held back until a Pentagon or DFAS record of the 2025 payments is found).
 
 Reactions: Wicker, Blumenthal, Poland's defense minister; none found from the White House press office, a named Pentagon spokesperson, Schumer, Jeffries, Johnson, Thune, Zelensky or Ukraine's foreign ministry, NATO, or Germany on the threat itself.
 
-What happens next (sentence 5): Friday 11:59 p.m.; House bill through March 19; the Senate package; the memo signed on a lapse; December 15 payday; the posture review's results.
+What happens next (sentence 5): Friday 11:59 p.m.; House bill through March 19; the Senate package; the memo signed on a lapse; the posture review's results.
 
 Background held: the Somali claim and its fact checks (Axios, Kyiv Independent, The Hill); the OBBBA money 97.5 percent obligated [war-obbba-2026-10-28]; the $400 million slow to move [costa-letter-2026-11-09]; 31 U.S.C. 1342's emergency exception [usc-31-1342]; Ukraine's ambassador in 2025 [interfax-stefanishyna-2025-10-03]; the Stripes estimate of a 5,000 cut [stripes-europe-2026-11-15]; the Guardian on the 2025 RIFs; the farm bill and NDAA riders.
 
@@ -147,7 +147,7 @@ Agreed by all: the deadline is December 11 and a bill needs Democratic votes in 
 | $4.76 billion | Drawdown authority left | Sept. 30, 2026 | [ig-oar-2026-q3: "September 30 stands at $4.76 billion"] |
 | $4.89 billion | Allies' PURL money received at Treasury | Sept. 30, 2026 | [ig-oar-2026-q3: "$4.89 billion cumulatively through the PURL initiative"] |
 | 43 days | The fall 2025 shutdown | Oct. 1 to Nov. 12, 2025 | [ig-oar-2025-q4: "from October 1 to November 12"] |
-| Dec. 15 | First military payday in a Dec. 12 lapse | DFAS schedule | [dfas-mpa-13-26: "15-Dec-26"] |
+| Dec. 11 | Transfers released for the Dec. 15 mid-month payday | DFAS schedule | [dfas-mpa-13-26: "December       AC            9-Dec-26            11-Dec-26"] |
 
 ## What coverage says that the records do not
 
@@ -160,7 +160,7 @@ Agreed by all: the deadline is December 11 and a bill needs Democratic votes in 
 
 - Funding ends 11:59 p.m. Friday, December 11 [pl-119-103: "(3) December 11, 2026."].
 - The House is readying a bill at current levels through March 19 [reuters-congress-2026-12-07: "legislation that would simply fund government agencies at current levels through March 19"]; the Senate wants a larger package (same record).
-- If funding lapses, the memo "would be signed immediately" [hill-memo-2026-12-07: "Hegseth’s memo would be signed immediately if a shutdown occurs, according to a Pentagon official."]; first payday December 15 [dfas-mpa-13-26: "15-Dec-26"].
+- If funding lapses, the memo "would be signed immediately" [hill-memo-2026-12-07: "Hegseth’s memo would be signed immediately if a shutdown occurs, according to a Pentagon official."].
 - The posture review's results are pending [stripes-review-2026-11-27: "is still ongoing."].
 
 ## Reactions
@@ -182,7 +182,7 @@ Agreed by all: the deadline is December 11 and a bill needs Democratic votes in 
 ## Review round 1, judged
 
 - 1 (plan keeps troops in duty status, not necessarily in place): holds. Headline and sentence 4 changed.
-- 2 (December 15 is the first payday a lapse reaches; pay earned through December 11 may still be released under Treasury rules): holds for wording; the Treasury rule is not admitted, so the page says only that December 15 is the first payday the lapse would reach.
+- 2 (December 15 is the first payday a lapse reaches; pay earned through December 11 may still be released under Treasury rules): holds for wording; the Treasury rule is not admitted, and the orchestrator's read then found the DFAS schedule releases the December 15 pay on December 11, before the lapse; the page now says that and no longer calls December 15 the first payday a lapse reaches.
 - 3 (the 76,000 floor): holds; already fixed on the orchestrator's note.
 - 4 (Ukraine money is account by account): holds; matrix row softened, page says some channels do not depend on this year's money.
 - 5 (lineage before June, NATO 3.0): one clause from an admitted record (the shift of Europe's defense to allies); the Colby and Hegseth speeches are background, not admitted.

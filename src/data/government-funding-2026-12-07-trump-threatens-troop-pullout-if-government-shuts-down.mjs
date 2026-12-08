@@ -19,7 +19,7 @@ export const n = {
 export const event = {
   slug: "government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down",
   title: "Trump says a shutdown would force troops out of Europe, Asia and Africa. The Pentagon's own shutdown plan doesn't require it",
-  dek: "Pentagon officials also gave reporters an unsigned memo that would suspend all Pentagon support for Ukraine and start pulling forces out of Europe if funding lapses after December 11.",
+  dek: "A Pentagon official also gave reporters an unsigned memo that would suspend all Pentagon support for Ukraine and begin redeploying U.S. troops stationed in Europe if funding lapses after December 11.",
   name: "Trump's threat to pull troops and end Ukraine aid in a shutdown",
   date: "2026-12-07",
   updated: "2026-12-07",

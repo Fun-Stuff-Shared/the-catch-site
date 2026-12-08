@@ -305,7 +305,7 @@
   },
   {
    "id": "cnn-unknown-steps",
-   "says": "CNN could not learn whether Pentagon officials were taking practical steps to carry out the memo, or whether Trump had signed off on it.",
+   "says": "CNN could not immediately learn whether Pentagon officials were taking practical steps to carry out the memo, or whether Trump had signed off on it.",
    "status": "fact",
    "load": [],
    "evidence": [
@@ -336,8 +336,8 @@
   },
   {
    "id": "lapse-begins-dec12",
-   "says": "Without a new law, a shutdown would begin December 12.",
-   "status": "fact",
+   "says": "Without a new funding law or agreement, a shutdown could begin December 12.",
+   "status": "may",
    "load": [
     "figure"
    ],
@@ -439,7 +439,7 @@
   },
   {
    "id": "plan-moves-limited",
-   "says": "Under the plan, permanent moves away from a post doing excepted work continue only if the commander finds them essential to the mission or needed to support excepted work, and permanent moves between non-excepted jobs only if the money was committed before the lapse.",
+   "says": "Under the plan, permanent moves away from a post doing excepted work continue only to the extent the commander finds them essential to the mission or needed to support excepted work.",
    "status": "fact",
    "load": [
     "spine"
@@ -447,17 +447,17 @@
    "evidence": [
     {
      "record": "dod-lapse-guidance-2026-01-30",
-     "passage": "Moves FROM a duty station currently executing an excepted activity"
+     "passage": "Moves FROM a duty station currently executing an excepted activity, to include moves"
     },
     {
      "record": "dod-lapse-guidance-2026-01-30",
-     "passage": "will continue only if an obligation of funds was incurred prior to the lapse in appropriations"
+     "passage": "extent the commander of the excepted activity determines it essential to mission (e.g., overburden of local infrastructure), or required to enhance support of excepted activities."
     }
    ]
   },
   {
    "id": "milpers-pays-moves",
-   "says": "Permanent moves of troops, including units' organizational movements, are paid from the military personnel accounts, which are typically one-year money.",
+   "says": "Permanent moves of troops, including units' organizational movements, are paid from the military personnel accounts, which are typically one-year money; once appropriations lapse, the Pentagon may commit money in advance of an appropriation only for excepted work.",
    "status": "fact",
    "load": [
     "spine"
@@ -470,6 +470,10 @@
     {
      "record": "crs-r48930-2026-05-01",
      "passage": "Military-personnel appropriations are typically one-year funds."
+    },
+    {
+     "record": "dod-lapse-guidance-2026-01-30",
+     "passage": "may incur costs in advance of an appropriation only for those activities that have been designated as “excepted.”"
     }
    ]
   },
@@ -618,7 +622,7 @@
   },
   {
    "id": "floor-76000",
-   "says": "The 2026 defense law bars using money made available for fiscal 2026 to keep U.S. forces in Europe below 76,000 for more than 45 days, until 60 days after the Secretary and the European commander certify the cut and assess its effects.",
+   "says": "The 2026 defense law bars using money made available for fiscal 2026 to reduce U.S. forces in Europe below 76,000 for longer than 45 days, until 60 days after the Secretary and the European commander certify the cut and assess its effects.",
    "status": "fact",
    "load": [
     "figure",
@@ -651,9 +655,9 @@
   },
   {
    "id": "review-june",
-   "says": "Hegseth ordered the review of U.S. forces in Europe on June 18; on November 27 the Pentagon said it was still ongoing.",
+   "says": "Hegseth announced the review of U.S. forces in Europe on June 18; on November 27 the Pentagon said it was still ongoing.",
    "status": "fact",
-   "short": "June 18: Europe review ordered",
+   "short": "June 18: Europe review announced",
    "load": [],
    "evidence": [
     {
@@ -803,7 +807,7 @@
   },
   {
    "id": "wh-no-comment",
-   "says": "The White House did not respond to CNN's request for comment, and the Pentagon did not respond to Reuters.",
+   "says": "The White House did not immediately respond to CNN's request for comment, and the Pentagon did not immediately respond to Reuters.",
    "status": "fact",
    "load": [
     "person"
@@ -821,13 +825,17 @@
   },
   {
    "id": "payday-dec15",
-   "says": "The first military payday a December 12 lapse would reach is December 15.",
+   "says": "The pay office's schedule for the December 15 mid-month payday sets the transaction cutoff on December 9 and releases the electronic transfers on December 11.",
    "status": "fact",
-   "short": "Dec. 15: first payday",
+   "short": "Dec. 11: transfers released for the Dec. 15 payday",
    "load": [
     "figure"
    ],
    "evidence": [
+    {
+     "record": "dfas-mpa-13-26",
+     "passage": "December       AC            9-Dec-26            11-Dec-26"
+    },
     {
      "record": "dfas-mpa-13-26",
      "passage": "December       AC            10-Dec-26                                 15-Dec-26"
@@ -934,26 +942,6 @@
    ]
   },
   {
-   "id": "right-guidance",
-   "says": "Axios wrote that the Pentagon's January guidance keeps military operations needed for the safety of life or property going in a lapse; the Kyiv Independent wrote that a shutdown does not automatically require withdrawing troops stationed abroad; The Hill set the January guidance against Trump's post.",
-   "status": "fact",
-   "load": [],
-   "evidence": [
-    {
-     "record": "axios-threat-2026-12-07",
-     "passage": "The Pentagon's own January 2026 shutdown guidance states"
-    },
-    {
-     "record": "kyivindependent-threat-2026-12-07",
-     "passage": "A government shutdown does not automatically require the withdrawal of American troops stationed abroad."
-    },
-    {
-     "record": "hill-threat-2026-12-07",
-     "passage": "However, according to shutdown guidance for the Pentagon from January 2026,"
-    }
-   ]
-  },
-  {
    "id": "right-telegraph",
    "says": "The Telegraph noted the 76,000 floor's 60-day wait is longer than the longest shutdown.",
    "status": "fact",
@@ -962,12 +950,16 @@
     {
      "record": "telegraph-2026-12-07",
      "passage": "including a 60-day wait period – significantly longer than the longest government shutdown in history."
+    },
+    {
+     "record": "pl-119-60-sec-1249",
+     "passage": "60 days after the date on which the Commander of the United States European Command and the Secretary of Defense"
     }
    ]
   },
   {
    "id": "no-party-threat",
-   "says": "Neither Democrats nor Republicans had threatened to force a shutdown, Investing.com reported on December 7.",
+   "says": "Neither the Democrats nor the Republicans had threatened to force a shutdown to pressure Washington, Investing.com reported on December 7.",
    "status": "fact",
    "scope": "as of December 7, per Investing.com",
    "load": [
@@ -1040,6 +1032,85 @@
     {
      "record": "gao-b-331564-2020-01-16",
      "passage": "Therefore, we conclude that OMB violated the ICA."
+    }
+   ]
+  },
+  {
+   "id": "plan-moves-nonexcepted",
+   "says": "Under the plan, permanent moves between non-excepted jobs continue only if the money for them was committed before the lapse.",
+   "status": "fact",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "dod-lapse-guidance-2026-01-30",
+     "passage": "Movement to comply with a Permanent Change of Station order between non-excepted activities, will continue only if an obligation of funds was incurred prior to the lapse in appropriations"
+    }
+   ]
+  },
+  {
+   "id": "right-axios",
+   "says": "Axios wrote that the Pentagon's January guidance keeps military operations needed for the safety of life or property going in a lapse, which the plan says.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "axios-threat-2026-12-07",
+     "passage": "The Pentagon's own January 2026 shutdown guidance states"
+    },
+    {
+     "record": "dod-lapse-guidance-2026-01-30",
+     "passage": "The Department will continue ongoing operations on the Southern border, in the Western Hemisphere, in the Middle East, and worldwide as necessary for the safety of human life or the protection of property."
+    }
+   ]
+  },
+  {
+   "id": "right-ki",
+   "says": "The Kyiv Independent wrote that a shutdown does not automatically require withdrawing troops stationed abroad; the plan keeps all active-duty personnel in normal duty status.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "kyivindependent-threat-2026-12-07",
+     "passage": "A government shutdown does not automatically require the withdrawal of American troops stationed abroad."
+    },
+    {
+     "record": "dod-lapse-guidance-2026-01-30",
+     "passage": "All military personnel performing active duty will continue in their normal duty status"
+    }
+   ]
+  },
+  {
+   "id": "right-hill",
+   "says": "The Hill quoted the January guidance that operations continue worldwide as necessary for the safety of life or property, which is the plan's text.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "hill-threat-2026-12-07",
+     "passage": "However, according to shutdown guidance for the Pentagon from January 2026,"
+    },
+    {
+     "record": "dod-lapse-guidance-2026-01-30",
+     "passage": "The Department will continue ongoing operations on the Southern border, in the Western Hemisphere, in the Middle East, and worldwide as necessary for the safety of human life or the protection of property."
+    }
+   ]
+  },
+  {
+   "id": "memo-redeploy-europe",
+   "says": "The Wall Street Journal reported that the memo's steps include redeploying American troops stationed in Europe, and that Hegseth is preparing to withdraw thousands of troops from Europe if Congress fails to reach a deal.",
+   "status": "said",
+   "by": "the Wall Street Journal, as relayed by the Kyiv Independent and Investing.com",
+   "load": [],
+   "evidence": [
+    {
+     "record": "kyivindependent-wsj-2026-12-07",
+     "passage": "as well as redeploying American troops stationed in Europe"
+    },
+    {
+     "record": "investing-wsj-2026-12-07",
+     "passage": "withdraw thousands of troops from Europe"
     }
    ]
   }
