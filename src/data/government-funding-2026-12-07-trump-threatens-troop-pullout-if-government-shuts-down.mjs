@@ -18,15 +18,15 @@ export const n = {
 
 export const event = {
   slug: "government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down",
-  title: "Trump says a shutdown would force troops out of Europe, Asia and Africa. The Pentagon's own shutdown plan does not",
-  dek: "A Pentagon official also handed reporters an unsigned memo that would cut off all U.S. support for Ukraine and start pulling forces out of Europe if funding lapses after December 11.",
+  title: "Trump says a shutdown would force troops out of Europe, Asia and Africa. The Pentagon's own shutdown plan doesn't require it",
+  dek: "A Pentagon official also handed reporters an unsigned memo that would end all Pentagon support for Ukraine and start pulling forces out of Europe if funding lapses after December 11.",
   name: "Trump's threat to pull troops and end Ukraine aid in a shutdown",
   date: "2026-12-07",
   updated: "2026-12-07",
   kpis: [
-    { value: "2,067,700", label: "service members who keep working in a lapse, under the Pentagon's January plan", cites: [{ c: "plan-2067700" }] },
+    { value: "2,067,700", label: "service members the Pentagon's January plan estimates would keep working in a lapse", cites: [{ c: "plan-2067700" }] },
     { value: "Dec. 11", label: "the stopgap that funds the Pentagon runs out at the end of the day", cites: [{ c: "stopgap-ends" }] },
-    { value: "Dec. 15", label: "the first military payday a lapse would reach", cites: [{ c: "payday-dec15" }] },
+    { value: "78,000", label: "U.S. military personnel in European Command on September 30", cites: [{ c: "eucom-78000" }] },
   ],
 };
 

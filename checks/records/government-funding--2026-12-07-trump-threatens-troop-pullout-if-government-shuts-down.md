@@ -190,7 +190,25 @@ Agreed by all: the deadline is December 11 and a bill needs Democratic votes in 
 - 7 (why now too narrow): holds; no-party-threat and the House-Senate split added.
 - 8 (signing is an official's forecast): holds; already attributed.
 
+## Review round 2, judged
+
+- 1 (Ukraine deliveries already awaited Pentagon approval): holds. Zelensky's December 3 words added from the admitted USA Today record; the Reuters December 2 report is unreachable (401) and listed below.
+- 2 (the memo covers Pentagon components only): holds; the dek says "all Pentagon support for Ukraine". Reuters' direct inspection of the memo is unreachable (401, archive too) and listed below.
+- 3 (the January 2026 defense strategy as lineage): background; the page carries the shift of Europe's defense to allies in one clause from Stars and Stripes.
+- 4 (the 2020 Germany floor): not this story; background.
+- 5 (withholding unlapsed Ukraine money may be an unlawful impoundment): holds; admitted GAO B-331564 (2020) and added one sentence to The Catch. It adds a camp to Question 1: F. Halting support paid with unlapsed money is a policy hold, and the last such hold was ruled unlawful [gao-b-331564-2020-01-16: "OMB withheld funds for a policy reason, which is not permitted under the Impoundment Control Act (ICA)."]. It survives alongside B to E and does not change the five sentences.
+- 6 (move rules cover permanent moves, not operational redeployments): holds; the page now speaks of moving troops based abroad, paid from the military personnel accounts that include organizational movements.
+- 7 (uniformed advisory personnel are in Kyiv): holds; the "no combat troops" row is withdrawn from the matrix as a rule-out; the page does not use it.
+- 8 (pay): holds; the 2025 research-money source is attributed to White House talking points, and the page says unspent balances are not public.
+- 9 (the September 18 date rests on The Hill): holds; the page keeps "The Hill is the only outlet to print that line".
+- 10 (2,067,700 is a planning estimate): holds; the page says "estimates".
+
+Stopped after round 2 (the review cap); no remaining finding changes the five sentences.
+
 ## Leads not admitted
+
+- Reuters, December 8, inspecting the memo [lead: https://www.reuters.com/world/europe/pentagon-readies-ukraine-aid-halt-european-troop-drawdown-if-no-budget-deal-2026-12-08/] 401 direct and via archive.
+- Reuters, December 2, interceptors awaiting Pentagon approval [lead: https://www.reuters.com/business/aerospace-defense/ukraine-appeals-more-air-defenses-60-patriot-interceptors-await-pentagon-2026-12-02/] 401.
 
 - WSJ exclusive [lead: https://www.wsj.com/politics/policy/trump-government-shutdown-military-foreign-aid-35ef9d70] paywalled; its contents admitted through Investing.com and Kyiv Independent.
 - White House X post "If Democrats force a Shutdown:" [lead: https://x.com/WhiteHouse/status/2130019194364100847] image text not read.
