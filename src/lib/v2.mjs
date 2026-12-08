@@ -60,8 +60,7 @@ function checkStoryIndex(manifest, views, id) {
   for (const subject of views.keys()) if (!indexed.has(subject)) throw new Error(`v2 view is under no story: ${subject}`);
 }
 
-export function openSnapshot(folder, id) {
-  const manifest = readManifest(folder, id);
+function lazyViews(folder, manifest) {
   const entries = new Map(Object.entries(manifest.views));
   const cached = new Map();
   const load = (subject) => {
@@ -74,19 +73,27 @@ export function openSnapshot(folder, id) {
     if (view.format !== FORMAT || view.id !== subject) throw new Error(`v2 view differs from its manifest entry: ${subject}`);
     return view;
   };
-  const views = {
-    size: entries.size,
-    has: (subject) => entries.has(subject),
-    keys: () => entries.keys(),
-    get(subject) {
-      if (!entries.has(subject)) return undefined;
-      if (!cached.has(subject)) cached.set(subject, load(subject));
-      return cached.get(subject);
-    },
-    *values() {
-      for (const subject of entries.keys()) yield cached.has(subject) ? cached.get(subject) : load(subject);
+  return {
+    load,
+    views: {
+      size: entries.size,
+      has: (subject) => entries.has(subject),
+      keys: () => entries.keys(),
+      get(subject) {
+        if (!entries.has(subject)) return undefined;
+        if (!cached.has(subject)) cached.set(subject, load(subject));
+        return cached.get(subject);
+      },
+      *values() {
+        for (const subject of entries.keys()) yield cached.has(subject) ? cached.get(subject) : load(subject);
+      },
     },
   };
+}
+
+export function openSnapshot(folder, id) {
+  const manifest = readManifest(folder, id);
+  const { views } = lazyViews(folder, manifest);
   checkStoryIndex(manifest, views, id);
   return { id, manifest, views };
 }
@@ -125,28 +132,31 @@ export function openSiteSnapshot(directory, bytes) {
 // its story index against its views. A development may be indexed under several stories; every view is
 // under at least one, and every subject a story lists exists. Within a view, a claim's statements are exactly
 // the live statements that name it, so the brief and the claim's page draw on the same evidence.
+// Each view is checked with the texts it quotes and then let go, so the check holds one view at a time however
+// large the snapshot grows; what it returns loads views on demand, each against its hash again.
 export function readSnapshot(folder, id) {
   const manifest = readManifest(folder, id);
-  const texts = new Map();
-  for (const [hash, path] of Object.entries(manifest.texts)) {
+  const checked = new Set();
+  const readText = (hash) => {
+    const path = manifest.texts[hash];
     if (path !== `texts/${hash}.txt`) throw new Error(`v2 text path differs from its hash: ${path}`);
     const bytes = readFileSync(join(folder, path));
     if (sha256(bytes) !== hash) throw new Error(`v2 text hash mismatch: ${hash}`);
-    texts.set(hash, spanReader(bytes.toString("utf8")));
-  }
-  const views = new Map();
-  for (const [subject, entry] of Object.entries(manifest.views)) {
-    if (!/^views\/[0-9a-f]{24}\.json$/.test(entry.path)) throw new Error(`v2 view path is not a view file: ${entry.path}`);
-    const bytes = readFileSync(join(folder, entry.path));
-    if (sha256(bytes) !== entry.sha256) throw new Error(`v2 view hash mismatch: ${subject}`);
-    const view = JSON.parse(bytes);
-    if (view.format !== FORMAT || view.id !== subject) throw new Error(`v2 view differs from its manifest entry: ${subject}`);
+    checked.add(hash);
+    return bytes;
+  };
+  for (const [hash, path] of Object.entries(manifest.texts)) if (path !== `texts/${hash}.txt`) throw new Error(`v2 text path differs from its hash: ${path}`);
+  const { load, views } = lazyViews(folder, manifest);
+  for (const subject of Object.keys(manifest.views)) {
+    const view = load(subject);
+    const texts = new Map();
     const statements = new Set(view.statements.map((statement) => statement.id));
     for (const statement of view.statements) {
       if (!statement.span) throw new Error(`v2 statement has no text span: ${statement.id}`);
-      const text = texts.get(statement.span.text);
-      if (!text) throw new Error(`v2 statement names a text the snapshot lacks: ${statement.id}`);
-      if (text(statement.span.start, statement.span.end) !== statement.quote) throw new Error(`v2 statement quote is not at its span: ${statement.id}`);
+      const hash = statement.span.text;
+      if (!Object.hasOwn(manifest.texts, hash)) throw new Error(`v2 statement names a text the snapshot lacks: ${statement.id}`);
+      if (!texts.has(hash)) texts.set(hash, spanReader(readText(hash).toString("utf8")));
+      if (texts.get(hash)(statement.span.start, statement.span.end) !== statement.quote) throw new Error(`v2 statement quote is not at its span: ${statement.id}`);
     }
     const claims = new Set(view.claims.map((claim) => claim.id));
     for (const claim of view.claims) {
@@ -159,8 +169,8 @@ export function readSnapshot(folder, id) {
     }
     for (const statement of view.statements) if (statement.claims.some((id) => !claims.has(id))) throw new Error(`v2 statement names a claim the view does not hold: ${statement.id}`);
     if (!Array.isArray(view.related) || view.related.some((op) => !Array.isArray(op) || op.length !== 3 || op.some((part) => typeof part !== "string" || !part))) throw new Error(`v2 view related is not a list of (op, target, other): ${subject}`);
-    views.set(subject, view);
   }
+  for (const hash of Object.keys(manifest.texts)) if (!checked.has(hash)) readText(hash);
   checkStoryIndex(manifest, views, id);
   return { id, manifest, views };
 }

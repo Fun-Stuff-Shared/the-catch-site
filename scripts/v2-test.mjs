@@ -62,6 +62,24 @@ test('spans count code points, so a quote after an emoji still lands on its text
   assert.equal(readSnapshot(join(source, 'snapshots', id), id).views.get('subject-a').statements[0].quote, QUOTE);
 });
 
+test('a full read checks every text the manifest names, including one no statement quotes', (t) => {
+  const source = temp(t, 'v2-texts-');
+  const base = snapshot(source);
+  const spare = 'A text no statement quotes.';
+  for (const [bytes, path, message] of [['tampered', null, /text hash mismatch/], [spare, 'texts/elsewhere.txt', /text path differs from its hash: texts\/elsewhere.txt/], [spare, null, null]]) {
+    const manifest = JSON.parse(readFileSync(join(source, 'snapshots', base, 'manifest.json')));
+    manifest.texts[sha256(spare)] = path ?? `texts/${sha256(spare)}.txt`;
+    const raw = JSON.stringify(manifest);
+    const id = sha256(raw).slice(0, 24);
+    const folder = join(source, 'snapshots', id);
+    cpSync(join(source, 'snapshots', base), folder, { recursive: true });
+    writeFileSync(join(folder, 'manifest.json'), raw);
+    writeFileSync(join(folder, `texts/${sha256(spare)}.txt`), bytes);
+    if (message) assert.throws(() => readSnapshot(folder, id), message);
+    else assert.equal(readSnapshot(folder, id).views.get('subject-a').statements[0].quote, QUOTE);
+  }
+});
+
 test('a pinned open reads only its manifest, while a full read and copy reject corrupted files', (t) => {
   const source = temp(t, 'v2-lazy-');
   const id = snapshot(source);

@@ -68,7 +68,7 @@ def check(checkout: Path, archive: Path, snapshot: str) -> None:
         module = (checkout / CHECK[0]).as_uri()
         proc = subprocess.run(["node", "--input-type=module", "-e", script, module, folder, snapshot], capture_output=True, text=True, check=False)
         if proc.returncode != 0:
-            failure = next((line for line in proc.stderr.splitlines() if line.startswith("Error")), proc.stderr.strip()[-500:])
+            failure = next((line for line in proc.stderr.splitlines() if line.startswith(("Error", "FATAL ERROR"))), proc.stderr.strip()[-500:])
             raise SystemExit(f"{snapshot} refused by readSnapshot, not pinned: {failure}")
 
 

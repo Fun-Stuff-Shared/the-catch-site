@@ -109,5 +109,21 @@ class SiteArtifactTest(unittest.TestCase):
                 self.assertEqual((root / refresh.SITE_PIN).read_text(), pin)
 
 
+    def test_a_refusal_names_the_check_failure_not_the_stack_below_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "snapshot.tgz"
+            with tarfile.open(archive, "w:gz") as packed:
+                entry = tarfile.TarInfo("manifest.json")
+                packed.addfile(entry, io.BytesIO(b""))
+            for stderr, named in (
+                ("<--- JS stacktrace --->\n\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n" + "".join(f"{frame:2}: 0x7669d0dc8c5a v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace) [/lib/x86_64-linux-gnu/libnode.so.109]\n" for frame in range(1, 16)), "FATAL ERROR: Reached heap limit"),
+                ("file:///v2.mjs:9\n    throw new Error(`x`);\n\nError: v2 view hash mismatch: subject-a\n    at load (file:///v2.mjs:9:11)\n", "Error: v2 view hash mismatch: subject-a"),
+            ):
+                with self.subTest(named=named):
+                    with patch.object(refresh.subprocess, "run", return_value=subprocess.CompletedProcess([], 134, "", stderr)), self.assertRaises(SystemExit) as refused:
+                        refresh.check(Path(folder), archive, "a" * 24)
+                    self.assertIn(named, str(refused.exception))
+                    self.assertIn("not pinned", str(refused.exception))
+
 if __name__ == "__main__":
     unittest.main()
