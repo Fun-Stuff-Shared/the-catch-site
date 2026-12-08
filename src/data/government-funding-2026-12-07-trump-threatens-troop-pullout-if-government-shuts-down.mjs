@@ -41,6 +41,8 @@ export const sideBySide = [
 export const chronology = [
   { date: "Oct.–Nov. 2025", c: "ig-2025-not-impacted" },
   { date: "Jan. 30, 2026", c: "plan-normal-duty" },
+  { date: "Jan. 31, 2026", c: "pentagon-lapse-jan2026" },
+  { date: "Feb. 14, 2026", c: "dhs-lapse-2026" },
   { date: "May 1, 2026", c: "may-cut-germany" },
   { date: "June 18, 2026", c: "review-june" },
   { date: "Sept. 18, 2026", c: "memo-fifth-option" },

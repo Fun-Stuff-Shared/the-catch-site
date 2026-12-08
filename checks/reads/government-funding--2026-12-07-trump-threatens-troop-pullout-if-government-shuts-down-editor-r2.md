@@ -2,7 +2,7 @@
 
 - must fix: 8
 - page: sha256:dc7651a30968430888085911744a1a5e86c60757bb371cf0e8c8bd699dd0d7ae
-- closed: sha256:f0eb970be11aff44fbd14d1968a65b846d80acbee2f96e9289fb29d9b857e541
+- closed: sha256:8269c97adacac3ad5b9da46408ea2458914f6724398a9d2d4978a12d84b26c43
 - read: 2026-12-08T02:25:33+00:00
 - model: opus
 - story type: claim
@@ -248,15 +248,79 @@ What the story view says now that it did not when it was read (- before, + now).
 +President Trump posted on December 7 that if Democrats force a government shutdown, "we will be forced to move our Troops from Asia, Europe (including Ukraine and NATO), Africa, and other parts of the World," and that the United States would give no more foreign aid, including to Ukraine. Republicans control both chambers of Congress until January, but they cannot pass a spending bill through the Senate without Democratic votes, and Democrats are using that leverage to seek limits on the Iran war and new Ukraine aid. A Pentagon official told CNN the administration is "100% serious" and that "urgent contingency planning" was underway.
 +The same day, the Wall Street Journal and CNN each got from a Pentagon official a draft memo that would order European Command and other parts of the Pentagon to "suspend all activities in support of Ukraine" and begin redeploying U.S. troops stationed in Europe. The memo is signed by no one. A Pentagon official told The Hill it would be signed immediately if the government shuts down, and its stated reason is "insufficient funding for the Joint Force."
 +The stopgap law that funds the government [link: /events/government-funding/2026-09-01-house-passes-stopgap/], the Pentagon included, runs through December 11; without a new law, a shutdown could begin December 12. The Pentagon's own shutdown plan, signed in January, keeps every active-duty service member on duty, and its rules make bringing troops based abroad home harder to pay for during a lapse.
+-The Pentagon's plan for a funding lapse, signed January 30, says all active-duty personnel "will continue in their normal duty status regardless of their affiliation with excepted or non-excepted activities." It estimates that 2,067,700 service members would keep working. It exempts from the shutdown the military operations under deployment orders and the activities of forces assigned to the combatant commands that run U.S. forces in Europe, Asia, Africa and elsewhere, when they are necessary for national security, and says operations continue "worldwide as necessary for the safety of human life or the protection of property."
 -A lapse makes bringing home troops who are based abroad harder to pay for. Their moves, including whole units' moves, are paid for from the military personnel accounts, which are typically one-year money, and once that money lapses the Pentagon may commit funds in advance only for exempted work. The plan lets such a permanent move away from a post doing exempted work go ahead only if the commander finds it essential to the mission or needed to support exempted work. A move between other jobs goes ahead only if the money for it was committed before the lapse. What the plan does leave is discretion: Pentagon component heads decide how to apply it, and operations the Secretary approves as necessary for national security continue. So under the plan a shutdown forces no withdrawal: one would have to be ordered, and moving troops based in Europe would draw on money the lapse cuts off.
+-What the 2025 shutdown did to Ukraine support
+-The Pentagon's annual money also lapsed in the 43-day shutdown from October 1 to November 12, 2025. The Pentagon's policy office told the inspectors general who oversee U.S. work on Ukraine that it did not affect mission-essential activities related to Ukraine, and that weapons deliveries went on because they had been paid for with the prior year's money. The State Department said its Foreign Military Financing was not affected.
++The Pentagon's plan for a funding lapse, signed January 30 for that day's deadline, says all active-duty personnel "will continue in their normal duty status regardless of their affiliation with excepted or non-excepted activities." It estimates that 2,067,700 service members would keep working. It exempts from the shutdown the military operations under deployment orders and the activities of forces assigned to the combatant commands that run U.S. forces in Europe, Asia, Africa and elsewhere, when they are necessary for national security, and says operations continue "worldwide as necessary for the safety of human life or the protection of property."
 +A lapse makes bringing home troops who are based abroad harder to pay for. Their moves, including whole units' moves, are paid for from the military personnel accounts, which are typically one-year money, and once that money lapses the Pentagon may commit funds in advance only for exempted work. The plan lets such a permanent move away from a post doing exempted work go ahead only if the commander finds it essential to the mission or needed to support exempted work. A move between other jobs goes ahead only if the money for it was committed before the lapse. The plan does leave room for judgment over which work goes on: Pentagon component heads decide how to apply it, and operations the Secretary approves as necessary for national security continue. So under the plan a shutdown forces no withdrawal: one would have to be ordered.
++What the last two Pentagon shutdowns did to Ukraine support
++The Pentagon's annual money has lapsed twice since October 2025. The first time was the 43-day shutdown from October 1 to November 12, 2025. The Pentagon's policy office told the inspectors general who oversee U.S. work on Ukraine that it did not affect mission-essential activities related to Ukraine, and that weapons deliveries went on because they had been paid for with the prior year's money. The State Department said its Foreign Military Financing was not affected.
++The second time was this year. The Pentagon's money lapsed on January 31, 2026, the day after the plan's deadline, and stayed lapsed until its 2026 appropriations act became law on February 3. The law that ended the lapse counted those days as part of the period the stopgap covered. The inspectors general's report on Ukraine for January through March notes that law and does not mention the lapse. That leaves the 43-day shutdown, the long one, as the test of what a lapse does to Ukraine support.
 -The memo, as The Hill quotes it, does not draw up a withdrawal of its own. It orders European Command to begin redeploying forces "as identified in the fifth option provided by the U.S. European Command on September 18, 2026," for the Pentagon's review of its forces and bases in Europe. The Hill is the only outlet to print that line. Defense Secretary Pete Hegseth ordered that review in June, and on November 27 the Pentagon said it was still under way. It is part of the administration's push to shift more of Europe's defense onto other NATO members. The administration had already moved to cut forces in Europe with no shutdown: on May 1, after Trump criticized Germany's chancellor over the Iran war [link: /events/iran-war/2026-11-09-trump-iran-war-effectively-over/], the Pentagon announced that about 5,000 troops would leave Germany.
 +The memo does not draw up a withdrawal of its own. Upon a shutdown, it would order European Command to begin redeploying forces "as identified in the fifth option provided by U.S. European Command" for the Pentagon's review of its forces and bases in Europe. The Hill's copy dates that option September 18, 2026; Reuters, which also saw the memo, prints the same order without a date. Defense Secretary Pete Hegseth ordered that review in June, and on November 27 the Pentagon said it was still under way. The administration is seeking to shift more of Europe's defense onto other NATO members. The administration had already moved to cut forces in Europe with no shutdown: on May 1 the Pentagon announced that about 5,000 troops would leave Germany.
++Jan. 31, 2026 Pentagon's money lapses again
++Feb. 14, 2026 Homeland Security lapse
 -The memo does not say how many troops would leave. The official said a shutdown would pull "nearly or ALL" U.S. troops out of NATO. European Command had about 78,000 as of September 30. The 2026 defense law bars using that year's money to keep forces in Europe below 76,000 for more than 45 days until 60 days after the Secretary and the European commander certify the cut. No record says whether that limit reaches money spent under a stopgap or during a lapse. What the memo adds is the trigger: it would put the review's September 18 option into effect if the government shuts down.
 +The memo does not say how many troops would leave. A Pentagon official told CNN a shutdown would pull "nearly or ALL" U.S. troops out of NATO. European Command had about 78,000 as of September 30. The 2026 defense law bars using that year's money to keep forces in Europe below 76,000 for more than 45 days until 60 days after the Secretary and the European commander certify the cut. No record says whether that limit reaches money spent under a stopgap or during a lapse. What the memo adds is the trigger: it would put the review's September 18 option into effect, and a Pentagon official said it would be signed if the government shuts down.
 -The threat landed four days before the money runs out on December 11. The House was readying a bare-bones bill while the Senate pursued a sweeping package. Democrats are using their Senate votes to press two demands. They want to bar money for offensive operations against Iran unless Congress authorizes them, and, according to Politico, new aid for Ukraine, in exchange for money to restock U.S. weapons. Sen. Tammy Duckworth, who leads the Iran proposal, said she would vote against an extension without it. Neither the Democrats nor the Republicans had threatened to force a shutdown to pressure Washington, Investing.com reported.
 +The threat landed four days before the money runs out on December 11. The House was readying a bare-bones bill while the Senate pursued a sweeping package. Democrats are using their Senate votes to press two demands. They want to bar money for offensive operations against Iran unless Congress authorizes them, and, according to Politico, new aid for Ukraine; in return, the deal under discussion would likely give the administration billions of dollars to restock U.S. weapons. Sen. Tammy Duckworth, who leads the Iran proposal, said she would vote against an extension without it.
 -The Pentagon's plan says troops "will not be paid until such time as Congress appropriates funds." The pay office's schedule releases the money for the December 15 mid-month payday on December 11, the last day the stopgap covers.
 +Troops keep working in a lapse, but the plan says they "will not be paid until such time as Congress appropriates funds." The December 15 paycheck is not at risk: the pay office's schedule releases that money on December 11, the last day the stopgap covers. The schedule does not cover the end-of-month payday.
-+36 Reuters, the memo text · published 2026-12-07
++Two more lapses came in 2026. When the Pentagon's money lapsed from January 31 to February 3, the law that ended it said pay money would cover back pay for the gap: "such payments shall be made." The Homeland Security Department's money then lapsed for 76 days, from February 14 to April 30. The Coast Guard, the only armed service affected, kept paying its active-duty members through funding shifts, Military Times reported; a senior administration official told CNN the money came from the "big, beautiful bill." The Coast Guard's civilian employees went without a full paycheck from February 16 until Trump signed an emergency order to pay them in early April.
++12 Public Law 119-86 · published 2026-04-30
+-12 Congressional Research Service, R48930 · published 2026-05-01
+-13 GAO decision B-331564, January 16, 2020 · published 2020-01-16
++13 Congressional Research Service, R48930 · published 2026-05-01
++14 GAO decision B-331564, January 16, 2020 · published 2020-01-16
++15 Inspectors general, January to March 2026 · published 2026-03-31
+-14 The Hill, the memo text · published 2026-12-07
+-15 CNN, the draft memo · published 2026-12-07
+-16 CNN, the first version · published 2026-12-07
+-17 USA Today, the memo · published 2026-12-07
+-18 USA Today, the threat · published 2026-12-07
+-19 Kyiv Independent, relaying the Journal · published 2026-12-07
+-20 Investing.com, relaying the Journal · published 2026-12-07
+-21 Reuters, December 7 · published 2026-12-07
+-22 UPI, December 7 · published 2026-12-07
+-23 The Hill, the threat · published 2026-12-07
+-24 Axios, December 7 · published 2026-12-07
+-25 Kyiv Independent, December 7 · published 2026-12-07
+-26 The Telegraph, December 7 · published 2026-12-07
+-27 Kyiv Post, December 7 · published 2026-12-07
+-28 Politico, December 6 · published 2026-12-06
+-29 Associated Press, December 7 · published 2026-12-07
+-30 Fox News, the December 3 letter · published 2026-12-04
+-31 Defence24, Poland's defense minister · published 2026-12-07
+-32 Stars and Stripes, November 27 · published 2026-11-27
+-33 CNN, May 14 · published 2026-05-14
+-34 Military Times, October 31, 2025 · published 2025-10-31
+-35 Axios, November 9, 2025 · published 2025-11-09
++16 The Hill, the memo text · published 2026-12-07
++17 CNN, the draft memo · published 2026-12-07
++18 CNN, the first version · published 2026-12-07
++19 USA Today, the memo · published 2026-12-07
++20 USA Today, the threat · published 2026-12-07
++21 Kyiv Independent, relaying the Journal · published 2026-12-07
++22 Investing.com, relaying the Journal · published 2026-12-07
++23 Reuters, December 7 · published 2026-12-07
++24 UPI, December 7 · published 2026-12-07
++25 The Hill, the threat · published 2026-12-07
++26 Axios, December 7 · published 2026-12-07
++27 Kyiv Independent, December 7 · published 2026-12-07
++28 The Telegraph, December 7 · published 2026-12-07
++29 Kyiv Post, December 7 · published 2026-12-07
++30 Politico, December 6 · published 2026-12-06
++31 Associated Press, December 7 · published 2026-12-07
++32 Fox News, the December 3 letter · published 2026-12-04
++33 Defence24, Poland's defense minister · published 2026-12-07
++34 Stars and Stripes, November 27 · published 2026-11-27
++35 CNN, May 14 · published 2026-05-14
++36 Military Times, October 31, 2025 · published 2025-10-31
++37 Axios, November 9, 2025 · published 2025-11-09
++38 Reuters, the memo text · published 2026-12-07
++39 Air & Space Forces Magazine, the January lapse · published 2026-01-31
++40 Military Times, the Coast Guard in the DHS lapse · published 2026-04-28
++41 Military Times, the end of the DHS lapse · published 2026-04-30
++42 CNN, who is paid at DHS · published 2026-03-30
 ```
