@@ -192,7 +192,7 @@ Agreed by all: the deadline is December 11 and a bill needs Democratic votes in 
 
 ## Review round 2, judged
 
-- 1 (Ukraine deliveries already awaited Pentagon approval): holds. Zelensky's December 3 words added from the admitted USA Today record; the Reuters December 2 report is unreachable (401) and listed below.
+- 1 (Ukraine deliveries already awaited Pentagon approval): holds as background; Zelensky's December 3 words kept off the page on the orchestrator's call (an approval delay before the threat, not the story question); the Reuters December 2 report is unreachable (401) and listed below.
 - 2 (the memo covers Pentagon components only): holds; the dek says "all Pentagon support for Ukraine". Reuters' direct inspection of the memo is unreachable (401, archive too) and listed below.
 - 3 (the January 2026 defense strategy as lineage): background; the page carries the shift of Europe's defense to allies in one clause from Stars and Stripes.
 - 4 (the 2020 Germany floor): not this story; background.
