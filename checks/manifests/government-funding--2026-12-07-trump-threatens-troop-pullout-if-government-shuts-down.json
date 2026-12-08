@@ -8,7 +8,45 @@
   "development-trump-threatens-shutdown-consequences-for-ukraine-and-foreign-aid"
  ],
  "story_title": "Trump says a shutdown would force troops out of Europe, Asia and Africa. The Pentagon's own shutdown plan does not",
- "sub_events": [],
+ "sub_events": [
+  {
+   "id": "post-2026-12-07",
+   "date": "2026-12-07",
+   "label": "Trump: a shutdown would force troops out of Asia, Europe and Africa",
+   "section_anchor": "what-happened",
+   "records": [
+    "trump-truth-2026-12-07"
+   ]
+  },
+  {
+   "id": "memo-2026-12-07",
+   "date": "2026-12-07",
+   "label": "Unsigned Pentagon memo to suspend Ukraine support and redeploy from Europe",
+   "section_anchor": "the-catch",
+   "records": [
+    "hill-memo-2026-12-07",
+    "cnn-draft-memo-2026-12-07"
+   ]
+  },
+  {
+   "id": "fifth-option-2026-09-18",
+   "date": "2026-09-18",
+   "label": "European Command's fifth option for the Europe posture review",
+   "section_anchor": "the-catch",
+   "records": [
+    "hill-memo-2026-12-07"
+   ]
+  },
+  {
+   "id": "lapse-plan-2026-01-30",
+   "date": "2026-01-30",
+   "label": "Pentagon lapse plan keeps active-duty troops in normal duty status",
+   "section_anchor": "the-catch",
+   "records": [
+    "dod-lapse-guidance-2026-01-30"
+   ]
+  }
+ ],
  "records": [
   {
    "id": "trump-truth-2026-12-07",
@@ -1046,5 +1084,45 @@
    "usage": "How little of that money is left uncommitted"
   }
  ],
- "story_type": "claim"
+ "story_type": "claim",
+ "completed_by": "claude (government-funding author session @shutdown-troops, worktree 2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down)",
+ "date_completed": "2026-12-07",
+ "steps": {
+  "sources_admitted": {
+   "done": true,
+   "evidence": "43 records pinned under data/sources/government-funding and data/sources/coverage, led by Trump's two Truth Social posts, the Pentagon's January 30, 2026 lapse memo and plan, Public Laws 119-103, 119-75 and 119-60, OMB Circular A-11 section 124, 31 U.S.C. 1341 and 1342, two Lead Inspector General reports, CRS R48930 and the DFAS pay advisory, with the coverage that reported the memo."
+  },
+  "derived_numbers_computed": {
+   "done": true,
+   "evidence": "The page computes one number: the 43 days of the October 1 to November 12, 2025 shutdown, counted inclusive from the inspectors general's dates; the data module refuses to build if the count differs."
+  },
+  "outlet_claims_verified": {
+   "done": true,
+   "evidence": "USA Today's 'Saturday, Dec. 11' was checked against section 106 of P.L. 119-103; UPI's 'funding bill for the military' against section 101(3); Axios, Kyiv Independent and The Hill against the January plan; the Telegraph's 60-day wait against NDAA section 1249. ABC's 'did miss paychecks' is held off the page: no Pentagon or DFAS record of the 2025 payments was found."
+  },
+  "live_elements_guarded": {
+   "done": true,
+   "evidence": "The page has no live data; the dates ahead (December 11, December 12, December 15, March 19) come from P.L. 119-103, the DFAS advisory and Reuters."
+  },
+  "subject_page_updated": {
+   "done": true,
+   "evidence": "The government-funding subject module and series page now cover the December 7 threat, and the current figures add the 2,067,700 service members the January plan keeps on duty."
+  }
+ },
+ "figures": [
+  {
+   "figure": "shutdown_2025_days",
+   "label": "Days of the fall 2025 shutdown",
+   "value": "43",
+   "unit": "days",
+   "kind": "computed",
+   "formula": "inclusive_day_count",
+   "inputs": [
+    {
+     "source_id": "ig-oar-2025-q4",
+     "quote_span": "the Federal government shutdown from October 1 to November 12 did not impact mission-essential OAR"
+    }
+   ]
+  }
+ ]
 }
