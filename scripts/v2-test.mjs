@@ -328,6 +328,9 @@ test('claims are grouped by attribute within their priority band, in the order e
 
 test('a quantity renders as a point or as a range between its bounds', () => {
   assert.equal(valueText({ type: 'quantity', amount: '2.6', unit: 'percent', dimension: 'share' }), '2.6 percent');
+  assert.equal(valueText({ type: 'quantity', amount: '91', unit: 'percent', dimension: 'metric=somali-population-citizenship-us' }), '91 percent (somali population citizenship us)');
+  assert.equal(valueText({ type: 'quantity', amount: '17000', unit: 'property owners', dimension: 'organization=nyc-department-of-finance;date=july;metric=recipients-of-initial-determination-notices' }), '17,000 property owners (recipients of initial determination notices)');
+  assert.equal(valueText({ type: 'quantity', amount: '4', unit: 'individuals', dimension: 'organization=department-of-justice;date=2026-05-01' }), '4 individuals');
   assert.equal(valueText({ type: 'quantity', amount: '3.50', upper: '3.75', unit: 'percent', dimension: 'rate' }), '3.50–3.75 percent');
   assert.equal(valueText({ type: 'forecast', outcome: { type: 'quantity', amount: '1', upper: '2', unit: 'cuts', dimension: 'n' }, horizon: { at: '2026-12-31' } }), '1–2 cuts by December 31, 2026');
 });

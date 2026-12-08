@@ -249,10 +249,21 @@ export function instantText({ at, precision }) {
 
 const grouped = (amount) => String(amount).replace(/^(-?\d+)/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, ","));
 
+// A quantity's dimension may carry what it measures as metric=<slug>, among other key=value parts; the
+// number reads with that measure so "91 percent" says what it is 91 percent of.
+export function measureText(dimension) {
+  const metric = String(dimension ?? "").split(";").map((part) => part.split("=")).find(([key]) => key === "metric")?.[1];
+  return metric ? metric.replace(/-/g, " ").trim() : null;
+}
+
 export function valueText(value) {
   if (!value) return null;
   switch (value.type) {
-    case "quantity": return value.upper == null ? `${grouped(value.amount)} ${value.unit}` : `${grouped(value.amount)}–${grouped(value.upper)} ${value.unit}`;
+    case "quantity": {
+      const amount = value.upper == null ? `${grouped(value.amount)} ${value.unit}` : `${grouped(value.amount)}–${grouped(value.upper)} ${value.unit}`;
+      const measure = measureText(value.dimension);
+      return measure ? `${amount} (${measure})` : amount;
+    }
     case "date": return instantText(value.at);
     case "enum": return value.value;
     case "entity": return value.subject;
