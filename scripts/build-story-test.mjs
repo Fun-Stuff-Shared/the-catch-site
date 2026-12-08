@@ -39,3 +39,11 @@ test("pages outside the scope load empty; record pages keep only the story's pat
   assert.deepEqual(new Function(`${keepA.replace("export function", "function")}; return getStaticPaths();`)(), [{ params: { id: "a" } }]);
   assert.throws(() => plugin.transform("export const getStaticPaths = () => [];", recordPage), /cannot scope/);
 });
+
+test("the story build runs every input stage the full build runs before Astro", async () => {
+  const { stages } = await import("./build.mjs");
+  const { INPUT_STAGES } = await import("./build-story.mjs");
+  const names = stages.map(([name]) => name);
+  const before = names.slice(0, names.indexOf("astro build"));
+  assert.deepEqual(INPUT_STAGES, before.filter((name) => name !== "pull-state"));
+});

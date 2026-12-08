@@ -14,6 +14,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+export const INPUT_STAGES = ["pull-v2", "pull-sources", "build-news-records"];
 const STORY = /^([a-z0-9]+(?:-[a-z0-9]+)*)--(\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
 // The pages a story build renders, and the record ids whose record pages it renders.
@@ -177,11 +178,13 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
   const scope = storyScope(root, story);
   const out = join(root, ".story-build", story);
   rmSync(out, { recursive: true, force: true });
-  // The full build's input stages: the pinned v2 snapshot and the outlet records derived from state.
-  for (const script of ["scripts/pull-v2.mjs", "scripts/build-news-records.mjs"]) {
-    const result = spawnSync(process.execPath, [join(root, script)], { cwd: root, stdio: ["inherit", "ignore", "inherit"] });
+  // The full build's input stages, run as it runs them: the pinned v2 snapshot, the saved sources
+  // (from the shared cache when it has them) and the outlet records derived from state.
+  const { stages } = await import("./build.mjs");
+  for (const [name, command, args] of stages.filter(([name]) => INPUT_STAGES.includes(name))) {
+    const result = spawnSync(command === "node" ? process.execPath : command, args, { cwd: root, stdio: ["inherit", "ignore", "inherit"] });
     if (result.status !== 0) {
-      console.error(`build:story: ${script} failed; nothing was built.`);
+      console.error(`build:story: ${name} failed; nothing was built.`);
       return result.status || 1;
     }
   }
