@@ -11,6 +11,7 @@ from contextlib import nullcontext
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("refresh", Path(__file__).with_name("refresh-v2-pin.py"))
+assert spec is not None and spec.loader is not None
 refresh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refresh)
 
