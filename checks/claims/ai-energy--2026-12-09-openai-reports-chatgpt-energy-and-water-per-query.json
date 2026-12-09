@@ -25,7 +25,7 @@
     },
     {
       "id": "post-typical",
-      "says": "OpenAI's post said the report covers the energy, water and emissions \"used to answer a typical ChatGPT or Codex query.\"",
+      "says": "OpenAI's post on X said the report covers the energy, water and emissions \"used to answer a typical ChatGPT or Codex query.\"",
       "status": "said",
       "by": "OpenAI",
       "load": [
@@ -441,7 +441,7 @@
     },
     {
       "id": "review-scope",
-      "says": "John Bistline of Watershed reviewed drafts of OpenAI's method; his review \"did not include access to the underlying data or code, or independent verification of the results.\"",
+      "says": "John Bistline, head of science at Watershed, reviewed drafts of OpenAI's method; his review \"did not include access to the underlying data or code, or independent verification of the results.\"",
       "status": "fact",
       "short": "Method reviewed by Watershed; no data access",
       "load": [
@@ -675,7 +675,7 @@
     },
     {
       "id": "joule",
-      "says": "Microsoft researchers, in a peer-reviewed Joule paper, modeled a median of 0.31 watt-hours per query for large models on H100 chips.",
+      "says": "Microsoft researchers, in a 2026 paper in the journal Joule, modeled a median of 0.31 watt-hours per query for large models on H100 chips.",
       "status": "fact",
       "short": "0.31 Wh, modeled",
       "load": [
@@ -689,6 +689,10 @@
         {
           "record": "microsoft-joule-2026",
           "passage": "We introduce a bottom-up framework estimating inference energy from token throughput, node power, and overhead under large-scale deployment assumptions."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Joule, 10(8):102430, 2026"
         }
       ]
     },
@@ -713,7 +717,7 @@
     },
     {
       "id": "jegham",
-      "says": "Researchers led by Nidhal Jegham modeled 0.42 watt-hours for a short GPT-4o prompt, from public API performance data.",
+      "says": "Researchers led by Nidhal Jegham, in a preprint last revised in 2025, modeled 0.42 watt-hours for a short GPT-4o prompt, from public API performance data.",
       "status": "fact",
       "short": "0.42 Wh, modeled",
       "load": [
@@ -727,12 +731,16 @@
         {
           "record": "jegham-2025",
           "passage": "The framework combines public API performance\n                                                      data with company-specific environmental multipliers"
+        },
+        {
+          "record": "jegham-2025",
+          "passage": "arXiv:2505.09598v6 [cs.CY] 24 Nov 2025"
         }
       ]
     },
     {
       "id": "li",
-      "says": "UC Riverside researchers modeled 16.9 milliliters of water per GPT-3 request under U.S. averages, counting both data center and power plant water.",
+      "says": "UC Riverside researchers, in a preprint last revised in 2025, modeled 16.9 milliliters of water per GPT-3 request under U.S. averages, counting both data center and power plant water.",
       "status": "fact",
       "short": "16.9 mL, modeled, incl. power plants",
       "load": [
@@ -746,6 +754,10 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "Li et al. [2025] and Shehabi et al. [2024] report both direct and indirect water use"
+        },
+        {
+          "record": "li-thirsty-2025",
+          "passage": "arXiv:2304.03271v5 [cs.LG] 26 Mar 2025"
         }
       ]
     },
@@ -1011,6 +1023,21 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "They may exist in entirely different watersheds"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "says": "OpenAI's energy count covers the chips, other server parts, networking, cooling, electrical losses and idle capacity.",
+      "status": "fact",
+      "short": "Servers, cooling, idle capacity",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Our accounting includes not only\naccelerator (e.g., GPU) energy but also CPUs, memory, networking, cooling, electrical losses, and\nidle or unavailable capacity required to operate inference at scale."
         }
       ]
     }

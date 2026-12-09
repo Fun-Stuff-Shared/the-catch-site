@@ -38,9 +38,9 @@ export const compare = [
   {
     who: "OpenAI", when: "Dec. 2026",
     figure: "0.33 Wh and 0.002 mL (median); 2.9 Wh and 0.97 mL (average)", figureC: ["median-energy", "median-water", "mean-energy", "mean-water"],
-    counts: "ChatGPT and Codex queries, including images and audio, July 2026; servers, cooling, idle machines; power-plant water and emissions for U.S. sites", countsC: ["sample", "multimodal", "expansive", "indirect-water"],
-    leaves: "Training, API traffic, chips, buildings; no total", leavesC: ["excl-training", "excl-api", "excl-embodied", "no-total"],
-    checked: "Method reviewed by Watershed; no access to data", checkedC: ["review-scope"],
+    counts: "ChatGPT and Codex queries, including images and audio, July 2026; servers, cooling, idle machines; power-plant water and emissions for U.S. sites", countsC: ["sample", "multimodal", "boundary", "expansive", "indirect-water", "emissions"],
+    leaves: "Training, API traffic, making the chips and buildings; no total", leavesC: ["excl-training", "excl-api", "excl-embodied", "no-total", "openai-published"],
+    checked: "Watershed's head of science reviewed the method; no access to data", checkedC: ["review-scope"],
   },
   {
     who: "Sam Altman, OpenAI", when: "June 2025",
