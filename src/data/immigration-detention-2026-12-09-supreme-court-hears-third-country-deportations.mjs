@@ -13,7 +13,7 @@ export const n = {
 
 export const event = {
   slug: "immigration-detention/2026-12-09-supreme-court-hears-third-country-deportations",
-  title: "Supreme Court hears third-country deportation case; the oft-cited 29,000 deportations aren't this policy's count",
+  title: "Supreme Court hears third-country deportation case; the oft-cited 29,000 deportations aren't a count of this policy's removals",
   dek: "The policy lets the government deport people under final orders to a new country with no further procedures when the State Department deems that country's assurances credible, and usually after 24 hours' notice otherwise.",
   name: "Supreme Court argument in Department of Homeland Security v. D.V.D.",
   date: "2026-12-09",
@@ -55,5 +55,5 @@ export const counts = [
   { figure: `${n.tracker}+`, c: "tcdw-29000" },
   { figure: `${n.mexico} and ${n.mexicansElsewhere}+`, c: "tcdw-includes" },
   { figure: `About ${n.adams}`, c: "adams-25000" },
-  { figure: "None given", c: "sauer-no-split" },
+  { figure: "Where most went", c: "split-contradiction" },
 ];
