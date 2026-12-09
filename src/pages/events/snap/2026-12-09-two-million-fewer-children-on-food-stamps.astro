@@ -15,7 +15,6 @@ import { event, n, twoCounts, yearBars, explanations, deadlines } from "../../..
 const story = "snap--2026-12-09-two-million-fewer-children-on-food-stamps";
 const short = (id) => claim(story, id).short;
 const stopgap = "/events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/";
-const midterms = "/events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/";
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const deadlineRows = deadlines.map((e) => ({ date: e.date, title: cap(short(e.c)), current: e.current, cites: [{ c: e.c }] }));
 ---
@@ -118,7 +117,7 @@ const deadlineRows = deadlines.map((e) => ({ date: e.date, title: cap(short(e.c)
 
       <section id="next">
         <h2 data-layer="fact">What happens next</h2>
-        <p data-layer="narrative">The House voted 344-74 on December 9 to pass a <a href={stopgap}>stopgap</a> that funds the government until March 19 and extends the current farm bill for a year, without the delay.<Cite c="house-cr" /><Cite c="delay-deal" /> The Senate is negotiating its own package, which includes the five-year farm bill that would delay the states' share of benefit costs to October 2029.<Cite c="senate-megabill" /><Cite c="delay-deal" /> Democrats will control the House and Senate next year, after <a href={midterms}>the November midterms</a>, and Magaziner said restoring the SNAP money would be one of the first things they do.<Cite c="dems-next-year" /><Cite c="magaziner-next-year" /></p>
+        <p data-layer="narrative">The House voted 344-74 on December 9 to pass a <a href={stopgap}>stopgap</a> that funds the government until March 19 and extends the current farm bill for a year.<Cite c="house-cr" /><Cite c="delay-deal" /> The Senate is negotiating its own package, which includes the five-year farm bill that would delay the states' share of benefit costs to October 2029.<Cite c="senate-megabill" /><Cite c="delay-deal" /> Magaziner said that "one of the first things we will do in the new Democratic Congress" next year is restore that SNAP funding.<Cite c="magaziner-next-year" /></p>
         <p data-layer="narrative">The Agriculture Department is also taking comments until December 10 on its proposed rule to end a state option that extends SNAP to families with incomes or savings above the federal limits. In the rule's own impact analysis, the department estimates it would end SNAP for {n.rulePeople} people in {n.ruleHouseholds} households in fiscal 2029, and that {n.ruleChildren} children would lose automatic eligibility for free school meals.<Cite c="rule-6-3m" /><Cite c="rule-1-78m" /> Neither figure is part of the drop so far: the rule is not in effect.<Cite c="rule-6-3m" /></p>
       </section>
 
