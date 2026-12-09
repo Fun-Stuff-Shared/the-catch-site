@@ -27,7 +27,7 @@ export const event = {
   ],
 };
 
-// The amendment as filed against the language as senators and The Hill describe it now.
+// The amendment as released against the language as senators and The Hill describe it now.
 // Each row cites the claims its cells state.
 export const compareRows = [
   { point: "Money it reaches", filed: "Pentagon money from any law, and money moved in from other agencies", now: "Duckworth: money moved from other sources and departments stays barred", cites: ["filed-any-act", "filed-dod-only", "described-transfers"] },
@@ -35,7 +35,7 @@ export const compareRows = [
   { point: "Defense", filed: "Defending against an attack", now: "The Hill: pre-emptive defensive strikes allowed", cites: ["filed-four-exceptions", "described-preemptive"] },
   { point: "The blockade", filed: "Named as barred", now: "Duckworth: barred even if unnamed; wording open to negotiation", cites: ["filed-any-operation", "blockade-negotiable"] },
   { point: "Strait of Hormuz", filed: "Not mentioned", now: "The Hill: Navy convoys allowed", cites: ["described-preemptive"] },
-  { point: "Text published", filed: "Yes, December 1", now: "No", cites: ["filed-any-act", "deal-text-not-public"] },
+  { point: "Text", filed: "Published December 1", now: "Still being edited with the White House", cites: ["filed-any-act", "deal-text-not-public"] },
 ];
 
 export const subjectFigure = { label: "House vote for its stopgap to March 19", value: "344-74" };
