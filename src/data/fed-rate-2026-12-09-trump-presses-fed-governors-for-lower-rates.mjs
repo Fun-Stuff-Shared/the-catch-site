@@ -50,7 +50,7 @@ export const event = {
 // Each row cites the claim that holds its numbers.
 export const chartRows = [
   { economy: "United States", chart: "3.75%", actual: "3.75–4.00% (4.00–4.25% from Dec. 10)", inflation: "CPI 3.7% (Sept.)", c: ["old-us-range", "fed-raised-12-0", "cpi-sep"] },
-  { economy: "China", chart: "3.00%", actual: "1.25% policy rate; 3.0% is the loan prime rate", inflation: "CPI 0.6% (Nov.)", c: ["china-rate"], flag: true },
+  { economy: "China", chart: "3.00%", actual: "1.25% overnight operations; 3.0% is the loan prime rate", inflation: "CPI 0.6% (Nov.)", c: ["china-rate"], flag: true },
   { economy: "South Korea", chart: "3.00%", actual: "3.25% since Nov. 26", inflation: "CPI 2.7% (Nov.)", c: ["korea-rate"], flag: true },
   { economy: "New Zealand", chart: "2.75%", actual: "2.75%; 3% from Dec. 9", inflation: "CPI 3.7% (Sept. quarter)", c: ["nz-rate"] },
   { economy: "Euro area", chart: "2.50%", actual: "2.50% since Sept. 16", inflation: "HICP 3.7% (Nov., flash)", c: ["euro-rate"] },

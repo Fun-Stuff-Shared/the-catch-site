@@ -250,7 +250,7 @@
   },
   {
    "id": "fed-raised-12-0",
-   "says": "On December 9 the Fed's rate committee raised its target range by a quarter point to 4 to 4-1/4 percent, by a 12-0 vote.",
+   "says": "On December 9 the Fed's rate committee decided, by a 12-0 vote, to raise its target range by a quarter point to 4 to 4-1/4 percent, effective December 10.",
    "status": "fact",
    "load": [
     "spine",
@@ -264,9 +264,17 @@
     {
      "record": "fomc-statement-2026-12-09",
      "passage": "approved the following statement for release by a 12-0 vote"
+    },
+    {
+     "record": "fomc-implementation-2026-12-09",
+     "passage": "maintain the federal funds rate in a target range of 4 to 4-1/4 percent"
+    },
+    {
+     "record": "fed-openmarket-rates",
+     "passage": "December 10 25 0 4.00-4.25"
     }
    ],
-   "short": "Dec. 9: raised to 4–4¼%, 12-0"
+   "short": "Dec. 9: 12-0 decision to raise to 4–4¼%, effective Dec. 10"
   },
   {
    "id": "fed-reason-inflation",
@@ -380,7 +388,7 @@
   },
   {
    "id": "sep-inflation-2027",
-   "says": "The median of officials' individual projections puts PCE inflation at 2.4 percent in 2027.",
+   "says": "The median of officials' individual projections puts PCE inflation at 2.4 percent in 2027, measured from the fourth quarter of 2026 to the fourth quarter of 2027.",
    "status": "fact",
    "load": [
     "figure"
@@ -389,6 +397,10 @@
     {
      "record": "fomc-sep-2026-12-09",
      "passage": "PCE inflation 3.7 2.4 2.2 2.0 2.0"
+    },
+    {
+     "record": "fomc-sep-2026-12-09",
+     "passage": "projections for both measures of inflation are percent changes from the fourth quarter of the previous year to the fourth quarter of the year indicated"
     }
    ]
   },
@@ -470,7 +482,7 @@
   },
   {
    "id": "debt-repricing",
-   "says": "On November 30, $7.61 trillion of debt held by the public was in Treasury bills, which mature within a year, and $0.68 trillion in floating-rate notes; most of the rest was in notes and bonds.",
+   "says": "On November 30, $7.61 trillion of debt held by the public was in Treasury bills and $0.68 trillion in floating-rate notes; most of the rest was in notes and bonds.",
    "status": "fact",
    "load": [
     "figure"
@@ -506,7 +518,7 @@
   },
   {
    "id": "point-cost-math",
-   "says": "One percentage point a year on today's debt comes to about $408 billion on all federal debt and about $331 billion on debt held by the public, once all of it carries the higher rate.",
+   "says": "One percentage point a year on the debt as of December 7 comes to about $408 billion on all federal debt and about $331 billion on debt held by the public, once all of it carries the higher rate.",
    "status": "fact",
    "load": [
     "catch",
@@ -523,7 +535,7 @@
     }
    ],
    "scope": "our arithmetic from Treasury's figures",
-   "short": "A point on today's public debt: about $331B a year, once all of it reprices"
+   "short": "A point on public debt as of Dec. 7: about $331B a year, once all of it reprices"
   },
   {
    "id": "korea-rate",
@@ -631,7 +643,7 @@
   },
   {
    "id": "china-rate",
-   "says": "The chart's 3.00% for China is its one-year loan prime rate, a benchmark for bank lending, not its policy rate; the People's Bank of China runs its daily overnight operations at 1.25%. Chinese consumer prices (CPI) rose 0.6% in the year to November.",
+   "says": "The chart's 3.00% for China is its one-year loan prime rate, a benchmark for bank lending; the People's Bank of China sets the rate for its daily overnight operations at 1.25%. Chinese consumer prices (CPI) rose 0.6% in the year to November.",
    "status": "fact",
    "load": [
     "catch",
@@ -651,7 +663,7 @@
      "passage": "2026年11月份，全国居民消费价格同比上涨0.6%。"
     }
    ],
-   "short": "China: 3.0% is the loan prime rate; policy rate 1.25%; CPI 0.6% (Nov.)"
+   "short": "China: 3.0% is the loan prime rate; overnight operations at 1.25%; CPI 0.6% (Nov.)"
   },
   {
    "id": "nz-rate",
@@ -1022,20 +1034,17 @@
   },
   {
    "id": "williams-fade",
-   "says": "John Williams, president of the New York Fed, said last month he expected inflation to fall to nearly 2 percent next year as tariffs, high gas prices and AI investment fade; gas prices have fallen about 56 cents a gallon in a month.",
-   "status": "fact",
+   "says": "John Williams, president of the New York Fed, said last month he expected inflation to fall to nearly 2 percent next year as tariffs, high gas prices and AI investment fade, the AP reports.",
+   "status": "said",
    "load": [],
    "evidence": [
     {
      "record": "ap-trump-fed-2026-12-09",
      "passage": "he expected inflation to fall sharply to nearly the Fed's 2% target next year, as the impact of tariffs, high gas prices and surging AI investment faded"
-    },
-    {
-     "record": "ap-trump-fed-2026-12-09",
-     "passage": "Gas prices, while still higher than a year ago, have fallen about 56 cents per gallon in the past month"
     }
    ],
-   "scope": "as reported by the AP"
+   "scope": "as reported by the AP",
+   "by": "John Williams"
   },
   {
    "id": "cbs-wrong-2022",
@@ -1097,7 +1106,7 @@
   },
   {
    "id": "hill-chart-numbers",
-   "says": "The Hill gave Canada's and Japan's rates as 2.5% and 1.25%, which were those central banks' rates that day and higher than the chart's 2.25% and 1.00%; it gave China's as 3%, which is China's loan prime rate, not its policy rate.",
+   "says": "The Hill gave Canada's and Japan's rates as 2.5% and 1.25%, which were those central banks' rates that day and higher than the chart's 2.25% and 1.00%; it gave China's as 3%, which is China's loan prime rate; the central bank's daily operations run at 1.25%.",
    "status": "fact",
    "load": [],
    "evidence": [
@@ -1257,7 +1266,7 @@
   },
   {
    "id": "cbo-rule-of-thumb",
-   "says": "The Congressional Budget Office estimates that if every Treasury rate, from 3-month bills to 10-year notes, were 0.1 percentage point higher each year, deficits would be larger by amounts that grow each year to $60 billion in 2036, and by $379 billion over 2027 to 2036, because the cost mounts as the Treasury replaces maturing debt and borrows more to cover future deficits; CBO says the estimate scales reasonably to a full percentage point.",
+   "says": "The Congressional Budget Office estimates that if every Treasury rate, from 3-month bills to 10-year notes, were 0.1 percentage point higher each year, deficits would be larger by amounts that grow each year to $60 billion in fiscal 2036, and by $379 billion over fiscal 2027 to 2036, because the cost mounts as the Treasury replaces maturing debt and borrows more to cover future deficits; CBO says the estimate scales reasonably to a full percentage point.",
    "status": "fact",
    "load": [
     "catch",
@@ -1283,13 +1292,17 @@
     {
      "record": "cbo-rules-of-thumb-2026",
      "passage": "annual deviations of up to 0.5 percentage points for the productivity growth scenario, 0.75 percentage points for the labor force growth scenario, and 1 percentage point for the interest rates and inflation scenarios are expected to produce reasonable results"
+    },
+    {
+     "record": "cbo-rules-of-thumb-2026",
+     "passage": "All years referred to in describing the budgetary effects of changes in the economy are federal fiscal years"
     }
    ],
-   "short": "CBO: +0.1 pt on all Treasury rates → $60B a year by 2036"
+   "short": "CBO: +0.1 pt on all Treasury rates → $60B a year by fiscal 2036"
   },
   {
    "id": "what-660-means",
-   "says": "Scaled to a full point on every Treasury rate, CBO's estimate grows each year and reaches about $600 billion a year only by 2036, close to the message's $660 billion; a point on all of today's debt held by the public comes to about $331 billion a year even once all of it carries the higher rate.",
+   "says": "Scaled to a full point on every Treasury rate, CBO's estimate grows each year and reaches about $600 billion a year only in fiscal 2036, close to the message's $660 billion; a point on all debt held by the public as of December 7 comes to about $331 billion a year even once all of it carries the higher rate.",
    "status": "fact",
    "load": [
     "catch"
@@ -1307,6 +1320,10 @@
     {
      "record": "treasury-debt-to-penny-2026-12-07",
      "passage": "\"record_date\":\"2026-12-07\",\"debt_held_public_amt\":\"33054156790911.22\""
+    },
+    {
+     "record": "cbo-rules-of-thumb-2026",
+     "passage": "All years referred to in describing the budgetary effects of changes in the economy are federal fiscal years"
     }
    ],
    "short": "$660B a point: near CBO's figure for 2036; about $331B on today's public debt"
@@ -1504,7 +1521,7 @@
   },
   {
    "id": "four-of-eight",
-   "says": "On December 5, when the email went out, four of the chart's eight foreign rates were below the rates their central banks had since set: South Korea, Canada, Sweden and Japan. Three matched the banks' rates that day: New Zealand (which raised on December 9), the euro area and Switzerland. China's bar is its loan prime rate, not its policy rate.",
+   "says": "On December 5, when the email went out, four of the chart's eight foreign rates were below the rates their central banks had since set: South Korea, Canada, Sweden and Japan. Three matched the banks' rates that day: New Zealand (which raised on December 9), the euro area and Switzerland. China's bar is its loan prime rate, not the rate of its central bank's daily operations.",
    "status": "fact",
    "load": [
     "catch",
@@ -1575,6 +1592,18 @@
     {
      "record": "trump-truth-graphic-2026-12-08",
      "passage": "South Korea 3.00%"
+    }
+   ]
+  },
+  {
+   "id": "gas-fall",
+   "says": "Gas prices have fallen about 56 cents a gallon in a month, the AP reports, citing AAA.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "ap-trump-fed-2026-12-09",
+     "passage": "Gas prices, while still higher than a year ago, have fallen about 56 cents per gallon in the past month"
     }
    ]
   }
