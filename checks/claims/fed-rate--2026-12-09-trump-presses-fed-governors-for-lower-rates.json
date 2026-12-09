@@ -786,7 +786,7 @@
   },
   {
    "id": "rate-path",
-   "says": "The Fed raised rates through 2022 and 2023 to 5.25-5.50 percent, cut three times in late 2025 to 3.50-3.75, and raised in September 2026 and again now.",
+   "says": "The Fed raised rates from 0.25-0.50 percent in March 2022 to 5.25-5.50 percent by July 2023, cut three times in late 2025 to 3.50-3.75, raised to 3.75-4.00 effective September 17, 2026, and raised again to 4.00-4.25 effective December 10.",
    "status": "fact",
    "load": [
     "figure"
@@ -1035,7 +1035,7 @@
   },
   {
    "id": "cbs-wrong-2022",
-   "says": "CBS reported that the Fed \"lowered its benchmark rate several times in 2022 and 2023\"; the Fed's own table shows only increases in those years.",
+   "says": "CBS reported that the Fed \"lowered its benchmark rate several times in 2022 and 2023\"; the Fed's own table shows only increases in those years, from 0.25-0.50 percent in March 2022 to 5.25-5.50 by July 2023.",
    "status": "fact",
    "load": [
     "catch"
@@ -1061,7 +1061,7 @@
   },
   {
    "id": "usatoday-seven",
-   "says": "USA Today wrote that the message went to \"the seven-member board\"; Warsh, a member, says he did not receive it.",
+   "says": "USA Today wrote: \"The White House confirmed Trump sent a letter conveying his message to the seven-member board.\" Warsh, a member, says he did not receive it.",
    "status": "fact",
    "load": [],
    "evidence": [
@@ -1369,15 +1369,43 @@
   },
   {
    "id": "appointments-powell",
-   "says": "Trump appointed four of the seven governors, including Warsh and Powell; Powell, who stepped down as chair in May, remains a governor and can stay until January 2028. The Justice Department opened a criminal investigation into Powell in January, which The Guardian reports has since been dropped.",
+   "says": "Three of the seven governors joined the board under Trump: Michelle Bowman in 2018, Christopher Waller in 2020 and Warsh in 2026. Three joined in 2022 under Biden: Michael Barr, Cook and Philip Jefferson. Powell joined in 2012 under Obama, was chair from February 2018, when Trump named him, until May 22, 2026, and can stay a governor until January 2028. The Justice Department opened a criminal investigation into Powell in January, which The Guardian reports has since been dropped.",
    "status": "fact",
    "load": [
     "person"
    ],
    "evidence": [
     {
-     "record": "cnbc-harp-email-2026-12-08",
-     "passage": "Trump appointed four of the seven members of the Fed's board of governors, including Warsh and his predecessor, Jerome Powell."
+     "record": "fed-board-membership",
+     "passage": "Michelle W. Bowman St. Louis Nov. 26, 2018 Reappointed Jan. 30, 2020."
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Christopher J. Waller Minneapolis Dec. 18, 2020"
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Kevin Warsh San Francisco May 22, 2026"
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Philip N. Jefferson New York May 23, 2022"
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Michael S. Barr Chicago July 19, 2022"
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Lisa D. Cook Atlanta May 23, 2022 Reappointed Sept. 13, 2023."
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Jerome H. Powell Philadelphia May 25, 2012 Reappointed June 16, 2014."
+    },
+    {
+     "record": "fed-board-membership",
+     "passage": "Feb. 5, 2018 - May 22, 2026 Jerome H. Powell"
     },
     {
      "record": "nyt-trump-email-2026-12-08",
@@ -1391,7 +1419,8 @@
      "record": "guardian-harp-2026-12-09",
      "passage": "The investigation has since been dropped."
     }
-   ]
+   ],
+   "scope": "joining dates from the Fed's table; the appointing presidents are those in office on those dates"
   },
   {
    "id": "sep-range-2027",
@@ -1412,6 +1441,18 @@
     {
      "record": "fomc-sep-2026-12-09",
      "passage": "4.1 3.6–4.9 3.6–4.9"
+    }
+   ]
+  },
+  {
+   "id": "board-seven-votes",
+   "says": "The board's seven members hold seven of the 12 votes on the committee that sets the Fed's rate.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "cnbc-harp-email-2026-12-08",
+     "passage": "The board's members make up seven of the 12 votes on the Federal Open Market Committee."
     }
    ]
   }

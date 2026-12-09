@@ -1072,6 +1072,21 @@
       "quote_span_check": "byte_exact",
       "about": "Trump's memo creating the committee that holds the Cook hearing",
       "capture_status": "Admitted in the lisa-cook series from capture run capture-oneoff-20261011T062925Z; the same pinned bytes are reused here"
+    },
+    {
+      "id": "fed-board-membership",
+      "title": "Board of Governors Members, 1914-Present",
+      "publisher": "Federal Reserve Board",
+      "date": "2026-12-09",
+      "url": "https://www.federalreserve.gov/aboutthefed/bios/board/boardmembership.htm",
+      "pinned_path": "data/sources/fed-rate/fed-board-membership.html",
+      "text_path": "data/sources/fed-rate/fed-board-membership.txt",
+      "pinned_sha256": "sha256:0a254b6becfa41afa46fcf45053ea5ba72a7512a80dca96d14cee4537c75d8c8",
+      "text_sha256": "sha256:235cf3c552be87834cfb842eeec909c9b1cbb231ccba97bc469a7f9ac2050f5a",
+      "quote": "Board of Governors Members, 1914-Present",
+      "quote_span_check": "byte_exact",
+      "about": "The Fed's table of every governor's oath dates and every chair's term",
+      "capture_status": "Captured by capture news (run capture-oneoff-20261209T210025Z), whose text drops the membership tables; the same page was fetched with curl on 2026-12-09 and its text made by stripping tags, keeping the tables"
     }
   ],
   "story_sources": [
@@ -1536,6 +1551,13 @@
       "label": "White House memorandum on Cook, Oct. 7, 2026",
       "meta": " · signed 2026-10-07",
       "usage": "Who holds the hearing and what it decides"
+    },
+    {
+      "id": "fed-board-membership",
+      "group": "primary",
+      "label": "Fed, Board members 1914 to present",
+      "meta": " · read 2026-12-09",
+      "usage": "When each current governor joined the board, and Powell's years as chair"
     }
   ],
   "story_type": "claim",
