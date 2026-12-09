@@ -35,14 +35,14 @@ export const n = {
 export const event = {
   slug: "fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates",
   title: "Trump pressed Fed governors to cut, citing “no inflation” and outdated rates; the Fed raised 12-0",
-  dek: `Consumer prices were up ${n.cpi} from a year earlier, and four of the eight central banks on Trump's chart had raised their rates since its numbers were current.`,
+  dek: `Consumer prices were up ${n.cpi} in the year to September, and on December 5, when the email went out, four of the eight foreign rates on Trump's chart were already out of date.`,
   name: "Trump's email to Fed governors and the December rate rise",
   date: "2026-12-09",
   updated: "2026-12-09",
   kpis: [
     { value: "12-0", label: "vote to raise the Fed's rate a quarter point, to 4 to 4¼ percent", cites: [{ c: "fed-raised-12-0" }] },
     { value: n.cpi, label: "rise in U.S. consumer prices over the year to September", cites: [{ c: "cpi-sep" }] },
-    { value: "4 of 8", label: "foreign rates on Trump's chart that their central banks had already raised", cites: [{ c: "chart-dated" }, { c: "korea-rate" }, { c: "canada-rate" }, { c: "sweden-rate" }, { c: "japan-rate" }] },
+    { value: "4 of 8", label: "foreign rates on Trump's chart that were out of date when the email went out", cites: [{ c: "four-of-eight" }, { c: "chart-dated" }] },
   ],
 };
 

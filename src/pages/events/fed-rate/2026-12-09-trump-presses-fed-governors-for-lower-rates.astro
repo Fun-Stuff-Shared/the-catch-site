@@ -19,7 +19,7 @@ const cookHearing = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/"
     <main class="story" id="story-root">
       <StoryKicker series="The federal funds rate" href="/events/fed-rate/" published="2026-12-09" updated={event.updated} />
       <h1 data-layer="fact" data-claims="headline-basis msg-no-inflation cpi-sep chart-dated korea-rate fed-raised-12-0 email-sent-via-harp">{event.title}</h1>
-      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="cpi-sep" /><Cite c="chart-dated" /><Cite c="korea-rate" /><Cite c="canada-rate" /><Cite c="sweden-rate" /><Cite c="japan-rate" /></p>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="cpi-sep" /><Cite c="four-of-eight" /><Cite c="chart-title-and-us" /><Cite c="chart-dated" /><Cite c="korea-rate" /><Cite c="canada-rate" /><Cite c="sweden-rate" /><Cite c="japan-rate" /><Cite c="china-rate" /><Cite c="nz-rate" /><Cite c="euro-rate" /><Cite c="swiss-rate" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
         <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
@@ -74,7 +74,7 @@ const cookHearing = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/"
             <li>
               <h3>"Every point of Interest costs 660 Billion Dollars"</h3>
               <p data-layer="narrative">The message says every point of interest costs $660 billion.<Cite c="msg-660-billion" /> The Congressional Budget Office estimates that if every Treasury rate, from three-month bills to ten-year notes, stayed a tenth of a point higher, deficits would grow by amounts that rise each year to {n.cboTenth} in 2036, because the cost mounts as the Treasury replaces debt that comes due. CBO says the estimate scales to a full point.<Cite c="cbo-rule-of-thumb" /> Its figure assumes every Treasury rate, short and long, moves by the full amount, not only the federal funds rate the Fed sets.<Cite c="cbo-rule-of-thumb" /><Cite c="fed-raised-12-0" /> A point held for a decade would therefore come to about {n.cbo2036} a year by 2036, close to the message's figure.<Cite c="what-660-means" /></p>
-              <p data-layer="narrative">A cut now would save far less. The federal government owes {n.totalDebt}, {n.publicDebt} of it to the public.<Cite c="debt-total" /> A point on all of that public debt comes to about {n.pointPublic} a year, and only once every dollar of it carries the new rate; CBO's estimate builds year by year from there, and its figure for 2036 also counts the borrowing added over the decade.<Cite c="point-cost-math" /><Cite c="cbo-rule-of-thumb" /> The $660 billion is what CBO expects about ten years of every Treasury rate sitting a point higher to cost, not what a point costs now.<Cite c="what-660-means" /></p>
+              <p data-layer="narrative">A cut now would save far less. On December 7 the federal government owed {n.totalDebt}, {n.publicDebt} of it to the public.<Cite c="debt-total" /> A point on all of that public debt comes to about {n.pointPublic} a year, and only once every dollar of it carries the new rate; CBO's estimate builds year by year from there, and its figure for 2036 also counts the borrowing added over the decade.<Cite c="point-cost-math" /><Cite c="cbo-rule-of-thumb" /> The $660 billion is close to where CBO's estimate ends up after about ten years of every Treasury rate sitting a point higher, not what a point costs now.<Cite c="what-660-means" /></p>
             </li>
             <li>
               <h3>"We should have a GDP of 20, and even 25%"</h3>
@@ -86,7 +86,7 @@ const cookHearing = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/"
 
       <section id="the-words">
         <h2 data-layer="fact">How the email's words are known</h2>
-        <p data-layer="narrative">None of the outlets that reported the email has published it. The Times reports that it matched the Tuesday post word for word; a White House official told CNBC the two were identical, and ABC's sources said the same.<Cite c="email-matches-post" /> One of CNBC's sources said the email included the chart.<Cite c="email-included-chart" /> The two passages the Times quotes as the email's own words appear word for word in the post.<Cite c="times-quotes-match-post" /></p>
+        <p data-layer="narrative">None of the outlets that reported the email has published it. The Times reports that it matched the Tuesday post word for word; a White House official told CNBC the two were identical, and ABC's sources said the same.<Cite c="email-matches-post" /><Cite c="post-after-times-asked" /> One of CNBC's sources said the email included the chart.<Cite c="email-included-chart" /> The two passages the Times quotes as the email's own words appear word for word in the post.<Cite c="times-quotes-match-post" /></p>
         <p data-layer="narrative">How many governors received it is not on the record. Warsh, one of the seven, says he did not.<Cite c="warsh-no-email" /> The Fed declined to comment.<Cite c="fed-no-comment" /></p>
       </section>
 
@@ -110,7 +110,7 @@ const cookHearing = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/"
         <OutletCheck outlet="The Hill" date="December 9, 2026" claim={`gave China's, Canada's and Japan's rates as 3, 2.5 and 1.25 percent while describing the chart.`} verdict="Canada's and Japan's were right for that day and higher than the chart shows. China's 3 percent is its loan prime rate, a lending benchmark; its policy rate is 1.25 percent." chip="mixed" status="note" cites={[{ c: "hill-chart-numbers" }]} />
         <OutletCheckFold count={2} method="against the Truth Social post and the outlets' own sourcing.">
           <OutletCheck folded outlet="The New York Times" claim={`reported that the email went out Saturday evening through Harp and matched the Tuesday post word for word.`} verdict="Its quoted passages match the post." chip="checks out" status="ok" cites={[{ c: "email-sent-via-harp" }, { c: "times-quotes-match-post" }]} />
-          <OutletCheck folded outlet="CNBC" claim={`reported that a White House official confirmed the email and the post were identical.`} verdict="Checks out against the post's text." chip="checks out" status="ok" cites={[{ c: "email-matches-post" }]} />
+          <OutletCheck folded outlet="CNBC" claim={`reported that a White House official confirmed the email and the post were identical.`} verdict="Consistent with the Times and ABC's sources, which report the same match." chip="consistent" status="ok" cites={[{ c: "email-matches-post" }]} />
         </OutletCheckFold>
         </div>
       </section>
