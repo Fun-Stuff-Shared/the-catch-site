@@ -54,7 +54,7 @@ export const chartRows = [
   { economy: "South Korea", chart: "3.00%", actual: "3.25% since Nov. 26", inflation: "CPI 2.7% (Nov.)", c: ["korea-rate"], flag: true },
   { economy: "New Zealand", chart: "2.75%", actual: "2.75%; 3% from Dec. 9", inflation: "CPI 3.7% (Sept. quarter)", c: ["nz-rate"] },
   { economy: "Euro area", chart: "2.50%", actual: "2.50% since Sept. 16", inflation: "HICP 3.7% (Nov., flash)", c: ["euro-rate"] },
-  { economy: "Canada", chart: "2.25%", actual: "2.50% since Oct. 28; 2.75% from Dec. 9", inflation: "CPI 3.1% (Oct.)", c: ["canada-rate"], flag: true },
+  { economy: "Canada", chart: "2.25%", actual: "2.50% from Oct. 29; 2.75% from Dec. 10", inflation: "CPI 3.1% (Oct.)", c: ["canada-rate"], flag: true },
   { economy: "Sweden", chart: "1.75%", actual: "2.00% since Nov. 11", inflation: "CPI 0.9% (Oct.)", c: ["sweden-rate"], flag: true },
   { economy: "Japan", chart: "1.00%", actual: "around 1.25% since Sept. 24", inflation: "CPI 2.3% (Oct.)", c: ["japan-rate"], flag: true },
   { economy: "Switzerland", chart: "0.00%", actual: "0%", inflation: "CPI 1.4% (Nov.)", c: ["swiss-rate"] },

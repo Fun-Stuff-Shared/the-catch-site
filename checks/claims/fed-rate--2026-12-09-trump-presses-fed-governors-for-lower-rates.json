@@ -54,7 +54,7 @@
   },
   {
    "id": "email-matches-post",
-   "says": "Nobody has published the email; the Times reports it matched the post word for word, a White House official told CNBC the two were identical, and ABC's sources said the same.",
+   "says": "None of the outlets that reported the email published it; the Times reports it matched the post word for word, a White House official told CNBC the two were identical, and ABC's sources said the same.",
    "status": "fact",
    "load": [
     "spine"
@@ -376,7 +376,7 @@
   },
   {
    "id": "sep-inflation-2027",
-   "says": "Officials project PCE inflation of 2.4 percent in 2027.",
+   "says": "The median of officials' individual projections puts PCE inflation at 2.4 percent in 2027.",
    "status": "fact",
    "load": [
     "figure"
@@ -410,7 +410,7 @@
   },
   {
    "id": "cpi-sep",
-   "says": "Consumer prices rose 3.7 percent in the year to September; there is no October comparison because October 2025 prices were not collected during the 2025 shutdown.",
+   "says": "Consumer prices rose 3.7 percent in the year to September; there is no October comparison because the Labor Department lists the October 2025 figure as unavailable due to the 2025 lapse in appropriations.",
    "status": "fact",
    "load": [
     "figure"
@@ -502,7 +502,7 @@
   },
   {
    "id": "point-cost-math",
-   "says": "One percentage point a year comes to about $408 billion on all federal debt and about $331 billion on debt held by the public once all of it has repriced. In the first year, the $8.29 trillion in bills and floating-rate notes take on the new rate at once, about $83 billion, plus the notes and bonds that come due during the year.",
+   "says": "One percentage point a year on today's debt comes to about $408 billion on all federal debt and about $331 billion on debt held by the public, once all of it carries the higher rate.",
    "status": "fact",
    "load": [
     "catch",
@@ -516,18 +516,10 @@
     {
      "record": "treasury-debt-to-penny-2026-12-07",
      "passage": "\"record_date\":\"2026-12-07\",\"debt_held_public_amt\":\"33054156790911.22\""
-    },
-    {
-     "record": "treasury-mspd-2026-11",
-     "passage": "\"security_class_desc\":\"Bills\",\"debt_held_public_mil_amt\":\"7608235.5302\""
-    },
-    {
-     "record": "treasury-mspd-2026-11",
-     "passage": "\"security_class_desc\":\"Floating Rate Notes\",\"debt_held_public_mil_amt\":\"682718.2768\""
     }
    ],
    "scope": "our arithmetic from Treasury's figures",
-   "short": "A point: ~$83B on debt repricing within a year; ~$331B once all public debt reprices"
+   "short": "A point on today's public debt: about $331B a year, once all of it reprices"
   },
   {
    "id": "korea-rate",
@@ -551,7 +543,7 @@
   },
   {
    "id": "canada-rate",
-   "says": "Canada's rate was 2.25% until October 28, when it rose to 2.50%; on December 9 the Bank of Canada raised it to 2.75%. Canadian consumer prices (CPI) rose 3.1% in the year to October.",
+   "says": "Canada's rate was 2.25% until the Bank of Canada raised it to 2.50% on October 28, effective the next day; on December 9 it announced a rise to 2.75%, effective December 10. Canadian consumer prices (CPI) rose 3.1% in the year to October.",
    "status": "fact",
    "load": [
     "catch",
@@ -573,9 +565,13 @@
     {
      "record": "statcan-cpi-2026-10",
      "passage": "The Consumer Price Index (CPI) rose 3.1% year over year in October"
+    },
+    {
+     "record": "boc-rate-history",
+     "passage": "As of 2021, a change takes effect the day after its announcement."
     }
    ],
-   "short": "Canada: 2.50% since Oct. 28, 2.75% from Dec. 9; CPI 3.1% (Oct.)"
+   "short": "Canada: 2.50% from Oct. 29; 2.75% from Dec. 10; CPI 3.1% (Oct.)"
   },
   {
    "id": "sweden-rate",
@@ -920,8 +916,8 @@
   },
   {
    "id": "cook-hearing-dec14",
-   "says": "The hearing on December 14 is held by a three-member White House committee Trump created on October 7 (his chief economic adviser Kevin Hassett, EEOC chair Andrea Lucas and Office of Government Ethics director Keith Sonderling), which is to report whether there is cause under the law to remove Cook and recommend whether to; Cook has said through her lawyers she will not attend.",
-   "status": "fact",
+   "says": "A three-member White House committee Trump created on October 7 (his chief economic adviser Kevin Hassett, EEOC chair Andrea Lucas and Office of Government Ethics director Keith Sonderling) is scheduled to hold a hearing on December 14 on allegations that Cook made false statements on mortgage documents, to report whether there is cause under the law to remove her and recommend whether to; Cook has said through her lawyers she will not attend.",
+   "status": "plans",
    "load": [
     "person"
    ],
@@ -953,9 +949,13 @@
     {
      "record": "cnbc-cook-hearing-2026-11-04",
      "passage": "The committee is comprised of Kevin Hassett, assistant to the president for economic policy, Andrea Lucas, the chair of the Equal Employment Opportunity Commission, and Office of Government Ethics Director Keith Sonderling."
+    },
+    {
+     "record": "wh-memo-2026-10-07",
+     "passage": "made false statements in connection with one or more mortgage instruments"
     }
    ],
-   "short": "Dec. 14: White House committee's hearing on cause to fire Cook"
+   "short": "Dec. 14: scheduled White House hearing on cause to fire Cook"
   },
   {
    "id": "blackout-rule",
@@ -1285,7 +1285,7 @@
   },
   {
    "id": "what-660-means",
-   "says": "Scaled to a full point on every Treasury rate, CBO's estimate reaches about $600 billion a year by 2036, close to the message's $660 billion, but only after rates have stayed a point higher for a decade as maturing debt is replaced; in the first year a point reaches at once only the $8.29 trillion in bills and floating-rate notes, about $83 billion, plus the notes and bonds that mature that year.",
+   "says": "Scaled to a full point on every Treasury rate, CBO's estimate grows each year and reaches about $600 billion a year only by 2036, close to the message's $660 billion; a point on all of today's debt held by the public comes to about $331 billion a year even once all of it carries the higher rate.",
    "status": "fact",
    "load": [
     "catch"
@@ -1301,19 +1301,11 @@
      "passage": "annual deviations of up to 0.5 percentage points for the productivity growth scenario, 0.75 percentage points for the labor force growth scenario, and 1 percentage point for the interest rates and inflation scenarios are expected to produce reasonable results"
     },
     {
-     "record": "cbo-rules-of-thumb-2026",
-     "passage": "As the Treasury replaced maturing securities and increased its borrowing to cover future deficits, the budgetary effects of higher interest rates would mount."
-    },
-    {
-     "record": "treasury-mspd-2026-11",
-     "passage": "\"security_class_desc\":\"Bills\",\"debt_held_public_mil_amt\":\"7608235.5302\""
-    },
-    {
-     "record": "treasury-mspd-2026-11",
-     "passage": "\"security_class_desc\":\"Floating Rate Notes\",\"debt_held_public_mil_amt\":\"682718.2768\""
+     "record": "treasury-debt-to-penny-2026-12-07",
+     "passage": "\"record_date\":\"2026-12-07\",\"debt_held_public_amt\":\"33054156790911.22\""
     }
    ],
-   "short": "$660B a point: near CBO's figure for 2036, not the first years"
+   "short": "$660B a point: near CBO's figure for 2036; about $331B on today's public debt"
   },
   {
    "id": "headline-basis",
@@ -1453,6 +1445,56 @@
     {
      "record": "cnbc-harp-email-2026-12-08",
      "passage": "The board's members make up seven of the 12 votes on the Federal Open Market Committee."
+    }
+   ]
+  },
+  {
+   "id": "us-top-of-eight",
+   "says": "Even at current rates, the U.S. range of 4 to 4-1/4 percent is above the rates of all eight economies on the chart; the chart picked those eight and left off economies that charge more.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "fomc-statement-2026-12-09",
+     "passage": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent"
+    },
+    {
+     "record": "bok-base-rate-2026-11-26",
+     "passage": "decided today to raise the Base Rate by 25 basis points from 3.00% to 3.25%."
+    },
+    {
+     "record": "rbnz-ocr-2026-12-09",
+     "passage": "agreed to increase the Official Cash Rate (OCR) by 25 basis points to 3 percent."
+    },
+    {
+     "record": "pboc-lpr-2026-11-20",
+     "passage": "1年期LPR为3.0%"
+    },
+    {
+     "record": "boc-rate-2026-12-09",
+     "passage": "The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%"
+    },
+    {
+     "record": "ecb-key-rates",
+     "passage": "| 2026 | 16 Sep. | 2.50 |"
+    },
+    {
+     "record": "riksbank-policy-rate",
+     "passage": "| 11/11/2026 | 2.00 | 0.25 |"
+    },
+    {
+     "record": "boj-guideline-2026-09-18",
+     "passage": "The Bank will encourage the uncollateralized overnight call rate to remain at around 1.25"
+    },
+    {
+     "record": "snb-2026-09-24",
+     "passage": "Swiss National Bank leaves SNB policy rate unchanged at 0%"
+    },
+    {
+     "record": "rba-2026-12-08",
+     "passage": "the Board decided to leave the cash rate target unchanged at 4.85 per cent."
     }
    ]
   }
