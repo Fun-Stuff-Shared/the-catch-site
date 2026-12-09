@@ -50,7 +50,7 @@ Survives: B, the committee's case; C as a case about pace (it does not argue for
 | CNBC: no law forbids contact; historically rare [cnbc-harp-email-2026-12-08: "There is no law forbidding contact between the president and Fed chairman, or other Fed officials, but it has historically been rare."] | | | C |
 | White House official: "The Fed is totally political. They should know the facts." [abc-trump-email-2026-12-09: "\"The Fed is totally political. They should know the facts,\" the White House said in a statement to ABC News regarding Trump's email and post."] | | C (its claim; no record supports or tests "political") | |
 
-Survives: A and C, which fit together: the email is lawful, and persuasion is the only lever the law gives a president over a governor's vote. B's claim that the case against Cook is about her mortgages and not her votes is contradicted by Trump's own October 10 words; "totally political" is unproven. The October dissent row has no bearing on the answers, but it shows that "automatic no vote" cannot mean she votes against higher rates. The vote itself is a fact either way: 12-0 for the increase. The record does not show whether the email changed anyone's vote, and the story does not say it did or did not.
+Survives: A and C, which fit together: the email is lawful, and persuasion is the only lever the law gives a president over a sitting governor's vote; his other levers are over who sits, appointments as terms end and removal for cause after process, which the Court said he may attempt again (review r1). [scotus-trump-v-cook-2026-06-29: "but not to forbid the President from trying again, if he chooses to do so"] [cnbc-harp-email-2026-12-08: "Trump appointed four of the seven members of the Fed's board of governors, including Warsh and his predecessor, Jerome Powell."] B's claim that the case against Cook is about her mortgages and not her votes is contradicted by Trump's own October 10 words; "totally political" is unproven. The October dissent row has no bearing on the answers, but it shows that "automatic no vote" cannot mean she votes against higher rates. The vote itself is a fact either way: 12-0 for the increase. The record does not show whether the email changed anyone's vote, and the story does not say it did or did not.
 
 ## The story
 
@@ -102,7 +102,7 @@ How the coverage did (OutletCheck): CBS's 2022-23 "lowered" (wrong); USA Today's
 
 What happens next (sentence 5): December 14 Cook hearing; January 12, 2027 status report in her suit; officials' projected path to 4.6 at end-2027.
 
-Background held: the October trade deficit ($120.3 billion; BEA, December 8), which the post's "Their surpluses would disappear" may allude to but the post does not cite; the November job loss reported by USA Today (not admitted from BLS); Warren's statement (lead); Guha's "sign of his powerlessness" read; Powell's investigation; the Fed's interest on reserves; Cook's AI-investment reasoning; the 2025 cuts in detail.
+Background held: the Fed-Treasury history the review r1 raised (the wartime rate peg, the 1951 Accord, Johnson, Nixon and the 1988 Treasury letter) as lineage for pressing the Fed over debt costs, not admitted, it does not change the five sentences; the October trade deficit ($120.3 billion; BEA, December 8), which the post's "Their surpluses would disappear" may allude to but the post does not cite; the November job loss reported by USA Today (not admitted from BLS); Warren's statement (lead); Guha's "sign of his powerlessness" read; Powell's investigation; the Fed's interest on reserves; Cook's AI-investment reasoning; the 2025 cuts in detail.
 
 ## The event
 
@@ -219,9 +219,23 @@ What the $660 billion figure was meant to measure: the post does not say; no Tre
 
 ## Leads not admitted
 
+- D.D.C. opinion quashing subpoenas to the Fed in the Powell investigation (https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_26-mc-00012/pdf/USCOURTS-dcd-1_26-mc-00012-1.pdf), raised by review r1: not admitted; the page states the investigation from the Times and the Guardian's report that it was dropped.
+- Axios on Senate appointment arithmetic (https://www.axios.com/2026/12/09/trump-fed-warsh-warren-democrats-senate), review r1: not admitted.
+- CBO's alternative rate scenarios (https://www.cbo.gov/publication/62809), review r1: not admitted; the rule of thumb is enough for the page.
+
 - Sen. Elizabeth Warren's December 9 statement, reported by MS NOW (https://www.ms.now/news/trump-reportedly-emailed-federal-reserve-board-to-push-lower-interest-rates): not read at her own release; not needed for the plan.
 - CNN on Trump saying Warsh "doesn't have the votes" (https://edition.cnn.com/2026/12/08/economy/trump-email-fed-board-rate-cut): not captured; would bear on why the email went to governors, but the plan does not argue motive.
 - Investing.com analysis and Torsten Slok's case against a December hike (grok sweep): opinion, not needed.
 - Social posts claiming the Fed is punishing Trump (e.g. https://x.com/Batboy_Supreme/status/2130758257044238659): not officials; the explanation in them is A's, already scored.
 - Yahoo Finance video summary saying the email went Tuesday: contradicted by the Times (Saturday); not admitted.
 - The November jobs figure (-6,000) in USA Today: not admitted from BLS, not in the plan.
+
+## Review r1, judged
+
+1. Other levers (appointments, removal, the Powell investigation): verified from held records; added to the law section as one sentence, plus the Court's "trying again". The D.D.C. ruling stays a lead.
+2. The Court's standard: added that the Court let him try again with process and that the committee is that attempt.
+3. The $660 billion: accepted in part; the page now states CBO's decade figure as the benchmark and calls the first-year bills-and-FRN cost a floor, with notes and bonds coming due on top. The $66 trillion line is dropped from the page.
+4. Fed-Treasury history: background held.
+5. SEP median: accepted; the page names it the median of 18 projections with their 3.6 to 4.9 range, not a decision.
+6. Growth: added the 2027 and longer-run medians.
+None changes the five sentences.

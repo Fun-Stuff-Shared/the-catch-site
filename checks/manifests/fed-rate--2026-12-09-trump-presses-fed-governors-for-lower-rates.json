@@ -8,7 +8,38 @@
     "development-trump-federal-reserve-rate-demand"
   ],
   "story_title": "Trump pressed Fed governors to cut, citing \"no inflation\" and outdated rates; the Fed raised 12-0",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "email-2026-12-05",
+      "date": "2026-12-05",
+      "label": "Harp emails Fed governors Trump's demand for lower rates",
+      "section_anchor": "what-happened",
+      "records": [
+        "nyt-trump-email-2026-12-08",
+        "cnbc-harp-email-2026-12-08"
+      ]
+    },
+    {
+      "id": "post-2026-12-08",
+      "date": "2026-12-08",
+      "label": "Trump posts the same message on Truth Social",
+      "section_anchor": "what-happened",
+      "records": [
+        "trump-truth-2026-12-08",
+        "trump-truth-graphic-2026-12-08"
+      ]
+    },
+    {
+      "id": "hike-2026-12-09",
+      "date": "2026-12-09",
+      "label": "The Fed raises to 4 to 4-1/4 percent, 12-0",
+      "section_anchor": "what-happened",
+      "records": [
+        "fomc-statement-2026-12-09",
+        "fomc-sep-2026-12-09"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "fomc-statement-2026-12-09",
@@ -1507,5 +1538,53 @@
       "usage": "Who holds the hearing and what it decides"
     }
   ],
-  "story_type": "claim"
+  "story_type": "claim",
+  "completed_by": "claude (fed-rate author session @fed-email, worktree 2026-12-09-trump-presses-fed-governors-for-lower-rates)",
+  "date_completed": "2026-12-09",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "66 records pinned under data/sources/fed-rate and data/sources/coverage: the December 9 FOMC statement, implementation note and projections, the October statement and minutes, Trump's December 6 and 8 Truth Social posts and the chart, BEA, BLS and Treasury data, CBO's rules of thumb, the Cook docket and White House memo, the central banks and statistics agencies of the eleven economies compared, and the coverage of the email."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The data module computes CPI inflation from the BLS index levels (refusing to build if it is not 3.7), one point of interest on total, public and bills-plus-floating-rate debt from Treasury's figures, and CBO's 0.1-point figure scaled to one point."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "CBS's 2022-23 'lowered' against the Fed's rate table; USA Today's 'seven-member board' against Warsh's answer and its 'annualized' against the BLS series; The Hill's chart figures against the Bank of Canada, Bank of Japan and PBOC; the Times and CNBC quotes against the post text, word for word."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; the dates ahead (December 10, December 14, January 12, 2027) come from the Atlanta Fed's blackout calendar, CNBC and AP on the Cook hearing, and the Cook docket."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "The fed-rate subject figures now show the 4.00-4.25 range and the December 9 12-0 vote, and the series chart runs to the December 10 change."
+    }
+  },
+  "figures": [
+    {
+      "figure": "vote",
+      "label": "Committee vote to raise the rate",
+      "value": "12-0",
+      "unit": "",
+      "kind": "sourced",
+      "source": {
+        "source_id": "fomc-statement-2026-12-09",
+        "quote_span": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote:"
+      }
+    },
+    {
+      "figure": "target_range",
+      "label": "Fed target range after December 9",
+      "value": "4 to 4-1/4",
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "fomc-statement-2026-12-09",
+        "quote_span": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+      }
+    }
+  ]
 }
