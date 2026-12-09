@@ -23,7 +23,7 @@ const deadlineRows = deadlines.map((e) => ({ date: e.date, title: cap(short(e.c)
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="Food stamps" href="/events/snap/" published="2026-12-09" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="wsj-count cbpp-2m-projection noncitizen-children cbpp-imm-children cbo-work-rule-adults law-date">{event.title}</h1>
+      <h1 data-layer="fact" data-claims="wsj-count cbpp-2m-projection law-date cbo-work-rule-adults cbo-2-4m noncitizen-children cbpp-imm-children">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="wsj-count" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
@@ -44,7 +44,7 @@ const deadlineRows = deadlines.map((e) => ({ date: e.date, title: cap(short(e.c)
         <h2 data-layer="fact">What happened</h2>
         <KpiStrip kpis={event.kpis} />
         <p data-layer="narrative">Children are leaving SNAP, the federal food aid program once called food stamps. The Wall Street Journal asked every state how many children up to age 17 were enrolled, and in the {n.wsjStates} states that answered, the number fell by more than {n.wsjDrop}, nearly 14%, from July 2025 to July 2026, to about {n.wsjNow}.<Cite c="wsj-ages" /><Cite c="wsj-count" /> By the Journal's reckoning, children are roughly a third of the millions who have left the program.<Cite c="wsj-third" /> A second count, by the Center on Budget and Policy Priorities, a research group that tracks SNAP, found {n.cbppCounted} fewer children in {n.cbppStates} states and projects {n.cbppProjected} nationwide.<Cite c="cbpp-29-states" /><Cite c="cbpp-2m-projection" /></p>
-        <p data-layer="narrative">The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors.<Cite c="law-date" /><Cite c="cbo-work-rule-adults" /><Cite c="cost-share" /> Across all ages, SNAP lost {n.yearAfter} people from July 2025 to July 2026, after losing {n.yearBefore} the year before.<Cite c="year-compare" /></p>
+        <p data-layer="narrative">The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors.<Cite c="law-date" /><Cite c="cbo-work-rule-adults" /><Cite c="cost-share" /> Across all ages, SNAP lost {n.yearAfter} people from July 2025 to July 2026, after losing {n.yearBefore} the year before; the 2026 figures are preliminary.<Cite c="year-compare" /></p>
         <p data-layer="narrative">Rep. Seth Magaziner, a Rhode Island Democrat, says these children had their benefits cut as a direct result of the law.<Cite c="magaziner-claim" /></p>
       </section>
 
@@ -99,7 +99,7 @@ const deadlineRows = deadlines.map((e) => ({ date: e.date, title: cap(short(e.c)
         </figure>
         <p data-layer="narrative">SNAP was already shrinking before the law, but in the year after it passed the program lost about 13 times as many people as in the year before, comparing July with July. Those are people of all ages.<Cite c="year-compare" /> Children's enrollment in 26 states drifted down slowly in early 2025 and fell much faster from fall 2025 on.<Cite c="ccf-children-trend" /></p>
         <figure class="story-figure" data-layer="fact">
-          <figcaption><strong>People of all ages leaving SNAP, the year before the law and the year after</strong> (change in USDA's national count, July to July, in thousands)<Cite c="year-compare" /></figcaption>
+          <figcaption><strong>People of all ages leaving SNAP, the year before the law and the year after</strong> (change in USDA's national count, July to July, in thousands; 2026 preliminary)<Cite c="year-compare" /></figcaption>
           <BarChart bars={yearBars} signed unit="k" ariaLabel="SNAP participants fell by 424,604 from July 2024 to July 2025 and by 5,515,381 from July 2025 to July 2026" />
         </figure>
         <p data-layer="narrative">Fear may keep some immigrant families away as well. In an Urban Institute survey in December 2025, almost 1 in 5 adults in immigrant families with children said their family went without public benefits because of immigration concerns; the survey covers all programs, not SNAP alone.<Cite c="immigrant-avoid" /></p>

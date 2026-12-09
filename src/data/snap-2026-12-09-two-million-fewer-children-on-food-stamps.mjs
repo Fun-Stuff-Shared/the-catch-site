@@ -29,7 +29,7 @@ export const n = {
 
 export const event = {
   slug: "snap/2026-12-09-two-million-fewer-children-on-food-stamps",
-  title: "About two million fewer children get food stamps, but few were barred by the 2025 law itself",
+  title: "Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly target adults",
   dek: "In the 44 states that gave it data, the Wall Street Journal counted more than 1.9 million fewer children on SNAP in July 2026 than a year earlier.",
   name: "The drop in children on SNAP since the 2025 law",
   date: "2026-12-09",
@@ -37,7 +37,7 @@ export const event = {
   kpis: [
     { value: "1.9 million+", label: "fewer children on SNAP, July 2025 to July 2026, in the 44 states that gave the Wall Street Journal data", cites: [{ c: "wsj-count" }] },
     { value: "2 million", label: "CBPP's national projection of fewer children since July 2025, built on 29 states' counts", cites: [{ c: "cbpp-2m-projection" }, { c: "cbpp-29-states" }] },
-    { value: fmt(yearAfter), label: "fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count", cites: [{ c: "year-compare" }] },
+    { value: fmt(yearAfter), label: "fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count (2026 preliminary)", cites: [{ c: "year-compare" }] },
   ],
 };
 
