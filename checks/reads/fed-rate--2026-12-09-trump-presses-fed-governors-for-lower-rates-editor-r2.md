@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:d3f368027540714bf6a62de78ce052a6ceeec4d701c42ac387fb0196df71bf94
-- closed: sha256:0e77e15bb238101c7880865f26736f0c49c39772b9433031ef5a7047eed858e8
+- closed: sha256:241a2165428e052ab7a2013eaa3cd627cf3dfef7e4c2df5df4d0556a936a2cc3
 - read: 2026-12-09T21:05:32+00:00
 - model: opus
 - story type: claim
@@ -250,4 +250,6 @@ What the story view says now that it did not when it was read (- before, + now).
 +China's 3 percent is its loan prime rate, a lending benchmark; the central bank's own daily operations run at 1.25 percent.
 -CNBC, December 8, 2026, reported that a White House official confirmed the email and the post were identical. Checks out against the post's text.
 +CNBC, December 8, 2026, reported that a White House official confirmed the email and the post were identical. Consistent with the Times and ABC's sources, which report the same match.
+-The median of the 18 officials' projections puts the rate at 4.6 percent at the end of 2027, against 4.1 now; their individual projections run from 3.6 to 4.9 percent, and none is a decision. The blackout ends December 10, after which officials can speak about policy again. The White House committee holds its hearing on Cook on December 14, and the next report in her lawsuit is due January 12, 2027.
++The median of the 18 officials' projections puts the rate at 4.6 percent at the end of 2027, against 4.1 at the end of 2026; their individual projections run from 3.6 to 4.9 percent, and none is a decision. The blackout ends December 10, after which officials can speak about policy again. The White House committee holds its hearing on Cook on December 14, and the next report in her lawsuit is due January 12, 2027.
 ```
