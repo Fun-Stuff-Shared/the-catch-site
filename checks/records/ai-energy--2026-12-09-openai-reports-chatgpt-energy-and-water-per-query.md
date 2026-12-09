@@ -56,7 +56,7 @@ Survives: B. A survives only for medians of energy; Altman's "average" against O
 ## The story
 
 On Dec. 9, OpenAI published a report putting a typical ChatGPT or Codex query in July 2026 at 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center.
-Those are medians, from just over a quarter of its servers in one month, and they leave out training, chips, buildings and API traffic.
+Those are medians, from data centers covering just over a quarter of its inference capacity in one month, and they leave out training, chips, buildings and API traffic.
 OpenAI says it wrote the report because public estimates ranged from a bottle of water per email to five drops per prompt.
 The chart it posted is built on that 0.002 milliliter median, which its own report says may come from a site not using water for cooling, while the average query used 0.97 milliliters and 2.9 watt-hours.
 OpenAI says it will report actual water use at data centers it builds and owns.
@@ -150,7 +150,7 @@ Both agree: the median and the mean are far apart, and power users drive the mea
 
 ## What coverage says that the records do not
 
-- Wired: "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month" [wired-2026-12-09: "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month"]. OpenAI confirmed 2.5 billion a day [verge-2025-07-21: "OpenAI spokesperson Rob Friedlander confirmed to The Verge that the numbers reported by Axios are correct."]. The difference: a month against a day, thirtyfold.
+- Wired: "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month" [wired-2026-12-09: "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month"]. OpenAI confirmed 2.5 billion a day [verge-2025-07-21: "OpenAI spokesperson Rob Friedlander confirmed to The Verge that the numbers reported by Axios are correct."]. OpenAI's own paper gives the daily count [openai-usage-paper-2025-09-15: "who were collectively sending more than 2.5 billion messages per day, or about 29,000 messages per second"]. The difference: a month against a day.
 - Masley says the post is "clearly omitting offsite water use" [masley-post-2026-12-09: "They're clearly omitting offsite water use"]. The chart does leave it out, and the blog says so [openai-blog-2026-12-09: "These comparisons are by volume and don’t include water used to generate electricity."]; the report and blog give it separately. Not a coverage error.
 
 ## What is next

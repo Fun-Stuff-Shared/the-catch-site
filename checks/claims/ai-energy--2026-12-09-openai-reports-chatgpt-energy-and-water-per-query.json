@@ -757,7 +757,7 @@
     },
     {
       "id": "wired-month",
-      "says": "Wired wrote that OpenAI said users send 2.5 billion prompts to ChatGPT a month.",
+      "says": "Wired wrote on Dec. 9, 2026, that OpenAI \"said in July last year that users send 2.5 billion prompts to ChatGPT a month.\"",
       "status": "said",
       "by": "Wired",
       "load": [
@@ -772,15 +772,21 @@
     },
     {
       "id": "daily-prompts",
-      "says": "OpenAI confirmed in July 2025 that ChatGPT received more than 2.5 billion prompts a day.",
+      "says": "OpenAI's own research paper, published Sept. 15, 2025, says ChatGPT users were sending more than 2.5 billion messages a day by July 2025.",
       "status": "fact",
+      "short": "2.5 billion a day (OpenAI, July 2025)",
       "load": [
+        "catch",
         "figure"
       ],
       "evidence": [
         {
-          "record": "verge-2025-07-21",
-          "passage": "OpenAI’s ChatGPT sees more than 2.5 billion requests daily, with 330 million from users based in the US, according to data obtained by Axios."
+          "record": "openai-usage-paper-2025-09-15",
+          "passage": "who were collectively sending more\nthan 2.5 billion messages per day, or about 29,000 messages per second"
+        },
+        {
+          "record": "openai-usage-paper-2025-09-15",
+          "passage": "September 15, 2025"
         },
         {
           "record": "verge-2025-07-21",
