@@ -10,7 +10,7 @@
     "development-house-stopgap-funding-bill-and-shutdown-negotiations",
     "development-fiscal-spending-package-and-partial-government-shutdown"
   ],
-  "story_title": "Rubio rejects Democrats' Iran limit, which would bar new offensive strikes, not all war funding",
+  "story_title": "As shutdown nears, Rubio rejects the Iran limit Democrats now say covers only offensive strikes",
   "sub_events": [
     {
       "id": "house-vote-2026-12-09",
@@ -318,21 +318,6 @@
       "quote_span_check": "byte_exact",
       "about": "The House stopgap text: funding to March 19, two full-year bills, no Iran language",
       "capture_status": "Downloaded with curl from the committee site (205-page PDF); text is pdftotext with bill line numbers stripped and hyphenated line breaks rejoined"
-    },
-    {
-      "id": "house-roll-343-2026-12-09",
-      "title": "House roll call 343: H.Res. 1689",
-      "publisher": "Clerk of the House",
-      "date": "2026-12-09",
-      "url": "https://clerk.house.gov/evs/2026/roll343.xml",
-      "pinned_path": "data/sources/government-funding/house-roll-343-2026-12-09.xml",
-      "text_path": "data/sources/government-funding/house-roll-343-2026-12-09.txt",
-      "pinned_sha256": "sha256:c84e43dc89e93db865650d672c023fc7cedd426bb09471d35027e499d7a7c258",
-      "text_sha256": "sha256:91fc15ae81d21143a3acd449c7561125d21593f78c8fdfcb43319bb49b50c811",
-      "quote": "Description: Providing for the concurrence by the House in the Senate amendment to H.R. 1520, with an amendment",
-      "quote_span_check": "byte_exact",
-      "about": "The House roll call on its stopgap, by party",
-      "capture_status": "Fetched with curl from the Clerk (capture returned js_app_shell); text is the XML's vote fields written out"
     },
     {
       "id": "senate-votes-2026-12-09",
@@ -878,6 +863,21 @@
       "capture_run": "capture-oneoff-20261209T203158Z",
       "capture_raw_sha256": "sha256:f54d59939e6e94a05c1ed691d8f2260e2207011096f6ba72df5e726b0055ace4",
       "captured_at": "2026-12-09T20:33:36.300098Z"
+    },
+    {
+      "id": "house-roll-343-2026-12-09",
+      "title": "House roll call 343: H.Res. 1689",
+      "publisher": "Clerk of the House",
+      "date": "2026-12-09",
+      "url": "https://clerk.house.gov/evs/2026/roll343.xml",
+      "pinned_path": "data/sources/government-funding/house-roll-343-2026-12-09.xml",
+      "text_path": "data/sources/government-funding/house-roll-343-2026-12-09.txt",
+      "pinned_sha256": "sha256:c84e43dc89e93db865650d672c023fc7cedd426bb09471d35027e499d7a7c258",
+      "text_sha256": "sha256:6a3d487afed1f259470f46fc096faffb44cd4f17101432c5681a99641adeca3a",
+      "quote": "Description: Providing for the concurrence by the House in the Senate amendment to H.R. 1520, with an amendment",
+      "quote_span_check": "byte_exact",
+      "about": "The House roll call on its stopgap, by party",
+      "capture_status": "Fetched with curl from the Clerk (capture returned js_app_shell); text is the XML's vote fields written out"
     }
   ],
   "story_sources": [
@@ -978,13 +978,6 @@
       "label": "H. Res. (Cole): concurrence in the Senate amendment to H.R. 1520 with an amendment, Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
       "meta": " · published 2026-12-08",
       "usage": "The House stopgap text: funding to March 19, two full-year bills, no Iran language"
-    },
-    {
-      "id": "house-roll-343-2026-12-09",
-      "group": "primary",
-      "label": "House roll call 343: H.Res. 1689",
-      "meta": " · published 2026-12-09",
-      "usage": "The House roll call on its stopgap, by party"
     },
     {
       "id": "senate-votes-2026-12-09",
@@ -1230,6 +1223,13 @@
       "label": "Tensions between House and Senate Republicans push government toward shutdown",
       "meta": " · published 2026-12-09",
       "usage": "ABC on Democrats' openness to a stopgap without the Iran language"
+    },
+    {
+      "id": "house-roll-343-2026-12-09",
+      "group": "primary",
+      "label": "House roll call 343: H.Res. 1689",
+      "meta": " · published 2026-12-09",
+      "usage": "The House roll call on its stopgap, by party"
     }
   ],
   "story_type": "claim",
