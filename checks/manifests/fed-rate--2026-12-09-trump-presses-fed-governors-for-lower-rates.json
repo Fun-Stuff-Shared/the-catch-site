@@ -7,7 +7,7 @@
   "v2_subjects": [
     "development-trump-federal-reserve-rate-demand"
   ],
-  "story_title": "Trump pressed Fed governors for lower rates before a vote expected to raise them",
+  "story_title": "Trump pressed Fed governors to cut with outdated rates and an inflated debt cost; Fed raised 12-0",
   "sub_events": [],
   "records": [
     {
@@ -994,6 +994,53 @@
       "quote_span_check": "byte_exact",
       "about": "India's December increase",
       "capture_status": "Fetched on 2026-12-09 from the issuer's own site with curl (a browser User-Agent, or a plain one where the browser string was refused); text extracted with trafilatura, or pdftotext for PDFs"
+    },
+    {
+      "id": "cbo-rules-of-thumb-2026",
+      "title": "How Changes in Economic Conditions Might Affect the Federal Budget: 2026 to 2036",
+      "publisher": "Congressional Budget Office",
+      "date": "2026-04-21",
+      "url": "https://www.cbo.gov/publication/62373",
+      "pinned_path": "data/sources/fed-rate/cbo-rules-of-thumb-2026.html",
+      "text_path": "data/sources/fed-rate/cbo-rules-of-thumb-2026.txt",
+      "pinned_sha256": "sha256:736a5ae1c4d6a6a99d480939b82762d584f2faadc1c07d30e0d13105e1842411",
+      "text_sha256": "sha256:79df3ddd21c70c8d600d66ed03079468e5cbdc31db08aa5693d68efd566e5cf9",
+      "quote": "deficits in this scenario would exceed those in CBO’s baseline budget projections by amounts that would grow each year and reach $60 billion in 2036",
+      "quote_span_check": "byte_exact",
+      "about": "CBO's rules of thumb for how interest rates and other conditions change deficits",
+      "capture_run": "capture-oneoff-20261209T204100Z",
+      "capture_raw_sha256": "sha256:736a5ae1c4d6a6a99d480939b82762d584f2faadc1c07d30e0d13105e1842411",
+      "captured_at": "2026-12-09T20:41:12.163558Z"
+    },
+    {
+      "id": "boj-guideline-2026-06-16",
+      "title": "Change in the Guideline for Money Market Operations",
+      "publisher": "Bank of Japan",
+      "date": "2026-06-16",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+      "pinned_path": "data/sources/fed-rate/boj-guideline-2026-06-16.pdf",
+      "text_path": "data/sources/fed-rate/boj-guideline-2026-06-16.txt",
+      "pinned_sha256": "sha256:93fe8f756750d1b38be0b42887dddb69f78bfc00b701c8edc77052101cf9a399",
+      "text_sha256": "sha256:9ae999ee7169fc3e7a59b3c5f69465d9551c39b72da77065b7a30b0fa534d71a",
+      "quote": "effective from June 17, 2026",
+      "quote_span_check": "byte_exact",
+      "about": "Japan's June 2026 move to around 1.0 percent",
+      "capture_status": "Fetched with curl on 2026-12-09 from the Bank of Japan's site; text extracted with pdftotext"
+    },
+    {
+      "id": "wh-memo-2026-10-07",
+      "title": "Establishment of a Committee of Inquiry to Investigate Allegations of False Statements by Lisa DeNell Cook",
+      "publisher": "The White House",
+      "date": "2026-10-07",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/10/establishment-of-a-committee-of-inquiry-to-investigate-allegations-of-false-statements-by-lisa-denell-cook/",
+      "pinned_path": "data/sources/fed-rate/wh-memo-2026-10-07.html",
+      "text_path": "data/sources/fed-rate/wh-memo-2026-10-07.txt",
+      "pinned_sha256": "sha256:62192ad82270640f16f7469480198cc3b258ab2efa699420ffd8f5cd0a499ab8",
+      "text_sha256": "sha256:a3e4ae20e6da4b5c075c29ef7d6004ddbb982d5cc0d58a6f7da051de57a7e7f3",
+      "quote": "The Assistant to the President for Economic Policy, the Chairman of the Equal Employment Opportunity Commission, and the Director of the Office of Government Ethics shall serve as members of the Committee.",
+      "quote_span_check": "byte_exact",
+      "about": "Trump's memo creating the committee that holds the Cook hearing",
+      "capture_status": "Admitted in the lisa-cook series from capture run capture-oneoff-20261011T062925Z; the same pinned bytes are reused here"
     }
   ],
   "story_sources": [
@@ -1437,6 +1484,27 @@
       "label": "Reserve Bank of India, Dec. 4, 2026",
       "meta": " · 2026-12-04",
       "usage": "An economy with a higher rate than the U.S."
+    },
+    {
+      "id": "cbo-rules-of-thumb-2026",
+      "group": "primary",
+      "label": "CBO, rules of thumb, 2026 to 2036",
+      "meta": " · published 2026-04-21",
+      "usage": "The official benchmark for what a point of interest costs"
+    },
+    {
+      "id": "boj-guideline-2026-06-16",
+      "group": "primary",
+      "label": "Bank of Japan, June 16, 2026",
+      "meta": " · 2026-06-16",
+      "usage": "When Japan's rate was the chart's 1.00%: June 17 to September 23, 2026"
+    },
+    {
+      "id": "wh-memo-2026-10-07",
+      "group": "primary",
+      "label": "White House memorandum on Cook, Oct. 7, 2026",
+      "meta": " · signed 2026-10-07",
+      "usage": "Who holds the hearing and what it decides"
     }
   ],
   "story_type": "claim"
