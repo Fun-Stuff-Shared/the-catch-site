@@ -76,7 +76,7 @@ export const explanations = [
     summary: ["One provision bars refugee and asylee children; the work rule names adults.", { c: "magaziner-claim" }, { c: "noncitizen-children" }, { c: "cbo-work-rule-adults" }],
     claim: [["Rep. Seth Magaziner said the 2 million children had their benefits cut \"as a direct result\" of the law.", { c: "magaziner-claim" }]],
     evidenceFor: [
-      ["Refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025.", { c: "noncitizen-children" }],
+      ["From July 4, 2025, refugee or asylee status, including for those under 18, no longer makes a person eligible.", { c: "noncitizen-children" }],
       ["CBPP estimates that more than 20,000 of the people that provision removes in an average month are children.", { c: "cbpp-imm-children" }],
     ],
     evidenceAgainst: [

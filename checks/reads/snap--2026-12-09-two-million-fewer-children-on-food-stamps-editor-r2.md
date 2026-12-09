@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:4062cd93689eb7faf26ba071067add91b356a79fb9b62f4fea5789eb1938a626
+- closed: sha256:711930daac5018a38c95d04783143e793a5ddd6c91930ac1c92eae2a4f6d3b7d
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -236,7 +236,7 @@ What the story view says now that it did not when it was read (- before, + now).
 +Rep. Seth Magaziner, a Rhode Island Democrat, says these children had their benefits cut as a direct result of the law.
 -The two million left the rolls; no count shows them cut
 +The law bars some children directly; its work rule names adults
-+The 2025 law bars some children from SNAP outright: its noncitizen provision ends eligibility for refugee and asylee children, among others, and the research group estimates that more than 20,000 children lose eligibility under it in an average month. But Louisiana and Arizona, two of the states running SNAP's eligibility checks, say they are tightening them because of the law's penalties: Louisiana's SNAP director says its proof demands are "aimed at getting the payment right" and avoiding penalties, and Arizona's agency says it is acting "in response to the quality requirements imposed by the federal government."
++The 2025 law bars some children from SNAP outright: under its noncitizen provision, being a refugee or having asylum no longer makes a child eligible, unless the child qualifies another way, such as by becoming a permanent resident, and the research group estimates that more than 20,000 children lose eligibility under it in an average month. But Louisiana and Arizona, two of the states running SNAP's eligibility checks, say they are tightening them because of the law's penalties: Louisiana's SNAP director says its proof demands are "aimed at getting the payment right" and avoiding penalties, and Arizona's agency says it is acting "in response to the quality requirements imposed by the federal government."
 -The drop he describes is real, and two separate counts put it near two million. But both counts compare how many children were on the rolls at two dates, so what they measure is children who left, not children whose benefits were cut. A child whose eligible parent gave up on the paperwork and a child whose family was properly removed count the same way.
 -The law does reach some children's food aid directly. One provision bars children outright: refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025. The research group estimates that more than 20,000 of the 90,000 people a month the Congressional Budget Office expects that provision to remove are children.
 -Other cuts leave children on the rolls. When a parent of a 14-year-old hits the work rule's time limit, the parent loses SNAP while the children stay eligible, and a share of the parent's income still counts against them, so the household gets less. The budget office also expects the law's changes to deductions to lower benefits by about $10 a month for roughly 65% of households, on average from 2026 to 2034. A smaller benefit does not take a child off the rolls, and the two million is the change in how many children are on them.
@@ -255,7 +255,9 @@ What the story view says now that it did not when it was read (- before, + now).
 +People of all ages leaving SNAP, the year before the law and the year after (change in USDA's national count, July to July, in thousands; 2026 preliminary)
 -The unemployment rate was 4.3% in July 2025 and 4.1% a year later, and the economists told the Journal the drop does not reflect a better economy. The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed. Each explanation, and what the records say about it:
 +Before the law, the Congressional Budget Office expected SNAP to hold steady, at 42.5 million people a month in fiscal 2025 and 42.6 million in fiscal 2026. The unemployment rate was 4.3% in July 2025 and 4.1% a year later, and the economists told the Journal the drop does not reflect a better economy. The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed. Each explanation, and what the records say about it:
+-Refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025.
 -CBPP estimates more than 20,000 of the people that provision removes each month are children.
++From July 4, 2025, refugee or asylee status, including for those under 18, no longer makes a person eligible.
 +CBPP estimates that more than 20,000 of the people that provision removes in an average month are children.
 -The work rule applies to adults up to 64 without children and to parents of children 14 or older.
 -When an adult hits the time limit, the rest of the household stays eligible.
