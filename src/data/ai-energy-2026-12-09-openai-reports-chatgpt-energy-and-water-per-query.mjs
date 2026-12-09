@@ -96,7 +96,7 @@ export const compare = [
 export const event = {
   slug: "ai-energy/2026-12-09-openai-reports-chatgpt-energy-and-water-per-query",
   title: "OpenAI says a typical ChatGPT query uses a sesame seed of water. The average uses nearly 500 times more",
-  dek: "The typical figure is the median, and OpenAI's own report says that query may have run at a data center that does not use water for cooling.",
+  dek: "The typical figure is the median, and OpenAI's own report says that query may have run at a data center that uses almost no water for cooling.",
   name: "OpenAI's report on electricity, water and emissions per ChatGPT query",
   date: "2026-12-09",
   updated: "2026-12-09",

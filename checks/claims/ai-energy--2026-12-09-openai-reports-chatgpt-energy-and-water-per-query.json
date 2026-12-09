@@ -963,9 +963,11 @@
     },
     {
       "id": "terms",
-      "says": "In OpenAI's report, a closed-loop, non-evaporative cooling system uses functionally no water day to day, and domestic water means kitchens and bathrooms.",
+      "says": "In OpenAI's report, a closed-loop, non-evaporative cooling system uses functionally no water day to day; the report's water measure is meant to capture cooling water and to exclude domestic water, meaning kitchens and bathrooms.",
       "status": "fact",
-      "load": [],
+      "load": [
+        "catch"
+      ],
       "evidence": [
         {
           "record": "openai-report-2026-12-09",
@@ -973,7 +975,7 @@
         },
         {
           "record": "openai-report-2026-12-09",
-          "passage": "excludes domestic withdrawals\n(kitchens, bathrooms)"
+          "passage": "This captures operational water usage for cooling, but excludes domestic withdrawals\n(kitchens, bathrooms)."
         }
       ]
     },
