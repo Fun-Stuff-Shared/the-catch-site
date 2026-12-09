@@ -20,7 +20,7 @@ export const event = {
   updated: "2026-12-09",
   kpis: [
     { value: String(n.noticeHours), unit: "hours", label: "Usual notice before removal to a country that gave no assurances; six in urgent cases", cites: [{ c: "guidance-notice-track" }] },
-    { value: `${n.tracker}+`, label: "People sent to 31 third countries, Jan. 2025 to Aug. 2026, by Refugees International and Human Rights First's count of transfers under U.S. agreements, not this policy's removals", cites: [{ c: "tcdw-29000" }, { c: "tracker-not-policy" }] },
+    { value: `${n.tracker}+`, label: "Refugees International and Human Rights First's count of transfers under U.S. agreements to 31 countries, Jan. 2025 to Aug. 2026; not a count of this policy's removals", cites: [{ c: "tcdw-29000" }, { c: "tracker-not-policy" }] },
     { value: "June", label: "A decision is expected by the end of June", cites: [{ c: "decision-expected" }] },
   ],
 };
