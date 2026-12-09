@@ -1,0 +1,120 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import BarChart from "../../../components/story/BarChart.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import ExplanationList from "../../../components/story/ExplanationList.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { event, n, twoCounts, yearBars, explanations } from "../../../data/snap-2026-12-09-two-million-fewer-children-on-food-stamps.mjs";
+const story = "snap--2026-12-09-two-million-fewer-children-on-food-stamps";
+const short = (id) => claim(story, id).short;
+const stopgap = "/events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/snap/">Food stamps</a><span>December 9, 2026</span></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="Food stamps" href="/events/snap/" published="2026-12-09" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="wsj-count cbpp-2m-projection net-not-cut magaziner-claim">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="wsj-count" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#two-counts">Two counts of the same drop</a></li>
+          <li><a href="#why">Why children are leaving</a></li>
+          <li><a href="#sides">What each side says</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <KpiStrip kpis={event.kpis} />
+        <p data-layer="narrative">Children are leaving SNAP, the federal food aid program once called food stamps. The Wall Street Journal asked every state how many children up to age 17 were enrolled, and in the {n.wsjStates} states that answered, the number fell by more than {n.wsjDrop}, nearly 14%, from July 2025 to July 2026, to about {n.wsjNow}.<Cite c="wsj-count" /> Children are roughly a third of everyone who has left the program in that time, by the Journal's count.<Cite c="wsj-third" /> A second count, by the Center on Budget and Policy Priorities, a research group that tracks SNAP, found {n.cbppCounted} fewer children in {n.cbppStates} states and projects {n.cbppProjected} nationwide.<Cite c="cbpp-29-states" /><Cite c="cbpp-2m-projection" /></p>
+        <p data-layer="narrative">The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors.<Cite c="law-date" /><Cite c="cbo-work-rule-adults" /><Cite c="cost-share" /> Across all ages, SNAP lost {n.yearAfter} people from July 2025 to July 2026, after losing {n.yearBefore} the year before.<Cite c="year-compare" /></p>
+        <p data-layer="narrative">Democrats say the law cut these children's benefits. What the counts measure is children who left the rolls, for any reason; no national data says how many were cut by a rule, how many were still eligible and how many would have left anyway.<Cite c="magaziner-claim" /><Cite c="net-not-cut" /><Cite c="usda-no-child-data" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>The two million left the rolls; no count shows them cut</h3>
+              <p data-layer="narrative">Rep. Seth Magaziner, a Rhode Island Democrat, took the House floor on December 2:<Cite c="magaziner-claim" /></p>
+              <QuoteCard speaker="Rep. Seth Magaziner (D-R.I.)" when="December 2, 2026" where="House floor">"Those 2 million children just had their SNAP benefits cut as a direct result of the so-called big, beautiful bill passed by Republicans in Congress and signed by President Trump last year."<Cite c="magaziner-claim" /></QuoteCard>
+              <p data-layer="narrative">The drop he describes is real, and two separate counts put it near two million.<Cite c="wsj-count" /><Cite c="cbpp-2m-projection" /> But both counts compare how many children were on the rolls at two dates.<Cite c="net-not-cut" /> A child whose eligible parent gave up on the paperwork and a child whose family was properly removed count the same way, and the law's new work rule applies to adults: those up to 64 without children, and parents of children 14 or older.<Cite c="mixed-leavers" /><Cite c="cbo-work-rule-adults" /></p>
+              <p data-layer="narrative">The law does push states to check eligibility harder, and the officials who run SNAP in Louisiana and Arizona tie their stepped-up checks to its penalties (see <a href="#why">why children are leaving</a>).<Cite c="la-proof" /><Cite c="az-penalty" /> A letter Magaziner signed two days after his speech, with 204 other House Democrats, put it closer to that: about 2 million children have lost SNAP, and "some of this is due to drastic measures states are now in preparation for the cost shift."<Cite c="hayes-letter-states" /></p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="two-counts">
+        <h2 data-layer="fact">Two counts of the same drop</h2>
+        <p data-layer="narrative">The Agriculture Department, which runs SNAP, does not publish how many children are on it state by state, so both counts were assembled from the states.<Cite c="usda-no-child-data" /> The Journal's is a count; the research group's national figure is an estimate built on its count of {n.cbppStates} states, assuming children were about 30% of the drop in states that do not report them.<Cite c="wsj-kind" /><Cite c="cbpp-places" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>What each count measures</strong></figcaption>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th></th><th>Wall Street Journal</th><th>Center on Budget and Policy Priorities</th></tr></thead>
+              <tbody>
+                {twoCounts.map((r) => (
+                  <tr>
+                    <th scope="row">{r.row}</th>
+                    <td>{short(r.wsj)}<Cite c={r.wsj} /></td>
+                    <td>{r.cbpp ? <>{short(r.cbpp)}<Cite c={r.cbpp} /></> : "Not stated"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <p data-layer="narrative">Before the Journal's count, the national figure of 2 million was the research group's projection, which the New York Times reported on November 28. Rep. Jim McGovern cited that front page on the House floor two days later, and No Kid Hungry, an anti-hunger campaign, calls its 2 million an estimate.<Cite c="who-uses-cbpp" /><Cite c="mcgovern-cites-times" /></p>
+        <p data-layer="narrative">Neither count is the {n.ruleChildren} children in a separate Agriculture Department estimate. That figure is the number of children who would lose automatic eligibility for free school meals under a rule the department proposed in November, which is still open for comment and not in effect.<Cite c="rule-1-78m" /><Cite c="rule-6-3m" /></p>
+      </section>
+
+      <section id="why">
+        <h2 data-layer="fact">Why children are leaving</h2>
+        <p data-layer="narrative">The law's rules name adults. Its work rule covers adults up to 64 without children and parents whose youngest child is 14 or older.<Cite c="cbo-work-rule-adults" /> The Congressional Budget Office estimated those rules would remove about {n.cbo} people in an average month, and every group it listed is adults, among them {n.cboParents} adults living with children 14 or older.<Cite c="cbo-2-4m" /> Children get SNAP as members of a household, so they leave when the household's case closes.<Cite c="la-working-households" /></p>
+        <p data-layer="narrative">What reaches children is the law's pressure on states. Starting October 1, 2027 in most cases, states with payment error rates of 6% or more must pay 5% to 15% of benefit costs, and since October 1, 2026 they have paid three-quarters of the program's administrative costs.<Cite c="cost-share" /><Cite c="admin-75" /> Louisiana's health department says it will owe up to $160 million if its error rate does not fall.<Cite c="la-penalty" /> Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review.<Cite c="la-proof" /><Cite c="la-working-households" /> Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties.<Cite c="az-penalty" /></p>
+        <p data-layer="narrative">SNAP was already shrinking before the law, but in the year after it passed the program lost about 13 times as many people as in the year before, comparing the same month each year.<Cite c="year-compare" /> USDA does not break that national count out by age.<Cite c="usda-no-child-data" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>People of all ages leaving SNAP, the year before the law and the year after</strong> (change in USDA's national count, July to July, in thousands)<Cite c="year-compare" /></figcaption>
+          <BarChart bars={yearBars} signed unit="k" ariaLabel="SNAP participants fell by 424,604 from July 2024 to July 2025 and by 5,515,381 from July 2025 to July 2026" />
+        </figure>
+        <p data-layer="narrative">A better economy does not account for it: the unemployment rate was 4.3% in July 2025 and 4.1% a year later.<Cite c="unemployment" /> The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed.<Cite c="mixed-leavers" /> No national data splits the drop among those groups. Each explanation, and what the records say about it:</p>
+        <ExplanationList entries={explanations} />
+      </section>
+
+      <section id="sides">
+        <h2 data-layer="fact">What each side says</h2>
+        <p data-layer="narrative">Republicans said in 2025 that families with young children would be spared. In the House Agriculture Committee on May 13, 2025, Rep. Dusty Johnson of South Dakota said:<Cite c="johnson-markup" /></p>
+        <QuoteCard speaker="Rep. Dusty Johnson (R-S.D.)" when="May 13, 2025" where="House Agriculture Committee">"If you have young children at home, your benefits are unaffected by this bill."<Cite c="johnson-markup" /></QuoteCard>
+        <p data-layer="narrative">The work rule itself does leave out parents of children under 14.<Cite c="cbo-work-rule-adults" /> Whether the law's other pressures reached those families, no record measures by the age of the children.<Cite c="usda-no-child-data" /></p>
+        <p data-layer="narrative">The administration says the people leaving were largely not entitled to the aid. Agriculture Secretary Brooke Rollins, asked about an earlier count of 700,000 children, said "The 700,000 number of children is not correct" and contended that most people removed from SNAP were fraudulent; she gave no figures.<Cite c="rollins-fraud" /> A department spokesperson said in June that "there is no shortage of resources for the most vulnerable among us, including children."<Cite c="usda-no-shortage" /> The officials who run SNAP in Arizona and Louisiana say payment errors are not a measure of fraud.<Cite c="errors-not-fraud" /><Cite c="conaway-errors" /></p>
+        <p data-layer="narrative">Magaziner says the cuts were made "to pay for tax cuts for billionaires and big corporations."<Cite c="magaziner-why" /> Both sides agree that the drop is large and that the law's work rules name adults.<Cite c="wsj-count" /><Cite c="cbo-work-rule-adults" /></p>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">Democratic and Republican leaders of the House and Senate agriculture committees have released a farm bill that would delay the states' share of benefit costs until October 2029. The House's <a href={stopgap}>stopgap funding bill</a>, set for a vote on Wednesday, keeps current farm programs going without it.<Cite c="delay-deal" /> Democrats will control the House and Senate next year, and Magaziner said restoring the SNAP money would be one of the first things they do.<Cite c="dems-next-year" /><Cite c="magaziner-next-year" /></p>
+        <p data-layer="narrative">The Agriculture Department is also taking comments until December 10 on its proposed rule to end a state option that extends SNAP to families with incomes or savings above the federal limits. In the rule's own impact analysis, the department estimates it would end SNAP for {n.rulePeople} people in {n.ruleHouseholds} households in fiscal 2029.<Cite c="rule-6-3m" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>

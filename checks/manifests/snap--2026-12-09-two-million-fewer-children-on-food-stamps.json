@@ -7,8 +7,55 @@
   "v2_subjects": [
     "development-snap-cuts-and-restoration-proposal"
   ],
-  "story_title": "Nearly two million fewer children get food stamps. What that number counts",
-  "sub_events": [],
+  "story_title": "About two million fewer children get food stamps. The count is of children who left, not children cut",
+  "sub_events": [
+    {
+      "id": "markup-2025-05-13",
+      "date": "2025-05-13",
+      "label": "Rep. Dusty Johnson: families with young children unaffected",
+      "section_anchor": "sides",
+      "records": [
+        "house-ag-markup-2025-05-13-transcript"
+      ]
+    },
+    {
+      "id": "law-2025-07-04",
+      "date": "2025-07-04",
+      "label": "The 2025 tax-and-spending law is signed",
+      "section_anchor": "what-happened",
+      "records": [
+        "advocate-2026-12-05-louisiana"
+      ]
+    },
+    {
+      "id": "rule-2026-11-10",
+      "date": "2026-11-10",
+      "label": "USDA proposes ending broad-based categorical eligibility",
+      "section_anchor": "next",
+      "records": [
+        "fr-2026-11-10-bbce-proposed-rule"
+      ]
+    },
+    {
+      "id": "magaziner-2026-12-02",
+      "date": "2026-12-02",
+      "label": "Magaziner: 2 million children had their SNAP benefits cut",
+      "section_anchor": "the-catch",
+      "records": [
+        "crec-2026-12-02-magaziner"
+      ]
+    },
+    {
+      "id": "wsj-2026-12-08",
+      "date": "2026-12-08",
+      "label": "WSJ counts more than 1.9 million fewer children in 44 states",
+      "section_anchor": "what-happened",
+      "records": [
+        "wsj-2026-12-08-children-snap",
+        "benton-2026-12-09-wsj-excerpt"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "crec-2026-12-02-magaziner",
@@ -629,5 +676,89 @@
       "usage": "Arizona ties its cuts to the error-rate penalties"
     }
   ],
-  "story_type": "claim"
+  "story_type": "claim",
+  "completed_by": "claude (snap author session @snap-children, worktree 2026-12-09-two-million-fewer-children-on-food-stamps)",
+  "date_completed": "2026-12-09",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "26 records pinned under data/sources/snap and data/sources/coverage, led by Rep. Magaziner's December 2 floor remarks in the Congressional Record, CBO's August 11, 2025 SNAP estimate, USDA's national and state SNAP tables, the November 10 proposed rule in the Federal Register, USDA's FY2025 error-rate release, the House Agriculture markup transcript and the BLS unemployment series, with the WSJ, CBPP, New York Times and state coverage."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes two numbers from USDA's national monthly table: SNAP fell by 424,604 people from July 2024 to July 2025 and by 5,515,381 from July 2025 to July 2026; the data module refuses to build if either differs."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "The WSJ's count is read from its opening paragraphs and Benton's attributed excerpt of its method; CBPP's 2 million is checked against its own tracker and method note; the Times's two million is traced to CBPP; McGovern's floor remark is traced to the Times."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; the dates ahead (comments due December 10, the cost share from October 2027, the proposed delay to October 2029) come from the Federal Register, USDA and the AP."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new Food stamps series page and subject module carry the WSJ's 44-state count of children and USDA's August 2026 national total."
+    }
+  },
+  "figures": [
+    {
+      "figure": "wsj_children_drop",
+      "label": "Fewer children on SNAP, July 2025 to July 2026, in 44 states (WSJ count)",
+      "value": "1900000",
+      "unit": "children",
+      "kind": "sourced",
+      "source": {
+        "source_id": "benton-2026-12-09-wsj-excerpt",
+        "quote_span": "Numbers from the 44 states that provided data showed about 12.3 million children were enrolled in SNAP this past July, a decline of more than 1.9 million, or nearly 14%, since the changes started going into effect a year earlier."
+      }
+    },
+    {
+      "figure": "cbpp_children_projection",
+      "label": "CBPP's national projection of fewer children on SNAP since July 2025",
+      "value": "2000000",
+      "unit": "children",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cbpp-snap-tracker-2026-11-24",
+        "quote_span": "It’s very likely that nationwide, the number of children receiving SNAP has dropped by 2 million since July 2025."
+      }
+    },
+    {
+      "figure": "snap_drop_year_after",
+      "label": "Fewer people on SNAP, all ages, July 2025 to July 2026",
+      "value": "5515381",
+      "unit": "people",
+      "kind": "computed",
+      "formula": "difference",
+      "inputs": [
+        {
+          "source_id": "fns-snap-monthly-2026-10",
+          "quote_span": "Jul 2025        41,603,048"
+        },
+        {
+          "source_id": "fns-snap-monthly-2026-10",
+          "quote_span": "Jul 2026        36,087,667"
+        }
+      ]
+    },
+    {
+      "figure": "snap_drop_year_before",
+      "label": "Fewer people on SNAP, all ages, July 2024 to July 2025",
+      "value": "424604",
+      "unit": "people",
+      "kind": "computed",
+      "formula": "difference",
+      "inputs": [
+        {
+          "source_id": "fns-snap-monthly-2026-10",
+          "quote_span": "Jul 2024        42,027,652"
+        },
+        {
+          "source_id": "fns-snap-monthly-2026-10",
+          "quote_span": "Jul 2025        41,603,048"
+        }
+      ]
+    }
+  ]
 }
