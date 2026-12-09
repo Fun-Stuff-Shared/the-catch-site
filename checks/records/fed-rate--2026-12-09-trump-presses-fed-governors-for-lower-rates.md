@@ -57,12 +57,12 @@ Survives: A and C, which fit together: the email is lawful, and persuasion is th
 Days before the Fed's December meeting, Trump's aide Natalie Harp emailed the Fed's governors a message from him demanding lower rates, and on Wednesday the Fed raised its rate a quarter point to 4 to 4¼ percent, 12 to 0.
 The message went to governors who vote on rates; the chair, Kevin Warsh, says he did not get it, and one governor, Lisa Cook, is the one Trump has been trying to fire for more than a year.
 It came as consumer prices ran 3.7 percent above a year earlier (3.8 percent on the Fed's preferred measure), nearly double its 2 percent goal, and as central banks from Canada to Japan were also raising rates.
-The message's case does not hold up: it says there is no inflation, puts the cost of a point of interest at $660 billion, which CBO's own rule of thumb reaches only a decade out, and its chart of "the highest interest rate" uses rates from September that four of eight central banks had since raised and leaves out economies that charge more.
+The message's case does not hold up: it says there is no inflation, puts a point of interest at $660 billion, close to CBO's estimate for a decade from now but far above the cost in the first years, and its chart of "the highest interest rate" uses rates from September that four of eight central banks had since raised and leaves out economies that charge more.
 Officials now project two more increases next year; the law lets a president remove a governor only for cause, and on December 14 a committee Trump appointed holds a hearing on whether he has cause to fire Cook.
 
 ## The plan
 
-Headline: Trump pressed Fed governors to cut with outdated rates and an inflated debt cost; Fed raised 12-0
+Headline: Trump pressed Fed governors to cut, citing "no inflation" and outdated rates; the Fed raised 12-0
 Alternatives for the lead: "Trump told Fed governors there's no inflation. The Fed raised rates 12-0" (overstates who received it); "Trump's rate chart for Fed governors was out of date; the Fed raised anyway".
 
 What a stranger needs first:
@@ -83,7 +83,7 @@ What happened (sentence 1, 2):
 The message against the record (sentence 4; the Catch): opens on "what did it say, and is it true?"
 1. How do we know its words? Nobody has published the email; the Times, ABC's sources and a White House official speaking to CNBC say it matches the post; one source says it included the chart. Quotes the outlets attribute to it match the post. [cnbc-harp-email-2026-12-08: "The White House official confirmed the message was identical to a post Trump would later share on Truth Social late Tuesday"]
 2. A table, claim by claim: "There is no Inflation" against PCE 3.8%, core 3.3%, CPI 3.7%; "Every point of Interest costs 660 Billion Dollars" against $408 billion on all $40.8 trillion of debt, $331 billion on debt held by the public, $83 billion on what reprices within a year (and $66 trillion needed for $660 billion); "a GDP of 20, and even 25%" against 4.3% (one quarter at an annual rate, the number he cites) and the Fed's 2.9% for 2026.
-3. What would the $660 billion have to mean? CBO's rule of thumb, scaled to a full point on every Treasury rate, reaches about $600 billion a year only by 2036, ten years of higher rates out; for $660 billion now, a point would have to apply at once to about $66 trillion of debt. Show the Treasury arithmetic and CBO side by side.
+3. What would the $660 billion have to mean? It is close to CBO's estimate for a point on every Treasury rate held for a decade (about $600 billion a year by 2036), but far above the first years: a point reaches about $83 billion on the $8.29 trillion of bills and floating-rate notes that reprice within a year. The page does not call it inflated; it says when it would be true.
 
 The chart (sentence 4; the Catch's visual): opens on "is the U.S. the highest?"
 1. A table: each economy on the chart, the chart's rate, the central bank's rate on December 5 and today, and its latest inflation. Four rows out of date (Korea, Canada, Sweden, Japan); China's 3.00 is a lending benchmark, its policy rate 1.25%.
