@@ -77,14 +77,14 @@ export const explanations = [
     claim: [["Rep. Seth Magaziner said the 2 million children had their benefits cut \"as a direct result\" of the law.", { c: "magaziner-claim" }]],
     evidenceFor: [
       ["Refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025.", { c: "noncitizen-children" }],
-      ["CBPP estimates more than 20,000 of the people that provision removes each month are children.", { c: "cbpp-imm-children" }],
+      ["CBPP estimates that more than 20,000 of the people that provision removes in an average month are children.", { c: "cbpp-imm-children" }],
     ],
     evidenceAgainst: [
-      ["The work rule applies to adults up to 64 without children and to parents of children 14 or older.", { c: "cbo-work-rule-adults" }],
-      ["When an adult hits the time limit, the rest of the household stays eligible.", { c: "children-stay-eligible" }],
+      ["The work rule applies to able-bodied adults up to 64 without children and to parents of children 14 or older.", { c: "cbo-work-rule-adults" }],
+      ["When an adult hits the time limit, the rest of the household's eligibility is decided without that adult.", { c: "children-stay-eligible" }],
       ["The House Democrats' letter that Magaziner signed says some of the drop is due to measures states are taking ahead of the cost shift.", { c: "hayes-letter-states" }],
     ],
-    conclusion: [["A rule bars some children directly: more than 20,000 in an average month, by CBPP's estimate. The work rule names adults; when a parent hits its time limit, the children stay eligible on a smaller benefit, so they are not in the two million.", { c: "cbpp-imm-children" }, { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
+    conclusion: [["A rule bars some children directly: more than 20,000 in an average month, by CBPP's estimate. The work rule names adults; when a parent hits its time limit, the children can keep SNAP on a smaller benefit, and children still on the rolls are not in the two million.", { c: "cbpp-imm-children" }, { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
   },
   {
     id: "states",

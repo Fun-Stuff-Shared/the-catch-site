@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:8b31ba5708a372bd26c829c169eb5965e8587cc3dd22def4704a0247416c082a
+- closed: sha256:30741e7c444bc1180768389006952d341c3f1c0226460885c1c3cb538919171b
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -232,29 +232,43 @@ What the story view says now that it did not when it was read (- before, + now).
 +Rep. Seth Magaziner, a Rhode Island Democrat, says these children had their benefits cut as a direct result of the law.
 -The two million left the rolls; no count shows them cut
 +The law bars some children directly; its work rule names adults
++The 2025 law bars some children from SNAP outright: its noncitizen provision ends eligibility for refugee and asylee children, among others, and the research group estimates that more than 20,000 children lose eligibility under it in an average month. But Louisiana and Arizona, two of the states running SNAP's eligibility checks, say they are tightening them because of the law's penalties: Louisiana's SNAP director says its proof demands are "aimed at getting the payment right" and avoiding penalties, and Arizona's agency says it is acting "in response to the quality requirements imposed by the federal government."
 -The drop he describes is real, and two separate counts put it near two million. But both counts compare how many children were on the rolls at two dates, so what they measure is children who left, not children whose benefits were cut. A child whose eligible parent gave up on the paperwork and a child whose family was properly removed count the same way.
 -The law does reach some children's food aid directly. One provision bars children outright: refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025. The research group estimates that more than 20,000 of the 90,000 people a month the Congressional Budget Office expects that provision to remove are children.
-+The drop he describes is real, and two separate counts put it near two million. A child who leaves SNAP loses its food aid, so these children did lose benefits. What the record does not support is "as a direct result." Both counts compare how many children were on the rolls at two dates, so they include every child who left for any reason: a child whose parent gave up and a child whose family was properly removed count the same way.
-+One provision of the law does bar children outright: refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025. The research group estimates that more than 20,000 of the 90,000 people a month the Congressional Budget Office expects that provision to remove are children.
+-Other cuts leave children on the rolls. When a parent of a 14-year-old hits the work rule's time limit, the parent loses SNAP while the children stay eligible, and a share of the parent's income still counts against them, so the household gets less. The budget office also expects the law's changes to deductions to lower benefits by about $10 a month for roughly 65% of households, on average from 2026 to 2034. A smaller benefit does not take a child off the rolls, and the two million is the change in how many children are on them.
 -The work rule names adults. The officials who run SNAP in Louisiana and Arizona say they are checking eligibility harder to avoid the law's penalties (see why children are leaving). It is not wholly clear why families with children lost aid, the Times reports, and Louisiana's SNAP director says there is no way to know how many people losing aid remained eligible. A letter Magaziner signed two days after his speech, with 204 other House Democrats, said about 2 million children have lost SNAP and "some of this is due to drastic measures states are now in preparation for the cost shift."
-+For the rest of the drop, the record points to the states rather than to a rule about children: the work rule names adults, and the officials who run SNAP in Louisiana and Arizona say they are checking eligibility harder to avoid the law's penalties (see why children are leaving). It is not wholly clear why families with children lost aid, the Times reports, and Louisiana's SNAP director says there is no way to know how many people losing aid remained eligible. A letter Magaziner signed two days after his speech, with 204 other House Democrats, said about 2 million children have lost SNAP and "some of this is due to drastic measures states are now in preparation for the cost shift."
++The drop he describes is real, and two separate counts put it near two million. A child who leaves SNAP loses its food aid, so these children did lose benefits. What the record does not support is "as a direct result." Both counts compare how many children were on the rolls at two dates, so they include every child who left for any reason: a child whose parent gave up and a child whose family was properly removed count the same way.
++The bar on refugee and asylee children took effect on July 4, 2025. The research group's figure is an estimate of children losing eligibility in an average month, a different measure from the year-to-year change in how many children are enrolled.
++Other cuts leave children on the rolls. When a parent of a 14-year-old hits the work rule's time limit, the parent loses SNAP, but the children's eligibility is decided without the parent, with a share of the parent's income still counted, so they can keep SNAP on a smaller benefit. The budget office also expects the law's changes to deductions to lower benefits by about $10 a month for roughly 65% of households, on average from 2026 to 2034. A smaller benefit does not take a child off the rolls, and the two million is the change in how many children are on them.
++The work rule names adults, and the rest of the record on why children left runs through the states' checks (see why children are leaving). It is not wholly clear why families with children lost aid, the Times reports, and Louisiana's SNAP director says there is no way to know how many people losing aid remained eligible. A letter Magaziner signed two days after his speech, with 204 other House Democrats, said about 2 million children have lost SNAP and "some of this is due to drastic measures states are now in preparation for the cost shift."
+-The law's rules name adults. Its work rule covers adults up to 64 without children and parents whose youngest child is 14 or older, and it took effect the day the law was signed: USDA told states to apply it to every new application and renewal from July 4, 2025. An adult under the rule who does not work or train 80 hours a month can get SNAP for only 3 months in 36. The Congressional Budget Office estimated the rule would remove about 2.4 million people in an average month, and every group it listed is adults, among them 300,000 adults living with children 14 or older.
 -Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands. Louisiana's health department says it will owe up to $160 million if its error rate does not fall. Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review. Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties.
-+Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands. The bill is set by the lower of a state's error rate for fiscal 2025 or for fiscal 2026, which ran from October 2025 through September 2026, so what states did over the past year counts. Louisiana's health department says it will owe up to $160 million if its error rate does not fall. Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review. Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties.
++The law's rules name adults. Its work rule covers able-bodied adults up to 64 without children and parents whose youngest child is 14 or older, unless another exception applies, and it took effect the day the law was signed: USDA told states to apply it to every new application and renewal from July 4, 2025. An adult under the rule who does not work or train 80 hours a month can get SNAP for only 3 months in 36. The Congressional Budget Office estimated the rule would remove about 2.4 million people in an average month, and every group it listed is adults, among them 300,000 able-bodied adults living with children 14 or older.
++Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands. The bill is set by the lower of a state's error rate for fiscal 2025 or for fiscal 2026, which ran from October 2025 through September 2026, so what states did over the past year counts. Louisiana's health department says it will owe up to $160 million if its error rate does not fall. Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review. Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties. USDA set the pace as well: on September 17, 2026, a federal judge in Oregon, ruling in a suit by 22 states and the District of Columbia, held unlawful USDA's guidance that ended the states' grace period for errors in applying the law on November 1, 2025, and found that the suing states had rushed to put the changes in place.
 -The unemployment rate was 4.3% in July 2025 and 4.1% a year later, and the economists told the Journal the drop does not reflect a better economy. The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed. Each explanation, and what the records say about it:
 +Before the law, the Congressional Budget Office expected SNAP to hold steady, at 42.5 million people a month in fiscal 2025 and 42.6 million in fiscal 2026. The unemployment rate was 4.3% in July 2025 and 4.1% a year later, and the economists told the Journal the drop does not reflect a better economy. The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed. Each explanation, and what the records say about it:
+-CBPP estimates more than 20,000 of the people that provision removes each month are children.
++CBPP estimates that more than 20,000 of the people that provision removes in an average month are children.
+-The work rule applies to adults up to 64 without children and to parents of children 14 or older.
+-When an adult hits the time limit, the rest of the household stays eligible.
++The work rule applies to able-bodied adults up to 64 without children and to parents of children 14 or older.
++When an adult hits the time limit, the rest of the household's eligibility is decided without that adult.
+-A rule bars some children directly: more than 20,000 in an average month, by CBPP's estimate. The work rule names adults; when a parent hits its time limit, the children stay eligible on a smaller benefit, so they are not in the two million.
++A rule bars some children directly: more than 20,000 in an average month, by CBPP's estimate. The work rule names adults; when a parent hits its time limit, the children can keep SNAP on a smaller benefit, and children still on the rolls are not in the two million.
 +Before the law, CBO projected SNAP participation to hold steady at 42.5 million to 42.6 million a month.
 -The work rule does leave out parents of children under 14.
 +Parents of children under 14 are indeed outside the work rule. The law's changes to deductions are another matter: the Congressional Budget Office expects them to lower benefits by about $10 a month for roughly 65% of all SNAP households.
 -The House voted 344-74 on December 9 to pass a stopgap [link: /events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/] that funds the government until March 19 and extends the current farm bill for a year. The Senate is negotiating its own package, which includes the five-year farm bill that would delay the states' share of benefit costs to October 2029. Magaziner said that "one of the first things we will do in the new Democratic Congress" next year is restore that SNAP funding.
 +The House voted 344-74 on December 9 to pass a stopgap [link: /events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/] that funds the government until March 19 and extends the current farm bill for a year. The Senate is negotiating its own package, which includes the five-year farm bill that would delay the states' share of benefit costs to October 2029. House Agriculture Chairman Glenn Thompson said the same day that House leaders had promised a farm bill vote in the House that week. Magaziner said that "one of the first things we will do in the new Democratic Congress" next year is restore that SNAP funding.
 +14 Congressional Budget Office, SNAP baseline projections, January 2025 · published 2025-01-22
++15 U.S. District Court, D. Or., State of New York v. Rollins, Opinion and Order, Sept. 17, 2026 · published 2026-09-17
 -14 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
 -15 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
 -16 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
-+15 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
-+16 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
-+17 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
-+18 House Agriculture Committee, Chairman Glenn Thompson statement, Dec. 9, 2026 · published 2026-12-09
++16 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
++17 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
++18 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
++19 House Agriculture Committee, Chairman Glenn Thompson statement, Dec. 9, 2026 · published 2026-12-09
 -17 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
 -18 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
 -19 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
@@ -272,21 +286,21 @@ What the story view says now that it did not when it was read (- before, + now).
 -31 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
 -32 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
 -33 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
-+19 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
-+20 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
-+21 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
-+22 The New York Times, Jason DeParle, Nov. 28, 2026 · published 2026-11-28
-+23 The New York Times, Linda Qiu, Nov. 26, 2026 · published 2026-11-26
-+24 Center on Budget and Policy Priorities, SNAP Tracker, child data as of Nov. 24, 2026 · published 2026-11-24
-+25 Center on Budget and Policy Priorities, blog, June 30, 2026 · published 2026-06-30
-+26 Georgetown Center for Children and Families, Nov. 9, 2026 · published 2026-11-09
-+27 NPR, Dec. 2, 2026 · published 2026-12-02
-+28 Associated Press, Dec. 8, 2026, as published by Spectrum News · published 2026-12-08
-+29 ProPublica, Nicole Santa Cruz, June 17, 2026 · published 2026-06-17
-+30 The Times-Picayune | The Advocate, Mark Ballard, Dec. 5, 2026 · published 2026-12-05
-+31 KJZZ, Dec. 5, 2026 · published 2026-12-05
-+32 The Washington Post, Dec. 9, 2026 · published 2026-12-09
-+33 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
-+34 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
-+35 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
++20 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
++21 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
++22 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
++23 The New York Times, Jason DeParle, Nov. 28, 2026 · published 2026-11-28
++24 The New York Times, Linda Qiu, Nov. 26, 2026 · published 2026-11-26
++25 Center on Budget and Policy Priorities, SNAP Tracker, child data as of Nov. 24, 2026 · published 2026-11-24
++26 Center on Budget and Policy Priorities, blog, June 30, 2026 · published 2026-06-30
++27 Georgetown Center for Children and Families, Nov. 9, 2026 · published 2026-11-09
++28 NPR, Dec. 2, 2026 · published 2026-12-02
++29 Associated Press, Dec. 8, 2026, as published by Spectrum News · published 2026-12-08
++30 ProPublica, Nicole Santa Cruz, June 17, 2026 · published 2026-06-17
++31 The Times-Picayune | The Advocate, Mark Ballard, Dec. 5, 2026 · published 2026-12-05
++32 KJZZ, Dec. 5, 2026 · published 2026-12-05
++33 The Washington Post, Dec. 9, 2026 · published 2026-12-09
++34 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
++35 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
++36 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
 ```
