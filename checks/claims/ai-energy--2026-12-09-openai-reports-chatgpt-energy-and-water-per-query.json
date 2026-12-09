@@ -356,9 +356,9 @@
     },
     {
       "id": "excl-api",
-      "says": "API traffic, under 10% of tokens, is excluded.",
+      "says": "The report covers ChatGPT and Codex and not OpenAI's API traffic, under 10% of tokens; it says leaving out the API does not change the ChatGPT and Codex per-query results.",
       "status": "fact",
-      "short": "No API traffic",
+      "short": "ChatGPT and Codex only, not the API",
       "load": [
         "figure"
       ],
@@ -370,6 +370,10 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "API traffic\naccounts for less than 10% of total token volume"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Excluding API traffic does not affect the reported per-query results for ChatGPT and Codex"
         }
       ]
     },
@@ -608,7 +612,7 @@
     },
     {
       "id": "mistral-figures",
-      "says": "Mistral reported 1.14 grams of CO2-equivalent and 45 milliliters of water for one 400-token Le Chat response, counting upstream impacts such as server manufacturing.",
+      "says": "In July 2025, Mistral reported 1.14 grams of CO2-equivalent and 45 milliliters of water for one 400-token Le Chat response, counting upstream impacts such as server manufacturing.",
       "status": "said",
       "by": "Mistral",
       "short": "1.14 g, 45 mL per 400-token reply, life cycle",
@@ -631,6 +635,10 @@
         {
           "record": "mistral-lca-2025-07-22",
           "passage": "They also include “upstream emissions” – impacts from manufacturing servers for instance, and not just energy use."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "In July 2025, Mistral shared some of the findings"
         }
       ]
     },
@@ -1040,6 +1048,69 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "Our accounting includes not only\naccelerator (e.g., GPU) energy but also CPUs, memory, networking, cooling, electrical losses, and\nidle or unavailable capacity required to operate inference at scale."
+        }
+      ]
+    },
+    {
+      "id": "allocation",
+      "says": "OpenAI's per-query figures split each site's measured monthly energy among the sampled queries, mostly in proportion to the tokens each used; they are an allocation, not a meter on each query.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Monthly site-level IT energy reported by our CSPs serves as the ground truth for total resource"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "allocating the engine’s hourly GPU energy in proportion to active tokens"
+        }
+      ]
+    },
+    {
+      "id": "compact-nov5",
+      "says": "On Nov. 5, 2026, OpenAI's National Community Compact already pledged to publish site-level water and electricity use at future campuses it owns and operates.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "Today we’re publishing our National Community Compact"
+        },
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "prioritize closed-loop or low-water cooling, and publish site-level water and electricity use"
+        },
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "The compact sets out what communities can expect from OpenAI at future campuses that we own and operate."
+        }
+      ]
+    },
+    {
+      "id": "mistral-audit",
+      "says": "Carbone 4 thanks Resilio and Hubblo for an independent audit of Mistral's study; France's communications regulator, Arcep, says that with only a news release published, the information cannot be verified, particularly the modeling's key parameters.",
+      "status": "fact",
+      "short": "Audited by Resilio and Hubblo; Arcep says it cannot be verified",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "carbone4-mistral-2025-07-24",
+          "passage": "We also thank Resilio and Hubblo for their independent audit of the study."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "Only a single news\nrelease was made available on the Mistral website, which makes it impossible to verify the information provided, and\nparticularly the key parameters of the modelling."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "Regulatory Authority for electronic communications, postal affairs and press distribution"
         }
       ]
     }

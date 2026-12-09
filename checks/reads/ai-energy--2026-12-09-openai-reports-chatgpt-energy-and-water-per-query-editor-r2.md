@@ -2,7 +2,7 @@
 
 - must fix: 3
 - page: sha256:2a3ea20f66fabd3b99dba1635fe219473bae15d3c121fb1658553de4f9460100
-- closed: sha256:a3c1f6531bafdb6697e7a2908dc5c622746cffe1f4bf9bacc68b340877d1f07f
+- closed: sha256:4b7ee6c6ff5f5fa5e84843657bd471cfd6c866a87631c50dc25faa471273c3ec
 - read: 2026-12-09T22:02:22+00:00
 - model: opus
 - story type: claim
@@ -196,8 +196,39 @@ What the story view says now that it did not when it was read (- before, + now).
 ```
 -The typical figure is the median, and OpenAI's own report says that query may have run at a data center that does not use water for cooling.
 +The typical figure is the median, and OpenAI's own report says that query may have run at a data center that uses almost no water for cooling.
+-The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries. They leave out the energy used to train the models, traffic through its API, and the making of the chips and buildings, and the report gives no total for all of ChatGPT.
++The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries. They are not metered query by query: OpenAI splits each site's measured monthly energy among the queries, mostly by how many tokens each used. They cover ChatGPT and Codex, not OpenAI's API, and leave out the energy used to train the models and to make the chips and buildings, and the report gives no total for all of ChatGPT.
 -In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and domestic water is kitchens and bathrooms. The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median. Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.
 +In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and its water measure is meant to count cooling water and leave out kitchens and bathrooms. If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway. The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median. Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.
 -The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's: 0.91 milliliters for the median query at U.S. sites, 11 for the average. On the data center's water alone, OpenAI's blog post does give the spread. Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
 +The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's because the two may draw on different watersheds: 0.91 milliliters for the median query at U.S. sites, 11 for the average. On the data center's water alone, OpenAI's blog post does give the spread. Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
+-OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable." The per-query figures published so far each count something different. Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and two consultancies reviewed Mistral's.
++OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable." Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and Mistral's was audited by two consultancies, though France's communications regulator says its published release cannot be verified.
+-ChatGPT and Codex queries, including images and audio, July 2026; servers, cooling, idle machines; power-plant water and emissions for U.S. sites
+-Training, API traffic, making the chips and buildings; no total
++ChatGPT and Codex queries (not the API), including images and audio, July 2026, allocated from site totals; servers, cooling, idle machines; power-plant water and emissions for U.S. sites
++Training, making the chips and buildings; no total
+-With Carbone 4 and ADEME; reviewed by Resilio and Hubblo
++With Carbone 4 and ADEME; audited by Resilio and Hubblo; France's regulator says it cannot be verified
+-OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid. It says it will publish the actual water use of future data centers it owns and operates; Wired reports the company does not plan regular updates of the per-query water figures.
++OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid. It says it will publish the actual water use of future data centers it owns and operates, a pledge it made in its National Community Compact on November 5; Wired reports the company does not plan regular updates of the per-query water figures.
++12 OpenAI, Setting a new standard for responsible AI infrastructure · published 2026-11-05 (date from the page's metadata)
++13 Arcep, generative AI and environmental issues · published May 2026
++14 Carbone 4 · published 2025-07-24
+-12 Epoch AI, How much energy does ChatGPT use? · published 2025-02-07
+-13 Jegham et al., How Hungry is AI? · arXiv 2505.09598 v6, 2025-11-24
+-14 Li, Yang, Islam and Ren, Making AI Less Thirsty · arXiv 2304.03271
+-15 MIT Technology Review · published 2025-05-20
+-16 WIRED · published 2026-12-09
+-17 The Verge · published 2025-07-21
+-18 Ethan Mollick on X · posted 2026-12-09
+-19 Andy Masley on X · posted 2026-12-09
++15 Epoch AI, How much energy does ChatGPT use? · published 2025-02-07
++16 Jegham et al., How Hungry is AI? · arXiv 2505.09598 v6, 2025-11-24
++17 Li, Yang, Islam and Ren, Making AI Less Thirsty · arXiv 2304.03271
++18 MIT Technology Review · published 2025-05-20
++19 WIRED · published 2026-12-09
++20 The Verge · published 2025-07-21
++21 Ethan Mollick on X · posted 2026-12-09
++22 Andy Masley on X · posted 2026-12-09
 ```

@@ -29,7 +29,7 @@ Question 1: what does OpenAI's "typical query" figure count?
 | The outside review saw no data [openai-report-2026-12-09: "His review focused on the methodology and did not include access to the underlying data or code, or independent verification of the results."] | | | | | C |
 | No total footprint [openai-blog-2026-12-09: "This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid."] | | C | | | C |
 
-Survives: B, C, D and E. They do not compete: the figure is narrow in what it covers (B), generous inside that boundary (C), its headline water number is one the authors themselves doubt (D), and no outsider has checked the data (E). Ruled out: A as stated in the post ("used to answer a typical ChatGPT or Codex query"), by OpenAI's own list of what the headline leaves out and by footnote 3. The result turns on two rows: footnote 3 and the exclusion list, both read in the report itself (pages 5 and 10). It would change if the footnote were withdrawn or the median shown to come from an evaporatively cooled site.
+Survives: B, C, D and E, and A in a bounded form (review r1): the figures are an operational per-query footprint, allocated from measured site totals to sampled queries [openai-report-2026-12-09: "allocating the engine’s hourly GPU energy in proportion to active tokens"], for ChatGPT and Codex only; API traffic is a scope choice, not something left out of each query [openai-report-2026-12-09: "Excluding API traffic does not affect the reported per-query results for ChatGPT and Codex"]. They do not compete: the figure is narrow in what it covers (B), generous inside that boundary (C), its headline water number is one the authors themselves doubt (D), and no outsider has checked the data (E). Ruled out: A as a full footprint, as stated in the post ("used to answer a typical ChatGPT or Codex query"), by OpenAI's own list of what the headline leaves out and by footnote 3. The result turns on two rows: footnote 3 and the exclusion list, both read in the report itself (pages 5 and 10). It would change if the footnote were withdrawn or the median shown to come from an evaporatively cooled site.
 
 Question 2: how does OpenAI's figure compare with other per-query figures, and who checked each?
 
@@ -51,12 +51,12 @@ Question 2: how does OpenAI's figure compare with other per-query figures, and w
 | Jegham et al. modeled 0.42 Wh for a short GPT-4o prompt [jegham-2025: "Our framework estimates 0.42 Wh (±0.13 Wh) for a short GPT-4o prompt"] | C | C | C, slightly | |
 | Li et al. modeled 16.9 mL per GPT-3 request, onsite plus power-plant water [li-thirsty-2025: "U.S. Average   1.170     0.550      3.142      0.708      4.731      5.439      2.200     14.704    16.904        29.6"] | | C | C | |
 
-Survives: B. A survives only for medians of energy; Altman's "average" against OpenAI's own 2.9 Wh mean and Mistral's 45 mL rule it out as a general claim. C is ruled out as a general claim: Epoch's and Microsoft's models sit near the company medians; only the older Li et al. water figure, which counts power-plant water, is far higher. D is ruled out as stated, by Mistral's outside review; it holds for OpenAI, Google and Altman. The result turns on the "what it counts" columns read in each source.
+Survives: B. A does not survive as agreement: OpenAI itself says its figures are "not directly comparable" with Google's, and the energy medians are only numerically close; Altman's "average" against OpenAI's own 2.9 Wh mean and Mistral's 45 mL rule it out as a general claim. C is ruled out as a general claim: Epoch's and Microsoft's models sit near the company medians; only the older Li et al. water figure, which counts power-plant water, is far higher. D is ruled out as stated, by Mistral's outside audit [carbone4-mistral-2025-07-24: "We also thank Resilio and Hubblo for their independent audit of the study."], though Arcep says the published release cannot be verified [arcep-genai-2026-05: "Only a single news release was made available on the Mistral website, which makes it impossible to verify the information provided, and particularly the key parameters of the modelling."]; it holds for OpenAI, Google and Altman. The result turns on the "what it counts" columns read in each source.
 
 ## The story
 
 On Dec. 9, OpenAI published a report putting a typical ChatGPT or Codex query in July 2026 at 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center.
-Those are medians, from data centers covering just over a quarter of its inference capacity in one month, and they leave out training, chips, buildings and API traffic.
+Those are medians, from data centers covering just over a quarter of its inference capacity in one month, they cover ChatGPT and Codex only, and they leave out training and the making of chips and buildings.
 OpenAI says it wrote the report because public estimates ranged from a bottle of water per email to five drops per prompt.
 The chart it posted is built on that 0.002 milliliter median, which its own report says may come from a site not using water for cooling, while the average query used 0.97 milliliters and 2.9 watt-hours.
 OpenAI says it will report actual water use at data centers it builds and owns.
@@ -81,7 +81,7 @@ The two numbers (sentence 4, the median/mean pair): a small table, median agains
 
 What each figure counts (the comparison table): rows OpenAI 2026, Altman 2025, Google 2025, Mistral 2025, Microsoft researchers (Joule) 2026, Epoch AI 2025, Li et al.; columns figure, what it counts, what it leaves out, who checked it. Each cell from the records cited in Question 2.
 
-The Catch (sentence 4): the chart and the "sesame seed" rest on the median; footnote 3 verbatim; the mean is 485 times the median for onsite water and almost nine times for electricity; OpenAI's blog itself gives the 90th-percentile bottle figure (500 queries) next to 250,000; training adds 2.43 Wh per query so far, reported separately. OpenAI's defense in its words (expansive boundary, upward bias). The outside review in Bistline's scope line.
+The Catch (sentence 4): the chart and the "sesame seed" rest on the median; footnote 3 verbatim; the mean is 485 times the median for onsite water and almost nine times for electricity; OpenAI's blog itself gives the 90th-percentile bottle figure (500 queries) next to 250,000; pretraining for one model is 2.43 Wh per query served so far, reported separately and not to be added. OpenAI's defense in its words (expansive boundary, upward bias). The outside review in Bistline's scope line.
 
 What happens next (sentence 5): OpenAI says it will report water use at sites it owns [openai-blog-2026-12-09: "Because we’ve rented capacity rather than built our own, we don’t have that data."]; Wired reports no plan for regular query-level updates [wired-2026-12-09: "OpenAI says that while it doesn’t plan to regularly release updated query-level water data, it is planning on making water metrics public at the data centers it is building."]
 
@@ -170,6 +170,9 @@ OpenAI says it will publish actual water use at data centers it owns and operate
 - Whether Hugging Face's AI Energy Score rates any OpenAI model: its page describes GPU energy on H100s; not checked against the leaderboard, not used.
 
 ## Leads not admitted
+
+- Record review r1: H.R. 9825 (federal data-center water and energy reporting bill), https://www.govinfo.gov/content/pkg/BILLS-119hr9825ih/xhtml/BILLS-119hr9825ih.html, and California's Sept. 21, 2026 data-center laws, https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/. Not admitted: policy context for data-center disclosure, not per-query figures; no source ties the report to them, and the page is kept short. The Nov. 5 compact, which bears on What happens next, is admitted (openai-compact-2026-11-05).
+- Record review r1: Washington Post, Nov. 5, 2026, on OpenAI's pledges after the midterm backlash. Not admitted, same reason.
 
 - ClientEarth and Leitmotiv UN complaint, Dec. 1–3, 2026: https://www.clientearth.org/latest/press-office/leading-ai-company-openai-faces-legal-action-over-climate-impact/ (not this story: about OpenAI's climate plan; nothing ties the report to it).
 - Hugging Face AI Energy Score page, captured (capture-oneoff-20261209T212457Z): measures open models' GPU energy on a standard test, not ChatGPT queries; not a per-query ChatGPT figure.

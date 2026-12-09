@@ -38,8 +38,8 @@ export const compare = [
   {
     who: "OpenAI", when: "Dec. 2026",
     figure: "0.33 Wh and 0.002 mL (median); 2.9 Wh and 0.97 mL (average)", figureC: ["median-energy", "median-water", "mean-energy", "mean-water"],
-    counts: "ChatGPT and Codex queries, including images and audio, July 2026; servers, cooling, idle machines; power-plant water and emissions for U.S. sites", countsC: ["sample", "multimodal", "boundary", "expansive", "indirect-water", "emissions"],
-    leaves: "Training, API traffic, making the chips and buildings; no total", leavesC: ["excl-training", "excl-api", "excl-embodied", "no-total", "openai-published"],
+    counts: "ChatGPT and Codex queries (not the API), including images and audio, July 2026, allocated from site totals; servers, cooling, idle machines; power-plant water and emissions for U.S. sites", countsC: ["sample", "multimodal", "allocation", "excl-api", "boundary", "expansive", "indirect-water", "emissions"],
+    leaves: "Training, making the chips and buildings; no total", leavesC: ["excl-training", "excl-embodied", "no-total", "openai-published"],
     checked: "Watershed's head of science reviewed the method; no access to data", checkedC: ["review-scope"],
   },
   {
@@ -61,7 +61,7 @@ export const compare = [
     figure: "1.14 g CO2-equivalent and 45 mL per 400-token reply", figureC: ["mistral-figures"],
     counts: "Life cycle, including server manufacturing; training reported separately", countsC: ["mistral-figures", "mistral-training"],
     leaves: "Energy per reply; data center and power-plant water not split", leavesC: ["mistral-no-energy"],
-    checked: "With Carbone 4 and ADEME; reviewed by Resilio and Hubblo", checkedC: ["mistral-review"],
+    checked: "With Carbone 4 and ADEME; audited by Resilio and Hubblo; France's regulator says it cannot be verified", checkedC: ["mistral-review", "mistral-audit"],
   },
   {
     who: "Microsoft researchers", when: "2026",

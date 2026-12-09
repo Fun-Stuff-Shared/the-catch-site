@@ -14,7 +14,7 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="AI energy" href="/events/ai-energy/" published="2026-12-09" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="typical-is-median median-water mean-water">{event.title}</h1>
+      <h1 data-layer="fact" data-claims="typical-is-median median-water mean-water chart-median">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="typical-is-median" /><Cite c="footnote-3" /><Cite c="terms" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
@@ -33,7 +33,7 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
       <section id="what-happened">
         <h2 data-layer="fact">What happened</h2>
         <p data-layer="narrative">OpenAI published a report on December 9 estimating how much electricity, water and greenhouse gas it takes to answer a question in ChatGPT or its coding tool, Codex.<Cite c="openai-published" /> Its "typical" query is the median, the one in the middle: half of queries used less, half used more.<Cite c="typical-is-median" /> In July 2026 that query used {n.medianWh} watt-hours of electricity and {n.medianMl} milliliters of water at the data center, about the size of a sesame seed, OpenAI says.<Cite c="median-energy" /><Cite c="median-water" /></p>
-        <p data-layer="narrative">The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries.<Cite c="sample" /> They leave out the energy used to train the models, traffic through its API, and the making of the chips and buildings, and the report gives no total for all of ChatGPT.<Cite c="excl-training" /><Cite c="excl-api" /><Cite c="excl-embodied" /><Cite c="no-total" /></p>
+        <p data-layer="narrative">The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries.<Cite c="sample" /> They are not metered query by query: OpenAI splits each site's measured monthly energy among the queries, mostly by how many tokens each used.<Cite c="allocation" /> They cover ChatGPT and Codex, not OpenAI's API, and leave out the energy used to train the models and to make the chips and buildings, and the report gives no total for all of ChatGPT.<Cite c="excl-training" /><Cite c="excl-api" /><Cite c="excl-embodied" /><Cite c="no-total" /></p>
         <p data-layer="narrative">In May 2025, OpenAI declined to give MIT Technology Review figures on the energy its models use to answer queries; a month later, its chief executive, Sam Altman, put the average query at 0.34 watt-hours in a blog post that described no method.<Cite c="mittr-declined" /><Cite c="altman" /> OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.<Cite c="why-openai" /></p>
       </section>
 
@@ -72,7 +72,7 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
 
       <section id="compare">
         <h2 data-layer="fact">What each company's figure counts</h2>
-        <p data-layer="narrative">OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable."<Cite c="align" /> The per-query figures published so far each count something different. Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and two consultancies reviewed Mistral's.<Cite c="google-unverified" /><Cite c="review-scope" /><Cite c="mistral-review" /></p>
+        <p data-layer="narrative">OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable."<Cite c="align" /> Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and Mistral's was audited by two consultancies, though France's communications regulator says its published release cannot be verified.<Cite c="google-unverified" /><Cite c="review-scope" /><Cite c="mistral-audit" /></p>
         <figure class="story-figure compare-figure" data-layer="fact">
           <figcaption><strong>Per-query figures for AI chatbots: what each counts and who checked it</strong></figcaption>
           <table class="data-table compare-table">
@@ -101,7 +101,7 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
 
       <section id="next">
         <h2 data-layer="fact">What happens next</h2>
-        <p data-layer="narrative">OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.<Cite c="rented" /> It says it will publish the actual water use of future data centers it owns and operates; Wired reports the company does not plan regular updates of the per-query water figures.<Cite c="next-sites" /></p>
+        <p data-layer="narrative">OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.<Cite c="rented" /> It says it will publish the actual water use of future data centers it owns and operates, a pledge it made in its National Community Compact on November 5; Wired reports the company does not plan regular updates of the per-query water figures.<Cite c="next-sites" /><Cite c="compact-nov5" /></p>
       </section>
 
       <section id="records">
