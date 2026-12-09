@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:13db1542fa6b62aa4ce3742c62951a06a1096a711528750b4cdad91a1a8fe156
+- closed: sha256:4062cd93689eb7faf26ba071067add91b356a79fb9b62f4fea5789eb1938a626
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -227,7 +227,7 @@ What the story view says now that it did not when it was read (- before, + now).
 
 ```
 -About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left
-+Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly target adults
++Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly apply to adults
 -fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count
 +fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count (2026 preliminary)
 -The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors. Across all ages, SNAP lost 5,515,381 people from July 2025 to July 2026, after losing 424,604 the year before.

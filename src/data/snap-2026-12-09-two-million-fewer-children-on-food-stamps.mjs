@@ -29,7 +29,7 @@ export const n = {
 
 export const event = {
   slug: "snap/2026-12-09-two-million-fewer-children-on-food-stamps",
-  title: "Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly target adults",
+  title: "Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly apply to adults",
   dek: "In the 44 states that gave it data, the Wall Street Journal counted more than 1.9 million fewer children on SNAP in July 2026 than a year earlier.",
   name: "The drop in children on SNAP since the 2025 law",
   date: "2026-12-09",
