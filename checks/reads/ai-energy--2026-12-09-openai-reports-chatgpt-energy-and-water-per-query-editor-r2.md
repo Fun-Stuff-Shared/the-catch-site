@@ -2,6 +2,7 @@
 
 - must fix: 3
 - page: sha256:2a3ea20f66fabd3b99dba1635fe219473bae15d3c121fb1658553de4f9460100
+- closed: sha256:a3c1f6531bafdb6697e7a2908dc5c622746cffe1f4bf9bacc68b340877d1f07f
 - read: 2026-12-09T22:02:22+00:00
 - model: opus
 - story type: claim
@@ -157,7 +158,7 @@ The table shows the median query also draws 0.91 mL at power plants, about 450 t
 
 > OpenAI says a typical ChatGPT query uses a sesame seed of water.
 
-Disposition: fixed
+Disposition: declined: the headline states OpenAI's own claim and stays; the gap the finding names is fixed in the Catch, which now says why the report keeps power-plant water separate (the two may draw on different watersheds)
 
 ### E3 (question 2, sentence, impact 2)
 
@@ -187,3 +188,16 @@ Smaller points, most reader impact first. Fix the ones worth it; nothing waits o
 - N14 (question 10, impact 1): This repeats the 250,000 figure given a few paragraphs earlier. Only the 90th-percentile number is new. ("Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.")
 - N15 (question 10, impact 1): The table directly above already gives these numbers. ("0.91 milliliters for the median query at U.S. sites, 11 for the average")
 - N16 (question 14, impact 1): '0.03 g' doesn't say grams of what (CO2-equivalent). The reader has to guess. ("0.24 Wh, 0.26 mL, 0.03 g (median)")
+
+## Changes after this read
+
+What the story view says now that it did not when it was read (- before, + now).
+
+```
+-The typical figure is the median, and OpenAI's own report says that query may have run at a data center that does not use water for cooling.
++The typical figure is the median, and OpenAI's own report says that query may have run at a data center that uses almost no water for cooling.
+-In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and domestic water is kitchens and bathrooms. The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median. Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.
++In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and its water measure is meant to count cooling water and leave out kitchens and bathrooms. If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway. The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median. Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.
+-The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's: 0.91 milliliters for the median query at U.S. sites, 11 for the average. On the data center's water alone, OpenAI's blog post does give the spread. Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
++The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's because the two may draw on different watersheds: 0.91 milliliters for the median query at U.S. sites, 11 for the average. On the data center's water alone, OpenAI's blog post does give the spread. Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
+```
