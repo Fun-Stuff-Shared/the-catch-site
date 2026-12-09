@@ -29,7 +29,7 @@ export const n = {
 
 export const event = {
   slug: "snap/2026-12-09-two-million-fewer-children-on-food-stamps",
-  title: "About two million fewer children get food stamps. The count is of children who left, not children cut",
+  title: "About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left",
   dek: "In the 44 states that gave it data, the Wall Street Journal counted more than 1.9 million fewer children on SNAP in July 2026 than a year earlier.",
   name: "The drop in children on SNAP since the 2025 law",
   date: "2026-12-09",
@@ -56,6 +56,17 @@ export const yearBars = [
   { label: "July 2025 to July 2026", value: -Math.round(yearAfter / 1000) },
 ];
 
+// The law's dates, in order; each label is its claim's short form.
+export const deadlines = [
+  { date: "July 4, 2025", c: "law-date" },
+  { date: "July 4, 2025", c: "rule-effective" },
+  { date: "Oct. 1, 2026", c: "admin-75" },
+  { date: "Nov. 10, 2026", c: "rule-6-3m" },
+  { date: "Dec. 9, 2026", c: "house-cr", current: true },
+  { date: "Oct. 1, 2027", c: "cost-share" },
+  { date: "Oct. 2029", c: "delay-deal" },
+];
+
 // What the record says about each explanation for why children left.
 export const explanations = [
   {
@@ -70,13 +81,14 @@ export const explanations = [
       ["The work rule applies to adults up to 64 without children and to parents of children 14 or older.", { c: "cbo-work-rule-adults" }],
       ["CBO's estimate of who the rules would remove lists only adult groups.", { c: "cbo-2-4m" }],
       ["The House Democrats' letter that Magaziner signed says some of the drop is due to measures states are taking ahead of the cost shift.", { c: "hayes-letter-states" }],
+      ["When an adult hits the time limit, the rest of the household stays eligible.", { c: "children-stay-eligible" }],
     ],
-    conclusion: [["No rule in the record ends a child's eligibility; children leave the rolls when their household's case closes.", { c: "cbo-work-rule-adults" }, { c: "la-working-households" }]],
+    conclusion: [["No rule ends a child's eligibility. When a parent hits the time limit, the children stay eligible and the household's benefit shrinks; those children are still on the rolls, so they are not in the two million.", { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
   },
   {
     id: "states",
     name: "States tightened checks to avoid the law's penalties",
-    holders: "Economists quoted by the Journal; Louisiana and Arizona officials",
+    holders: "Economists quoted by the Wall Street Journal; Louisiana and Arizona officials",
     verdict: "supported",
     summary: "State officials say so in their own words; the national drop sped up after the law.",
     claim: [["Economists told the Journal children are likely being swept up in states' efforts to meet new administrative demands.", { c: "economists-wsj" }]],
@@ -91,7 +103,7 @@ export const explanations = [
   {
     id: "ineligible",
     name: "Ineligible or fraudulent households left",
-    holders: "Rollins; AEI's Rachidi",
+    holders: "Agriculture Secretary Brooke Rollins; Angela Rachidi of the American Enterprise Institute",
     verdict: "partly",
     summary: "Some leavers were ineligible; the fraud claim comes with no data.",
     claim: [
@@ -108,10 +120,10 @@ export const explanations = [
   {
     id: "economy",
     name: "A better economy",
-    holders: "Tested; no one quoted holds it",
+    holders: "Louisiana's SNAP director, as one possibility",
     verdict: "not",
-    summary: "Unemployment barely moved while SNAP fell 13%.",
-    claim: [["Families who earn more leave SNAP, so a drop this size from better jobs would show in the unemployment rate."]],
+    summary: "Unemployment barely moved while SNAP lost 5.5 million people.",
+    claim: [["Louisiana's SNAP director named better jobs raising parents' incomes as one possible reason for the state's drop.", { c: "conaway-jobs" }]],
     evidenceFor: [],
     evidenceAgainst: [["The unemployment rate was 4.3% in July 2025 and 4.1% in July 2026.", { c: "unemployment" }]],
     conclusion: [["Economists told the Journal the drop does not reflect a better economy.", { c: "economists-wsj" }]],
@@ -119,12 +131,12 @@ export const explanations = [
   {
     id: "trend",
     name: "A slide that began before the law",
-    holders: "Tested; no one quoted holds it",
+    holders: "No one quoted",
     verdict: "partly",
     summary: "SNAP was shrinking before the law, at a small fraction of the later pace.",
-    claim: [["SNAP fell from 42,415,717 people in January 2025 to 41,603,048 in July 2025.", { c: "pre-law-slide" }]],
-    evidenceFor: [["Child enrollment in 26 states drifted down slowly in the first half of 2025.", { c: "ccf-children-trend" }]],
-    evidenceAgainst: [["From fall 2025 on, it fell much faster.", { c: "ccf-children-trend" }]],
+    claim: [["Part of the drop would have happened anyway, because SNAP was already shrinking."]],
+    evidenceFor: [["SNAP lost 424,604 people of all ages from July 2024 to July 2025, before the law.", { c: "year-compare" }], ["Child enrollment in 26 states drifted down slowly in the first half of 2025.", { c: "ccf-children-trend" }]],
+    evidenceAgainst: [["The program lost 5,515,381 people the following year, and child enrollment fell much faster from fall 2025 on.", { c: "year-compare" }, { c: "ccf-children-trend" }]],
     conclusion: [["A small part of the drop, not separated in any count of children.", { c: "year-compare" }]],
   },
 ];
