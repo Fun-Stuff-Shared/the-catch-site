@@ -66,7 +66,7 @@ export const compare = [
   {
     who: "Microsoft researchers", when: "2026",
     figure: "0.31 Wh (median)", figureC: ["joule"],
-    counts: "A model of large models on H100 chips, not measured traffic", countsC: ["joule"],
+    counts: "A model of AI models over 200 billion parameters on H100 chips, not measured traffic", countsC: ["joule"],
     leaves: "Measured traffic", leavesC: ["joule"],
     checked: "Published in Joule", checkedC: ["joule-journal"],
   },
