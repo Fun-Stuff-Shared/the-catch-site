@@ -25,81 +25,85 @@ Survives: A. Two independent compilations of state data agree: WSJ's count of 44
 
 Question 2: why did the children leave?
 - A. The law's rules cut them directly (Magaziner). If true: a provision whose terms end children's eligibility. Should not find: children leaving only as household members.
-- B. The law works through the states: its payment-error penalties (state share of benefits from October 2027) and the 75% state share of administrative costs from October 2026 push states to demand more proof, and families, eligible or not, drop off in the paperwork; children go with their households (WSJ's economists, the Arizona and Louisiana officials, the Democrats' own Dec. 4 letter). If true: state officials naming verification and renewals; leavers who did not renew. Should not find: a drop concentrated in the adults the rules name.
+- B. The law works through the states: its payment-error penalties (state share of benefits from October 2027) and the 75% state share of administrative costs from October 2026 push states to demand more proof, and families, eligible or not, drop off in the paperwork; children go with their households (WSJ's economists, state officials in Louisiana and Arizona, the Democrats' own Dec. 4 letter). If true: state officials naming verification and the penalties. Should not find: a drop confined to the adults the rules name.
 - C. Administration actions outside the law (USDA's proposed rule, immigration fears). If true: drop tied to those actions in time or data. Should not find: the proposed rule in effect.
 - D. A better economy (no camp found holding it for this drop; tested). If true: falling unemployment. Should not find: flat unemployment.
-- E. Ineligible households removed, errors cleaned up (AEI's Rachidi; Republicans; the Freedom Caucus on fraud). If true: leavers found ineligible. Should not find: leavers who were eligible.
+- E. Ineligible or fraudulent households removed (Agriculture Secretary Rollins: most were "fraudulent"; AEI's Rachidi: "fewer ineligible households"). If true: leavers found ineligible. Should not find: leavers who were eligible.
 - F. Part of the drop is a slide that predates the law (no camp; plain alternative). If true: enrollment falling before July 2025. Should not find: flat enrollment before July 2025.
 
 | Evidence | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|
 | CBO: the work rule applies to adults through 64 without children and adults with children 14 or older [cbo-2025-08-11-snap-effects: "adults ages 18 to 64 who live with children age 14 or older"] | I: no child is the subject of a rule | C | | | | |
-| Children get SNAP through adults; they can stay on when an adult loses benefits [mainstreet-2026-12-08-wsj-rewrite: "If an adult loses benefits, kids can still stay on SNAP depending on several factors"] | I | C | | | | |
-| Louisiana: about 67% of 19,000 households leaving in October did not renew or did not send enough; the rest largely ineligible [mainstreet-2026-12-08-wsj-rewrite: "roughly 67% of the 19,000 households that dropped off SNAP in October either didn’t attempt renewal or hadn’t submitted enough information"] | | C | | | C for about a third | |
-| Arizona says its push to implement the federal changes drove its drop [mainstreet-2026-12-08-wsj-rewrite: "Prior to the federal mandates, Arizona was not experiencing significant declines in SNAP participation, including among children"] | | C | | | | I for Arizona |
+| Louisiana reviews working households harder; many have children [nyt-2026-11-28-deparle: "Since many working-aged households have children, the review means that the children’s aid that lawmakers vowed to protect tends to face added scrutiny."] | I | C | | | | |
+| Louisiana's health secretary asks for a delay of the error-rate provision to tighten controls; LDH says it owes up to $160 million if its rate does not drop [advocate-2026-12-05-louisiana: "LDH has calculated it will need to pay up to $160 million if the current error rate doesn’t drop."] | | C | | | | |
+| Louisiana's SNAP chief: extra proof demands are aimed at getting the payment right and avoiding penalties [nyt-2026-11-28-deparle: "it’s aimed at getting the payment right” and avoiding penalties"] | | C | | | | |
+| Arizona's SNAP agency cut the rolls citing the error rate and penalties [kjzz-2026-12-05-arizona-des: "citing a goal of reducing the error rate to avoid steeper penalties"] | | C | | | | |
 | Democrats' letter, signed by Magaziner: part of the drop is state measures [hayes-letter-2026-12-04: "Some of this is due to drastic measures states are now in preparation for the cost shift."] | I: the claimant's own letter names an indirect path | C | | | | |
+| Some leavers are eligible and re-enroll; others properly disenrolled [nyt-2026-11-28-deparle: "Some parents losing aid are eligible and manage to re-enroll. Others give up. Still others are properly disenrolled"] | | C | | | C | |
+| Rollins: most people removed were fraudulent (her claim, no data given) [propublica-2026-06-17-children-snap: "contending that most people who were kicked off SNAP were “fraudulent.”"] | | | | | C (claim only) | |
+| Arizona and Louisiana officials say the error rate is not a fraud measure [kjzz-2026-12-05-arizona-des: "Mayes and DES both stress that the error rate is not a measure of fraud in the SNAP program."] [nyt-2026-11-28-deparle: "In general, payment errors are not fraud"] | | | | | I for fraud as the main cause | |
 | Unemployment 4.3% in July 2025, 4.1% in July 2026 [fred-unrate-2025-2026: "2025-07-01,4.3"] | | | | I: a 0.2-point change cannot explain a 13% drop | | |
 | Proposed rule not in effect [fr-2026-11-10-bbce-proposed-rule: "Written comments must be received on or before December 10, 2026"] | | | I for the rule | | | |
-| National SNAP fell from 42,415,717 in January 2025 to 41,603,048 in July 2025, before the law [fns-snap-monthly-2026-10: "Jan 2025 42,415,717"] | | | | | | C |
+| National SNAP fell 812,669 in the six months before the law (January to July 2025) and 3,050,915 in the six months after (July 2025 to January 2026) [fns-snap-monthly-2026-10: "Jan 2025 42,415,717"] [fns-snap-monthly-2026-10: "Jan 2026 38,552,133"] | | C | | | | C: a slide existed, at under a third the later pace |
 | Child SNAP in 26 states drifted down in early 2025, then fell faster from fall 2025 [ccf-2026-11-09-children-snap-medicaid: "for the first half of 2025, child enrollment in both programs drifted down slowly and roughly in parallel"] | | C | | | | C (small) |
-| Some leavers are eligible and re-enroll; others properly disenrolled [nyt-2026-11-28-deparle: "Some parents losing aid are eligible and manage to re-enroll. Others give up. Still others are properly disenrolled"] | | C | | | C | |
 
-Survives: B, E (in part) and F (in part). Ruled out: A as stated (no rule of the law ends a child's eligibility; children leave with their households, and Magaziner's own Dec. 4 letter says part of the drop is states' measures), D (unemployment fell 0.2 points while SNAP fell 13%), C for the proposed rule (not in effect). Unproven: C for immigration fears (no data admitted that isolates it; CBO puts the noncitizen provision at about 90,000 people of all ages). The record cannot split B from E nationally: the only leaver data admitted is Louisiana's October review, where about two-thirds did not renew or did not finish paperwork and the rest were largely ineligible, and those who did not renew are of unknown eligibility. Nor can it size F for children; nationally the program shed about 800,000 people of all ages in the six months before the law, against about 5.5 million in the year after. The result turns on the Louisiana and Arizona statements (single states, quoted in WSJ's story through the Main Street rewrite) and on CBO's list of groups; it would change if a national closure-reason dataset showed most leavers were ineligible (E) or if a rule were found ending children's eligibility (A).
+Survives: B, E (as ineligibility, in part) and F (in part). Ruled out: A as stated (no rule of the law ends a child's eligibility; children leave with their households, and Magaziner's own Dec. 4 letter says part of the drop is states' measures), D (unemployment fell 0.2 points while SNAP fell 13%), C for the proposed rule (not in effect). E as fraud stands only on Rollins's assertion; the officials who run the program in Arizona and Louisiana say errors are not fraud. Unproven: C for immigration fears (no data admitted isolates it; CBO puts the noncitizen provision at about 90,000 people of all ages). The record cannot apportion the drop among B, E and F nationally: no national data gives reasons for closures by age, and no count says how many leavers were eligible. What it shows is timing and testimony: the national drop in the six months after the law was nearly four times the drop in the six months before it, and state officials in Louisiana and Arizona tie their verification push to the law's error-rate cost share. That is the page's ground; it does not call the law the cause. The result turns on the national monthly table and the state officials' statements; it would change if a national closure-reason dataset showed most leavers were ineligible, or a provision were found ending children's eligibility.
 
 ## The story
 
-About two million fewer children get SNAP food aid than when the 2025 Republican tax-and-spending law passed, by two separate counts of state data.
-The law's new rules were aimed at adults, and Republicans said families with young children would be unaffected, but children lose food aid when the adults in their household do.
-Facing the law's penalties for payment errors, states are demanding more proof of eligibility, and families, some still eligible and some not, are dropping off in the paperwork.
-Rep. Seth Magaziner says the two million "had their SNAP benefits cut as a direct result" of the law, but the number counts children who left the rolls for any reason, and no data says how many were cut, how many were eligible and how many would have left anyway.
-Congress is weighing a two-year delay of the states' share of costs, while USDA's own proposal to narrow eligibility would, by its estimate, remove 6.3 million more people by 2029.
+About two million fewer children get SNAP food aid than in July 2025, when the Republican tax-and-spending law passed, by the Wall Street Journal's count of 44 states and by a national projection from the Center on Budget and Policy Priorities.
+The law's new rules name adults, not children, but children are on SNAP through their households and leave when their households do.
+Since the law, states facing its penalties for payment errors have demanded more proof of eligibility, and the program shrank nearly four times as fast in the six months after it passed as in the six months before.
+Rep. Seth Magaziner says the two million "had their SNAP benefits cut as a direct result" of the law, but the number counts children who left the rolls for any reason, and no data says how many were eligible, ineligible or already on their way out.
+Congress is weighing a two-year delay of the states' share of costs, while USDA's proposal to narrow eligibility would, by its own estimate, remove 6.3 million more people by 2029.
 
 ## The plan
 
-Headline: Nearly two million fewer children get food stamps. What that number counts (working; to be set in stage two)
+Headline: Nearly two million fewer children get food stamps. What that number counts (working; set in stage two)
 
 What a stranger needs first:
-- What SNAP is and that children get it through the household: a clause where SNAP first appears in What happened [mainstreet-2026-12-08-wsj-rewrite: "Children receive food stamps through the adults in their household."]
-- The 2025 law ("big, beautiful bill"), signed July 2025, and its SNAP changes: work rule extended to parents of children 14 or older and adults to 64; states pay a share of benefits from October 2027 if error rates are 6% or more: a clause in What happened, detail in How it came to this [cbo-2025-08-11-snap-effects: "adults ages 18 to 64 who live with children age 14 or older"] [usda-2026-06-24-payment-error-rates: "as soon as October 1, 2027"]
-- What Republicans promised about children: in How it came to this [johnson-x-2025-05-20: "Work requirements for SNAP do NOT affect seniors, those with disabilities, or those with young children at home."]
-- Democrats won both chambers in November 2026 and take over in January; Magaziner's "next year" refers to that: a clause in What happens next [crec-2026-12-02-magaziner: "Next year, I know that one of the first things we will do in the new Democratic Congress is restore that SNAP funding"]
+- What SNAP is, and that children get it through the household: a clause where SNAP first appears in What happened [nyt-2026-11-28-deparle: "Since many working-aged households have children"]
+- The 2025 law and its SNAP changes: work rule extended to adults to 64 and parents of children 14 or older; states pay part of benefits from October 2027 if error rates are 6% or more: a clause in What happened, detail in Why the children left [cbo-2025-08-11-snap-effects: "adults ages 18 to 64 who live with children age 14 or older"] [usda-2026-06-24-payment-error-rates: "as soon as October 1, 2027"]
+- What Republicans said in 2025 about families with young children: in The sides, verbatim [house-ag-markup-2025-05-13-transcript: "If you have young children at home, your benefits are unaffected by this bill."]
+- Democrats won both chambers in November 2026; Magaziner's "next year" is that Congress: a clause in What happens next [kjzz-2026-12-05-arizona-des: "the results of the midterm elections last month mean Democrats will control the House and Senate next year"]
 
 What happened (sentence 1):
-1. What is the news? WSJ's count of 44 states: more than 1.9 million fewer children on SNAP, July 2025 to July 2026, about 14% [benton-2026-12-09-wsj-excerpt: "a decline of more than 1.9 million, or nearly 14%"]; roughly a third of everyone who left [wsj-2026-12-08-children-snap: "roughly a third of the millions who wound up dropping from the aid program are children"].
-2. Is that the only count? CBPP: 1.6 million in 29 states, projected to 2 million nationwide [cbpp-snap-tracker-2026-11-24: "It’s very likely that nationwide, the number of children receiving SNAP has dropped by 2 million since July 2025."].
-3. How big overall? SNAP fell from 41,603,048 people in July 2025 to 35,864,510 in August 2026 [fns-snap-persons-2026-11: "41,419,876 36,109,402 35,864,510"] [fns-snap-monthly-2026-10: "Jul 2025 41,603,048"].
-4. Where it stands: Democrats call it a direct cut; the number counts children who left, for reasons the data cannot split (named, not argued).
+1. The news: the Wall Street Journal reported more than 1.9 million fewer children on SNAP in 44 states, July 2025 to July 2026 [benton-2026-12-09-wsj-excerpt: "a decline of more than 1.9 million, or nearly 14%"]; children roughly a third of all who left [wsj-2026-12-08-children-snap: "roughly a third of the millions who wound up dropping from the aid program are children"].
+2. The overall program: 41.6 million in July 2025, 35.9 million in August 2026 [fns-snap-monthly-2026-10: "Jul 2025 41,603,048"] [fns-snap-persons-2026-11: "35,864,510"].
+3. Where it stands: Democrats call it a direct cut; the number counts children who left, for reasons the data cannot split (named, not argued).
 
-What the number counts (sentence 4, the number check): opens on "what is the two million?"
-1. Whose number? WSJ asked every state for children up to 17; 44 answered, plus Los Angeles County for California [benton-2026-12-09-wsj-excerpt: "because California was among states that didn’t provide recent figures"].
-2. Which months? July 2025 against July 2026 [benton-2026-12-09-wsj-excerpt: "since the changes started going into effect a year earlier"].
-3. Why not USDA? It does not publish children by state [benton-2026-12-09-wsj-excerpt: "The federal government doesn’t break out state-level data for children who receive food assistance."].
-4. Where did the politicians' 2 million come from? CBPP's projection, carried by the Times, cited on the floor [crec-2026-11-30-mcgovern: "Look at today's New York Times on the front page, above the fold"] [nyt-2026-11-28-deparle: "Projecting nationwide, the center estimates that enrollment has dropped by 5.7 million people, and two million are children."].
-5. Is it a count of children cut? No: net enrollment, children who left minus those who joined (WSJ and CBPP compare totals).
-6. Is it the 1.78 million school-meal figure? No; that is USDA's projection for a rule still out for comment [fr-2026-11-10-bbce-proposed-rule: "The Department estimates about 1.78 million children would no longer be categorically eligible for free school meals due to this rule"].
-7. Was it predicted? CBO named no child group; its first-year estimate for the work rule was about 1.8 million people [cbpp-2026-06-30-exceeds-cbo: "meaning about 1.8 million people would be cut from SNAP in an average month in 2026"]; the drop is twice what CBO predicted [nyt-2026-11-28-deparle: "With a decline in SNAP rolls already twice as large as the Congressional Budget Office predicted"].
+Two counts (sentence 1, the number check; a side-by-side figure):
+1. WSJ, observed: children up to 17, 44 states plus Los Angeles County, July 2025 vs July 2026, more than 1.9 million fewer, nearly 14%, to about 12.3 million [benton-2026-12-09-wsj-excerpt: "Numbers from the 44 states that provided data showed about 12.3 million children were enrolled in SNAP this past July"].
+2. CBPP, projected: 1.6 million fewer in 29 states, extended to 2 million nationally by assuming children were 30% of the drop where states do not report them [cbpp-snap-tracker-2026-11-24: "assumed that the decline in the number of children comprised roughly 30 percent of the total participation decline"].
+3. Why two counts: USDA publishes no state counts of children [benton-2026-12-09-wsj-excerpt: "The federal government doesn’t break out state-level data for children who receive food assistance."].
+4. Which one the politicians use: CBPP's, through the Times [nyt-2026-11-28-deparle: "Projecting nationwide, the center estimates that enrollment has dropped by 5.7 million people, and two million are children."] [crec-2026-11-30-mcgovern: "Look at today's New York Times on the front page, above the fold"].
+5. What neither is: a count of children cut by a rule; both compare totals on the rolls.
+6. Not the 1.78 million: that is USDA's projection for a rule still out for comment [fr-2026-11-10-bbce-proposed-rule: "The Department estimates about 1.78 million children would no longer be categorically eligible for free school meals due to this rule"].
 
-Why the children left (sentences 2 and 3): opens on "if the rules aimed at adults, why did children leave?"
-1. Children are on SNAP through their household [mainstreet-2026-12-08-wsj-rewrite: "Children receive food stamps through the adults in their household."].
-2. The law's penalties make states check harder [nyt-2026-11-28-deparle: "the decline has been driven in part by incentives in the law for states to demand more proof of eligibility"].
-3. What states say: Arizona [mainstreet-2026-12-08-wsj-rewrite: "Prior to the federal mandates, Arizona was not experiencing significant declines in SNAP participation, including among children"]; Louisiana's October leavers [mainstreet-2026-12-08-wsj-rewrite: "The rest were largely no longer eligible."].
-4. Were some ineligible? Yes, and some eligible [nyt-2026-11-28-deparle: "Still others are properly disenrolled"]; AEI's view [nyt-2026-11-28-deparle: "fewer ineligible households receiving aid"].
-5. Not the economy: unemployment 4.3% to 4.1% [fred-unrate-2025-2026: "2026-07-01,4.1"].
-6. What USDA says [mainstreet-2026-12-08-wsj-rewrite: "changes affecting an adult household member can have implications for the entire household’s participation."].
-7. Some of it predates the law [fns-snap-monthly-2026-10: "Jan 2025 42,415,717"] [ccf-2026-11-09-children-snap-medicaid: "From fall 2025 on, child SNAP participation fell much more rapidly than child Medicaid/CHIP enrollment."].
+Why the children left (sentences 2 and 3): opens on "if the rules name adults, why did children leave?"
+1. The rules: adults to 64; parents of children 14 or older [cbo-2025-08-11-snap-effects: "adults ages 18 to 64 who live with children age 14 or older"]; CBO named no child group [cbo-2025-08-11-snap-effects: "Another 300,000 will be able-bodied adults ages 18 to 64 who live with children who are age 14 or older."].
+2. The penalties: states pay 5% to 15% of benefits from October 2027 by error rate [usda-2026-06-24-payment-error-rates: "States with error rates at or above the 6% threshold will be responsible for covering 5%, 10%, or 15% of their states’ benefits."].
+3. What states did, in their words: Louisiana [nyt-2026-11-28-deparle: "it’s aimed at getting the payment right” and avoiding penalties"]; Arizona [kjzz-2026-12-05-arizona-des: "citing a goal of reducing the error rate to avoid steeper penalties"].
+4. How children get caught: working households with children get extra review [nyt-2026-11-28-deparle: "the children’s aid that lawmakers vowed to protect tends to face added scrutiny"].
+5. The timing: six months before the law, about 800,000 fewer people; six months after, about 3.05 million [fns-snap-monthly-2026-10: "Jan 2026 38,552,133"].
+6. Not the economy: unemployment 4.3% to 4.1% [fred-unrate-2025-2026: "2026-07-01,4.1"].
+7. Eligible or not: some re-enroll, some give up, some properly removed [nyt-2026-11-28-deparle: "Still others are properly disenrolled"]; Rollins says most were fraudulent [propublica-2026-06-17-children-snap: "most people who were kicked off SNAP were “fraudulent.”"]; state officials say errors are not fraud [kjzz-2026-12-05-arizona-des: "the error rate is not a measure of fraud"].
+8. The limit: no national data splits these; the page says so.
+
+The sides (sentence 4, setup): Democrats [crec-2026-12-02-magaziner: "It was done to pay for tax cuts for billionaires and big corporations."]; Republicans in 2025 [house-ag-markup-2025-05-13-transcript: "If you have young children at home, your benefits are unaffected by this bill."], with the plain fact that the work rule indeed does not apply to parents of children under 14, and the record cannot say how many young children's households lost benefits because of the bill; USDA [propublica-2026-06-17-children-snap: "There is no shortage of resources for the most vulnerable among us, including children"].
 
 The Catch (sentence 4): opens on "is Magaziner right?"
 1. His words [crec-2026-12-02-magaziner: "Those 2 million children just had their SNAP benefits cut as a direct result of the so-called big, beautiful bill"].
-2. Right: the drop is real, about two million by both counts, and states and his own letter tie it to the law.
-3. Wrong in two ways: no rule of the law cut children's benefits; the figure counts every child who left, including eligible children lost in paperwork, children in ineligible households, and a slide that began before the law. His own letter says part of it is states' measures [hayes-letter-2026-12-04: "Some of this is due to drastic measures states are now in preparation for the cost shift."].
-4. The other side's promise also failed [johnson-x-2025-05-20: "those with young children at home"].
+2. The plain line: the two million counts children who left the rolls, not children whose benefits were cut by a rule.
+3. What holds: the drop is real, about two million by two counts, and it sped up after the law.
+4. What does not: no rule of the law ends children's eligibility; the figure counts every child who left, eligible or not, including any slide already under way; his own letter says part of it is states' measures [hayes-letter-2026-12-04: "Some of this is due to drastic measures states are now in preparation for the cost shift."].
 
 What happens next (sentence 5):
-1. The two-year delay [ap-2026-12-08-cost-share-delay: "It calls for delaying the cost share until October 2029."]; the House stopgap does not carry it [ap-2026-12-08-cost-share-delay: "continues current farm bill programs"].
+1. The two-year delay [ap-2026-12-08-cost-share-delay: "It calls for delaying the cost share until October 2029."]; not in the House stopgap [ap-2026-12-08-cost-share-delay: "continues current farm bill programs"].
 2. USDA's rule [fr-2026-11-10-bbce-proposed-rule: "This represents 3.2 million households containing 6.3 million individuals in FY 2029"].
-3. Democrats' pledge for next year [crec-2026-12-02-magaziner: "restore that SNAP funding"].
+3. Democrats' pledge [crec-2026-12-02-magaziner: "restore that SNAP funding"].
 
-Background held: the FY2025 national payment error rate of 10.62% [usda-2026-06-24-payment-error-rates: "The national payment error rate for fiscal year (FY) 2025 is 10.62%"]; CBO's 96,000 children losing school-meal subsidies from state responses after 2028 [cbo-2025-08-11-snap-effects: "subsidies provided through child nutrition programs will decrease for about 96,000 children"]; the noncitizen provision, about 90,000 people [cbo-2025-08-11-snap-effects: "CBO expects that in an average month about 90,000 people will become ineligible for a SNAP benefit."]; NPR's phrasing of the rule's child figure [npr-2026-12-02-bbce-rule: "nearly 1.8 million children would lose SNAP benefits and as a result, no longer automatically qualify for free school meals"]; No Kid Hungry calls the 2 million an estimate [nokidhungry-2026-12-02: "including an estimated 2 million kids"]; Magaziner's Dec. 3 post adds "to pay for billionaire tax cuts" [magaziner-x-2026-12-03: "2 million American children just lost their SNAP benefits to pay for billionaire tax cuts."]; the Times's pre-cut base of 16 million children [nyt-2026-11-28-deparle: "Nearly 42 million Americans received SNAP before the cuts, including 16 million children."].
+Background held: the WSJ's USDA, Arizona and Louisiana quotes, read only through a near-verbatim rewrite [mainstreet-2026-12-08-wsj-rewrite: "said that fluctuation shouldn’t be attributed to a single policy"] and Louisiana's October review [mainstreet-2026-12-08-wsj-rewrite: "roughly 67% of the 19,000 households that dropped off SNAP in October"], not used on the page; ProPublica's June count of 776,134 children in 12 states [propublica-2026-06-17-children-snap: "776,134, or 46%, were children"]; the FY2025 national error rate [usda-2026-06-24-payment-error-rates: "10.62%"]; CBO's 96,000 children losing school-meal subsidies after 2028 [cbo-2025-08-11-snap-effects: "subsidies provided through child nutrition programs will decrease for about 96,000 children"]; the noncitizen provision [cbo-2025-08-11-snap-effects: "about 90,000 people will become ineligible"]; No Kid Hungry calls the 2 million an estimate [nokidhungry-2026-12-02: "including an estimated 2 million kids"]; Magaziner's Dec. 3 post [magaziner-x-2026-12-03: "to pay for billionaire tax cuts"]; Johnson's May 20, 2025 post limits the promise to the work requirements [johnson-x-2025-05-20: "Work requirements for SNAP do NOT affect seniors"]; the Times's pre-cut base of 16 million children [nyt-2026-11-28-deparle: "including 16 million children"]; Louisiana's 23% overall drop [advocate-2026-12-05-louisiana: "184,896 Louisiana residents, or 23%, have left SNAP rolls"].
 
 ## The event
 
@@ -107,14 +111,14 @@ On Dec. 8, 2026, The Wall Street Journal reported its own count of children on S
 
 ## The people it happens to
 
-Children in SNAP households, counted by state agencies. Children get SNAP through the adults they live with [mainstreet-2026-12-08-wsj-rewrite: "Children receive food stamps through the adults in their household."]. Before the cuts about 16 million children were on SNAP [nyt-2026-11-28-deparle: "including 16 million children"]. Arizona had the steepest drop [mainstreet-2026-12-08-wsj-rewrite: "Arizona’s drop was by far the nation’s starkest: down 43% between July 2025 and this October, or some 160,810 fewer enrolled children."]. Several states saw little change [mainstreet-2026-12-08-wsj-rewrite: "Several states saw little or no change."].
+Children in SNAP households, counted by state agencies. About 16 million children were on SNAP before the cuts [nyt-2026-11-28-deparle: "including 16 million children"]. In the WSJ's 44 states, about 12.3 million were enrolled in July 2026 [benton-2026-12-09-wsj-excerpt: "about 12.3 million children were enrolled in SNAP this past July"]. Louisiana's overall rolls fell 23% by the end of October 2026 [advocate-2026-12-05-louisiana: "184,896 Louisiana residents, or 23%, have left SNAP rolls"]. Arizona's agency removed hundreds of thousands [kjzz-2026-12-05-arizona-des: "DES has already slashed hundreds of thousands of Arizonans from SNAP over the last year and a half"].
 
 ## How it came to this
 
 | Date | What happened | Source |
 |---|---|---|
 | Jan. to July 2025 | National SNAP participation slides from 42.4 million to 41.6 million before the law | [fns-snap-monthly-2026-10: "Jul 2025 41,603,048"] |
-| May 20, 2025 | Rep. Dusty Johnson: work requirements will not affect those with young children at home | [johnson-x-2025-05-20: "Work requirements for SNAP do NOT affect seniors"] |
+| May 13, 2025 | Rep. Dusty Johnson in committee: families with young children unaffected | [house-ag-markup-2025-05-13-transcript: "If you have young children at home, your benefits are unaffected by this bill."] |
 | July 2025 | The law is enacted; work rule extended to parents of children 14 and older; state cost share tied to error rates | [cbo-2025-08-11-snap-effects: "requires states with payment error rates that are 6 percent or greater to pay at least 5 percent of the SNAP benefit costs"] |
 | Aug. 11, 2025 | CBO: about 2.4 million fewer people a month from the work provisions, all adult groups | [cbo-2025-08-11-snap-effects: "reduce participation in SNAP by roughly 2.4 million people in an average month"] |
 | Fall 2025 on | Child SNAP enrollment falls faster than before | [ccf-2026-11-09-children-snap-medicaid: "From fall 2025 on, child SNAP participation fell much more rapidly"] |
@@ -130,17 +134,18 @@ Children in SNAP households, counted by state agencies. Children get SNAP throug
 ## Why: the stated reasons
 
 - USDA, on error rates: [usda-2026-06-24-payment-error-rates: "These payment error rates are further proof that state accountability is severely lacking in SNAP"]
-- USDA, on children, to the Journal: no single policy [mainstreet-2026-12-08-wsj-rewrite: "said that fluctuation shouldn’t be attributed to a single policy"]
+- USDA spokesperson, asked about children in June 2026: [propublica-2026-06-17-children-snap: "There is no shortage of resources for the most vulnerable among us, including children"]
+- Secretary Rollins, to McGovern: [propublica-2026-06-17-children-snap: "The 700,000 number of children is not correct"]
 - Magaziner, on why the law was passed: [crec-2026-12-02-magaziner: "It was done to pay for tax cuts for billionaires and big corporations."]
-- Arizona's spokesman: the state's quick implementation [mainstreet-2026-12-08-wsj-rewrite: "Prior to the federal mandates"]
-- Louisiana's SNAP chief: aim is getting payments right [nyt-2026-11-28-deparle: "In general, payment errors are not fraud"]
+- Arizona DES: cuts aimed at the error rate and penalties [kjzz-2026-12-05-arizona-des: "citing a goal of reducing the error rate to avoid steeper penalties"]
+- Louisiana's health secretary: wants time to tighten controls [advocate-2026-12-05-louisiana: "give us additional time to tighten up internal controls of the program"]
 
 ## The sides
 
 Democrats: the law cut children's food aid to pay for tax cuts [crec-2026-12-02-magaziner: "It was done to pay for tax cuts for billionaires and big corporations."]; their letter says part of the drop is states' preparation for the cost shift [hayes-letter-2026-12-04: "Some of this is due to drastic measures states are now in preparation for the cost shift."].
-Republicans and conservative analysts: the rules spared families with young children [johnson-x-2025-05-20: "those with young children at home"]; the decline is ineligible households leaving [nyt-2026-11-28-deparle: "fewer ineligible households receiving aid"].
-USDA: household changes ripple to children; no single policy [mainstreet-2026-12-08-wsj-rewrite: "changes affecting an adult household member can have implications for the entire household’s participation."].
-Agreed by both: the drop is real and large; the work rules named adults.
+Republicans, in committee on May 13, 2025: [house-ag-markup-2025-05-13-transcript: "If you have young children at home, your benefits are unaffected by this bill."]. The work rule does exempt parents of children under 14 [cbo-2025-08-11-snap-effects: "adults ages 18 to 64 who live with children age 14 or older"]; whether the bill affected those families' benefits in other ways (the state penalties, the benefit-formula changes) the record does not measure by household type.
+The administration: most removed were fraudulent (Rollins) [propublica-2026-06-17-children-snap: "most people who were kicked off SNAP were “fraudulent.”"]. Conservative analysts: ineligible households leaving [nyt-2026-11-28-deparle: "fewer ineligible households receiving aid"].
+Agreed by both: the drop is real and large; the work rules name adults.
 
 ## The numbers
 
@@ -175,14 +180,14 @@ Agreed by both: the drop is real and large; the work rules named adults.
 
 - House Democrats' letter, Dec. 4 [hayes-letter-2026-12-04: "was joined by 204 House Democrats in sending a letter to House leadership"].
 - No Kid Hungry, Dec. 2 [nokidhungry-2026-12-02: "including an estimated 2 million kids"].
-- Colleen Heflin, Syracuse, to the Journal [mainstreet-2026-12-08-wsj-rewrite: "The overall scale of the decline among children is much sharper than I think most of us imagined"].
+- CBPP's Katie Bergh, June 2026 [propublica-2026-06-17-children-snap: "Although children weren’t the intended targets of the legislation’s changes, they’re increasingly “collateral damage,” said Katie Bergh"].
 
 ## Unknowns
 
 - How many children were terminated versus how many left without renewing, nationally: USDA publishes no closure reasons by age; searched FNS data tables and the program-integrity report; only Louisiana's October review gives a split.
 - How many leaving children were still eligible: Louisiana's official says it cannot be known [nyt-2026-11-28-deparle: "said there was no way to know how many people losing aid remained eligible"].
 - How much of the child drop would have happened without the law: the record has the national pre-law slide and Georgetown's 26-state description, no counterfactual.
-- The WSJ full article: paywalled to capture, Wayback and the browser; its method is read through Benton's excerpt and Main Street Independent's rewrite.
+- The WSJ full article: paywalled to capture, Wayback and the browser; its figures are read through Benton's attributed excerpt. Its USDA, Arizona and Louisiana quotes appear only in a rewrite and are not used.
 - Whether the 2026 farm bill delay passes this Congress.
 
 ## Leads not admitted
