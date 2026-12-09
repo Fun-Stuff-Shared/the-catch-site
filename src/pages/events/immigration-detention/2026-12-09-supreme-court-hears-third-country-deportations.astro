@@ -74,7 +74,7 @@ const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), 
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>What each justice asked</strong></figcaption>
           <table class="data-table words-table">
-            <thead><tr><th>Justice</th><th>What they asked</th></tr></thead>
+            <thead><tr><th>Justice</th><th>What they asked or said</th></tr></thead>
             <tbody>{justices.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
           </table>
         </figure>

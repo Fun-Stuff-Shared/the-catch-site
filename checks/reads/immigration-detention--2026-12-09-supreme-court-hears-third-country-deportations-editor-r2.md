@@ -2,7 +2,7 @@
 
 - must fix: 11
 - page: sha256:402c6a73123a44b5237176e6da83a5f67ed172d0d62e378693091baabd428647
-- closed: sha256:3793bdc74dfb54425152e23529bfe5ec8adc4b99b724937a26521cd1ea888b1a
+- closed: sha256:7cddf7c51babc16504d26d395b51449e8ad5d3fe55caeedf3b5447e5d31363ba
 - read: 2026-12-09T20:56:29+00:00
 - model: opus
 - story type: court, recipe court-ruling (argument)
@@ -268,7 +268,7 @@ What the story view says now that it did not when it was read (- before, + now).
 -The policy lets the government deport people under final orders to a new country with no further procedures when the State Department deems that country's assurances credible, and usually after 24 hours' notice otherwise.
 +The policy sends people under final deportation orders, with no pending case to claim protection, to countries other than their own, with no further procedures when the State Department deems the new country's assurances credible and usually after 24 hours' notice otherwise.
 -Usual notice before removal to a country that gave no assurances; six in urgent cases
-+Usual notice before removal to a country that gave no assurances; six in exigent cases with a lawyer's access and the general counsel's approval
++Usual notice before removal to a country that gave no assurances, for people with no pending protection case; six in exigent cases with a lawyer's access and the general counsel's approval
 -People sent to 31 third countries, Jan. 2025 to Aug. 2026, by Refugees International and Human Rights First's count
 +Refugees International and Human Rights First's count of transfers under U.S. agreements to 31 countries, Jan. 2025 to Aug. 2026; not a count of this policy's removals
 -How much warning a person gets depends on the new country. If it has promised the United States that deportees will not be persecuted or tortured, and the State Department finds that promise credible, the person can be removed with no further procedures. Otherwise the government serves a notice naming the country and generally waits at least 24 hours, or six in urgent cases, and officers do not ask whether the person is afraid of going there. Someone who says they are afraid is screened, and is removed unless they show they would more likely than not be persecuted or tortured.
@@ -283,6 +283,12 @@ What the story view says now that it did not when it was read (- before, + now).
 +The migrants rely on two protections in U.S. law against sending someone where they will likely be harmed. Withholding of removal generally bars sending a person to a country where they would face persecution because of their race, religion, nationality, social group or political opinion. Under the Convention Against Torture, which Congress told the executive to carry out by regulation, the United States agreed not to return anyone to a country where there is substantial danger they would be tortured. The migrants argue that no law lets a country's promise replace a hearing on withholding. They also say the process they want is old: by their account, the immigration appeals board has required reopening a case since 1968 when the government cannot remove a person to the country in their order and picks another, and a 2001 draft notice gave people 15 days to seek protection. Adams told the Court that immigration judges granted more than 6,000 requests for protection in 2024 from the same countries that have given the promises, and that the vast majority of his clients already hold one of the two protections. Sauer agreed the policy is not limited to hardened criminals.
 -Many of the questions went to two issues: whether courts can hear the case at all, and whether 24 hours is enough. Kavanaugh and Roberts both turned to Munaf v. Geren, a 2008 opinion by Chief Justice Roberts about Americans held in Iraq. It said a fear of torture after transfer to Iraqi custody was for the political branches to address, not the courts, which are not suited to second-guess the executive's judgment of a foreign justice system.
 +Many of the questions went to two issues: whether the district court could hear the case at all, and whether 24 hours is enough. Kavanaugh and Roberts both turned to Munaf v. Geren, a 2008 opinion by Chief Justice Roberts about Americans held in Iraq. It said a fear of torture after transfer to Iraqi custody was for the political branches to address, not the courts, which are not suited to second-guess the executive's judgment of a foreign justice system.
+-What they asked
++What they asked or said
+-No proceeding requires only 24 hours' notice
++Said she knew of no proceeding requiring only 24 hours' notice
+-Munaf sets a constitutional floor
++Said he would think Munaf sets a floor: transfer is allowed with assurances against likely torture or persecution
 -Justice Brett Kavanaugh treated the two kinds of country separately. Where a country has given assurances, Kavanaugh said, Munaf sets a constitutional floor; where there is no assurance and the person might be tortured, he said, "I would think that would be a constitutional problem." For those countries he asked Sauer why not 72 hours, and when Sauer said delay is a huge problem, Kavanaugh said he was not seeing it.
 +Justice Brett Kavanaugh treated the two kinds of country separately. Where a country has given assurances, he said he would think Munaf sets the constitutional floor: the government can transfer someone when it has assurances the country is not more likely than not to torture or persecute them. Where there is no assurance and the person might be tortured, he said, "I would think that would be a constitutional problem." For those countries he asked Sauer why not 72 hours, and when Sauer said delay is a huge problem, Kavanaugh said he was not seeing it.
 -Gorsuch raised a narrower path: ruling only that the judge could not grant relief to the whole group, which he called fitting for a sprawling case. Justice Amy Coney Barrett and Justice Ketanji Brown Jackson questioned whether the Court can decide relief before it decides whether the judge could hear the case. Alito said such a ruling would likely bring the case back quickly as an emergency.
