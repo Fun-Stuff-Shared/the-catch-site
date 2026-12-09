@@ -184,6 +184,16 @@ RECORD INCOMPLETE, 4 findings.
 - 3 (the bar covers Pentagon money used by the Pentagon): holds on the text [duckworth-iran-amendment-2026-12-01: "may be used by the Department of Defense to fund the use of force in or against Iran"]. The page says "Pentagon money"; the table row names it.
 - 4 (an Iran deal is not a prerequisite to avoiding a shutdown): holds [abc-2026-12-09: "But Democrats in both the House and Senate appear open to temporarily funding the government, regardless of where Iran talks stand."] [punchbowl-2026-12-09: "This is not what’s going to shut down government."]. Sentence 5 rewritten; the page already says the Senate held its vote for want of the package's text, and that the Iran language may get its own vote.
 
+## Review round 2, judged
+
+RECORD INCOMPLETE, 6 findings. Stopped here: the review cap is two rounds, and no remaining finding changes the five sentences.
+- 1 (blockade): the page already carries Duckworth's view that the blockade stays barred if unnamed [hill-duckworth-2026-12-08: "Even if you take it [the naval blockade language] out, it would still be prohibited regardless"]; the headline says what Democrats "now say", not what survives. No change.
+- 2 (the stopgaps already carry Pentagon money): holds [house-cr-text-2026-12-08: "$8,382,316,000, for an additional amount and an additional quantity of one for"] [senate-cr-sxs-2026-12-08: "Section 163 ensures full funding for one Columbia class submarine and one Virginia class"]. One sentence added to the trade paragraph.
+- 3 (the June supplemental request): background; not admitted. Does not change what the supplemental is now.
+- 4 (the Senate's November 19 rejection of a later war powers resolution): the page states no lineage claim it contradicts; the orchestrator declined adding later war powers votes. Lead for a follow-up.
+- 5 (the administration's July account of defensive operations): background, not this story's question.
+- 6 (how long the bar would last): the page states the text's own term, "until Congress authorizes the war"; whether a rider in a stopgap outlasts it is a legal question no admitted record answers. Unknowns.
+
 ## Leads not admitted
 
 - CENTCOM, the blockade's resumption in July [lead: https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4542098/us-forces-to-resume-naval-blockade-against-iran/] 403; the July resumption is admitted through HNGN.

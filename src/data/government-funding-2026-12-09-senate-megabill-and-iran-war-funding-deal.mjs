@@ -15,7 +15,7 @@ export const n = {
 
 export const event = {
   slug: "government-funding/2026-12-09-senate-megabill-and-iran-war-funding-deal",
-  title: "As shutdown nears, Rubio rejects the Iran limit Democrats now say covers only offensive strikes",
+  title: "As shutdown nears, Rubio calls Iran strike limits unacceptable while Democrats narrow theirs",
   dek: "Funding runs out at the end of Friday; the House passed a bill on Wednesday to keep the government open to March 19, and the Senate has not voted.",
   name: "The Senate funding package and the Iran war limit",
   date: "2026-12-09",
@@ -23,7 +23,7 @@ export const event = {
   kpis: [
     { value: "344-74", label: "the House vote on Wednesday for its bill to fund the government to March 19", cites: [{ c: "house-passed-stopgap" }, { c: "house-bill-contents" }] },
     { value: "Dec. 11", label: "the stopgap now in force runs out at the end of the day", cites: [{ c: "deadline" }] },
-    { value: "12", label: "annual spending bills that lapse at 12:01 a.m. Saturday if nothing is enacted", cites: [{ c: "deadline" }, { c: "no-fy27-enacted" }] },
+    { value: "12", label: "annual spending bills that lapse as Saturday begins if nothing is enacted", cites: [{ c: "deadline" }, { c: "no-fy27-enacted" }] },
   ],
 };
 
