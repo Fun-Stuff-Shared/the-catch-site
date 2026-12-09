@@ -825,6 +825,154 @@
           "passage": "the AI data center build-out is meant to support a world where that’s the predominant type of use"
         }
       ]
+    },
+    {
+      "id": "google-direct-water",
+      "says": "Google's water figure counts only water used at the data center, not at power plants.",
+      "status": "fact",
+      "short": "Data center water only",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Elsworth et al. [2025] consider only direct water use"
+        }
+      ]
+    },
+    {
+      "id": "mistral-no-energy",
+      "says": "Mistral's figures give no energy use per reply and do not separate data center water from power plant water.",
+      "status": "fact",
+      "short": "No energy figure; water not split",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "However, they do not isolate per-query energy nor do they differentiate between direct"
+        }
+      ]
+    },
+    {
+      "id": "epoch-assumptions",
+      "says": "Epoch AI's estimate assumes a 500-token text reply and leaves out image generation.",
+      "status": "fact",
+      "short": "Assumes a 500-token text reply",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "I assume that a typical number of output tokens per query is 500 tokens"
+        },
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "we don’t consider the cost of generating images here"
+        }
+      ]
+    },
+    {
+      "id": "preprints",
+      "says": "The Jegham and Li estimates are preprints posted to arXiv.",
+      "status": "fact",
+      "short": "Preprint",
+      "load": [],
+      "evidence": [
+        {
+          "record": "jegham-2025",
+          "passage": "arXiv:2505.09598v6 [cs.CY] 24 Nov 2025"
+        },
+        {
+          "record": "li-thirsty-2025",
+          "passage": "arXiv:2304.03271v5 [cs.LG] 26 Mar 2025"
+        }
+      ]
+    },
+    {
+      "id": "li-4wh",
+      "says": "Li and colleagues assumed a GPT-3 request used 4 watt-hours in 2020.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Li et al. [2025] make the\nassumption that a GPT-3 request consumes 4 Wh in 2020"
+        }
+      ]
+    },
+    {
+      "id": "joule-journal",
+      "says": "The Microsoft researchers' estimate was published in the journal Joule.",
+      "status": "fact",
+      "short": "Published in Joule",
+      "load": [],
+      "evidence": [
+        {
+          "record": "microsoft-joule-2026",
+          "passage": "we estimate a median energy of 0.31 Wh/query"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Energy use of AI inference, efficiency pathways,\n  and test-time scaling. Joule"
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "says": "OpenAI's figures include image and audio requests; Google's cover text prompts.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we sampled 0.1% of queries, including\n     text, image, and audio requests"
+        },
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "A point-in-time analysis quantified the energy consumed per median Gemini App text-generation prompt"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "says": "In OpenAI's report, a closed-loop, non-evaporative cooling system uses functionally no water day to day, and domestic water means kitchens and bathrooms.",
+      "status": "fact",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The day-to-day water used by a closed-loop system is functionally\nzero."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "excludes domestic withdrawals\n(kitchens, bathrooms)"
+        }
+      ]
+    },
+    {
+      "id": "rented",
+      "says": "OpenAI says that because it rents data center capacity rather than building its own, it does not have data on how any particular data center affects a community's water or grid.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid."
+        },
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Because we’ve rented capacity rather than built our own, we don’t have that data."
+        }
+      ]
     }
   ]
 }

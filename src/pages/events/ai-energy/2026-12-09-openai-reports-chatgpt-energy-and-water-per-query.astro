@@ -1,0 +1,124 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import OutletCheck from "../../../components/story/OutletCheck.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-openai-reports-chatgpt-energy-and-water-per-query.mjs";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="AI energy" href="/events/ai-energy/" published="2026-12-09" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="typical-is-median median-water mean-water">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="typical-is-median" /><Cite c="footnote-3" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#compare">What each company's figure counts</a></li>
+          <li><a href="#coverage">The coverage</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <p data-layer="narrative">OpenAI published a report on December 9 estimating how much electricity, water and greenhouse gas it takes to answer a question in ChatGPT or its coding tool, Codex.<Cite c="openai-published" /> Its "typical" query is the median, the one in the middle: half of queries used less, half used more.<Cite c="typical-is-median" /> In July 2026 that query used {n.medianWh} watt-hours of electricity and {n.medianMl} milliliters of water at the data center, a drop OpenAI compares to a sesame seed.<Cite c="median-energy" /><Cite c="median-water" /></p>
+        <p data-layer="narrative">The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries.<Cite c="sample" /> They leave out the energy used to train the models, traffic through its API, and the chips and buildings, and the report gives no total for all of ChatGPT.<Cite c="excl-training" /><Cite c="excl-api" /><Cite c="excl-embodied" /><Cite c="no-total" /></p>
+        <p data-layer="narrative">In May 2025, OpenAI declined to give reporters any figures on the energy its models use; a month later, its chief executive, Sam Altman, put the average query at 0.34 watt-hours in a blog post that described no method.<Cite c="mittr-declined" /><Cite c="altman" /> OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.<Cite c="why-openai" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>The chart is built on the median, and the report doubts it</h3>
+              <p data-layer="narrative">OpenAI announced the report on X as a study of a "typical" query. The chart it posted, "How much water does ChatGPT use?", converts everyday volumes into queries at {n.medianMl} milliliters each, so a half-liter bottle of water equals {n.bottleMedian} queries. The word "median" appears only in the chart's footer.<Cite c="post-typical" /><Cite c="chart-median" /> The report itself questions that number in a footnote:<Cite c="footnote-3" /></p>
+              <QuoteCard speaker="OpenAI's technical report" when="December 9, 2026" where="Footnote 3, Inference Water and Energy Use">
+                <p>"We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively cooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we treat it as true consumption."<Cite c="footnote-3" /></p>
+              </QuoteCard>
+              <p data-layer="narrative">In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and domestic water is kitchens and bathrooms.<Cite c="terms" /> The average query used {n.meanMl} milliliters at the data center, about {n.waterRatio} times the median, and {n.meanWh} watt-hours of electricity, {n.energyRatio} times the median.<Cite c="mean-water" /><Cite c="mean-energy" /></p>
+              <figure class="story-figure" data-layer="fact">
+                <figcaption><strong>OpenAI's typical query and its average query, July 2026</strong></figcaption>
+                <table class="data-table pair-table">
+                  <thead><tr><th>Per query</th><th class="num">Median ("typical")</th><th class="num">Average</th></tr></thead>
+                  <tbody>{pair.map((r) => <tr><td>{r.what}</td><td class="num">{r.median}</td><td class="num">{r.mean}{r.c.map((id) => <Cite c={id} />)}</td></tr>)}</tbody>
+                </table>
+              </figure>
+              <p data-layer="narrative">OpenAI says the two are far apart because power users pull the average up, and that the median best represents most users.<Cite c="power-users" /> The average is also the number totals are built from: total energy divided by the number of queries.<Cite c="mean-is-total" /> OpenAI's blog post does give the spread: next to the {n.bottleMedian} median queries per bottle, it gives {n.bottleP90} queries at the 90th percentile.<Cite c="blog-bottle-both" /> Neither count includes the water power plants use to make the electricity, which the report puts at 11 milliliters for the average query at U.S. sites.<Cite c="comparisons-onsite" /><Cite c="indirect-water" /></p>
+            </li>
+            <li>
+              <h3>Training is a separate number</h3>
+              <p data-layer="narrative">For one recent flagship model, OpenAI puts the energy used in its main training run at {n.pretrainWh} watt-hours per query served so far, as of October 7, close to the average query's {n.meanWh}. The report keeps it out of the headline figures and advises against adding the two.<Cite c="excl-training" /><Cite c="mean-energy" /></p>
+            </li>
+            <li>
+              <h3>Generous inside its boundary, checked by no one with the data</h3>
+              <p data-layer="narrative">Within what it counts, OpenAI calls its method "intentionally an expansive estimate": each query carries a share of idle and spare machines, and the report expects its regional water averages to push the figures up.<Cite c="expansive" /> Its emissions come from the local grid, before any clean-energy purchases; at its Google-run sites, counting those purchases would cut them by 89 percent.<Cite c="location-based" /> John Bistline, head of science at Watershed, reviewed drafts of the method. The report says his review "did not include access to the underlying data or code, or independent verification of the results."<Cite c="review-scope" /></p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="compare">
+        <h2 data-layer="fact">What each company's figure counts</h2>
+        <p data-layer="narrative">OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable."<Cite c="align" /> The per-query figures published so far each count something different. Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and two consultancies reviewed Mistral's.<Cite c="google-unverified" /><Cite c="review-scope" /><Cite c="mistral-review" /></p>
+        <figure class="story-figure compare-figure" data-layer="fact">
+          <figcaption><strong>Per-query figures for AI chatbots: what each counts and who checked it</strong></figcaption>
+          <table class="data-table compare-table">
+            <thead><tr><th>Who</th><th>Figure</th><th>Counts</th><th>Leaves out</th><th>Checked by</th></tr></thead>
+            <tbody>{compare.map((r) => (
+              <tr>
+                <td class="who"><strong>{r.who}</strong> <span class="when">{r.when}</span></td>
+                <td data-label="Figure">{r.figure}{r.figureC.map((id) => <Cite c={id} />)}</td>
+                <td data-label="Counts">{r.counts}{r.countsC.map((id) => <Cite c={id} />)}</td>
+                <td data-label="Leaves out">{r.leaves}{r.leavesC.map((id) => <Cite c={id} />)}</td>
+                <td data-label="Checked by">{r.checked}{r.checkedC.map((id) => <Cite c={id} />)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section id="coverage">
+        <h2 data-layer="fact">The coverage</h2>
+        <div data-layer="fact">
+          <OutletCheck outlet="Wired" date="December 9, 2026" claim={`wrote that OpenAI "said in July last year that users send 2.5 billion prompts to ChatGPT a month."`} verdict="It was a day, not a month. OpenAI's own paper of September 15, 2025, says users were sending more than 2.5 billion messages a day by July 2025." chip="wrong unit" status="warn" cites={[{ c: "wired-month" }, { c: "daily-prompts" }]} />
+        </div>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.<Cite c="rented" /> It says it will publish the actual water use of future data centers it owns and operates; Wired reports the company does not plan regular updates of the per-query water figures.<Cite c="next-sites" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .pair-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .compare-table td, .compare-table th { vertical-align: top; }
+  .compare-table .when { display: block; color: var(--slate); font-size: 0.85em; }
+  .compare-table td.who { overflow-wrap: normal; word-break: normal; hyphens: none; min-width: 7.5rem; }
+  @media (max-width: 720px) {
+    .story .compare-table { min-width: 0; }
+    .compare-table thead { display: none; }
+    .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+    .compare-table tr { padding: 0.6rem 0; border-bottom: 1px solid var(--rule, #ddd); }
+    .compare-table td { border: 0; padding: 0.15rem 0; min-width: 0; }
+    .compare-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+  }
+</style>

@@ -8,7 +8,38 @@
     "development-ai-data-center-water-and-power-use"
   ],
   "story_title": "OpenAI says a ChatGPT query uses little energy and water. What its figure counts",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "mittr-declined-2025-05-20",
+      "date": "2025-05-20",
+      "label": "OpenAI declines to give inference energy figures",
+      "section_anchor": "what-happened",
+      "records": [
+        "mittr-2025-05-20"
+      ]
+    },
+    {
+      "id": "altman-2025-06-10",
+      "date": "2025-06-10",
+      "label": "Altman puts the average query at 0.34 watt-hours",
+      "section_anchor": "what-happened",
+      "records": [
+        "altman-gentle-singularity-2025-06-10",
+        "altman-post-2025-06-10"
+      ]
+    },
+    {
+      "id": "openai-report-2026-12-09",
+      "date": "2026-12-09",
+      "label": "OpenAI publishes its per-query report",
+      "section_anchor": "what-happened",
+      "records": [
+        "openai-report-2026-12-09",
+        "openai-blog-2026-12-09",
+        "openai-post-2026-12-09"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "openai-report-2026-12-09",
@@ -457,5 +488,87 @@
       "usage": "OpenAI's own daily message count, against Wired's monthly"
     }
   ],
-  "story_type": "claim"
+  "story_type": "claim",
+  "event_record": "/events/ai-energy/",
+  "completed_by": "claude (ai-energy author session, worktree 2026-12-09-openai-reports-chatgpt-energy-and-water-per-query)",
+  "date_completed": "2026-12-09",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "19 records pinned under data/sources/ai-energy and data/sources/coverage with text and hash, led by OpenAI's technical report PDF, its blog post, its X post and the chart image with its OCR text, and the Google, Mistral, Altman, Microsoft-authored Joule, Epoch, Jegham and Li sources in the comparison table."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page divides OpenAI's average by its median: 0.97 mL over 0.002 mL is 485 times for water at the data center, and 2.9 Wh over 0.33 Wh is 8.8, almost nine times, for electricity; the data module refuses to build if the water ratio is not 485."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Wired's 'users send 2.5 billion prompts to ChatGPT a month' was compared with OpenAI's own September 15, 2025 paper, which says more than 2.5 billion messages per day by July 2025."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; every figure is dated to July 2026, OpenAI's study month, or to the date of the study it comes from."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new ai-energy subject page and data module describe the December 9 report and carry the average query's 0.97 mL and 2.9 Wh as current figures."
+    }
+  },
+  "figures": [
+    {
+      "figure": "median_onsite_water",
+      "label": "Water at the data center, median ChatGPT or Codex query, July 2026",
+      "value": "0.002",
+      "unit": "mL",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "median onsite water consumption was 0.002 milliliters per query"
+      }
+    },
+    {
+      "figure": "mean_onsite_water",
+      "label": "Water at the data center, average query, July 2026",
+      "value": "0.97",
+      "unit": "mL",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "The 90th-percentile query by water consumption uses 1.0 mL and the mean query consumes 0.97 mL."
+      }
+    },
+    {
+      "figure": "median_energy",
+      "label": "Electricity, median query, July 2026",
+      "value": "0.33",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "median electricity use was 0.33 watt-hours per query"
+      }
+    },
+    {
+      "figure": "mean_energy",
+      "label": "Electricity, average query, July 2026",
+      "value": "2.9",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy."
+      }
+    },
+    {
+      "figure": "pretrain_energy",
+      "label": "Pretraining energy per query served so far, one flagship model, as of Oct. 7, 2026",
+      "value": "2.43",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "For this pretraining run, we estimate that as of October 7th, 2026, the amortized per-query energy use is 2.43 Wh."
+      }
+    }
+  ]
 }
