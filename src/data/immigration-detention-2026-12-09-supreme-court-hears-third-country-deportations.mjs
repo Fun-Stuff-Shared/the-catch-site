@@ -14,13 +14,13 @@ export const n = {
 export const event = {
   slug: "immigration-detention/2026-12-09-supreme-court-hears-third-country-deportations",
   title: "Supreme Court hears third-country deportation case; the oft-cited 29,000 deportations aren't a count of this policy's removals",
-  dek: "The policy lets the government deport people under final orders to a new country with no further procedures when the State Department deems that country's assurances credible, and usually after 24 hours' notice otherwise.",
+  dek: "The policy sends people under final deportation orders to countries other than their own, with no further procedures when the State Department deems the new country's assurances credible and usually after 24 hours' notice otherwise.",
   name: "Supreme Court argument in Department of Homeland Security v. D.V.D.",
   date: "2026-12-09",
   updated: "2026-12-09",
   kpis: [
     { value: String(n.noticeHours), unit: "hours", label: "Usual notice before removal to a country that gave no assurances; six in urgent cases", cites: [{ c: "guidance-notice-track" }] },
-    { value: `${n.tracker}+`, label: "People sent to 31 third countries, Jan. 2025 to Aug. 2026, by Refugees International and Human Rights First's count", cites: [{ c: "tcdw-29000" }] },
+    { value: `${n.tracker}+`, label: "People sent to 31 third countries, Jan. 2025 to Aug. 2026, by Refugees International and Human Rights First's count of transfers under U.S. agreements, not this policy's removals", cites: [{ c: "tcdw-29000" }, { c: "tracker-not-policy" }] },
     { value: "June", label: "A decision is expected by the end of June", cites: [{ c: "decision-expected" }] },
   ],
 };
