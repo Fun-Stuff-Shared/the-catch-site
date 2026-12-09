@@ -10,8 +10,48 @@
     "development-house-stopgap-funding-bill-and-shutdown-negotiations",
     "development-fiscal-spending-package-and-partial-government-shutdown"
   ],
-  "story_title": "Senate struggles to pass the funding megabill as Democrats near a deal on Iran war money",
-  "sub_events": [],
+  "story_title": "Rubio rejects Democrats' Iran limit, which would bar new offensive strikes, not all war funding",
+  "sub_events": [
+    {
+      "id": "house-vote-2026-12-09",
+      "date": "2026-12-09",
+      "label": "House passes a stopgap to March 19, 344-74",
+      "section_anchor": "what-happened",
+      "records": [
+        "house-roll-343-2026-12-09",
+        "house-passage-2026-12-09"
+      ]
+    },
+    {
+      "id": "senate-cr-2026-12-08",
+      "date": "2026-12-08",
+      "label": "Senate appropriators release a matching stopgap",
+      "section_anchor": "what-happened",
+      "records": [
+        "senate-approps-release-2026-12-08",
+        "senate-cr-text-2026-12-08"
+      ]
+    },
+    {
+      "id": "iran-amendment-2026-12-01",
+      "date": "2026-12-01",
+      "label": "Duckworth, Kaine and Merkley file the Iran funding amendment",
+      "section_anchor": "the-catch",
+      "records": [
+        "duckworth-iran-amendment-2026-12-01"
+      ]
+    },
+    {
+      "id": "rubio-2026-12-09",
+      "date": "2026-12-09",
+      "label": "Rubio calls a bill restricting offensive strikes on Iran unacceptable",
+      "section_anchor": "the-catch",
+      "records": [
+        "x-dailysignal-rubio-2026-12-09",
+        "huffpost-2026-12-09"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "reuters-congress-2026-12-07",
@@ -742,6 +782,102 @@
       "capture_run": "capture-oneoff-20261208T001840Z",
       "capture_raw_sha256": "sha256:be46ed256beeffc95b226e558959febf5b95f1834dc63371cb64ade1f750ce6c",
       "captured_at": "2026-12-08T00:18:44.516219Z"
+    },
+    {
+      "id": "omb-sap-hcr86-2026-06-23",
+      "title": "Statement of Administration Policy: H. Con. Res. 86 (Senate)",
+      "publisher": "Office of Management and Budget",
+      "date": "2026-06-23",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/SAP-Senate-HCR86.pdf",
+      "pinned_path": "data/sources/government-funding/omb-sap-hcr86-2026-06-23.pdf",
+      "text_path": "data/sources/government-funding/omb-sap-hcr86-2026-06-23.txt",
+      "pinned_sha256": "sha256:b6768b65168d33f47b210dd3ca065f8f761f5d71a219cbfd982b85e2b4bedbff",
+      "text_sha256": "sha256:b4afd533600ec5a05ff19e9b4ac55f18d7ca43cd4487b2bc86f25c8409ead9e9",
+      "quote": "Yet the resolution’s narrow exception for defending against an attack would",
+      "quote_span_check": "byte_exact",
+      "about": "The administration's June objection to an exception limited to defending against an attack",
+      "capture_status": "Downloaded with curl from whitehouse.gov (capture news did not return it); text is pdftotext"
+    },
+    {
+      "id": "senate-vote-184-2026-06-23",
+      "title": "Senate roll call vote 184: H. Con. Res. 86",
+      "publisher": "U.S. Senate",
+      "date": "2026-06-23",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00184.htm",
+      "pinned_path": "data/sources/government-funding/senate-vote-184-2026-06-23.htm",
+      "text_path": "data/sources/government-funding/senate-vote-184-2026-06-23.txt",
+      "pinned_sha256": "sha256:5440d6c9ad1195ba6ec6d93e4a81343ece1ce56a9d89963bcf052a3ccb5f1b3e",
+      "text_sha256": "sha256:af40de1fd1054ac8fc0cf48bcbd52a892515a5898b7a6e7d2abf52b14df0c526",
+      "quote": "Concurrent Resolution Agreed to",
+      "quote_span_check": "byte_exact",
+      "about": "The Senate vote on the Iran war powers resolution",
+      "capture_status": "Fetched with curl from senate.gov; text is the page with tags stripped"
+    },
+    {
+      "id": "house-roll-199-2026-06-03",
+      "title": "House roll call 199: H. Con. Res. 86",
+      "publisher": "Clerk of the House",
+      "date": "2026-06-03",
+      "url": "https://clerk.house.gov/evs/2026/roll199.xml",
+      "pinned_path": "data/sources/government-funding/house-roll-199-2026-06-03.xml",
+      "text_path": "data/sources/government-funding/house-roll-199-2026-06-03.txt",
+      "pinned_sha256": "sha256:266905018608af9809caf6112e71f7b0cd44c684e3b8e2683ee319dce9b42e8a",
+      "text_sha256": "sha256:5c80e8d672b650d3d88f8001e4dc301cdfe7ead037de53fca1f5bd96e89182bf",
+      "quote": "Bill: H CON RES 86",
+      "quote_span_check": "byte_exact",
+      "about": "The House vote on the Iran war powers resolution",
+      "capture_status": "Fetched with curl from the Clerk; text is the XML's vote fields written out"
+    },
+    {
+      "id": "wh-ceasefire-2026-04-08",
+      "title": "Peace Through Strength: Operation Epic Fury Crushes Iranian Threat as Ceasefire Takes Hold",
+      "publisher": "The White House",
+      "date": "2026-04-08",
+      "url": "https://www.whitehouse.gov/releases/2026/04/peace-through-strength-operation-epic-fury-crushes-iranian-threat-as-ceasefire-takes-hold/",
+      "pinned_path": "data/sources/government-funding/wh-ceasefire-2026-04-08.html",
+      "text_path": "data/sources/government-funding/wh-ceasefire-2026-04-08.txt",
+      "pinned_sha256": "sha256:278011a658a47fa33321e9df3e0341aab2502cd142ac061bc6f3205f02c897a7",
+      "text_sha256": "sha256:c44f4998e9f5852176e18e5ff0e3d449cfe50a33e679142c550b15009d3abb12",
+      "quote": "Over the course of 38 days of major combat operation, the joint force achieved the military objectives as defined by the President.",
+      "quote_span_check": "byte_exact",
+      "about": "The White House on the end of major combat and the ceasefire",
+      "capture_run": "capture-oneoff-20261209T203158Z",
+      "capture_raw_sha256": "sha256:278011a658a47fa33321e9df3e0341aab2502cd142ac061bc6f3205f02c897a7",
+      "captured_at": "2026-12-09T20:32:02.467937Z"
+    },
+    {
+      "id": "centcom-blockade-2026-04-12",
+      "title": "U.S. to Blockade Ships Entering or Exiting Iranian Ports",
+      "publisher": "U.S. Central Command",
+      "date": "2026-04-12",
+      "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4457255/us-to-blockade-ships-entering-or-exiting-iranian-ports/",
+      "pinned_path": "data/sources/government-funding/centcom-blockade-2026-04-12.html",
+      "text_path": "data/sources/government-funding/centcom-blockade-2026-04-12.txt",
+      "pinned_sha256": "sha256:bb8be544746883f2fd977092a51c162e353e681077fa53e0fed23f06e2c0f392",
+      "text_sha256": "sha256:543d3a46fc9b94c79a61b16a67fa7582435092c9885ec3e2eed6970ebaab6b76",
+      "quote": "U.S. Central Command (CENTCOM) forces will begin implementing a blockade of all maritime traffic entering and exiting Iranian ports on April 13",
+      "quote_span_check": "byte_exact",
+      "about": "Central Command announcing the blockade of Iran's ports",
+      "capture_run": "capture-oneoff-20261209T203158Z",
+      "capture_raw_sha256": "sha256:bb8be544746883f2fd977092a51c162e353e681077fa53e0fed23f06e2c0f392",
+      "captured_at": "2026-12-09T20:33:23.106203Z"
+    },
+    {
+      "id": "abc-2026-12-09",
+      "title": "Tensions between House and Senate Republicans push government toward shutdown",
+      "publisher": "ABC News",
+      "date": "2026-12-09",
+      "url": "https://abcnews.com/amp/Politics/tensions-house-senate-republicans-push-government-shutdown/story?id=138786452",
+      "pinned_path": "data/sources/coverage/abc-2026-12-09.html",
+      "text_path": "data/sources/coverage/abc-2026-12-09.txt",
+      "pinned_sha256": "sha256:f54d59939e6e94a05c1ed691d8f2260e2207011096f6ba72df5e726b0055ace4",
+      "text_sha256": "sha256:6d28031ff32f5156a52d7fe98a58829b6874a59806c098d0bb34190b3d574b13",
+      "quote": "But Democrats in both the House and Senate appear open to temporarily funding the government, regardless of where Iran talks stand.",
+      "quote_span_check": "byte_exact",
+      "about": "ABC on Democrats' openness to a stopgap without the Iran language",
+      "capture_run": "capture-oneoff-20261209T203158Z",
+      "capture_raw_sha256": "sha256:f54d59939e6e94a05c1ed691d8f2260e2207011096f6ba72df5e726b0055ace4",
+      "captured_at": "2026-12-09T20:33:36.300098Z"
     }
   ],
   "story_sources": [
@@ -1052,7 +1188,73 @@
       "label": "Department of War Achieves 97.5% Obligation Goal of FY 2026 OBBBA Funding",
       "meta": " · published 2026-10-28",
       "usage": "The Pentagon on how much reconciliation money it has committed"
+    },
+    {
+      "id": "omb-sap-hcr86-2026-06-23",
+      "group": "primary",
+      "label": "Statement of Administration Policy: H. Con. Res. 86 (Senate)",
+      "meta": " · published 2026-06-23",
+      "usage": "The administration's June objection to an exception limited to defending against an attack"
+    },
+    {
+      "id": "senate-vote-184-2026-06-23",
+      "group": "primary",
+      "label": "Senate roll call vote 184: H. Con. Res. 86",
+      "meta": " · published 2026-06-23",
+      "usage": "The Senate vote on the Iran war powers resolution"
+    },
+    {
+      "id": "house-roll-199-2026-06-03",
+      "group": "primary",
+      "label": "House roll call 199: H. Con. Res. 86",
+      "meta": " · published 2026-06-03",
+      "usage": "The House vote on the Iran war powers resolution"
+    },
+    {
+      "id": "wh-ceasefire-2026-04-08",
+      "group": "official",
+      "label": "Peace Through Strength: Operation Epic Fury Crushes Iranian Threat as Ceasefire Takes Hold",
+      "meta": " · published 2026-04-08",
+      "usage": "The White House on the end of major combat and the ceasefire"
+    },
+    {
+      "id": "centcom-blockade-2026-04-12",
+      "group": "official",
+      "label": "U.S. to Blockade Ships Entering or Exiting Iranian Ports",
+      "meta": " · published 2026-04-12",
+      "usage": "Central Command announcing the blockade of Iran's ports"
+    },
+    {
+      "id": "abc-2026-12-09",
+      "group": "coverage",
+      "label": "Tensions between House and Senate Republicans push government toward shutdown",
+      "meta": " · published 2026-12-09",
+      "usage": "ABC on Democrats' openness to a stopgap without the Iran language"
     }
   ],
-  "story_type": "claim"
+  "story_type": "claim",
+  "completed_by": "claude (government-funding author session @megabill, worktree 2026-12-09-senate-megabill-and-iran-war-funding-deal)",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "Records pinned under data/sources/government-funding and data/sources/coverage, led by the Duckworth-Kaine-Merkley amendment text of December 1, the Senate Appropriations stopgap text and section-by-section of December 8, the House stopgap text and roll call 343 of December 9, the Senate vote list and calendar of December 9, the archives.gov public-law list, CRS RS20348, R49353 and IN12580, OMB A-11 section 124 and P.L. 119-103, with the coverage of the talks and of Rubio's December 9 remarks."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes no number; every figure (344-74, 183-24, 160-50, 12 bills, $12.5 billion, $156.2 billion, 97.5 percent) is printed on an admitted record."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "HNGN's 'money provided by the stopgap' was checked against the amendment's 'this or any other Act'; the 'partial' shutdown wording of Roll Call, Reuters and HNGN against P.L. 119-103 section 101, the archives.gov public-law list and CRS RS20348; the Washington Post headline against the sponsors' own description."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; the dates ahead (December 11, December 12, March 19) come from P.L. 119-103 and both stopgap texts."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "The government-funding subject module and series page now cover the December 9 House vote and the Iran talks, and the current figures add the House's 344-74 vote."
+    }
+  },
+  "figures": []
 }
