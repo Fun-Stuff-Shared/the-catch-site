@@ -187,13 +187,17 @@
     },
     {
       "id": "chart-median",
-      "says": "The water chart attached to OpenAI's post converts everyday volumes into queries at the onsite median of 0.002 milliliters, so a 500 milliliter bottle equals 250,000 queries.",
+      "says": "The water chart attached to OpenAI's post, titled \"How much water does ChatGPT use?\", converts everyday volumes into queries at the onsite median of 0.002 milliliters, so a 500 milliliter bottle equals 250,000 queries; the word \"median\" appears only in its footer line.",
       "status": "fact",
       "short": "Chart: median only",
       "load": [
         "catch"
       ],
       "evidence": [
+        {
+          "record": "openai-chart-2026-12-09",
+          "passage": "How much water does ChatGPT use?"
+        },
         {
           "record": "openai-chart-2026-12-09",
           "passage": "Onsite median: 0.002 mL/query"
@@ -290,7 +294,7 @@
     },
     {
       "id": "excl-training",
-      "says": "The headline figures leave out training; OpenAI puts pretraining for one recent flagship model at 2.43 watt-hours per query served so far, as of Oct. 7, 2026, and advises against adding it in.",
+      "says": "The headline figures leave out training; OpenAI puts pretraining for one recent flagship model at 2.43 watt-hours per query served so far, as of Oct. 7, 2026, a number that will keep falling as the model serves more queries, and advises against adding it in.",
       "status": "fact",
       "short": "No training (2.43 Wh/query so far, separate)",
       "load": [
@@ -309,6 +313,10 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "because it is an unfinished amortization, we recommend\nagainst explicitly combining it with inference energy and water usage"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "this number will keep decreasing the longer the model is actively"
         }
       ]
     },
@@ -971,6 +979,38 @@
         {
           "record": "openai-blog-2026-12-09",
           "passage": "Because we’ve rented capacity rather than built our own, we don’t have that data."
+        }
+      ]
+    },
+    {
+      "id": "cooling-mix",
+      "says": "OpenAI says water use varies more than electricity in part because the data centers in its study cool in different ways: some recirculate the same water, others evaporate it.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Water use varies even more, in part because the data centers in our study use different cooling systems. Some use closed-loop cooling, recirculating the same water with very little ongoing water consumption. Others cool through evaporation, which consumes water but can use less electricity."
+        }
+      ]
+    },
+    {
+      "id": "not-to-add",
+      "says": "OpenAI's report says data center water and power-plant water should not be considered together, because they may be in different watersheds.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "These two footprints should not be\nconsidered together."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "They may exist in entirely different watersheds"
         }
       ]
     }

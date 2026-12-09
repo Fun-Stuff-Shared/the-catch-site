@@ -58,7 +58,7 @@ export const compare = [
   },
   {
     who: "Mistral", when: "July 2025",
-    figure: "1.14 g and 45 mL per 400-token reply", figureC: ["mistral-figures"],
+    figure: "1.14 g CO2-equivalent and 45 mL per 400-token reply", figureC: ["mistral-figures"],
     counts: "Life cycle, including server manufacturing; training reported separately", countsC: ["mistral-figures", "mistral-training"],
     leaves: "Energy per reply; data center and power-plant water not split", leavesC: ["mistral-no-energy"],
     checked: "With Carbone 4 and ADEME; reviewed by Resilio and Hubblo", checkedC: ["mistral-review"],
