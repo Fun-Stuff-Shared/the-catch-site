@@ -138,7 +138,7 @@
   },
   {
    "id": "guidance-notice-track",
-   "says": "Otherwise, ICE serves a notice naming the country and generally waits at least 24 hours, or six hours in exigent circumstances, and officers do not ask whether the person is afraid of that country.",
+   "says": "Otherwise, ICE serves a notice naming the country and generally waits at least 24 hours; in exigent circumstances it may remove after six hours if the person has a reasonable chance to speak with a lawyer and DHS's general counsel or principal legal adviser approves; officers do not ask whether the person is afraid of that country.",
    "status": "fact",
    "load": [
     "spine",
@@ -156,9 +156,17 @@
     {
      "record": "ja-26-426-guidance",
      "passage": "Immigration officers will not affirmatively ask\nwhether the alien is afraid of being removed to that\ncountry."
+    },
+    {
+     "record": "ja-26-426-guidance",
+     "passage": "as long as the alien is provided reasonable means and oppor- tunity to speak with an attorney prior to removal."
+    },
+    {
+     "record": "ja-26-426-guidance",
+     "passage": "must be approved by the DHS General Counsel"
     }
    ],
-   "short": "Notice; generally 24 hours, 6 if exigent"
+   "short": "Notice; generally 24 hours, 6 in exigent cases with a lawyer and approval"
   },
   {
    "id": "guidance-screening",
@@ -1233,14 +1241,18 @@
   },
   {
    "id": "gov-march-2025-notice",
-   "says": "On March 24, 2025, six days before the Guidance, a government lawyer told the Supreme Court in another case that before a third-country removal it would have to give the person notice of the third country and a chance to raise a reasonable fear of torture or persecution there.",
+   "says": "On March 24, 2025, six days before the Guidance, a government lawyer told the Supreme Court in another case that DHS does not pursue third-country removal while a person's withholding-only proceedings are ongoing, but that if it were to, it would have to give the person notice of the third country and a chance to raise a reasonable fear of torture or persecution there.",
    "status": "said",
    "by": "Ephraim McDowell, Assistant to the Solicitor General",
-   "short": "Government tells the Court it would give notice and a chance to raise fear",
+   "short": "Government says that if it removed someone mid-case, it would give notice and a chance to raise fear",
    "load": [
     "person"
    ],
    "evidence": [
+    {
+     "record": "scotus-transcript-riley-23-1270-2025-03-24",
+     "passage": "DHS does not pursue third-party -- third-country removal while the withholding-only proceedings are ongoing. But if it were to, the way it would work is this"
+    },
     {
      "record": "scotus-transcript-riley-23-1270-2025-03-24",
      "passage": "We do think we have the legal authority to do that, with the following caveat: We would have to give the person notice of the third country and give them the opportunity to raise a reasonable fear of torture or persecution in that third country."
@@ -1288,7 +1300,7 @@
   },
   {
    "id": "tcdw-excludes",
-   "says": "The tracker leaves out transfers on commercial flights and deportations that only pass through a third country on the way home.",
+   "says": "The tracker leaves out ad hoc transfers on commercial flights, and deportations with a layover in a third country that has not agreed to process and accept the person.",
    "status": "said",
    "by": "Third Country Deportation Watch",
    "load": [
@@ -1301,7 +1313,7 @@
     },
     {
      "record": "tcdw-overview-2026-12",
-     "passage": "does not include deportations that involve a layover in a third country before onward transport to their country of origin"
+     "passage": "does not include deportations that involve a layover in a third country before onward transport to their country of origin, and where the third country has not agreed to process and accept them"
     }
    ]
   },
@@ -1443,7 +1455,7 @@
   },
   {
    "id": "tracker-not-policy",
-   "says": "The tracker's count is defined by U.S. third-country transfer agreements and arrangements, including Mexico's, and leaves out transfers on commercial flights, while the Guidance covers final-order removals to third countries; the 29,000 is therefore not a count of removals under the Guidance.",
+   "says": "The tracker's count is defined by U.S. third-country transfer agreements and arrangements, including Mexico's, and leaves out ad hoc transfers on commercial flights, while the Guidance covers final-order removals to third countries; the 29,000 is therefore not a count of removals under the Guidance.",
    "status": "fact",
    "load": [
     "catch",
@@ -1538,6 +1550,73 @@
     {
      "record": "dvd-brief-26-426-2026-11-16",
      "passage": "On March 30, 2025, two days after the district court issued a temporary restraining order (TRO), then-Secretary of Homeland Security Kristi Noem issued"
+    }
+   ]
+  },
+  {
+   "id": "gov-lawful",
+   "says": "The government argues that in all events the Guidance is lawful: neither the statute nor the regulations set procedures for third-country removals, and the Guidance meets due process.",
+   "status": "said",
+   "by": "the government's brief",
+   "load": [],
+   "evidence": [
+    {
+     "record": "dhs-brief-26-426-2026-10-23",
+     "passage": "In all events, the Guidance is lawful."
+    },
+    {
+     "record": "dhs-brief-26-426-2026-10-23",
+     "passage": "The Guidance also comports with due process."
+    }
+   ]
+  },
+  {
+   "id": "eo-and-feb-directive",
+   "says": "On President Trump's first day back in office, he directed DHS to take all appropriate actions to detain and remove people who had been ordered removed but released, and in February 2025 DHS directed ICE to review such cases and determine whether removal to a third country was viable.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "dhs-brief-26-426-2026-10-23",
+     "passage": "On President Trump’s first day back in office"
+    },
+    {
+     "record": "dhs-brief-26-426-2026-10-23",
+     "passage": "determine the viability of removal to a third country"
+    }
+   ]
+  },
+  {
+   "id": "sauer-zadvydas",
+   "says": "Sauer opened by saying people who cannot be sent home are left in a removable-yet-unremovable limbo from which, under the Court's precedent, they must presumptively be released after six months.",
+   "status": "said",
+   "by": "Solicitor General D. John Sauer",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "scotus-transcript-26-426-2026-12-09",
+     "passage": "removable-yet-unremovable limbo from which they\nmust presumptively be released into American\nsociety after six months."
+    }
+   ]
+  },
+  {
+   "id": "mexico-biden",
+   "says": "The tracker says Mexico agreed during the Biden administration to take deported nationals of seven countries (Cuba, El Salvador, Guatemala, Haiti, Honduras, Nicaragua and Venezuela), and that transfers of non-Mexicans to Mexico have continued under the second Trump administration.",
+   "status": "said",
+   "by": "Third Country Deportation Watch",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "tcdw-mexico-2026-12",
+     "passage": "with Mexico agreeing during the Biden administration to take nationals of  seven countries: Cuba, El Salvador, Guatemala, Haiti, Honduras, Nicaragua, and Venezuela"
+    },
+    {
+     "record": "tcdw-mexico-2026-12",
+     "passage": "Forcible transfers of non-Mexican migrants from the United States to Mexico have continued under the second Trump administration."
     }
    ]
   }
