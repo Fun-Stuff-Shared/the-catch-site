@@ -58,10 +58,10 @@ const cookHearing = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/"
                 <figcaption><strong>The chart against each central bank's own rate</strong></figcaption>
                 <div class="data-table-wrap">
                   <table class="data-table">
-                    <thead><tr><th>Economy</th><th>The chart</th><th>The central bank's rate</th><th>Latest consumer prices, over a year</th></tr></thead>
+                    <thead><tr><th>Economy</th><th>The chart &rarr; the central bank's rate</th><th>Consumer prices, over a year</th></tr></thead>
                     <tbody>
                       {chartRows.map((r) => (
-                        <tr class={r.flag ? "hl" : ""}><td>{r.economy}</td><td>{r.chart}</td><td>{r.actual}{r.c.map((c) => <Cite c={c} />)}</td><td>{r.inflation}</td></tr>
+                        <tr class={r.flag ? "hl" : ""}><td>{r.economy}</td><td>{r.chart} &rarr; {r.actual}{r.c.map((c) => <Cite c={c} />)}</td><td>{r.inflation}</td></tr>
                       ))}
                     </tbody>
                   </table>
