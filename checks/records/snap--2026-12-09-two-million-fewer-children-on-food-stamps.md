@@ -195,6 +195,12 @@ Agreed by both: the drop is real and large; the work rules name adults.
 
 ## Leads not admitted
 
+- Review r2, finding 1: USDA's rollout deadlines for the 2025 law were held unlawful in September 2026 (New York v. Rollins, D. Or.), and revised guidance in November 2026 extended quality-control protection to April 2, 2027 (https://docs.justia.com/cases/federal/district-courts/oregon/ordce/6:2025cv02186/190652/107). Held for the lead: it qualifies who drove states' haste, but the page attributes the checks only in the state officials' own words and makes no claim that states acted independently. Not admitted.
+- Review r2, finding 2: the 75% administrative share began Oct. 1, 2026, after the WSJ's July window. The page gives the date; the anticipatory incentive (FY2025/FY2026 error rates set the bill) is now on the page [which-error-rate].
+- Review r2, finding 3 admitted: CBO's January 2025 baseline [cbo-snap-baseline-2025-01: "Average Monthly Participation (Millions of people) 42.5 42.6"].
+- Review r2, finding 4: already on the page (7 CFR 273.11 and CBO's deduction cuts).
+- Review r2, finding 5 admitted: Thompson's Dec. 9 statement [house-ag-thompson-2026-12-09: "I have secured a commitment that there will be a farm bill vote this week in the House."].
+
 - Review r1: the noncitizen-provision lawsuit (New York v. Rollins, D. Or.: injunction December 2025, summary judgment Sept. 17, 2026, revised USDA guidance Nov. 19, appeal Nov. 25), https://www.doj.state.or.us/oregon-department-of-justice/federal-oversight/federal-litigation-tracker/snap-benefits-for-refugees-and-asylees-new-york-v-rollins-d-or/ : background on how unevenly the provision was applied; it does not change the five sentences. Held, not admitted.
 - Review r1: DHS public-charge guidance making SNAP relevant from Sept. 18, 2026 (https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination): after the WSJ's July window; not admitted.
 - Review r1 says the full WSJ article is now accessible; capture, Wayback and the logged-in browser all returned the paywall on Dec. 9. Its Arizona figures (about 205,000 children off by April 2026, 44,000 back by October) appear only in the rewrite; CBPP's tracker shows Arizona's child drop at 45% in July and 43% in October [lead: CBPP tables not in captured text]. Declined.

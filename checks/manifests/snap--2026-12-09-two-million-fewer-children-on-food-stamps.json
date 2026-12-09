@@ -7,7 +7,7 @@
   "v2_subjects": [
     "development-snap-cuts-and-restoration-proposal"
   ],
-  "story_title": "About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left",
+  "story_title": "About two million fewer children get food stamps, but few were barred by the 2025 law itself",
   "sub_events": [
     {
       "id": "markup-2025-05-13",
@@ -607,6 +607,38 @@
       "capture_run": "capture-oneoff-20261209T212920Z",
       "capture_raw_sha256": "sha256:1e7626d6270df2146bc24d29ee1af9983e6d1bdeb2769700107b884ad26ad554",
       "captured_at": "2026-12-09T21:29:34.176700Z"
+    },
+    {
+      "id": "cbo-snap-baseline-2025-01",
+      "title": "Baseline Projections: Supplemental Nutrition Assistance Program, January 2025",
+      "publisher": "Congressional Budget Office",
+      "date": "2025-01-22",
+      "url": "https://www.cbo.gov/system/files/2025-01/51312-2025-01-snap.pdf",
+      "pinned_path": "data/sources/snap/cbo-snap-baseline-2025-01.source.txt",
+      "text_path": "data/sources/snap/cbo-snap-baseline-2025-01.txt",
+      "pinned_sha256": "sha256:ca5a6f419f8af6dd5cb7ee8b66db88e7f53d071fb260efc48605642cde8c7307",
+      "text_sha256": "sha256:ca5a6f419f8af6dd5cb7ee8b66db88e7f53d071fb260efc48605642cde8c7307",
+      "quote": "Average Monthly Participation (Millions of people) 42.5 42.6",
+      "quote_span_check": "byte_exact",
+      "about": "CBO's pre-law projection of SNAP participation",
+      "capture_status": "cbo.gov returns a DataDome device check to capture and curl; the table text was taken from the PDF as extracted by the Parallel web_fetch service (acquired 2025-02-12), excerpted to the participation and unemployment rows"
+    },
+    {
+      "id": "house-ag-thompson-2026-12-09",
+      "title": "Chairman Thompson Statement on Farm Bill Commitment from House Leadership",
+      "publisher": "House Committee on Agriculture",
+      "date": "2026-12-09",
+      "url": "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8301",
+      "pinned_path": "data/sources/snap/house-ag-thompson-2026-12-09.html",
+      "text_path": "data/sources/snap/house-ag-thompson-2026-12-09.txt",
+      "pinned_sha256": "sha256:9c33364a6c0715b497b363d6dd3c7f6b0c9a1b3ff592a4eaa9c4fa255ecf36c5",
+      "text_sha256": "sha256:31acfc147ae94695708d99d2b420eab2472536f8cee27374b7450cbb2868738a",
+      "quote": "I have secured a commitment that there will be a farm bill vote this week in the House.",
+      "quote_span_check": "byte_exact",
+      "about": "House Agriculture chair's Dec. 9 statement on a House farm bill vote",
+      "capture_run": "capture-oneoff-20261209T213903Z",
+      "capture_raw_sha256": "sha256:9c33364a6c0715b497b363d6dd3c7f6b0c9a1b3ff592a4eaa9c4fa255ecf36c5",
+      "captured_at": "2026-12-09T21:39:06.125585Z"
     }
   ],
   "story_sources": [
@@ -840,6 +872,20 @@
       "label": "Urban Institute, April 8, 2026 (survey fielded December 2025)",
       "meta": " · published 2026-04-08",
       "usage": "evidence that immigration fears kept some families off benefits"
+    },
+    {
+      "id": "cbo-snap-baseline-2025-01",
+      "group": "primary",
+      "label": "Congressional Budget Office, SNAP baseline projections, January 2025",
+      "meta": " · published 2025-01-22",
+      "usage": "what SNAP was expected to do without the law"
+    },
+    {
+      "id": "house-ag-thompson-2026-12-09",
+      "group": "official",
+      "label": "House Agriculture Committee, Chairman Glenn Thompson statement, Dec. 9, 2026",
+      "meta": " · published 2026-12-09",
+      "usage": "a House route for the farm bill this week"
     }
   ],
   "story_type": "claim",

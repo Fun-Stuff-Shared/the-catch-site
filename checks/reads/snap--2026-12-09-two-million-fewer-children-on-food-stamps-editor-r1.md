@@ -159,7 +159,7 @@ The Journal counted children in 44 states, while the all-ages figure of 5,515,38
 
 > Children are roughly a third of everyone who has left the program in that time, by the Journal's count.
 
-Disposition: fixed: the share is now the Journal's own reckoning from nationwide data ("By the Journal's reckoning, children are roughly a third of the millions who have left the program").
+Disposition: fixed
 
 ### E2 (question 2, sentence, impact 3)
 
@@ -167,7 +167,7 @@ Elsewhere the page says the program lost '13 times as many people' and children 
 
 > Unemployment barely moved while SNAP fell 13%.
 
-Disposition: fixed: the card summary now says SNAP lost 5.5 million people; no bare 13% remains.
+Disposition: fixed
 
 ### E3 (question 2, sentence, impact 3)
 
@@ -175,7 +175,7 @@ That is a drop of about 812,000 in six months. Yet the page says SNAP lost '424,
 
 > SNAP fell from 42,415,717 people in January 2025 to 41,603,048 in July 2025.
 
-Disposition: fixed: the slide card now uses the July-to-July year before the law (424,604), the same window as the chart; the January figures are gone.
+Disposition: fixed
 
 ### E4 (question 3, gap, impact 3)
 
@@ -183,7 +183,7 @@ There is no date for when the tightened work rule began to apply. Without it the
 
 > The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors.
 
-Disposition: fixed: added from USDA's Oct. 3, 2025 memo: the rule took effect July 4, 2025 and applies at each new application and renewal, with the 3-months-in-36 limit; shown in prose and in a new dates timeline.
+Disposition: fixed
 
 ### E5 (question 3, gap, impact 3)
 
@@ -191,7 +191,7 @@ The reader needs to know whether an adult removed under the work rule (including
 
 > Children get SNAP as members of a household, so they leave when the household's case closes.
 
-Disposition: fixed: added 7 CFR 273.11(c)(2): when a parent hits the time limit the children stay eligible and the household benefit shrinks; the Catch says both halves.
+Disposition: fixed
 
 ### E6 (question 5, sentence, impact 3)
 
@@ -199,7 +199,7 @@ The opening argues the Catch before the reader has heard the claim it answers. T
 
 > What the counts measure is children who left the rolls, for any reason; no national data says how many were cut by a rule, how many were still eligible and how many would have left anyway.
 
-Disposition: fixed: What happened now states Magaziner's claim and the fact the counts measure children who left, once; the argument is in the Catch.
+Disposition: fixed
 
 ### E7 (question 9, gap, impact 3)
 
@@ -207,7 +207,7 @@ The page grants that the law drives the checks but never weighs whether that cou
 
 > The law does push states to check eligibility harder, and the officials who run SNAP in Louisiana and Arizona tie their stepped-up checks to its penalties (see why children are leaving).
 
-Disposition: fixed: the Catch now says what the record shows (state checks under the law's penalties, families leaving in them) and that no count says how many of the two million left that way or were eligible.
+Disposition: fixed
 
 ### E8 (question 13, sentence, impact 3)
 
@@ -215,7 +215,7 @@ A stranger does not know who said 'cut' (Democrats, about the 2025 Republican la
 
 > About two million fewer children get food stamps. The count is of children who left, not children cut
 
-Disposition: fixed: headline now names the claim: "Democrats say the law cut them; the count shows they left".
+Disposition: fixed
 
 ### E9 (question 16, gap, impact 3)
 
@@ -223,7 +223,7 @@ Disposition: fixed: headline now names the claim: "Democrats say the law cut the
 
 > The House's stopgap funding bill [link: /events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/], set for a vote on Wednesday, keeps current farm programs going without it.
 
-Disposition: fixed: What happens next now says the House passed its stopgap 344-74 on Dec. 9 to March 19 with a one-year farm bill extension and without the delay, and the Senate package carries the five-year farm bill with the delay.
+Disposition: fixed
 
 ### E10 (question 14, sentence, impact 2)
 
@@ -231,7 +231,7 @@ Disposition: fixed: What happens next now says the House passed its stopgap 344-
 
 > Said by Tested; no one quoted holds it
 
-Disposition: fixed: holders now read "No one quoted" and "Louisiana's SNAP director, as one possibility".
+Disposition: fixed
 
 ## Notes
 

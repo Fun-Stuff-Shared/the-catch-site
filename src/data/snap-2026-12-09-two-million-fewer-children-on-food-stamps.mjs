@@ -29,7 +29,7 @@ export const n = {
 
 export const event = {
   slug: "snap/2026-12-09-two-million-fewer-children-on-food-stamps",
-  title: "About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left",
+  title: "About two million fewer children get food stamps, but few were barred by the 2025 law itself",
   dek: "In the 44 states that gave it data, the Wall Street Journal counted more than 1.9 million fewer children on SNAP in July 2026 than a year earlier.",
   name: "The drop in children on SNAP since the 2025 law",
   date: "2026-12-09",
@@ -137,7 +137,7 @@ export const explanations = [
     summary: "SNAP was shrinking before the law, at a small fraction of the later pace.",
     claim: [["Part of the drop would have happened anyway, because SNAP was already shrinking."]],
     evidenceFor: [["SNAP lost 424,604 people of all ages from July 2024 to July 2025, before the law.", { c: "year-compare" }], ["Child enrollment in 26 states drifted down slowly in the first half of 2025.", { c: "ccf-children-trend" }]],
-    evidenceAgainst: [["The program lost 5,515,381 people the following year, and child enrollment in 26 states fell much faster from fall 2025 on.", { c: "year-compare" }, { c: "ccf-children-trend" }]],
+    evidenceAgainst: [["Before the law, CBO projected SNAP participation to hold steady at 42.5 million to 42.6 million a month.", { c: "cbo-baseline" }], ["The program lost 5,515,381 people the following year, and child enrollment in 26 states fell much faster from fall 2025 on.", { c: "year-compare" }, { c: "ccf-children-trend" }]],
     conclusion: [["Across all ages, the year before the law lost 424,604 people; the year after lost 5,515,381.", { c: "year-compare" }]],
   },
 ];
