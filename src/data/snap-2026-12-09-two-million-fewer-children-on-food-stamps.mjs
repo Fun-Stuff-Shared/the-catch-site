@@ -70,19 +70,21 @@ export const deadlines = [
 export const explanations = [
   {
     id: "rules",
-    name: "The law's rules cut children off",
+    name: "The law directly cut these children's benefits",
     holders: "Magaziner",
-    verdict: "not",
-    summary: "The new rules name adults; children leave with their households.",
+    verdict: "partly",
+    summary: ["One provision bars refugee and asylee children; the work rule names adults.", { c: "magaziner-claim" }, { c: "noncitizen-children" }, { c: "cbo-work-rule-adults" }],
     claim: [["Rep. Seth Magaziner said the 2 million children had their benefits cut \"as a direct result\" of the law.", { c: "magaziner-claim" }]],
-    evidenceFor: [["Children are roughly a third of everyone who has left SNAP, by the Journal's count.", { c: "wsj-third" }]],
+    evidenceFor: [
+      ["Refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025.", { c: "noncitizen-children" }],
+      ["CBPP estimates more than 20,000 of the people that provision removes each month are children.", { c: "cbpp-imm-children" }],
+    ],
     evidenceAgainst: [
       ["The work rule applies to adults up to 64 without children and to parents of children 14 or older.", { c: "cbo-work-rule-adults" }],
-      ["CBO's estimate of who the rules would remove lists only adult groups.", { c: "cbo-2-4m" }],
-      ["The House Democrats' letter that Magaziner signed says some of the drop is due to measures states are taking ahead of the cost shift.", { c: "hayes-letter-states" }],
       ["When an adult hits the time limit, the rest of the household stays eligible.", { c: "children-stay-eligible" }],
+      ["The House Democrats' letter that Magaziner signed says some of the drop is due to measures states are taking ahead of the cost shift.", { c: "hayes-letter-states" }],
     ],
-    conclusion: [["The rule names adults. When a parent hits the time limit, the children stay eligible and the household's benefit shrinks; those children are still on the rolls, so they are not in the two million.", { c: "cbo-work-rule-adults" }, { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
+    conclusion: [["A rule bars some children directly: more than 20,000 in an average month, by CBPP's estimate. The work rule names adults; when a parent hits its time limit, the children stay eligible on a smaller benefit, so they are not in the two million.", { c: "cbpp-imm-children" }, { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
   },
   {
     id: "states",
