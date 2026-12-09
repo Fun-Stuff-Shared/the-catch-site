@@ -8,7 +8,46 @@
     "development-supreme-court-third-country-deportation-case"
   ],
   "story_title": "Supreme Court hears third-country deportation case; the 29,000 count covers more than this policy",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "guidance-2025-03-30",
+      "date": "2025-03-30",
+      "label": "DHS issues the third-country Guidance",
+      "section_anchor": "how-it-got-here",
+      "records": [
+        "dhs-brief-26-426-2026-10-23",
+        "ja-26-426-guidance"
+      ]
+    },
+    {
+      "id": "stay-2025-06-23",
+      "date": "2025-06-23",
+      "label": "Court pauses the first injunction",
+      "section_anchor": "how-it-got-here",
+      "records": [
+        "scotus-order-24a1153-2025-06-23"
+      ]
+    },
+    {
+      "id": "grant-2026-09-29",
+      "date": "2026-09-29",
+      "label": "Court pauses the judgment and takes the case",
+      "section_anchor": "how-it-got-here",
+      "records": [
+        "scotus-docket-26-426"
+      ]
+    },
+    {
+      "id": "argued-2026-12-09",
+      "date": "2026-12-09",
+      "label": "Argument",
+      "section_anchor": "bench",
+      "records": [
+        "scotus-transcript-26-426-2026-12-09",
+        "scotus-docket-26-426"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "scotus-transcript-26-426-2026-12-09",
@@ -397,5 +436,53 @@
   ],
   "story_type": "court",
   "recipe": "court-ruling",
-  "recipe_stage": "argument"
+  "recipe_stage": "argument",
+  "completed_by": "claude (third-country author session, worktree 2026-12-09-supreme-court-hears-third-country-deportations)",
+  "date_completed": "2026-12-09",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "16 records pinned under data/sources/immigration-detention and data/sources/coverage with text and hash; the argument transcript and the docket were admitted from local files because capture interleaved line numbers into the transcript text and dropped the docket table."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "No derived numbers: every figure (29,000, 20,700, 5,500, 25,000, 24 and 6 hours) is printed on an admitted record and typed once in the data module."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Each outlet quote of a justice was searched in the official transcript; the 29,000 was checked against the tracker method and Mexico pages and the Guidance scope footnote; the 24-hour \"rule\" against the July 2025 ICE memo and Sauer's answer."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "No live element; counts are dated to the tracker's August 15, 2026 cutoff and the decision timing is given as expected."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "src/data/subjects/immigration-detention.mjs dek and listing now cover the December 9 argument."
+    }
+  },
+  "figures": [
+    {
+      "figure": "tracker_count",
+      "label": "People sent to 31 third countries, Jan. 20, 2025 to Aug. 15, 2026, by Refugees International and Human Rights First's count",
+      "value": "29,000",
+      "unit": "people",
+      "kind": "sourced",
+      "source": {
+        "source_id": "ri-tracker-december-2026",
+        "quote_span": "the U.S. government has forcibly transferred more than 29,000 people to 31 countries"
+      }
+    },
+    {
+      "figure": "notice_hours",
+      "label": "Usual notice before removal to a country without credible assurances",
+      "value": "24",
+      "unit": "hours",
+      "kind": "sourced",
+      "source": {
+        "source_id": "ja-26-426-guidance",
+        "quote_span": "ERO will generally wait at least 24 hours"
+      }
+    }
+  ]
 }
