@@ -9,7 +9,8 @@ export const n = {
   bills: "12",
   faa: "$12.5 billion",
   obbba: "$156.2 billion",
-  obbbaObligated: "97.5 percent",
+  obbbaObligated: "$148.5 billion",
+  obbbaReceived: "$152.4 billion",
 };
 
 export const event = {
