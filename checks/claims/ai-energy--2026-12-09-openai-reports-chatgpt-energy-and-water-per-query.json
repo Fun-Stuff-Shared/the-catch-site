@@ -408,7 +408,7 @@
     },
     {
       "id": "expansive",
-      "says": "OpenAI calls its estimate \"intentionally an expansive estimate,\" charging each request a share of idle and spare machines, and expects its regional water averages to bias the figures upward.",
+      "says": "OpenAI calls its estimate \"intentionally an expansive estimate,\" charging each request a share of idle and spare machines, and expects its regional water averages, used for 76% of the capacity it covers, to bias the figures upward.",
       "status": "said",
       "by": "OpenAI's report",
       "load": [
@@ -422,6 +422,10 @@
         {
           "record": "openai-report-2026-12-09",
           "passage": "where we use regional WUE averages, we expect this to bias our estimates upward"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Weighted by compute capacity, 24% of our data has a monthly, site-specific WUE figure and 76% of\nour data uses cloud-region averages."
         }
       ]
     },
@@ -1053,7 +1057,7 @@
     },
     {
       "id": "allocation",
-      "says": "OpenAI's per-query figures split each site's measured monthly energy among the sampled queries, mostly in proportion to the tokens each used; they are an allocation, not a meter on each query.",
+      "says": "OpenAI's per-query figures come from splitting each site's measured monthly energy among all the requests the site served, mostly in proportion to the tokens each used, and then reading off the shares of a 0.1% sample of queries; they are an allocation, not a meter on each query.",
       "status": "fact",
       "load": [
         "figure"
@@ -1065,7 +1069,15 @@
         },
         {
           "record": "openai-report-2026-12-09",
+          "passage": "we allocate all IT energy measured at an inference site across\nthe requests that site served"
+        },
+        {
+          "record": "openai-report-2026-12-09",
           "passage": "allocating the engine’s hourly GPU energy in proportion to active tokens"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We sample 0.1% of all ChatGPT and Codex queries made during July 2026."
         }
       ]
     },
