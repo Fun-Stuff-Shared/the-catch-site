@@ -36,7 +36,7 @@ export const event = {
   updated: "2026-12-09",
   kpis: [
     { value: "1.9 million+", label: "fewer children on SNAP, July 2025 to July 2026, in the 44 states that gave the Wall Street Journal data", cites: [{ c: "wsj-count" }] },
-    { value: "2 million", label: "CBPP's national projection of fewer children since July 2025, built on 29 states' counts", cites: [{ c: "cbpp-2m-projection" }] },
+    { value: "2 million", label: "CBPP's national projection of fewer children since July 2025, built on 29 states' counts", cites: [{ c: "cbpp-2m-projection" }, { c: "cbpp-29-states" }] },
     { value: fmt(yearAfter), label: "fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count", cites: [{ c: "year-compare" }] },
   ],
 };
@@ -45,7 +45,6 @@ export const event = {
 export const twoCounts = [
   { row: "What it is", wsj: "wsj-kind", cbpp: "cbpp-kind" },
   { row: "Where", wsj: "wsj-places", cbpp: "cbpp-places" },
-  { row: "Which children", wsj: "wsj-ages", cbpp: null },
   { row: "Which months", wsj: "wsj-months", cbpp: "cbpp-months" },
   { row: "The drop", wsj: "wsj-drop-cell", cbpp: "cbpp-drop-cell" },
 ];
@@ -83,7 +82,7 @@ export const explanations = [
       ["The House Democrats' letter that Magaziner signed says some of the drop is due to measures states are taking ahead of the cost shift.", { c: "hayes-letter-states" }],
       ["When an adult hits the time limit, the rest of the household stays eligible.", { c: "children-stay-eligible" }],
     ],
-    conclusion: [["No rule ends a child's eligibility. When a parent hits the time limit, the children stay eligible and the household's benefit shrinks; those children are still on the rolls, so they are not in the two million.", { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
+    conclusion: [["The rule names adults. When a parent hits the time limit, the children stay eligible and the household's benefit shrinks; those children are still on the rolls, so they are not in the two million.", { c: "cbo-work-rule-adults" }, { c: "children-stay-eligible" }, { c: "net-not-cut" }]],
   },
   {
     id: "states",
@@ -97,8 +96,8 @@ export const explanations = [
       ["Arizona's agency removed hundreds of thousands of people, citing a goal of lowering its error rate to avoid steeper penalties.", { c: "az-penalty" }],
       ["All SNAP participants fell by 424,604 in the year before the law and by 5,515,381 in the year after.", { c: "year-compare" }],
     ],
-    evidenceAgainst: [["No national data says why each case closed, so the share this explains cannot be measured.", { c: "usda-no-child-data" }]],
-    conclusion: [["Supported by the officials who run the program and by the timing; its size is not measured.", { c: "la-proof" }, { c: "az-penalty" }]],
+    evidenceAgainst: [["It is not wholly clear why families with children lost aid, the Times reports.", { c: "why-unclear" }]],
+    conclusion: [["Louisiana's SNAP director says its proof demands aim to get payments right and avoid penalties, Arizona's agency cut its rolls citing the law's penalties, and the program lost far more people in the year after the law than in the year before; Louisiana's SNAP director says there is no way to know how many who lost aid were still eligible.", { c: "la-proof" }, { c: "az-penalty" }, { c: "year-compare" }, { c: "why-unclear" }]],
   },
   {
     id: "ineligible",
@@ -110,12 +109,12 @@ export const explanations = [
       ["Agriculture Secretary Brooke Rollins contended most people removed were fraudulent.", { c: "rollins-fraud" }],
       ["Angela Rachidi of AEI said much of the decline was likely fewer ineligible households.", { c: "rachidi" }],
     ],
-    evidenceFor: [["Some families who lost SNAP were properly disenrolled.", { c: "mixed-leavers" }]],
+    evidenceFor: [["The New York Times found families who were properly disenrolled.", { c: "mixed-leavers" }]],
     evidenceAgainst: [
-      ["Others were eligible and re-enrolled.", { c: "mixed-leavers" }],
+      ["It also found parents who were eligible and re-enrolled.", { c: "mixed-leavers" }],
       ["Arizona's agency and attorney general and Louisiana's SNAP director say payment errors are not a measure of fraud.", { c: "errors-not-fraud" }, { c: "conaway-errors" }],
     ],
-    conclusion: [["Part of the drop, by an amount no national data measures.", { c: "mixed-leavers" }]],
+    conclusion: [["Part of the drop; Louisiana's SNAP director says there is no way to know how many people losing aid remained eligible.", { c: "why-unclear" }]],
   },
   {
     id: "economy",
@@ -136,8 +135,8 @@ export const explanations = [
     summary: "SNAP was shrinking before the law, at a small fraction of the later pace.",
     claim: [["Part of the drop would have happened anyway, because SNAP was already shrinking."]],
     evidenceFor: [["SNAP lost 424,604 people of all ages from July 2024 to July 2025, before the law.", { c: "year-compare" }], ["Child enrollment in 26 states drifted down slowly in the first half of 2025.", { c: "ccf-children-trend" }]],
-    evidenceAgainst: [["The program lost 5,515,381 people the following year, and child enrollment fell much faster from fall 2025 on.", { c: "year-compare" }, { c: "ccf-children-trend" }]],
-    conclusion: [["A small part of the drop, not separated in any count of children.", { c: "year-compare" }]],
+    evidenceAgainst: [["The program lost 5,515,381 people the following year, and child enrollment in 26 states fell much faster from fall 2025 on.", { c: "year-compare" }, { c: "ccf-children-trend" }]],
+    conclusion: [["Across all ages, the year before the law lost 424,604 people; the year after lost 5,515,381.", { c: "year-compare" }]],
   },
 ];
 
