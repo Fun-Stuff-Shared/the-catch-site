@@ -15,7 +15,7 @@ export const n = {
 
 export const event = {
   slug: "government-funding/2026-12-09-senate-megabill-and-iran-war-funding-deal",
-  title: "As shutdown nears, Rubio calls Iran strike limits unacceptable while Democrats narrow theirs",
+  title: "Shutdown looms Friday as Senate stalls over Iran war limits the White House resists",
   dek: "Funding runs out at the end of Friday; the House passed a bill on Wednesday to keep the government open to March 19, and the Senate has not voted.",
   name: "The Senate funding package and the Iran war limit",
   date: "2026-12-09",
