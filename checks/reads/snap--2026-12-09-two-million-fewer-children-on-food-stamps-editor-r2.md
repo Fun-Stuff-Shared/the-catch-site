@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:34dfdb7d02b45837e5d7845948ca823c396ccd26e63f707173ee3f060abde574
+- closed: sha256:93dd36dcb4de5ac316c403795c6f13fa2a1ba65c075459c4b9d5a1ce045e5dc1
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -227,16 +227,21 @@ What the story view says now that it did not when it was read (- before, + now).
 
 ```
 -About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left
-+Nearly two million fewer children get food stamps in 44 states, though the 2025 law's rules mostly apply to adults
++Nearly two million fewer children get food stamps in 44 states as agencies tighten checks after the 2025 law
 -fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count
-+fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count (2026 preliminary)
+-Children are leaving SNAP, the federal food aid program once called food stamps. The Wall Street Journal asked every state how many children up to age 17 were enrolled, and in the 44 states that answered, the number fell by more than 1.9 million, nearly 14%, from July 2025 to July 2026, to about 12.3 million. By the Journal's reckoning, children are roughly a third of the millions who have left the program. A second count, by the Center on Budget and Policy Priorities, a research group that tracks SNAP, found 1.6 million fewer children in 29 states and projects 2 million nationwide.
 -The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors. Across all ages, SNAP lost 5,515,381 people from July 2025 to July 2026, after losing 424,604 the year before.
 -Rep. Seth Magaziner, a Rhode Island Democrat, says the law cut these children's benefits. Both counts measure children who left the rolls.
-+The drop follows the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025, which tightened SNAP's work rules for adults and will make states pay part of benefit costs if they make too many payment errors. Across all ages, SNAP lost 5,515,381 people from July 2025 to July 2026, after losing 424,604 the year before; the 2026 figures are preliminary.
-+Rep. Seth Magaziner, a Rhode Island Democrat, says these children had their benefits cut as a direct result of the law.
++fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count (2026 preliminary)
++Children are leaving SNAP, the federal food aid program once called food stamps. In the 44 states that gave the Wall Street Journal data, the number of children up to age 17 on SNAP fell by more than 1.9 million, nearly 14%, from July 2025 to July 2026, to about 12.3 million, and the Center on Budget and Policy Priorities, a research group that tracks SNAP, projects 2 million fewer nationwide.
++The states that run SNAP's eligibility checks are under pressure from the One Big Beautiful Bill Act, the Republican tax-and-spending law President Trump signed on July 4, 2025. Under it, states with too many payment errors must pay part of benefit costs, in most cases from October 2027. Louisiana's SNAP director says the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties. Arizona's agency has removed hundreds of thousands of people, citing a goal of lowering its error rate to avoid steeper penalties, and says it is acting "in response to the quality requirements imposed by the federal government." Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands.
++The drop sped up after the law. Across all ages, SNAP lost 5,515,381 people from July 2025 to July 2026, after losing 424,604 the year before; the 2026 figures are preliminary.
++Eligible families are among those leaving. The New York Times found parents who lost SNAP and re-enrolled after proving they qualified, parents who gave up, and families properly removed. Louisiana's SNAP director says there is no way to know how many people losing aid remained eligible.
 -The two million left the rolls; no count shows them cut
+-Magaziner took the House floor on December 2:
 +The law bars some children directly; its work rule names adults
-+The 2025 law bars some children from SNAP outright. Under its noncitizen provision, being a refugee or having asylum no longer makes a child eligible unless the child qualifies another way, such as by becoming a permanent resident. The research group estimates that more than 20,000 children lose eligibility under it in an average month. But Louisiana and Arizona, two of the states running SNAP's eligibility checks, say they are tightening them because of the law's penalties: Louisiana's SNAP director says its proof demands are "aimed at getting the payment right" and avoiding penalties, and Arizona's agency says it is acting "in response to the quality requirements imposed by the federal government."
++The 2025 law bars some children from SNAP outright. Under its noncitizen provision, being a refugee or having asylum no longer makes a child eligible unless the child qualifies another way, such as by becoming a permanent resident. The research group estimates that more than 20,000 children lose eligibility under it in an average month.
++Rep. Seth Magaziner, a Rhode Island Democrat, took the House floor on December 2:
 -The drop he describes is real, and two separate counts put it near two million. But both counts compare how many children were on the rolls at two dates, so what they measure is children who left, not children whose benefits were cut. A child whose eligible parent gave up on the paperwork and a child whose family was properly removed count the same way.
 -The law does reach some children's food aid directly. One provision bars children outright: refugees and people granted asylum, including those under 18, lost eligibility on July 4, 2025. The research group estimates that more than 20,000 of the 90,000 people a month the Congressional Budget Office expects that provision to remove are children.
 -Other cuts leave children on the rolls. When a parent of a 14-year-old hits the work rule's time limit, the parent loses SNAP while the children stay eligible, and a share of the parent's income still counts against them, so the household gets less. The budget office also expects the law's changes to deductions to lower benefits by about $10 a month for roughly 65% of households, on average from 2026 to 2034. A smaller benefit does not take a child off the rolls, and the two million is the change in how many children are on them.
