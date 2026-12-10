@@ -1,0 +1,119 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import DataTable from "../../../components/story/DataTable.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import OutletCheck from "../../../components/story/OutletCheck.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { event, n, compareRows } from "../../../data/government-funding-2026-12-09-senate-megabill-and-iran-war-funding-deal.mjs";
+const rows = compareRows.map((r) => [r.point, r.filed, r.now]);
+const rowCites = [...new Set(compareRows.flatMap((r) => r.cites))];
+const troops = "/events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/";
+const stopgap = "/events/government-funding/2026-09-01-house-passes-stopgap/";
+const war = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/government-funding/">Government funding</a><span>December 9, 2026</span></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="Government funding" href="/events/government-funding/" published="2026-12-09" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="senate-vote-failed dems-why-no trump-post-iran thune-turns-house">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="house-passed-stopgap" /><Cite c="house-bill-contents" /><Cite c="senate-vote-failed" /><Cite c="thune-turns-house" /><Cite c="deadline" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#sides">The sides</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#lapse">If nothing passes by Friday</a></li>
+          <li><a href="#why-now">Why the war is in the funding fight</a></li>
+          <li><a href="#coverage">What the coverage got wrong</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <KpiStrip kpis={event.kpis} />
+        <p data-layer="narrative">Federal funding runs out at the end of Friday, December 11, and the House has passed a plain stopgap to keep the government open into March.<Cite c="deadline" /><Cite c="house-passed-stopgap" /><Cite c="house-bill-contents" /> On Wednesday evening the Senate voted 45 to 50 against starting debate on the bill Majority Leader John Thune meant to carry his much bigger package; it needed 60. Democrats voted no, saying they had not seen what would be in it and that they want limits on the Iran war, and six Republicans voted no too.<Cite c="senate-vote-failed" /><Cite c="dems-why-no" /><Cite c="senate-vote-gop-nays" /> The White House has objected to the kind of Iran limits Democrats want, as it did in June. Politico reported Wednesday night that Trump had signaled he would not agree to them, and that Thune had moved to set up a vote on the House's plain stopgap, which Senate Democrats say they could accept.<Cite c="june-objection" /><Cite c="rubio-unacceptable" /><Cite c="trump-post-iran" /><Cite c="thune-turns-house" /><Cite c="dems-accept-house" /></p>
+        <p data-layer="narrative">If no bill is law by Friday night, all {n.bills} annual spending bills lapse as Saturday begins.<Cite c="deadline" /><Cite c="no-fy27-enacted" /> The House voted {n.houseYeas} to {n.houseNays} on Wednesday, December 9, for a bill that keeps the government funded through March 19 and pays for veterans programs, military construction and Congress itself for the full year. Republicans backed it 183 to 24, Democrats 160 to 50, and the one independent voted yes.<Cite c="house-passed-stopgap" /><Cite c="house-bill-contents" /><Cite c="house-vote-by-party" /> The Senate's appropriators released a nearly identical bill on Tuesday, with an added {n.faa} for air traffic control, and Thune wants it to carry a defense supplemental, the annual defense policy bill, a surveillance renewal and a farm bill.<Cite c="senate-cr-released" /><Cite c="senate-package-wanted" /><Cite c="supplemental-unwritten" /> "We don't have the time to consider these items individually," he said on the Senate floor.<Cite c="thune-one-vehicle" /> He put off the first vote, planned for Wednesday afternoon, and called it up that evening.<Cite c="vote-delayed-then-held" /> Democrats would not vote to start debate on a package whose full text they had not seen, said Sen. Brian Schatz of Hawaii, the incoming Democratic whip.<Cite c="schatz-no-text" /> The six Republicans who voted no were John Kennedy of Louisiana, Mike Lee of Utah, Rand Paul of Kentucky, Eric Schmitt of Missouri, Rick Scott of Florida and Thune himself.<Cite c="senate-vote-gop-nays" /> "I'm not going to vote for a shell when I don't know what's in it," Kennedy said.<Cite c="kennedy-candy" /></p>
+        <p data-layer="narrative">Senate Democrats are using the votes Republicans need to fund the government to win limits on the <a href={war}>war with Iran</a>, and the White House is pushing back. A funding bill needs 60 votes in the Senate, so Republicans need at least seven Democrats to pass one; Democrats have offered to back money to restock munitions in exchange for the limits.<Cite c="sixty-votes" /><Cite c="the-trade" /> The war's major combat ended with a ceasefire on April 7, but the Navy has enforced a blockade of Iran's ports since April 13, apart from a pause during talks over the summer.<Cite c="war-phases" /> Neither bill released this week has Iran language; it was still being negotiated with the White House.<Cite c="no-iran-in-either-bill" /> On Tuesday Sen. Tammy Duckworth of Illinois, who leads the talks, said, "I think we’re very close."<Cite c="duckworth-very-close" /> On Wednesday, Secretary of State Marco Rubio said he did not think the White House would support "language that's unacceptable" limiting the president's power to defend the country.<Cite c="rubio-unacceptable" /></p>
+        <p data-layer="narrative">The two chambers are using different bills as vehicles. The House's passed as an amendment to H.R. 1520, which now goes back to the Senate; the Senate's failed vote was on beginning debate on H.R. 2913, a House-passed Ukraine bill it is using as a shell.<Cite c="house-bill-vehicle" /><Cite c="senate-vehicle" /><Cite c="senate-vote-failed" /></p>
+      </section>
+
+      <section id="sides">
+        <h2 data-layer="fact">The sides</h2>
+        <p data-layer="narrative"><strong>Senate Democrats.</strong> Duckworth calls the war "an illegal conflict that Congress never debated, voted on or approved," and says cutting off its money is Congress's most powerful tool to end it.<Cite c="duckworth-illegal-war" /> Their amendment, she says, "says no to funding for offensive operations but still allows us to defend ourselves from attacks."<Cite c="sponsors-offensive-only" /> Sen. Tim Kaine of Virginia says "there is an openness" among Senate Republicans and the White House, and that the two sides are "in shouting distance."<Cite c="kaine-openness" /><Cite c="kaine-shouting-distance" /> They voted against starting debate on a package whose text they had not seen.<Cite c="dems-why-no" /><Cite c="schatz-no-text" /></p>
+        <p data-layer="narrative"><strong>Senate Republican leaders.</strong> Thune wants to pass the party's priorities in one bill with the funding before Democrats take control of Congress: "The goal is to get our bill done here." After the vote failed, he said, "The herd mentality that affects the Democrat caucus around here was on full display just now."<Cite c="thune-goal" /><Cite c="thune-herd" /> On Iran he said on Tuesday that "the issue of language on Iran is an open one, and there's a willingness to find a common ground there," and that the White House could accept limits that do not completely block its ability to respond in a crisis.<Cite c="thune-iran-open" /><Cite c="thune-blockade" /></p>
+        <p data-layer="narrative"><strong>The administration.</strong> Rubio says defending the country can mean striking first, and that he does not think any White House would support Congress "intruding" on the president's power to keep the country safe.<Cite c="rubio-quote" /> The White House had been sending Democrats edits to their language, but on Wednesday evening Trump signaled he would not agree to the limits, Politico reported.<Cite c="duckworth-very-close" /><Cite c="trump-post-iran" /></p>
+        <p data-layer="narrative"><strong>House Republicans.</strong> Speaker Mike Johnson calls the House stopgap "the simplest, nonpartisan way to ensure that you take the bullet out of the gun," and says it "does not preclude the ongoing work of the Senate."<Cite c="johnson-bullet" /> Rep. Tom Cole of Oklahoma, who chairs the House Appropriations Committee, says the Senate is "trying to work on a much bigger, more ambitious package." Of the House bill, he says, "We think this is pretty simple."<Cite c="cole-simple" /></p>
+        <p data-layer="narrative"><strong>What they agree on.</strong> Schumer and Johnson both say they want to avoid a shutdown.<Cite c="schumer-majority" /><Cite c="johnson-bullet" /> The Senate's stopgap matches the House's apart from minor technical changes and an added {n.faa} for air traffic control.<Cite c="senate-cr-released" /> Of Thune, Johnson says, "We don't have differing objectives."<Cite c="johnson-same-goal" /> Democrats in both chambers appear open to funding the government for now, whatever happens in the Iran talks.<Cite c="dems-open-stopgap" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>As senators describe it, the version under negotiation is narrower than the one Democrats released</h3>
+              <p data-layer="narrative">Duckworth announced her amendment with Kaine and Sen. Jeff Merkley of Oregon on December 1. It bars the Pentagon from spending money from this or any other law, including money moved in from other agencies, on any military operation against Iran until Congress authorizes the war.<Cite c="filed-any-act" /> It names the naval blockade of Iran's ports as one of those operations.<Cite c="filed-any-operation" /> It leaves four things funded: defending against an attack on Americans, support to allies that is not combat, intelligence work, and evacuating U.S. citizens.<Cite c="filed-four-exceptions" /> Duckworth's office sums it up as "no to funding for offensive operations."<Cite c="sponsors-offensive-only" /></p>
+              <p data-layer="narrative">The version she described on Tuesday would do less. "It just restricts the president from launching more offensive, unprovoked attacks," she told reporters.<Cite c="described-unprovoked" /> The Hill reported that she said the language would still allow pre-emptive defensive strikes against Iran and Navy convoys through the Strait of Hormuz; the released text allows defense against an attack and does not mention the strait.<Cite c="described-preemptive" /> She said the blockade would still be barred even if the text stopped naming it, and that she was "happy to negotiate on that point."<Cite c="blockade-negotiable" /> She also said money moved from other departments would still be barred.<Cite c="described-transfers" /></p>
+              <figure class="story-figure" data-layer="fact">
+                <figcaption><strong>The released amendment and the language senators describe now</strong></figcaption>
+                <DataTable columns={["", "Released December 1", "Described December 8"]} rows={rows} highlightColumn={2} />
+                <p class="chart-source">The released text, and Duckworth's words as reported by The Hill.{rowCites.map((c) => <Cite c={c} />)}</p>
+              </figure>
+              <p data-layer="narrative">Duckworth said on Wednesday she was going "line by line" over White House edits, and Democrats said they did not yet have the package's text.<Cite c="deal-text-not-public" /></p>
+            </li>
+            <li>
+              <h3>The deal runs into an objection the White House already made in June</h3>
+              <p data-layer="narrative">Democrats' amendment rests on the same kind of exception the White House objected to in June, and Rubio made the same objection again on Wednesday. In June, Congress passed a resolution directing the president to remove U.S. forces from hostilities with Iran, 215 to 208 in the House and 50 to 48 in the Senate; the administration said it lacked the force of law.<Cite c="hcr86-passed" /> Opposing it, the White House budget office wrote that its "narrow exception for defending against an attack" would block operations the president might need, and that he must be able "to disrupt attack preparations."<Cite c="june-objection" /> The amendment Democrats released in December allows defense "against an attack," the same kind of exception.<Cite c="filed-four-exceptions" /> On Wednesday, Rubio said: "Oftentimes, the way you defend against threat is to preempt it."<Cite c="rubio-quote" /></p>
+              <p data-layer="narrative">What was left open was the edited version. Duckworth said it would allow pre-emptive defensive strikes, The Hill reported; Rubio did not say whether that meets his objection, and its text has not been made public.<Cite c="described-preemptive" /><Cite c="rubio-unacceptable" /><Cite c="deal-text-not-public" /> By Wednesday evening Democrats said they had never received a promised White House call to finalize it, and Trump signaled he would not agree to the limits, Politico reported.<Cite c="no-wh-call" /><Cite c="trump-post-iran" /></p>
+              <QuoteCard speaker="Marco Rubio, secretary of state" when="December 9, 2026" where="answer to The Daily Signal" label="Clip posted by The Daily Signal">
+                <p>Oftentimes, the way you defend against threat is to preempt it, whether it's in Iran, in the Middle East, or anywhere in the world, and so I don't think this White House, nor do I think any White House or any presidency, would support Congress intruding on the president's rights and obligations under our Constitution to keep our country safe.<Cite c="rubio-quote" /></p>
+              </QuoteCard>
+              <p data-layer="narrative">Asked about Rubio's remarks, HuffPost reported, Sen. Susan Collins of Maine, the Republican who chairs the Appropriations Committee, said, "I don't understand that. They've been negotiating," and told reporters the language had been extremely close to final the night before.<Cite c="collins-reaction" /> Thune said, "We got to get clarification."<Cite c="thune-clarification" /> Republican Sen. John Kennedy has called any agreement a fiction because Trump describes the war as defensive, and Democratic Sen. Peter Welch has said the president has wide latitude to move money around.<Cite c="kennedy-welch" /> The released text answers part of that: it requires the Pentagon to tell Congress within three days whenever it spends under an exception, and to name the attack that required defensive force.<Cite c="filed-notice" /></p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="lapse">
+        <h2 data-layer="fact">If nothing passes by Friday</h2>
+        <p data-layer="narrative">The <a href={stopgap}>stopgap that funds the government now</a> covers all {n.bills} annual spending bills through December 11, and no fiscal 2027 spending law has been enacted since.<Cite c="deadline" /><Cite c="no-fy27-enacted" /> So a lapse on Saturday would reach every agency that runs on those bills. It would be the first lapse of all {n.bills} since October 1 to November 12, 2025; the January 31 to February 3, 2026 lapse hit six of the {n.bills}, and the one from February 14 to April 30 hit only Homeland Security.<Cite c="last-all-12" /><Cite c="government-wide" /></p>
+        <p data-layer="narrative">Work paid for with money that has not lapsed can go on.<Cite c="unlapsed-continues" /> That includes work paid from the 2025 tax-and-spending law, which gave the Pentagon {n.obbbaReceived} for shipbuilding, missile defense, munitions and other needs, money it can commit until September 2029; the Pentagon said it had committed {n.obbbaObligated} of it by September 30.<Cite c="obbba-what" /><Cite c="unlapsed-continues" /><Cite c="obbba-obligated" /> Trump told reporters on Monday that a shutdown would "affect less Iran because Iran is pretty much funded." That was the day he <a href={troops}>posted that a shutdown would force troops out of Asia, Europe and Africa</a>.<Cite c="trump-iran-funded" /></p>
+        <p data-layer="narrative">Either bill, once law, would fund veterans programs, military construction and Congress for the full year, so any later lapse would be partial.<Cite c="later-lapse-partial" /></p>
+      </section>
+
+      <section id="why-now">
+        <h2 data-layer="fact">Why the war is in the funding fight</h2>
+        <p data-layer="narrative">Senate Democratic leader Chuck Schumer says Democrats want to rein in the war and avoid a shutdown "right as our majority is about to take power."<Cite c="schumer-majority" /> The Associated Press reports that after <a href="/events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/">sweeping midterm victories</a>, Democrats would control both the House and the Senate by March.<Cite c="dems-control-march" /> Both stopgaps already add some Pentagon money, including for a Columbia-class submarine and another Virginia-class submarine, and $2 billion for military cybersecurity and artificial intelligence.<Cite c="stopgap-defense-money" /> The restocking money would come in a separate defense supplemental that is still being negotiated; lawmakers close to the talks predict about $100 billion, and neither bill released this week contains it.<Cite c="supplemental-unwritten" /></p>
+        <p data-layer="narrative">Thune has called putting the blockade in the restrictions a "bridge too far," and said the White House could accept limits that do not completely block its ability to respond in a crisis.<Cite c="thune-blockade" /> Rep. Rosa DeLauro of Connecticut, the top Democrat on the House Appropriations Committee, voted for the House bill. She said the draft Iran language she had seen, set against talk of a $100 billion defense supplemental, was "weak," though she did not know what had been updated.<Cite c="delauro-saw" /></p>
+      </section>
+
+      <section id="coverage">
+        <h2 data-layer="fact">What the coverage got wrong</h2>
+        <div data-layer="fact">
+        <OutletCheck outlet="HNGN" date="December 7, 2026" claim={`wrote that the amendment would "bar money provided by the stopgap."`} verdict={`The released text reaches money from "this or any other Act," including money moved in from other agencies.`} chip="too narrow" status="warn" cites={[{ c: "hngn-stopgap-only" }, { c: "filed-any-act" }]} />
+        <OutletCheck outlet="Roll Call, Reuters, HNGN" date="December 3 to 9, 2026" claim={`called a December 12 lapse a "partial" shutdown.`} verdict={`All 12 spending bills run on the stopgap and none has been enacted, so a lapse on Saturday would reach all 12. It would be partial only after one of the two bills became law.`} chip="wrong scope" status="warn" cites={[{ c: "partial-wording" }, { c: "deadline" }, { c: "no-fy27-enacted" }, { c: "later-lapse-partial" }]} />
+        </div>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">After the vote, Thune moved Wednesday night to set up a vote on the House-passed stopgap, Politico reported, while saying the rest of his list was "still being discussed." Politico wrote that hopes of attaching Iran limits to a short-term bill appear, effectively, over.<Cite c="thune-turns-house" /> Earlier that day Sen. John Cornyn of Texas, an adviser to the Senate Republican leadership, had said, "If they won’t vote for it, looks like we’re headed toward a CR," meaning a stopgap.<Cite c="cornyn-headed-to-cr" /> Senate Democrats say they could accept the House bill and put off the defense policy bill and the farm bill to 2027, when they will hold 56 Senate seats.<Cite c="dems-accept-house" /> Duckworth has said the Iran language is "not what’s going to shut down government."<Cite c="dems-open-stopgap" /> Schumer said Thune had tried to move forward "without bipartisan agreement on its scope, substance or path forward."<Cite c="schumer-after-vote" /> Kaine said the Iran talks would go on, because the White House still wants the defense money, and that the House being in session next week could give Democrats more chances to enact their limits.<Cite c="kaine-talks-continue" /><Cite c="kaine-next-week" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
