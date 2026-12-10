@@ -1,6 +1,6 @@
 export const subject = {
   title: "Government funding",
-  dek: "The September 2026 stopgap keeps all 12 annual spending bills running at fiscal year 2026 rates through December 11. On December 9 the House passed a stopgap to March 19, 344-74, while Senate Democrats negotiated limits on the Iran war with the White House and Secretary of State Rubio called a funding bill restricting offensive strikes on Iran unacceptable.",
+  dek: "The September 2026 stopgap keeps all 12 annual spending bills running at fiscal year 2026 rates through December 11. On December 9 the House passed a stopgap to March 19, 344-74. That evening the Senate voted 45-50 against starting debate on Majority Leader John Thune's bigger package, as Democrats held out for limits on the Iran war, and Thune moved to take up the House stopgap instead.",
   current: [
     { label: "House vote", value: "370-48", unit: "", as_of: "2026-09-01", record_id: "house-clerk-roll286", source_value: "370", source_unit: "yeas", source_sentence: "On Motion to Suspend the Rules and Concur in the Senate Amendments" },
     { label: "Senate vote", value: "90-6", unit: "", as_of: "2026-08-08", record_id: "senate-vote-228", source_value: "90", source_unit: "yeas", source_sentence: "Bill Passed (90-6, 3/5 majority required)" },
@@ -16,6 +16,6 @@ export const listing = {
   title: "Government funding",
   topic: "Congress",
   keywords: "continuing resolution shutdown appropriations Congress House Senate",
-  description: "The September 2026 stopgap keeps all 12 annual spending bills running at fiscal year 2026 rates through December 11. On December 9 the House passed a stopgap to March 19, 344-74, while Senate Democrats negotiated limits on the Iran war with the White House and Secretary of State Rubio called a funding bill restricting offensive strikes on Iran unacceptable.",
+  description: "The September 2026 stopgap keeps all 12 annual spending bills running at fiscal year 2026 rates through December 11. On December 9 the House passed a stopgap to March 19, 344-74. That evening the Senate voted 45-50 against starting debate on Majority Leader John Thune's bigger package, as Democrats held out for limits on the Iran war, and Thune moved to take up the House stopgap instead.",
   rank: 7,
 };
