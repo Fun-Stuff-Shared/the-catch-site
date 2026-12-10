@@ -2,7 +2,7 @@
 
 - must fix: 10
 - page: sha256:9301e517358335ef6b6125b4bf2df26ed54da93bb5f308ecde79a5a9a10893fd
-- closed: sha256:810f95821b70f2b7e2e074dbe4443724800472109260101dfafaaf0bd2d1fcab
+- closed: sha256:bb6c12adef18b124248b399af79fb7170dd2e239eb15942da9156efeca303309
 - read: 2026-12-09T20:47:46+00:00
 - model: opus
 - story type: claim
@@ -305,7 +305,7 @@ What the story view says now that it did not when it was read (- before, + now).
 -Checks out. Right for the annual spending bills: all 12 would lapse.
 -Work paid with money that has not lapsed would go on.
 -Thune can call the Senate's first vote whenever he and Schumer agree. He has not said whether he will take up the House bill instead: "We're not having that conversation right now," he said Wednesday. Republican Sen. John Hoeven of North Dakota said the Iran language would get its own amendment vote, so senators could fund the government even if it fails, and Duckworth said she would accept that. Democrats in both chambers appear open to funding the government for now whatever happens in the Iran talks; Duckworth said the Iran language is "not what’s going to shut down government." Kaine said the talks would go on even if the Senate passes the House bill, because the White House still wants the defense money.
-+Thune sets the time of the Senate's first vote, in consultation with Schumer. He has not said whether he will take up the House bill instead: "We're not having that conversation right now," he said Wednesday. Republican Sen. John Hoeven of North Dakota said the Iran language would get its own amendment vote, so senators could fund the government even if it fails, and Duckworth said she would accept that. Duckworth said the Iran language is "not what’s going to shut down government." Kaine said the talks would go on even if the Senate passes the House bill, because the White House still wants the defense money.
++Thune sets the time of the Senate's first vote, in consultation with Schumer. He has not said whether he will take up the House bill instead: "We're not having that conversation right now," he said Wednesday morning. Later on Wednesday, Sen. John Cornyn of Texas, an adviser to the Senate Republican leadership, said Republicans might have to drop the broader package: "If they won’t vote for it, looks like we’re headed toward a CR," meaning a stopgap. Thune has resisted taking up the House bill before Friday, The Hill reports; he had said that if the Senate got onto its shell bill, "we’ll have a 30-hr window" to reach a deal on the supplemental, which The Hill ties to the Iran language. Republican Sen. John Hoeven of North Dakota said the Iran language would get its own amendment vote, so senators could fund the government even if it fails, and Duckworth said she would accept that. Duckworth said the Iran language is "not what’s going to shut down government." Kaine said the talks would go on even if the Senate passes the House bill, because the White House still wants the defense money.
 +25 Duckworth, Kaine, Merkley Announce New Amendment to Cut Off Funding from Trump’s Illegal Iran War · published 2026-12-01
 -25 Reuters, December 7 · published 2026-12-07
 -26 Associated Press, December 7 · published 2026-12-07
@@ -334,4 +334,5 @@ What the story view says now that it did not when it was read (- before, + now).
 +36 White House, Democrats Near Iran War Deal as Shutdown Looms · published 2026-12-09
 +37 Size and shape of spending package a wild card as talks ramp up · published 2026-12-03
 +38 House unveils short-term funding bill to avoid shutdown as Senate eyes broader deal · published 2026-12-08
++47 Thune delays vote on shutdown motion after Democrats object · published 2026-12-09
 ```
