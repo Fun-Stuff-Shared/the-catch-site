@@ -10,7 +10,7 @@
     "development-house-stopgap-funding-bill-and-shutdown-negotiations",
     "development-fiscal-spending-package-and-partial-government-shutdown"
   ],
-  "story_title": "Shutdown looms Friday as Senate stalls over Iran war limits the White House resists",
+  "story_title": "Senate blocks Thune's funding plan 45-50 over Iran limits; Thune turns to House stopgap",
   "sub_events": [
     {
       "id": "house-vote-2026-12-09",
@@ -876,6 +876,55 @@
       "capture_run": "quarry-wire-scheduled-20261209T230055Z",
       "capture_raw_sha256": "sha256:addd4601d428ef883299f3f07055fd9f03e0aea409ecb52502a4918fa3a56b46",
       "captured_at": "2026-12-10T00:04:56.283713Z"
+    },
+    {
+      "id": "senate-vote-300-2026-12-09",
+      "title": "Senate roll call vote 300: motion to begin debate on H.R. 2913",
+      "publisher": "U.S. Senate",
+      "date": "2026-12-09",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00300.htm",
+      "pinned_path": "data/sources/government-funding/senate-vote-300-2026-12-09.htm",
+      "text_path": "data/sources/government-funding/senate-vote-300-2026-12-09.txt",
+      "pinned_sha256": "sha256:5548934d896cac45c116eaae27bb4f95ece24b1024c980bfe8068948f8bb9349",
+      "text_sha256": "sha256:ad81f4816cd0c16c15a38d5e737f8b7bebca57a1513cb0e55f9e5a35afeb9925",
+      "quote": "Proceed Rejected",
+      "quote_span_check": "byte_exact",
+      "about": "The Senate's failed first vote on the shell bill for Thune's package",
+      "capture_status": "Fetched with curl from senate.gov; text is the page with tags stripped"
+    },
+    {
+      "id": "hill-dems-block-2026-12-09",
+      "title": "Senate Democrats block ‘shell bill’ to fund government, avoid shutdown",
+      "publisher": "The Hill",
+      "date": "2026-12-09",
+      "url": "https://thehill.com/homenews/senate/6270332-senate-democrats-block-thune-funding-bill/",
+      "pinned_path": "data/sources/coverage/hill-dems-block-2026-12-09.html",
+      "text_path": "data/sources/coverage/hill-dems-block-2026-12-09.txt",
+      "pinned_sha256": "sha256:2677ab10751576dc98e8ed414fd190919ac711ca59c5899bc3dc75e520dad769",
+      "text_sha256": "sha256:007cb05e03d8e7fe388a14658144c2a36cb02ceab9bcf9f94e67ce8859a95b08",
+      "quote": "The Senate voted 45 to 50 to defeat a cloture motion to advance the measure",
+      "quote_span_check": "byte_exact",
+      "about": "The Hill on the failed vote and Thune's floor remarks",
+      "capture_run": "capture-oneoff-20261210T061945Z",
+      "capture_raw_sha256": "sha256:2677ab10751576dc98e8ed414fd190919ac711ca59c5899bc3dc75e520dad769",
+      "captured_at": "2026-12-10T06:19:47.728484Z"
+    },
+    {
+      "id": "politico-iran-stalemate-2026-12-09",
+      "title": "Thune readies vote on House funding patch amid Iran stalemate",
+      "publisher": "Politico (via Yahoo News)",
+      "date": "2026-12-10",
+      "url": "https://www.yahoo.com/news/politics/articles/stalemate-over-iran-war-funding-004806492.html",
+      "pinned_path": "data/sources/coverage/politico-iran-stalemate-2026-12-09.html",
+      "text_path": "data/sources/coverage/politico-iran-stalemate-2026-12-09.txt",
+      "pinned_sha256": "sha256:8aaa0f7761864245bb5e47fd6aaa3375fff058e5cd6e1c8b4d3b130f436c4e61",
+      "text_sha256": "sha256:1e5f3f670a162fd9cf05d36b25d341ffaff1b77eb5c901408103165428b2ea56",
+      "quote": "Senate Majority Leader John Thune is moving ahead with a House-passed stopgap funding bill",
+      "quote_span_check": "byte_exact",
+      "about": "Politico on Thune turning to the House stopgap after the failed vote, and Trump's post",
+      "capture_run": "capture-oneoff-20261210T061945Z",
+      "capture_raw_sha256": "sha256:8aaa0f7761864245bb5e47fd6aaa3375fff058e5cd6e1c8b4d3b130f436c4e61",
+      "captured_at": "2026-12-10T06:19:48.517215Z"
     }
   ],
   "story_sources": [
@@ -957,13 +1006,6 @@
       "usage": "The House stopgap text: funding to March 19, two full-year bills, no Iran language"
     },
     {
-      "id": "senate-votes-2026-12-09",
-      "group": "primary",
-      "label": "Senate roll call votes, 119th Congress, 2nd session",
-      "meta": " · published 2026-12-09",
-      "usage": "The Senate vote list as of the afternoon of December 9: no vote yet on a funding bill"
-    },
-    {
       "id": "senate-calendar-2026-12-09",
       "group": "primary",
       "label": "Senate Calendar of Business, December 9, 2026",
@@ -990,13 +1032,6 @@
       "label": "Senate zeroes in on deal to prevent shutdown, limit Iran war",
       "meta": " · published 2026-12-09",
       "usage": "The Hill's account of the emerging Iran language and the Senate package, Dec. 9"
-    },
-    {
-      "id": "hill-senate-text-2026-12-09",
-      "group": "coverage",
-      "label": "Senate unveils text of bill to avert shutdown",
-      "meta": " · published 2026-12-09",
-      "usage": "The Hill on the Senate stopgap text"
     },
     {
       "id": "huffpost-2026-12-09",
@@ -1207,6 +1242,27 @@
       "label": "Thune delays vote on shutdown motion after Democrats object",
       "meta": " · published 2026-12-09",
       "usage": "Thune's later Wednesday remarks on a fallback stopgap and the Iran talks"
+    },
+    {
+      "id": "senate-vote-300-2026-12-09",
+      "group": "primary",
+      "label": "Senate roll call vote 300: motion to begin debate on H.R. 2913",
+      "meta": " · published 2026-12-09",
+      "usage": "The 45-50 vote, who voted no"
+    },
+    {
+      "id": "hill-dems-block-2026-12-09",
+      "group": "coverage",
+      "label": "Senate Democrats block ‘shell bill’ to fund government, avoid shutdown",
+      "meta": " · published 2026-12-09",
+      "usage": "Why Democrats voted no; Thune's floor case; Democrats' fallback"
+    },
+    {
+      "id": "politico-iran-stalemate-2026-12-09",
+      "group": "coverage",
+      "label": "Thune readies vote on House funding patch amid Iran stalemate",
+      "meta": " · published 2026-12-10 (Politico, carried by Yahoo News)",
+      "usage": "Thune's turn to the House bill; Trump's post; reactions after the vote"
     }
   ],
   "story_type": "claim",
