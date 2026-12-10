@@ -62,7 +62,7 @@ Officials now project two more increases next year; the law lets a president rem
 
 ## The plan
 
-Headline: Trump pressed Fed governors to cut, citing "no inflation" and outdated rates; the Fed raised 12-0
+Headline: Trump pressed the Fed to cut rates, saying there is "no inflation"; the Fed raised 12-0, calling inflation "elevated"
 Alternatives for the lead: "Trump told Fed governors there's no inflation. The Fed raised rates 12-0" (overstates who received it); "Trump's rate chart for Fed governors was out of date; the Fed raised anyway".
 
 What a stranger needs first:

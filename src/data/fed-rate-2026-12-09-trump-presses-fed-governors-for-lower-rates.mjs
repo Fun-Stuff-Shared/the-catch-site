@@ -34,7 +34,7 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates",
-  title: "Trump pressed Fed governors to cut, citing “no inflation” and outdated rates; the Fed raised 12-0",
+  title: "Trump pressed the Fed to cut rates, saying there is “no inflation”; the Fed raised 12-0, calling inflation “elevated”",
   dek: `Consumer prices were up ${n.cpi} in the year to September, and on December 5, when the email went out, four of the eight foreign rates on Trump's chart were already out of date.`,
   name: "Trump's email to Fed governors and the December rate rise",
   date: "2026-12-09",
