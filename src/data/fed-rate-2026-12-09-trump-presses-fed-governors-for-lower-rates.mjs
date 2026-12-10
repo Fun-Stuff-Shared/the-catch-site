@@ -35,7 +35,7 @@ export const n = {
 export const event = {
   slug: "fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates",
   title: "Trump pressed the Fed to cut rates, saying there is “no inflation”; the Fed raised 12-0, calling inflation “elevated”",
-  dek: `Consumer prices were up ${n.cpi} in the year to September, and on December 5, when the email went out, four of the eight foreign rates on Trump's chart were already out of date.`,
+  dek: `An aide emailed members of the Fed's board a message from Trump on December 5, according to people familiar with it; the message says every point of interest costs the U.S. $660 billion. On December 9 the Fed's rate committee voted 12-0 to raise its rate, and the median of its officials' projections has the rate rising from 4.1 percent at the end of 2026 to 4.6 percent at the end of 2027.`,
   name: "Trump's email to Fed governors and the December rate rise",
   date: "2026-12-09",
   updated: "2026-12-09",
