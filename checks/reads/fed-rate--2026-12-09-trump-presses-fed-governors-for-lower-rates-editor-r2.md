@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:d3f368027540714bf6a62de78ce052a6ceeec4d701c42ac387fb0196df71bf94
-- closed: sha256:b7ee8ec31275bd7b10517364cc2beb9f7861b1dc05b46954ed3a3d28c7fc704e
+- closed: sha256:f56864902ed407d3fab71cd32bc82d57124b6fdfc26f03a5bdbccc4d66a51d88
 - read: 2026-12-09T21:05:32+00:00
 - model: opus
 - story type: claim
@@ -222,10 +222,14 @@ Smaller points, most reader impact first. Fix the ones worth it; nothing waits o
 What the story view says now that it did not when it was read (- before, + now).
 
 ```
+-The federal funds rate [link: /events/fed-rate/] · Dec. 9, 2026
 -Trump pressed Fed governors to cut, citing “no inflation” and outdated rates; the Fed raised 12-0
 -Consumer prices were up 3.7% from a year earlier, and four of the eight central banks on Trump's chart had raised their rates since its numbers were current.
++The federal funds rate [link: /events/fed-rate/] · Dec. 9, 2026 · Updated Dec. 11, 2026
 +Trump pressed the Fed to cut rates, saying there is “no inflation”; the Fed raised 12-0, calling inflation “elevated”
 +An aide emailed members of the Fed's board a message from Trump on December 5, according to people familiar with it; the message says every point of interest costs the U.S. $660 billion. On December 9 the Fed's rate committee voted 12-0 to raise its rate, and the median of its officials' projections has the rate rising from 4.1 percent at the end of 2026 to 4.6 percent at the end of 2027.
+-rise in U.S. consumer prices over the year to September
++rise in U.S. consumer prices over the year to November on the CPI; on PCE, the measure the Fed's 2% goal uses, 3.8% to October
 -foreign rates on Trump's chart that their central banks had already raised
 -On Saturday evening, December 5, Natalie Harp, an aide who often sends messages on President Trump's behalf, emailed members of the Federal Reserve's Board of Governors a message from him demanding lower interest rates, according to people familiar with it. The board's seven governors serve 14-year terms and hold seven of the 12 votes on the committee that sets the Fed's rate. The message said "There is no Inflation," and, according to one of CNBC's sources, it came with a chart titled "U.S. HAS THE HIGHEST INTEREST RATE." On Tuesday evening Trump posted the same text on Truth Social, addressed to the board, about an hour after The New York Times asked the White House about the email.
 -On Wednesday the committee raised its rate by a quarter point, to a range of 4 to 4¼ percent, by a vote of 12 to 0. It said inflation "remains elevated" and that the increase will help bring it back to the Fed's 2 percent goal. It was the second increase this year, after the increase in September [link: /events/fed-rate/2026-09-16-unanimous-quarter-point-hike/]. The chair, Kevin Warsh, whom Trump picked and who took office in May, said he did not receive the email, and that the governors who told him about it did not treat it as consequential news.
@@ -236,15 +240,22 @@ What the story view says now that it did not when it was read (- before, + now).
 +Four days after the email, on Wednesday, the Fed raised its rate instead: its rate committee voted 12 to 0 for a quarter-point increase, to a range of 4 to 4¼ percent from December 10. It said inflation "remains elevated" and that the increase will help bring it back to the Fed's 2 percent goal. The median of the Fed officials' own projections adds two more increases next year.
 +It was the second increase this year, after the increase in September [link: /events/fed-rate/2026-09-16-unanimous-quarter-point-hike/]. The board's seven governors serve 14-year terms and hold seven of the 12 votes on the rate committee. According to one of CNBC's sources, the email came with a chart titled "U.S. HAS THE HIGHEST INTEREST RATE." On Tuesday evening Trump posted the same text on Truth Social, addressed to the board, about an hour after The New York Times asked the White House about the email. The chair, Kevin Warsh, whom Trump picked and who took office in May, said he did not receive the email, and that the governors who told him about it did not treat it as consequential news. No law bars a president from contacting Fed officials, but it has historically been rare.
 -The message says: "There is no Inflation and, even if there is, we shouldn’t stifle our Growth." Consumer prices in September were 3.7% higher than a year earlier. There is no October comparison, because the government did not collect October 2025 prices during that year's shutdown. The Fed's preferred measure, the price index for personal consumption expenditures, rose 3.8% in the year to October, or 3.3% leaving out food and energy. The Fed's goal is 2 percent.
-+The message says: "There is no Inflation and, even if there is, we shouldn’t stifle our Growth." Consumer prices in September were 3.7% higher than a year earlier. There is no October comparison, because the Labor Department lists the October 2025 figure as unavailable due to that year's funding lapse. The Fed's preferred measure, the price index for personal consumption expenditures, rose 3.8% in the year to October, or 3.3% leaving out food and energy. The Fed's goal is 2 percent.
++The message says: "There is no Inflation and, even if there is, we shouldn’t stifle our Growth." The Fed's goal is inflation of 2 percent, measured by the price index for personal consumption expenditures (PCE). That index rose 3.8% in the year to October, or 3.3% leaving out food and energy.
++In a Truth Social post on December 6, the day after the email, Trump went further: "THERE IS NO REAL INFLATION, THERE IS DEFLATION." The Labor Department's consumer price index (CPI), a different measure from the one the Fed's goal uses, came out for November on December 10, the day after the Fed's vote. It shows prices 3.7% higher than a year earlier, the same as in September. Within November prices fell 0.1%, as the gasoline index fell 8.6%; the release calls gasoline the largest contributor to that drop. Leaving out food and energy, the index rose 0.2% in November and 2.9% over the year.
 -The chart sets the U.S. at 3.75 percent, the low end of the Fed's range before Wednesday, above eight economies. Its figures for Japan and the euro area were current at the same time only from September 16 to September 23, 2026: the euro area's rate reached 2.50 percent on September 16, and Japan's left 1.00 percent on September 24. Since then South Korea, Canada, Sweden and Japan have all raised their rates, so by December 5 four of the eight bars showed rates their own central banks had already left behind. The bar for China is not its policy rate. The 3.00 percent is China's one-year loan prime rate, a benchmark for bank lending; the People's Bank of China runs its daily operations at 1.25 percent.
 +The chart sets the U.S. at 3.75 percent, the low end of the Fed's range before Wednesday, above eight economies. Its figures for Japan and the euro area were current at the same time only from September 16 to September 23, 2026: the euro area's rate reached 2.50 percent on September 16, and Japan's left 1.00 percent on September 24. Since then South Korea, Canada, Sweden and Japan have all raised their rates, so by December 5 four of the eight bars showed rates their own central banks had already left behind. The U.S. still tops those eight at current rates; it does not top the world. The bar for China shows its one-year loan prime rate, 3.0 percent, a benchmark for bank lending; the rate the People's Bank of China sets for its own daily operations is 1.25 percent.
+-CPI 3.7% (Sept.)
++CPI 3.7% (Nov.)
 -3.00% → 1.25% policy rate; 3.0% is the loan prime rate
 +3.00% → 1.25% overnight operations; 3.0% is the loan prime rate
 -2.25% → 2.50% since Oct. 28; 2.75% from Dec. 9
 +2.25% → 2.50% from Oct. 29; 2.75% from Dec. 10
+-CPI 0.9% (Oct.)
++CPI 1.9% (Nov.)
 -Highlighted rows: the chart's figure is out of date or is not the policy rate. Consumer prices are each economy's headline measure and latest month; the euro area's is Eurostat's harmonised index, New Zealand's is quarterly.
+-Economies left off the chart charge more than the U.S. Brazil's rate is 13.75%, Mexico's 6.25%, India's 6.00% and Australia's 4.85%; Britain's is 4 percent, the top of the Fed's range before Wednesday.
 +Highlighted rows: the chart's figure is out of date or is not the central bank's own operating rate. Consumer prices are each economy's headline measure and latest month; the euro area's is Eurostat's harmonised index, New Zealand's is quarterly.
++Several economies left off the chart charge more than the U.S.: Brazil's rate is 13.75%, Mexico's 6.25%, India's 6.00% and Australia's 4.85%. Britain's is 4 percent, the top of the Fed's range before Wednesday.
 -The message says every point of interest costs $660 billion. The Congressional Budget Office estimates that if every Treasury rate, from three-month bills to ten-year notes, stayed a tenth of a point higher, deficits would grow by amounts that rise each year to $60 billion in 2036, because the cost mounts as the Treasury replaces debt that comes due. CBO says the estimate scales to a full point. Its figure assumes every Treasury rate, short and long, moves by the full amount, not only the federal funds rate the Fed sets. A point held for a decade would therefore come to about $600 billion a year by 2036, close to the message's figure.
 -In the first years, a point reaches much less of the debt. The federal government owes $40.83 trillion, $33.05 trillion of it to the public. Only the $8.29 trillion in Treasury bills and floating-rate notes take on a new rate at once; the rest reprices as notes and bonds come due. A point on the bills and floating-rate notes comes to about $83 billion a year, and on all of today's debt held by the public, once it has rolled over, about $331 billion. CBO's larger figure for 2036 also counts the borrowing added over the decade.
 +The message says every point of interest costs $660 billion. The Congressional Budget Office estimates that if every Treasury rate, from three-month bills to ten-year notes, stayed a tenth of a point higher, deficits would grow by amounts that rise each year to $60 billion in fiscal 2036, because the cost mounts as the Treasury replaces debt that comes due. CBO says the estimate scales to a full point. Its figure assumes every Treasury rate, short and long, moves by the full amount, not only the federal funds rate the Fed sets. Only a point held for a decade would come to about $600 billion a year, in fiscal 2036, close to the message's figure.
@@ -258,5 +269,77 @@ What the story view says now that it did not when it was read (- before, + now).
 -CNBC, December 8, 2026, reported that a White House official confirmed the email and the post were identical. Checks out against the post's text.
 +CNBC, December 8, 2026, reported that a White House official confirmed the email and the post were identical. Consistent with the Times and ABC's sources, which report the same match.
 -The median of the 18 officials' projections puts the rate at 4.6 percent at the end of 2027, against 4.1 now; their individual projections run from 3.6 to 4.9 percent, and none is a decision. The blackout ends December 10, after which officials can speak about policy again. The White House committee holds its hearing on Cook on December 14, and the next report in her lawsuit is due January 12, 2027.
-+The median of the 18 officials' projections puts the rate at 4.6 percent at the end of 2027, against 4.1 at the end of 2026; their individual projections run from 3.6 to 4.9 percent, and none is a decision. The blackout ends December 10, after which officials can speak about policy again. The White House committee holds its hearing on Cook on December 14, and the next report in her lawsuit is due January 12, 2027.
++The median of the 18 officials' projections puts the rate at 4.6 percent at the end of 2027, against 4.1 at the end of 2026; their individual projections run from 3.6 to 4.9 percent, and none is a decision. The blackout ended December 10, and officials can speak about policy again. The White House committee holds its hearing on Cook on December 14, and the next report in her lawsuit is due January 12, 2027.
+-33 Statistics Sweden, CPI Oct. 2026 · 2026-11-12
+-34 Bank of Japan, Sept. 18, 2026 · 2026-09-18
+-35 Statistics Bureau of Japan, CPI Oct. 2026 · 2026-11-20
+-36 Swiss National Bank, Sept. 24, 2026 · 2026-09-24
+-37 Swiss FSO, CPI Nov. 2026 · 2026-12-02
+-38 Bank of England, Bank Rate · 2026-11-05
+-39 ONS, CPI Oct. 2026 · 2026-11-18
+-40 Reserve Bank of Australia, Dec. 8, 2026 · 2026-12-08
+-41 ABS, CPI Oct. 2026 · 2026-11-25
+-42 Banco de México, Nov. 5, 2026 · 2026-11-05
+-43 Banco Central do Brasil, Nov. 4, 2026 · 2026-11-04
+-44 Reserve Bank of India, Dec. 4, 2026 · 2026-12-04
+-45 CBO, rules of thumb, 2026 to 2036 · published 2026-04-21
+-46 Bank of Japan, June 16, 2026 · 2026-06-16
+-47 White House memorandum on Cook, Oct. 7, 2026 · signed 2026-10-07
+-48 Fed, Board members 1914 to present · read 2026-12-09
++33 Bank of Japan, Sept. 18, 2026 · 2026-09-18
++34 Statistics Bureau of Japan, CPI Oct. 2026 · 2026-11-20
++35 Swiss National Bank, Sept. 24, 2026 · 2026-09-24
++36 Swiss FSO, CPI Nov. 2026 · 2026-12-02
++37 Bank of England, Bank Rate · 2026-11-05
++38 ONS, CPI Oct. 2026 · 2026-11-18
++39 Reserve Bank of Australia, Dec. 8, 2026 · 2026-12-08
++40 ABS, CPI Oct. 2026 · 2026-11-25
++41 Banco de México, Nov. 5, 2026 · 2026-11-05
++42 Banco Central do Brasil, Nov. 4, 2026 · 2026-11-04
++43 Reserve Bank of India, Dec. 4, 2026 · 2026-12-04
++44 CBO, rules of thumb, 2026 to 2036 · published 2026-04-21
++45 Bank of Japan, June 16, 2026 · 2026-06-16
++46 White House memorandum on Cook, Oct. 7, 2026 · signed 2026-10-07
++47 Fed, Board members 1914 to present · read 2026-12-09
++48 BLS, Consumer Price Index, Nov. 2026 · released 2026-12-10
++49 Federal Reserve, Statement on Longer-Run Goals and Monetary Policy Strategy · adopted 2025-08-22
++50 Statistics Sweden, CPI Nov. 2026 · 2026-12-11
+-49 Warsh press conference clip, Dec. 9, 2026 (Bulwark Clips) · posted 2026-12-09
+-50 Warsh press conference clip, Dec. 9, 2026 (Yahoo Finance) · posted 2026-12-09
+-51 Warsh press conference clip, Dec. 9, 2026 (C-SPAN) · posted 2026-12-09
+-52 Trump on Cook, Oct. 10, 2026 (Katherine Doyle on X) · posted 2026-10-10
+-53 Atlanta Fed, Blackout periods · read 2026-12-09
++51 Warsh press conference clip, Dec. 9, 2026 (Bulwark Clips) · posted 2026-12-09
++52 Warsh press conference clip, Dec. 9, 2026 (Yahoo Finance) · posted 2026-12-09
++53 Warsh press conference clip, Dec. 9, 2026 (C-SPAN) · posted 2026-12-09
++54 Trump on Cook, Oct. 10, 2026 (Katherine Doyle on X) · posted 2026-10-10
++55 Atlanta Fed, Blackout periods · read 2026-12-09
+-54 The New York Times · published 2026-12-08
+-55 CNBC · published 2026-12-08
+-56 ABC News · published 2026-12-09
+-57 The Wall Street Journal · published 2026-12-09
+-58 USA Today · published 2026-12-09
+-59 CBS News · published 2026-12-09
+-60 The Hill · published 2026-12-09
+-61 The Guardian · published 2026-12-09
+-62 Associated Press (PBS) · published 2026-12-09
+-63 The Wall Street Journal (live coverage) · published 2026-12-09
+-64 CNBC · published 2026-11-04
+-65 Associated Press · published 2026-11-17
+-66 The Wall Street Journal · published 2026-11-20
+-67 Nick Timiraos on X · posted 2026-12-09
++56 The New York Times · published 2026-12-08
++57 CNBC · published 2026-12-08
++58 ABC News · published 2026-12-09
++59 The Wall Street Journal · published 2026-12-09
++60 USA Today · published 2026-12-09
++61 CBS News · published 2026-12-09
++62 The Hill · published 2026-12-09
++63 The Guardian · published 2026-12-09
++64 Associated Press (PBS) · published 2026-12-09
++65 The Wall Street Journal (live coverage) · published 2026-12-09
++66 CNBC · published 2026-11-04
++67 Associated Press · published 2026-11-17
++68 The Wall Street Journal · published 2026-11-20
++69 Nick Timiraos on X · posted 2026-12-09
 ```
