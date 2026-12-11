@@ -591,7 +591,7 @@
   },
   {
    "id": "sweden-rate",
-   "says": "Sweden's policy rate rose from 1.75% to 2.00% effective November 11; Swedish consumer prices (CPI) rose 0.9% in the year to October, 1.1% on the CPIF measure the Riksbank targets.",
+   "says": "Sweden's policy rate rose from 1.75% to 2.00% effective November 11; Swedish consumer prices (CPI) rose 1.9% in the year to November, and 1.9% on the CPIF measure the Riksbank targets.",
    "status": "fact",
    "load": [
     "catch",
@@ -607,15 +607,15 @@
      "passage": "| 30/9/2026 | 1.75 | 0.00 |"
     },
     {
-     "record": "scb-cpi-2026-10",
-     "passage": "The inflation rate according to the CPIF (Consumer Price Index with fixed interest rate) was 1.1 percent in October"
+     "record": "scb-cpi-2026-11",
+     "passage": "The inflation rate according to the CPI in November 2026 was 1.9 percent, up from 0.9 percent in October."
     },
     {
-     "record": "scb-cpi-2026-10",
-     "passage": "The inflation rate according to the CPI in October 2026 was 0.9 percent"
+     "record": "scb-cpi-2026-11",
+     "passage": "The inflation rate according to the CPIF (Consumer Price Index with fixed interest rate) was 1.9 percent in November, up from 1.1 percent in October."
     }
    ],
-   "short": "Sweden: 2.00% since Nov. 11; CPI 0.9% (Oct.)"
+   "short": "Sweden: 2.00% since Nov. 11; CPI 1.9% (Nov.)"
   },
   {
    "id": "japan-rate",
@@ -1176,19 +1176,15 @@
   },
   {
    "id": "inflation-cpi-compare",
-   "says": "On headline consumer-price measures, U.S. inflation (3.7% in the year to September) is higher than in six of the chart's eight economies and level with the euro area and New Zealand (3.7% each).",
+   "says": "On headline consumer-price measures, U.S. inflation (3.7% in the year to November) is higher than in six of the chart's eight economies and level with the euro area (3.7% in Eurostat's November flash estimate) and New Zealand (3.7% in the year to the September quarter).",
    "status": "fact",
    "load": [
     "catch"
    ],
    "evidence": [
     {
-     "record": "bls-cpi-2026",
-     "passage": "\"year\":\"2026\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"336.940\""
-    },
-    {
-     "record": "bls-cpi-2026",
-     "passage": "\"year\":\"2025\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"324.800\""
+     "record": "bls-cpi-2026-11",
+     "passage": "Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment."
     },
     {
      "record": "nbs-cpi-2026-11",
@@ -1203,8 +1199,8 @@
      "passage": "The Consumer Price Index (CPI) rose 3.1% year over year in October"
     },
     {
-     "record": "scb-cpi-2026-10",
-     "passage": "The inflation rate according to the CPI in October 2026 was 0.9 percent"
+     "record": "scb-cpi-2026-11",
+     "passage": "The inflation rate according to the CPI in November 2026 was 1.9 percent, up from 0.9 percent in October."
     },
     {
      "record": "statjp-cpi-2026-10",
@@ -1223,7 +1219,7 @@
      "passage": "increased 3.7 percent in the 12 months to the September 2026 quarter"
     }
    ],
-   "scope": "each economy's latest reading, months differ: U.S. September, others September to November"
+   "scope": "each economy's latest headline consumer-price reading as of December 11, 2026; months differ: U.S., China, South Korea, Sweden, Switzerland and the euro area November (the euro area's a flash estimate), Canada and Japan October, New Zealand the September quarter"
   },
   {
    "id": "chart-dated",
@@ -1602,6 +1598,86 @@
      "passage": "Gas prices, while still higher than a year ago, have fallen about 56 cents per gallon in the past month"
     }
    ]
-  }
+  },
+  {
+   "id": "fed-goal-pce",
+   "says": "The Fed's 2 percent inflation goal is measured by the annual change in the price index for personal consumption expenditures (PCE).",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "fomc-longer-run-goals-2025",
+     "passage": "as measured by the annual change in the price index"
+    },
+    {
+     "record": "fomc-longer-run-goals-2025",
+     "passage": "inflation at the rate of 2 percent"
+    },
+    {
+     "record": "fomc-longer-run-goals-2025",
+     "passage": "personal consumption expenditures, is most consistent"
+    }
+   ]
+  },
+  {
+   "id": "cpi-nov",
+   "says": "On the Labor Department's consumer price index (CPI), released December 10, U.S. consumer prices rose 3.7 percent over the 12 months to November 2026 before seasonal adjustment, and fell 0.1 percent in November on a seasonally adjusted basis; the gasoline index fell 8.6 percent in November, which the release calls the largest contributor to the monthly decrease.",
+   "short": "U.S. CPI +3.7% (Nov.)",
+   "status": "fact",
+   "scope": "the consumer price index for November 2026, released December 10, 2026",
+   "load": [
+    "figure",
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "decreased 0.1 percent on a seasonally adjusted basis in November"
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment."
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "The index for gasoline\nfell 8.6 percent in November and was the largest contributor"
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "embargoed until\n8:30 a.m. (ET) Thursday, December 10, 2026"
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "largest contributor to the monthly all items decrease"
+    }
+   ]
+  },
+  {
+   "id": "cpi-nov-core",
+   "says": "Leaving out food and energy, the consumer price index rose 0.2 percent in November 2026 and 2.9 percent over the 12 months to November.",
+   "status": "fact",
+   "scope": "the consumer price index for November 2026",
+   "load": [
+    "figure",
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "The index for all items less food and energy rose 0.2 percent in November after"
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "The all items less food and energy index rose 2.9"
+    },
+    {
+     "record": "bls-cpi-2026-11",
+     "passage": "percent over the year. The energy index increased 13.9"
+    }
+   ]
+  },
+  {"id": "trump-deflation-post", "says": "In a Truth Social post on December 6, Trump wrote: \"THERE IS NO REAL INFLATION, THERE IS DEFLATION.\"", "status": "said", "by": "President Trump", "scope": "Trump's Truth Social post of December 6, 2026", "load": ["person"], "evidence": [{"record": "trump-truth-2026-12-06", "passage": "THERE IS NO REAL INFLATION, THERE IS DEFLATION."}]}
  ]
 }

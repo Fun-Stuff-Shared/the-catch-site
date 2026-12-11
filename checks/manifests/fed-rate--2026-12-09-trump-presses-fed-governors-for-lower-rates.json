@@ -1087,6 +1087,56 @@
       "quote_span_check": "byte_exact",
       "about": "The Fed's table of every governor's oath dates and every chair's term",
       "capture_status": "Captured by capture news (run capture-oneoff-20261209T210025Z), whose text drops the membership tables; the same page was fetched with curl on 2026-12-09 and its text made by stripping tags, keeping the tables"
+    },
+    {
+      "id": "bls-cpi-2026-11",
+      "title": "Consumer Price Index - November 2026 (USDL-26-1764)",
+      "publisher": "Bureau of Labor Statistics",
+      "date": "2026-12-10",
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+      "pinned_path": "data/sources/fed-rate/bls-cpi-2026-11.html",
+      "text_path": "data/sources/fed-rate/bls-cpi-2026-11.txt",
+      "pinned_sha256": "sha256:c831c8a061839f609b571c688cbd267491a23b4f3b5e30a3ad16f4e9abd1353d",
+      "text_sha256": "sha256:d0ac156e8c99abb2099c48598b2d3fc41a10ca7922b908fb8e564dad9412ddd0",
+      "quote": "The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November",
+      "quote_span_check": "byte_exact",
+      "about": "The Labor Department's November 2026 consumer price index release",
+      "capture_run": "capture-oneoff-20261211T143639Z",
+      "capture_raw_sha256": "sha256:c831c8a061839f609b571c688cbd267491a23b4f3b5e30a3ad16f4e9abd1353d",
+      "captured_at": "2026-12-11T14:36:41.411200Z"
+    },
+    {
+      "id": "fomc-longer-run-goals-2025",
+      "title": "Statement on Longer-Run Goals and Monetary Policy Strategy",
+      "publisher": "Federal Reserve Board",
+      "date": "2025-08-22",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf",
+      "pinned_path": "data/sources/fed-rate/fomc-longer-run-goals-2025.pdf",
+      "text_path": "data/sources/fed-rate/fomc-longer-run-goals-2025.txt",
+      "text_sha256": "sha256:1faab3384608f2c1d449e57a2a7789640bc162ae228f31f4ea6a5ec094f9bc5b",
+      "quote": "maximum employment and price stability",
+      "quote_span_check": "byte_exact",
+      "about": "The standing policy framework for the dual mandate, two percent inflation goal and use of the target range.",
+      "capture_run": "capture-oneoff-20260919T191321Z",
+      "capture_raw_sha256": "sha256:d9459e87b30dee0a5e3fd65d492848a36fe9dff09dd6e11f7c2008e20f2d0f43",
+      "captured_at": "2026-09-19T19:14:31.475833Z"
+    },
+    {
+      "id": "scb-cpi-2026-11",
+      "title": "Consumer Price Index (CPI), November 2026",
+      "publisher": "Statistics Sweden",
+      "date": "2026-12-11",
+      "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/prices-and-economic-trends/price-statistics/consumer-price-index-cpi/pong/statistical-news/consumer-price-index-cpi-november-2026/",
+      "pinned_path": "data/sources/fed-rate/scb-cpi-2026-11.html",
+      "text_path": "data/sources/fed-rate/scb-cpi-2026-11.txt",
+      "pinned_sha256": "sha256:fd2e83bb1fb45bec53d6298f5132c09dca01f3dfde2fd046ae481bc72b6c99c6",
+      "text_sha256": "sha256:b2c92c2e490d99173f45285809cff1fdf61a0ee09732ca48b01273c2171efb08",
+      "quote": "The inflation rate according to the CPI in November 2026 was 1.9 percent, up from 0.9 percent in October.",
+      "quote_span_check": "byte_exact",
+      "about": "Sweden's November 2026 CPI and CPIF",
+      "capture_run": "capture-oneoff-20261211T144327Z",
+      "capture_raw_sha256": "sha256:fd2e83bb1fb45bec53d6298f5132c09dca01f3dfde2fd046ae481bc72b6c99c6",
+      "captured_at": "2026-12-11T14:43:33.419233Z"
     }
   ],
   "story_sources": [
@@ -1172,7 +1222,7 @@
       "group": "primary",
       "label": "BLS CPI-U, 2025–2026",
       "meta": " · read 2026-12-09",
-      "usage": "Consumer prices up 3.7 percent in the year to September; no October comparison because October 2025 was never collected"
+      "usage": "Consumer prices up 3.7 percent in the year to September, the same as in November"
     },
     {
       "id": "treasury-debt-to-penny-2026-12-07",
@@ -1448,13 +1498,6 @@
       "usage": "Sweden raised to 2.00% in November; the chart says 1.75%"
     },
     {
-      "id": "scb-cpi-2026-10",
-      "group": "primary",
-      "label": "Statistics Sweden, CPI Oct. 2026",
-      "meta": " · 2026-11-12",
-      "usage": "Sweden's inflation"
-    },
-    {
       "id": "boj-guideline-2026-09-18",
       "group": "primary",
       "label": "Bank of Japan, Sept. 18, 2026",
@@ -1558,6 +1601,27 @@
       "label": "Fed, Board members 1914 to present",
       "meta": " · read 2026-12-09",
       "usage": "When each current governor joined the board, and Powell's years as chair"
+    },
+    {
+      "id": "bls-cpi-2026-11",
+      "group": "primary",
+      "label": "BLS, Consumer Price Index, Nov. 2026",
+      "meta": " · released 2026-12-10",
+      "usage": "Consumer prices up 3.7 percent over the year to November and down 0.1 percent in the month as gasoline fell; 2.9 percent over the year leaving out food and energy"
+    },
+    {
+      "id": "fomc-longer-run-goals-2025",
+      "group": "primary",
+      "label": "Federal Reserve, Statement on Longer-Run Goals and Monetary Policy Strategy",
+      "meta": " · adopted 2025-08-22",
+      "usage": "The 2 percent goal, measured by the PCE price index"
+    },
+    {
+      "id": "scb-cpi-2026-11",
+      "group": "primary",
+      "label": "Statistics Sweden, CPI Nov. 2026",
+      "meta": " · 2026-12-11",
+      "usage": "Sweden's inflation"
     }
   ],
   "story_type": "claim",
@@ -1566,11 +1630,11 @@
   "steps": {
     "sources_admitted": {
       "done": true,
-      "evidence": "66 records pinned under data/sources/fed-rate and data/sources/coverage: the December 9 FOMC statement, implementation note and projections, the October statement and minutes, Trump's December 6 and 8 Truth Social posts and the chart, BEA, BLS and Treasury data, CBO's rules of thumb, the Cook docket and White House memo, the central banks and statistics agencies of the eleven economies compared, and the coverage of the email."
+      "evidence": "69 records pinned under data/sources/fed-rate and data/sources/coverage: the December 9 FOMC statement, implementation note and projections, the October statement and minutes, the Fed's statement of longer-run goals, Trump's December 6 and 8 Truth Social posts and the chart, BEA, BLS (including the November 2026 CPI release of December 10) and Treasury data, CBO's rules of thumb, the Cook docket and White House memo, the central banks and statistics agencies of the eleven economies compared, and the coverage of the email."
     },
     "derived_numbers_computed": {
       "done": true,
-      "evidence": "The data module computes CPI inflation from the BLS index levels (refusing to build if it is not 3.7), one point of interest on total, public and bills-plus-floating-rate debt from Treasury's figures, and CBO's 0.1-point figure scaled to one point."
+      "evidence": "The data module computes September CPI inflation from the BLS index levels (refusing to build if it is not 3.7), carries the November CPI figures as the BLS release prints them, computes one point of interest on total, public and bills-plus-floating-rate debt from Treasury's figures, and scales CBO's 0.1-point figure to one point."
     },
     "outlet_claims_verified": {
       "done": true,
@@ -1606,6 +1670,17 @@
       "source": {
         "source_id": "fomc-statement-2026-12-09",
         "quote_span": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+      }
+    },
+    {
+      "figure": "cpi_nov_12mo",
+      "label": "Rise in U.S. consumer prices (CPI) over the 12 months to November 2026",
+      "value": 3.7,
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "bls-cpi-2026-11",
+        "quote_span": "Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment."
       }
     }
   ]
