@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:6caccc3f4363324af4ce5a68df37714666ba10a8579c163f141bfeeabdd53512
+- closed: sha256:b77c9e2f4aca71e771df54fa2642bfec531726e8a32dcf31a2673e18ced7be63
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -256,6 +256,8 @@ What the story view says now that it did not when it was read (- before, + now).
 -Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands. Louisiana's health department says it will owe up to $160 million if its error rate does not fall. Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review. Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties.
 +The law's rules name adults. Its work rule covers able-bodied adults up to 64 without children and parents whose youngest child is 14 or older, unless another exception applies, and it took effect the day the law was signed: USDA told states to apply it to every new application and renewal from July 4, 2025. An adult under the rule who does not work or train 80 hours a month can get SNAP for only 3 months in 36. The Congressional Budget Office estimated the rule would remove about 2.4 million people in an average month, and every group it listed is adults, among them 300,000 able-bodied adults living with children 14 or older.
 +Economists told the Journal that children are likely being swept up in states' efforts to meet new administrative demands. The bill is set by the lower of a state's error rate for fiscal 2025 or for fiscal 2026, which ran from October 2025 through September 2026, so what states did over the past year counts. Louisiana's health department says it will owe up to $160 million if its error rate does not fall. Its SNAP director said the state's demands for more proof are "aimed at getting the payment right" and avoiding penalties, and the state gives working households, many of them with children, an extra review. Arizona's agency has removed hundreds of thousands of people over a year and a half, citing a goal of lowering its error rate to avoid steeper penalties. USDA set the pace as well: on September 17, 2026, a federal judge in Oregon, ruling in a suit by 22 states and the District of Columbia, held unlawful USDA's guidance that ended the states' grace period for errors in applying the law on November 1, 2025, and found that the suing states had rushed to put the changes in place.
++The penalty counts only one kind of mistake. A state's share of the bill is set by its payment error rate, which the law measures from a sample of households that received benefits: aid paid to a household that does not qualify counts against the state, and so does paying a household on the rolls too much or too little. Wrongly denying or cutting off a family that does qualify is measured in a separate USDA review, and the department's rule answers errors there with a plan to fix them. "States are not penalized for persistently high" rates of improper denials and cutoffs, the Center on Budget and Policy Priorities wrote in 2024. It reported that over 44 percent of states' actions to deny or end SNAP in 2022 were found improper, in a review that mainly checks whether the state followed procedure. Paperwork weighs on the side that counts: USDA's review handbook counts a household as ineligible if it kept getting aid after its certification ran out and it filed no renewal application. So an eligible family cut off for a missing document does not add to a state's bill, while a household paid in error does. Whether the threat of high error rates is directly driving the drop cannot be proved, CBPP's Joseph Llobrera told PBS, though he said agencies are requiring significantly more documentation, more often.
++Studies from before the law found that many families who lose SNAP at renewal still qualify. In San Francisco from 2014 to 2016, over half of cases failed to renew, and over half of those successfully reapplied within months, economists Tatiana Homonoff and Jason Somerville found; a case that missed the deadline by one day was cut off. In one unnamed state from 2011 to 2022, 81 percent of denials at renewal were for procedural reasons, according to a study CBPP published. Louisiana's SNAP director said tens of thousands of families that probably still qualify did not stay on the rolls. In New Orleans, Chesshiara George, a former teacher at a child care center, lost SNAP for five months; she said she failed to file proof of her earnings, but the state lost other documents. She sold blood plasma to buy groceries and told her 5-year-old son to eat up "because you're a superhero." Bionca Fleury went nine months without SNAP while trying to confirm that she and her three daughters qualified, and got it back. Ivana Norgah lost SNAP in a dispute with the state over whether her changing earnings left her eligible; asked whether he had gone hungry, her son Kane, 16, said, "Yeah, kind of."
 -People of all ages leaving SNAP, the year before the law and the year after (change in USDA's national count, July to July, in thousands)
 +People of all ages leaving SNAP, the year before the law and the year after (change in USDA's national count, July to July, in thousands; 2026 preliminary)
 -The unemployment rate was 4.3% in July 2025 and 4.1% a year later, and the economists told the Journal the drop does not reflect a better economy. The families who left include eligible ones as well as ineligible ones: the New York Times found parents who re-enrolled after proving they qualified, parents who gave up, and families properly removed. Each explanation, and what the records say about it:
@@ -277,13 +279,18 @@ What the story view says now that it did not when it was read (- before, + now).
 +The House voted 344-74 on December 9 to pass a stopgap [link: /events/government-funding/2026-12-07-trump-threatens-troop-pullout-if-government-shuts-down/] that funds the government until March 19 and extends the current farm bill for a year. The Senate is negotiating its own package, which includes the five-year farm bill that would delay the states' share of benefit costs to October 2029. House Agriculture Chairman Glenn Thompson said the same day that House leaders had promised a farm bill vote in the House that week. Magaziner said that "one of the first things we will do in the new Democratic Congress" next year is restore that SNAP funding.
 +14 Congressional Budget Office, SNAP baseline projections, January 2025 · published 2025-01-22
 +15 U.S. District Court, D. Or., State of New York v. Rollins, Opinion and Order, Sept. 17, 2026 · published 2026-09-17
++16 7 U.S.C. 2025(c), SNAP quality control · U.S. Code, 2023 edition
++17 Public Law 119-21, section 10105 · enacted 2025-07-04
++18 7 CFR 275.16, corrective action planning · current e-CFR text, read 2026-12-14
++19 USDA, SNAP quality control review handbook · Change 1, 2025-10-27
 -14 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
 -15 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
 -16 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
-+16 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
-+17 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
-+18 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
-+19 House Agriculture Committee, Chairman Glenn Thompson statement, Dec. 9, 2026 · published 2026-12-09
++20 Rep. Jahana Hayes (D-Conn.) and 204 House Democrats, letter to House leadership, Dec. 4, 2026 · published 2026-12-04
++21 U.S. Department of Agriculture, press release, June 24, 2026 · published 2026-06-24
++22 No Kid Hungry, press release, Dec. 2, 2026 · published 2026-12-02
++23 House Agriculture Committee, Chairman Glenn Thompson statement, Dec. 9, 2026 · published 2026-12-09
++24 USDA, SNAP case and procedural error rates · page updated 2026-06-24
 -17 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
 -18 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
 -19 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
@@ -301,21 +308,25 @@ What the story view says now that it did not when it was read (- before, + now).
 -31 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
 -32 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
 -33 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
-+20 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
-+21 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
-+22 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
-+23 The New York Times, Jason DeParle, Nov. 28, 2026 · published 2026-11-28
-+24 The New York Times, Linda Qiu, Nov. 26, 2026 · published 2026-11-26
-+25 Center on Budget and Policy Priorities, SNAP Tracker, child data as of Nov. 24, 2026 · published 2026-11-24
-+26 Center on Budget and Policy Priorities, blog, June 30, 2026 · published 2026-06-30
-+27 Georgetown Center for Children and Families, Nov. 9, 2026 · published 2026-11-09
-+28 NPR, Dec. 2, 2026 · published 2026-12-02
-+29 Associated Press, Dec. 8, 2026, as published by Spectrum News · published 2026-12-08
-+30 ProPublica, Nicole Santa Cruz, June 17, 2026 · published 2026-06-17
-+31 The Times-Picayune | The Advocate, Mark Ballard, Dec. 5, 2026 · published 2026-12-05
-+32 KJZZ, Dec. 5, 2026 · published 2026-12-05
-+33 The Washington Post, Dec. 9, 2026 · published 2026-12-09
-+34 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
-+35 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
-+36 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
++25 The Wall Street Journal, Dan Frosch, Dec. 8, 2026 · published 2026-12-08
++26 Benton Institute, excerpt of the Wall Street Journal story, Dec. 9, 2026 · published 2026-12-09
++27 Main Street Independent, rewrite of the Wall Street Journal story, Dec. 8, 2026 · published 2026-12-08
++28 The New York Times, Jason DeParle, Nov. 28, 2026 · published 2026-11-28
++29 The New York Times, Linda Qiu, Nov. 26, 2026 · published 2026-11-26
++30 Center on Budget and Policy Priorities, SNAP Tracker, child data as of Nov. 24, 2026 · published 2026-11-24
++31 Center on Budget and Policy Priorities, blog, June 30, 2026 · published 2026-06-30
++32 Georgetown Center for Children and Families, Nov. 9, 2026 · published 2026-11-09
++33 NPR, Dec. 2, 2026 · published 2026-12-02
++34 Associated Press, Dec. 8, 2026, as published by Spectrum News · published 2026-12-08
++35 ProPublica, Nicole Santa Cruz, June 17, 2026 · published 2026-06-17
++36 The Times-Picayune | The Advocate, Mark Ballard, Dec. 5, 2026 · published 2026-12-05
++37 KJZZ, Dec. 5, 2026 · published 2026-12-05
++38 The Washington Post, Dec. 9, 2026 · published 2026-12-09
++39 Punchbowl News, Dec. 9, 2026 · published 2026-12-09
++40 Center on Budget and Policy Priorities, Dec. 11, 2025 · published 2025-12-11
++41 Urban Institute, April 8, 2026 (survey fielded December 2025) · published 2026-04-08
++42 CBPP, SNAP's payment accuracy system · published 2024-06-21
++43 PBS News, children losing SNAP · published 2026-09-14
++44 CBPP, procedural denials in SNAP · published 2026-09-18
++45 Homonoff and Somerville, NBER working paper 27311 · June 2020
 ```
