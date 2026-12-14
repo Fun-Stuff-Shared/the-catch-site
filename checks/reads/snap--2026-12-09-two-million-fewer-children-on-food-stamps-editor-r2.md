@@ -2,7 +2,7 @@
 
 - must fix: 6
 - page: sha256:a67ec31ee225954588114ede4dce1d0163b3a5b723badeef819da6aa219f114f
-- closed: sha256:61e705f0921fa5b4109f90d51378f67e8ecfe3d6a34a86b20b5215b4f75298c5
+- closed: sha256:91da8b42d9b6c47e424b40d6bd5969ba3e33c6aa82a857343a0c901a3b0ca56b
 - read: 2026-12-09T21:38:41+00:00
 - model: opus
 - story type: claim
@@ -226,7 +226,9 @@ Smaller points, most reader impact first. Fix the ones worth it; nothing waits o
 What the story view says now that it did not when it was read (- before, + now).
 
 ```
+-Food stamps [link: /events/snap/] · Dec. 9, 2026
 -About two million fewer children get food stamps. Democrats say the law cut them; the count shows they left
++Food stamps [link: /events/snap/] · Dec. 9, 2026 · Updated Dec. 14, 2026
 +Nearly two million fewer children get food stamps in 44 states as agencies tighten checks after the 2025 law
 -fewer people of all ages on SNAP, July 2025 to July 2026, in USDA's national count
 -Children are leaving SNAP, the federal food aid program once called food stamps. The Wall Street Journal asked every state how many children up to age 17 were enrolled, and in the 44 states that answered, the number fell by more than 1.9 million, nearly 14%, from July 2025 to July 2026, to about 12.3 million. By the Journal's reckoning, children are roughly a third of the millions who have left the program. A second count, by the Center on Budget and Policy Priorities, a research group that tracks SNAP, found 1.6 million fewer children in 29 states and projects 2 million nationwide.
