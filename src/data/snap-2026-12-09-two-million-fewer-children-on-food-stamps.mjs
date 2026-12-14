@@ -61,7 +61,9 @@ export const deadlines = [
   { date: "July 4, 2025", c: "rule-effective" },
   { date: "Oct. 1, 2026", c: "admin-75" },
   { date: "Nov. 10, 2026", c: "rule-6-3m" },
-  { date: "Dec. 9, 2026", c: "house-cr", current: true },
+  { date: "Dec. 9, 2026", c: "house-cr" },
+  { date: "Dec. 11, 2026", c: "house-farm-bill", current: true },
+  { date: "Dec. 12, 2026", c: "cr-signed" },
   { date: "Oct. 1, 2027", c: "cost-share" },
   { date: "Oct. 2029", c: "delay-deal" },
 ];
