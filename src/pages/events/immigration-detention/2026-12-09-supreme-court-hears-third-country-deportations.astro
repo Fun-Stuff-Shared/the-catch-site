@@ -1,0 +1,161 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import OutletCheck from "../../../components/story/OutletCheck.astro";
+import OutletCheckFold from "../../../components/story/OutletCheckFold.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { event, chronology, justices, counts } from "../../../data/immigration-detention-2026-12-09-supreme-court-hears-third-country-deportations.mjs";
+const story = "immigration-detention--2026-12-09-supreme-court-hears-third-country-deportations";
+const short = (id) => claim(story, id).short;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const timeline = chronology.map((e) => ({ date: e.date, title: cap(short(e.c)), current: e.current, cites: [{ c: e.c }] }));
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="Immigration detention" href="/events/immigration-detention/" published="2026-12-09" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="argued-dec-9 three-questions guidance-notice-track guidance-assurance-track dc-declared">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="guidance-assurance-track" /><Cite c="guidance-notice-track" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#how-it-got-here">How the case reached the Court</a></li>
+          <li><a href="#the-argument">What each side asked for</a></li>
+          <li><a href="#bench">What the justices asked</a></li>
+          <li><a href="#outcomes">What a ruling would change</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#outlets">What the coverage got right, and what it got wrong</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened" data-recipe-section="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <KpiStrip kpis={event.kpis} />
+        <p data-layer="narrative">The Supreme Court heard argument on Wednesday, December 9, over the Trump administration's policy for deporting people under final removal orders to countries that are not their own, known as third countries, sometimes on 24 hours' notice.<Cite c="argued-dec-9" /><Cite c="guidance-scope" /><Cite c="guidance-notice-track" /> The policy is in effect while the Court decides: on September 29 it paused a Massachusetts judge's ruling that struck it down, and agreed to decide the case. A decision is expected by the end of June.<Cite c="sept-29-stay-grant" /><Cite c="dc-final-judgment" /><Cite c="decision-expected" /></p>
+        <p data-layer="narrative">The government says that for some people a third country is the last realistic option; one reason, its brief says, is that an immigration judge has found a person would likely be persecuted or tortured in the only country named in their removal order.<Cite c="sauer-time" /><Cite c="gov-protection-reason" /> The migrants say that where the new country has not given blanket assurances, 6 to 24 hours' notice leaves no meaningful chance to claim they would be harmed there.<Cite c="dvd-no-meaningful-chance" /></p>
+        <p data-layer="narrative">Solicitor General D. John Sauer defended the policy, and Matthew Adams, legal director of the Northwest Immigrant Rights Project in Seattle, argued for the migrants challenging it.<Cite c="argued-dec-9" /><Cite c="calendar-date" /><Cite c="adams-id" /> Immigration law sets an order of countries a person may be sent to, starting with one they choose and their own, and as a last resort any other country that will accept them.<Cite c="statute-sequence" /> The policy sends people who already have a final order to leave the country somewhere other than the country named in that order.<Cite c="guidance-scope" /><Cite c="class-def" /></p>
+        <p data-layer="narrative">For people with no pending case in which to claim protection, how much warning they get depends on the new country.<Cite c="guidance-scope" /> If it has promised the United States that deportees will not be persecuted or tortured, and the State Department finds that promise credible, the person can be removed with no further procedures.<Cite c="guidance-assurance-track" /> Otherwise the government serves a notice naming the country and generally waits at least 24 hours, and officers do not ask whether the person is afraid of going there. In exigent cases the wait can be six hours, if the person has a chance to reach a lawyer and the Homeland Security general counsel approves.<Cite c="guidance-notice-track" /> Someone who says they are afraid is screened and removed if they do not show they would more likely than not be persecuted or tortured; if they do, the case goes to an immigration judge, or the government may pick another country.<Cite c="guidance-screening" /></p>
+        <p data-layer="narrative">At the argument, justices pressed the government on the 24 hours and on its assurances from a country with a record of abuse, the Democratic Republic of the Congo, and pressed the migrants on how long their process could run and on whether the district court could hear the case at all.<Cite c="kavanaugh-72" /><Cite c="sotomayor-24" /><Cite c="sotomayor-drc" /><Cite c="alito-two-extremes" /><Cite c="thomas-reviewable" /></p>
+      </section>
+
+      <section id="how-it-got-here" data-recipe-section="where-this-sits">
+        <h2 data-layer="fact">How the case reached the Court</h2>
+        <p data-layer="narrative">On his first day back in office, President Trump directed the Department of Homeland Security to detain and remove people who had been ordered removed but released, and in February 2025 the department told Immigration and Customs Enforcement to review those cases and see whether a third country was viable.<Cite c="eo-and-feb-directive" /> Four migrants under final removal orders sued in Massachusetts in March 2025, before the policy was issued, as a proposed class action for everyone in their position.<Cite c="suit-filed" /><Cite c="tro-before-guidance" /> One of them, O.C.G., a gay man from Guatemala with no criminal record whom a judge had protected from return there, was sent to Mexico, which sent him back to Guatemala, according to the migrants' brief.<Cite c="ocg" /> On March 24, a government lawyer told the Supreme Court in another case that DHS does not pursue third-country removal while a person's withholding-only case is still pending, but that if it did, it would have to give notice of the country and a chance to raise a reasonable fear of torture or persecution there.<Cite c="gov-march-2025-notice" /> On March 30, two days after the judge issued a temporary order in the suit, by the migrants' account, the Department of Homeland Security issued the policy in a memo it calls the Guidance, and Immigration and Customs Enforcement affirmed it in July.<Cite c="tro-before-guidance" /><Cite c="guidance-march-july" /></p>
+        <p data-layer="narrative">The Supreme Court has let the policy run twice. The judge's first order, in April 2025, required written notice of the third country, a meaningful chance to raise a fear of it judged by a lower "reasonable fear" standard, and time to reopen the case. In May he said that chance meant at least ten days.<Cite c="pi-required" /> In June 2025 the Supreme Court paused that order, over the dissent of Justices Sotomayor, Kagan and Jackson.<Cite c="june-2025-stay" /> In February 2026 the same judge declared the policy unlawful and set it aside in a final judgment, declaring that class members have a right to meaningful notice and a meaningful chance to object before removal to any third country.<Cite c="dc-final-judgment" /><Cite c="dc-declared" /> In September the First Circuit appeals court upheld that ruling in part. It threw out a narrower piece for lack of standing, and it grounded the notice requirement in the immigration statute and regulations rather than the Constitution.<Cite c="ca1-ground" /> On September 29 the Supreme Court paused that judgment too and agreed to decide three questions: whether the judge could hear the case at all, whether he could grant relief to the whole group, and whether the policy is lawful.<Cite c="sept-29-stay-grant" /><Cite c="three-questions" /></p>
+        <p data-layer="narrative">Refugees International and Human Rights First, which track third-country transfers, count more than 29,000 people sent to 31 countries between January 20, 2025 and August 15, 2026, nearly 21,000 of them to Mexico.<Cite c="tcdw-29000" /> O.C.G. was also sent to Mexico, by the migrants' account.<Cite c="ocg" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>From the policy to the argument</strong></figcaption>
+          <DecisionTimeline entries={timeline} heading="What happened" />
+        </figure>
+      </section>
+
+      <section id="the-argument" data-recipe-section="the-argument">
+        <h2 data-layer="fact">What each side asked for</h2>
+        <p data-layer="narrative">Both sides agree the government may send people to a third country; Adams told the Court his clients do not contest that.<Cite c="adams-not-contest" /></p>
+        <p data-layer="narrative">The government's first answer is that the district court could not hear this suit. It points to 8 U.S.C. 1252(g), which it reads to bar district courts from hearing claims arising from the decision to carry out a removal order, so the Massachusetts judge lacked jurisdiction.<Cite c="gov-1252g" /> On the merits, it says Congress and the regulations set no particular procedure for deciding protection claims in third-country removals, so the Guidance fills the gap.<Cite c="gov-no-procedures" /> Sauer opened by saying time is of the essence in these removals, whose subjects include some of the worst criminal aliens, for whom third countries are the last realistic option.<Cite c="sauer-time" /> Without one, he said, such people are left in a removable-yet-unremovable limbo from which, under the Court's precedent, they must presumptively be released after six months.<Cite c="sauer-zadvydas" /> Asked by Justice Elena Kagan whether the 24 hours is required by law or the Constitution, he answered that it is not.<Cite c="sauer-by-grace" /></p>
+        <QuoteCard speaker="Solicitor General D. John Sauer" when="December 9, 2026" where="Asked whether the 24-hour window is required">
+          <p>"It is given by -- by grace."<Cite c="sauer-by-grace" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">The migrants rely on two protections in U.S. law against sending someone where they will likely be harmed. Withholding of removal generally bars sending a person to a country where they would face persecution because of their race, religion, nationality, social group or political opinion.<Cite c="def-withholding" /> Under the Convention Against Torture, which Congress told the executive to carry out by regulation, the United States agreed not to return anyone to a country where there is substantial danger they would be tortured.<Cite c="def-cat" /> The migrants argue that no law lets a country's promise replace a hearing on withholding.<Cite c="dvd-assurances-withholding" /> They also say the process they want is old: by their account, the immigration appeals board has required reopening a case since 1968 when the government cannot remove a person to the country in their order and picks another, and a 2001 draft notice gave people 15 days to seek protection.<Cite c="dvd-lineage" /> Adams told the Court that immigration judges granted more than 6,000 requests for protection in 2024 from the same countries that have given the promises, and that the vast majority of his clients already hold one of the two protections.<Cite c="adams-6000" /><Cite c="adams-most-protected" /> Sauer agreed the policy is not limited to hardened criminals.<Cite c="sauer-not-only-criminals" /></p>
+      </section>
+
+      <section id="bench" data-recipe-section="bench-lean">
+        <h2 data-layer="fact">What the justices asked</h2>
+        <p data-layer="narrative">Many of the questions went to two issues: whether the district court could hear the case at all, and whether 24 hours is enough.<Cite c="barrett-obstacle" /><Cite c="thomas-reviewable" /><Cite c="jackson-regents" /><Cite c="sotomayor-24" /><Cite c="gorsuch-bare-bones" /><Cite c="kavanaugh-72" /> Kavanaugh and Roberts both turned to Munaf v. Geren, a 2008 opinion by Chief Justice Roberts about Americans held in Iraq.<Cite c="kavanaugh-munaf-floor" /><Cite c="roberts-munaf" /> It said a fear of torture after transfer to Iraqi custody was for the political branches to address, not the courts, which are not suited to second-guess the executive's judgment of a foreign justice system.<Cite c="munaf-def" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>What each justice asked</strong></figcaption>
+          <table class="data-table words-table">
+            <thead><tr><th>Justice</th><th>What they asked or said</th></tr></thead>
+            <tbody>{justices.map((r) => <tr><td>{r.who}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative">Justice Brett Kavanaugh treated the two kinds of country separately. Where a country has given assurances, he said he would think Munaf sets the constitutional floor: the government can transfer someone when it has assurances the country is not more likely than not to torture or persecute them. Where there is no assurance and the person might be tortured, he said, "I would think that would be a constitutional problem."<Cite c="kavanaugh-munaf-floor" /> For those countries he asked Sauer why not 72 hours, and when Sauer said delay is a huge problem, Kavanaugh said he was not seeing it.<Cite c="kavanaugh-72" /></p>
+        <QuoteCard speaker="Justice Brett Kavanaugh" when="December 9, 2026" where="To Solicitor General Sauer">
+          <p>"You're going to have to explain that to me because I -- I'm not really seeing that."<Cite c="kavanaugh-72" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">Justice Neil Gorsuch asked why 24-hour, bare-bones notice would be enough, assuming people sent to countries without assurances have a right at stake.<Cite c="gorsuch-bare-bones" /> He also pressed Sauer that the third country is not in the removal order, the document the government says the bar on lawsuits protects.<Cite c="gorsuch-removal-order" /> Justice Sonia Sotomayor said she knew of no proceeding that requires only 24 hours' notice, and Kagan asked whether, on the government's reading, assurances and procedures are all favors it could give but might not give.<Cite c="sotomayor-24" /><Cite c="kagan-favors" /></p>
+        <p data-layer="narrative">Justice Samuel Alito called 24 hours short, but said the migrants' approach could let the litigation go on forever, leaving the Court between two extremes.<Cite c="alito-two-extremes" /> When he asked whether a week would be enough, Adams said in his personal opinion it takes two weeks.<Cite c="alito-week" /> Chief Justice John Roberts asked whether the government knows how often people reach a lawyer in the 24 hours, and asked Adams why Munaf's caution about second-guessing the executive on diplomacy would not apply here.<Cite c="roberts-counsel" /><Cite c="roberts-munaf" /> Justice Clarence Thomas asked whether any part of a removal decision can be reviewed.<Cite c="thomas-reviewable" /></p>
+        <p data-layer="narrative">Gorsuch raised a narrower path: ruling only that the judge could not grant relief to the whole group, which he called fitting for a sprawling case.<Cite c="gorsuch-narrow" /> Justice Amy Coney Barrett and Justice Ketanji Brown Jackson questioned whether the Court can decide relief before it decides whether the judge could hear the case.<Cite c="barrett-threshold" /> Alito asked whether such a ruling would bring the case back perhaps very quickly as an emergency, and Sauer said that seemed not unlikely.<Cite c="alito-back-quickly" /></p>
+      </section>
+
+      <section id="outcomes" data-recipe-section="what-each-outcome-changes">
+        <h2 data-layer="fact">What a ruling would change</h2>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>The routes the justices discussed</strong></figcaption>
+          <table class="data-table words-table">
+            <thead><tr><th>If the Court rules</th><th>What the record says follows</th></tr></thead>
+            <tbody>
+              <tr><td>That the district court could not hear the suit</td><td>The government's first argument; Sauer said the case should go no further than that.<Cite c="gov-1252g" /><Cite c="sauer-stop-at-g" /></td></tr>
+              <tr><td>Only that the judge could not grant relief to the whole group</td><td>Gorsuch's narrow path. Individual migrants, including the four named plaintiffs, could still press their own claims, Sauer said, and Alito asked whether the case would return perhaps very quickly as an emergency, and Sauer said that seemed not unlikely.<Cite c="gorsuch-narrow" /><Cite c="sauer-individual" /><Cite c="alito-back-quickly" /></td></tr>
+              <tr><td>Separately for the two kinds of country</td><td>Kavanaugh's line: Munaf as the constitutional floor where there are assurances, and a question of how much notice where there are none. The migrants say no law lets assurances replace a hearing on withholding.<Cite c="kavanaugh-munaf-floor" /><Cite c="kavanaugh-72" /><Cite c="dvd-assurances-withholding" /></td></tr>
+              <tr><td>That the policy is lawful</td><td>The government's position in all events: both tracks would stay as written, assurances with no further procedures, and otherwise notice, with a screening for anyone who says they are afraid.<Cite c="gov-lawful" /><Cite c="guidance-assurance-track" /><Cite c="guidance-notice-track" /><Cite c="guidance-screening" /></td></tr>
+              <tr><td>That the policy is unlawful</td><td>The judgment's declaration would return: meaningful notice and a meaningful chance to object before removal to any third country. The appeals court rested that on the statute and regulations, so a ruling on those grounds need not decide what the Constitution requires.<Cite c="dc-declared" /><Cite c="ca1-ground" /></td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative">The policy stays in effect until the Court rules, which is expected by the end of June.<Cite c="sept-29-stay-grant" /><Cite c="decision-expected" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <p data-layer="narrative">Coverage of the argument put the people at stake at about 29,000.<Cite c="nbc-30000" /><Cite c="guardian-29000" /><Cite c="ap-29000" /><Cite c="hill-29000" /> That number comes from a tracker run by Refugees International and Human Rights First, and it counts more than 29,000 people sent to 31 countries between January 20, 2025 and August 15, 2026.<Cite c="tcdw-29000" /> The tracker builds it from records requests, sources on the ground and public reporting.<Cite c="tcdw-method" /></p>
+          <p data-layer="narrative">Nearly 21,000 of the 29,000 went to Mexico.<Cite c="tcdw-29000" /> The count includes about 20,700 people from other countries sent to Mexico, and over 5,500 Mexicans sent to other Latin American countries.<Cite c="tcdw-includes" /> The tracker says most of those sent to Mexico are handed over by U.S. Customs and Border Protection at the land border, and its Mexico number comes from Mexican government data.<Cite c="tcdw-mexico-border" /> It also leaves some transfers out: ad hoc ones on commercial flights, and deportations with a layover in a country that has not agreed to accept the person.<Cite c="tcdw-excludes" /> The Mexico stream is not new either: the tracker says Mexico agreed during the Biden administration to take deported nationals of seven countries, and that those transfers have continued under President Trump.<Cite c="mexico-biden" /> The count and the policy cover different groups: the count is built around the transfer agreements the United States has struck with other countries, including Mexico's arrangement, while the policy covers people with final removal orders.<Cite c="tracker-not-policy" /></p>
+          <p data-layer="narrative">The policy before the Court is narrower. It covers people with final orders from regular removal proceedings, from reinstated orders against people who came back, or from fast-track removal after an aggravated felony conviction.<Cite c="guidance-scope" /><Cite c="def-proceedings" /> It does not address expedited removal, a separate system in which certain people denied entry get a quick administrative review of any fear and no court review of a denial.<Cite c="guidance-scope" /><Cite c="def-expedited" /></p>
+          <figure class="story-figure" data-layer="fact">
+            <figcaption><strong>The numbers, and what each counts</strong></figcaption>
+            <table class="data-table words-table">
+              <thead><tr><th>Figure</th><th>What it counts</th></tr></thead>
+              <tbody>{counts.map((r) => <tr><td>{r.figure}</td><td>{cap(short(r.c))}<Cite c={r.c} /></td></tr>)}</tbody>
+            </table>
+          </figure>
+          <p data-layer="narrative">Neither lawyer had the policy's own number. Asked by Kavanaugh how many removals go to countries with assurances, Sauer said the government had inquired and its records do not clearly distinguish, though his understanding was a large majority.<Cite c="sauer-no-split" /> Adams said most third-country removals went to Mexico, a country without assurances, but he and Sauer were describing different groups: Adams all of about 25,000 removals, and Sauer removals under the policy, which he said mostly went to assurance countries.<Cite c="split-contradiction" /> Adams put third-country removals at about 25,000, most to Mexico, and said he did not know the exact numbers.<Cite c="adams-25000" /> Sauer answered that many removals to Mexico are done under expedited removal and other authority, not the Guidance, and that he had no specific numbers either.<Cite c="sauer-mexico-other-authority" /> On the government's account, then, many removals to Mexico, which make up most of the tracker's count, ran outside the policy, and no one in court could say how many.<Cite c="sauer-mexico-other-authority" /><Cite c="tcdw-29000" /><Cite c="adams-25000" /></p>
+        </aside>
+      </section>
+
+      <section id="outlets" data-recipe-section="outlets">
+        <p class="sec-kicker" data-layer="narrative">Checked against the transcript and the Guidance</p>
+        <h2 data-layer="fact">What the coverage got right, and what it got wrong</h2>
+        <p data-layer="fact">Nine checks of six outlets' reports follow, errors first.</p>
+        <p data-layer="proof">In these cards, wrong means the record says otherwise; mislabeled means a figure is given as something it does not count; oversimplified means the report drops a qualification the record carries, including a paraphrase put in quotation marks.</p>
+        <div data-layer="fact">
+          <OutletCheck outlet="The Washington Times" claim={`wrote: "'Would a week be enough?' Justice Kavanaugh asked."`} verdict="Justice Alito asked it, of Adams." chip="wrong" status="warn" cites={[{ c: "wtimes-week" }, { c: "alito-week" }]} />
+          <OutletCheck outlet="HuffPost" claim={`reported that Sotomayor said Secretary of State Marco Rubio received assurances from the Democratic Republic of Congo in 2024.`} verdict="The 2024 Sotomayor cited was the year of a State Department report on abuses there; she gave no year for the assurances." chip="wrong" status="warn" cites={[{ c: "huffpost-drc" }, { c: "sotomayor-drc" }]} />
+          <OutletCheck outlet="NBC News" claim={`described the case as about "a Trump administration policy that has sent almost 30,000 immigrants" to third countries.`} verdict="The figure is Refugees International and Human Rights First's count of people sent under U.S. transfer agreements, not a count of removals under the policy. The government also says many removals to Mexico ran under other authority." chip="mislabeled" status="warn" cites={[{ c: "nbc-30000" }, { c: "tracker-not-policy" }, { c: "sauer-mexico-other-authority" }]} />
+          <OutletCheck outlet="The Guardian" claim={`tied the 29,000 to countries that agreed to accept immigrants with a final order of removal.`} verdict="The tracker counts people sent under U.S. transfer agreements, including Mexico's arrangement, not final-order removals under the policy." chip="mislabeled" status="warn" cites={[{ c: "guardian-29000" }, { c: "tracker-not-policy" }]} />
+          <OutletCheck outlet="NBC News" claim={`put in quotation marks Justice Gorsuch asking "How is 24 hours enough?" and Justice Kagan saying "People have wound up in places they aren't meant to wind up."`} verdict="Paraphrase in quotation marks: the meaning matches, the words don't. Gorsuch asked why 24-hour, bare-bones notice would be sufficient; Kagan was citing material suggesting as many as a third or 40 percent of people have wound up where they were not supposed to, not asserting it herself." chip="oversimplified" status="note" cites={[{ c: "nbc-paraphrase" }, { c: "nbc-gorsuch-quote" }, { c: "gorsuch-closest" }, { c: "kagan-closest" }]} />
+          <OutletCheck outlet="Associated Press" claim={`led that the Court "seemed unlikely to block" the deportations, and described the 24 hours as an ICE rule the agency has to follow.`} verdict="Several conservative justices questioned the 24 hours, as AP also reported; the Guidance says the agency will generally wait 24 hours, may wait six in exigent circumstances with a lawyer's access and the general counsel's approval, and Sauer called it a matter of grace." chip="oversimplified" status="note" cites={[{ c: "ap-lead" }, { c: "kavanaugh-72" }, { c: "gorsuch-bare-bones" }, { c: "ap-rule" }, { c: "guidance-notice-track" }, { c: "sauer-by-grace" }]} />
+          <OutletCheckFold count={3} method="against the argument transcript.">
+            <OutletCheck folded outlet="The Washington Times" claim={`led that the Court "sounded skeptical notes" about the policy.`} verdict="Consistent with Kavanaugh's and Gorsuch's questions on the 24 hours; Alito's questions cut the other way, warning the litigation could go on forever." chip="consistent" status="ok" cites={[{ c: "wtimes-lead" }, { c: "kavanaugh-72" }, { c: "gorsuch-bare-bones" }, { c: "alito-two-extremes" }]} />
+            <OutletCheck folded outlet="The Hill" claim={`led that the conservative majority explored several ways to rule for the administration on other grounds.`} verdict="Checks out: Gorsuch's narrow path and Thomas's question on whether any of a removal decision can be reviewed." chip="checks out" status="ok" cites={[{ c: "hill-lead" }, { c: "gorsuch-narrow" }, { c: "thomas-reviewable" }]} />
+            <OutletCheck folded outlet="The Guardian" claim={`led that both conservative and liberal justices raised concerns, and quoted Sauer that the notice is "given by grace."`} verdict="Checks out: the transcript has Sauer saying \"It is given by -- by grace.\"" chip="checks out" status="ok" cites={[{ c: "guardian-lead" }, { c: "sauer-by-grace" }]} />
+          </OutletCheckFold>
+        </div>
+      </section>
+
+      <section id="records" data-recipe-section="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .story-figure .data-table td, .story-figure .data-table th { word-break: normal; overflow-wrap: normal; hyphens: none; }
+  .words-table th:first-child, .words-table td:first-child { width: 34%; }
+  @media (max-width: 480px) {
+    .story-figure .data-table td, .story-figure .data-table th { overflow-wrap: anywhere; }
+  }
+</style>
