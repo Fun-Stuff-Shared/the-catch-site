@@ -29,8 +29,6 @@ export const n = {
 export const pair = [
   { what: "Electricity", median: `${per.energy.median} Wh`, mean: `${per.energy.mean} Wh`, c: ["median-energy", "mean-energy"] },
   { what: "Water at the data center", median: `${per.onsite.median} mL`, mean: `${per.onsite.mean} mL`, c: ["median-water", "mean-water"] },
-  { what: "Water at power plants (U.S. sites)", median: `${per.grid.median} mL`, mean: `${per.grid.mean} mL`, c: ["indirect-water"] },
-  { what: "Emissions, CO2-equivalent (U.S. sites)", median: `${per.co2.median} g`, mean: `${per.co2.mean} g`, c: ["emissions"] },
 ];
 
 // The per-query figures side by side: what each counts, what it leaves out, who checked it.
@@ -38,7 +36,7 @@ export const compare = [
   {
     who: "OpenAI", when: "Dec. 2026",
     figure: "0.33 Wh and 0.002 mL (median); 2.9 Wh and 0.97 mL (average)", figureC: ["median-energy", "median-water", "mean-energy", "mean-water"],
-    counts: "ChatGPT and Codex queries (not the API), including images and audio, July 2026, allocated from site totals; servers, cooling, idle machines; power-plant water and emissions for U.S. sites", countsC: ["sample", "multimodal", "allocation", "excl-api", "boundary", "expansive", "indirect-water", "emissions"],
+    counts: "ChatGPT and Codex questions (not the API), including images and audio, July 2026; power-plant water for U.S. sites", countsC: ["sample", "multimodal", "excl-api", "indirect-water"],
     leaves: "Training, making the chips and buildings; no total", leavesC: ["excl-training", "excl-embodied", "no-total", "openai-published"],
     checked: "Watershed's head of science reviewed the method; no access to data", checkedC: ["review-scope"],
   },
@@ -95,11 +93,11 @@ export const compare = [
 
 export const event = {
   slug: "ai-energy/2026-12-09-openai-reports-chatgpt-energy-and-water-per-query",
-  title: "OpenAI says a typical ChatGPT query uses a sesame seed of water. The average uses nearly 500 times more",
-  dek: "The typical figure is the median, and OpenAI's own report says that query may have run at a data center that uses almost no water for cooling.",
+  title: "ChatGPT and Gemini's per-question water and energy figures are medians that leave out training",
+  dek: "OpenAI's December 9 report puts its average question at nearly 500 times the water of the typical one in its chart.",
   name: "OpenAI's report on electricity, water and emissions per ChatGPT query",
   date: "2026-12-09",
-  updated: "2026-12-09",
+  updated: "2026-12-14",
   kpis: [],
 };
 

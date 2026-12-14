@@ -419,6 +419,57 @@
       "capture_run": "capture-oneoff-20261214T215603Z",
       "capture_raw_sha256": "sha256:49969e08f5aeb51c7e48e3f065e4eb0db7331fb9493be407b85bbd1c28c3c997",
       "captured_at": "2026-12-14T21:56:08.147246Z"
+    },
+    {
+      "id": "google-ml-energy-2022-02-15",
+      "title": "Good News About the Carbon Footprint of Machine Learning Training",
+      "publisher": "Google Research",
+      "date": "2022-02-15",
+      "url": "https://research.google/blog/good-news-about-the-carbon-footprint-of-machine-learning-training/",
+      "pinned_path": "data/sources/ai-energy/google-ml-energy-2022-02-15.html",
+      "text_path": "data/sources/ai-energy/google-ml-energy-2022-02-15.txt",
+      "pinned_sha256": "sha256:d21a6246515673c7b9033c671f7162a20a0b04608c00388aec3a8f4d12f13232",
+      "text_sha256": "sha256:ee48d6d92c760bea6263934b918536c304d6cb3a0d1a7434276ae29b62d53d64",
+      "quote": "Our data shows that ML training and inference are only 10%–15% of Google’s total energy use for each of the last three years, each year split ⅗ for inference and ⅖ for training.",
+      "quote_span_check": "byte_exact",
+      "about": "Google's split of its machine-learning energy between training and answering, 2019 to 2021",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:d21a6246515673c7b9033c671f7162a20a0b04608c00388aec3a8f4d12f13232",
+      "captured_at": "2026-12-14T22:27:46.153774Z"
+    },
+    {
+      "id": "patterson-2022",
+      "title": "The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
+      "publisher": "Google researchers (Patterson et al.), IEEE Computer",
+      "date": "2022-04-11",
+      "url": "https://arxiv.org/pdf/2204.05149",
+      "pinned_path": "data/sources/ai-energy/patterson-2022.pdf",
+      "text_path": "data/sources/ai-energy/patterson-2022.txt",
+      "pinned_sha256": "sha256:99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+      "text_sha256": "sha256:c10db47875accf6831cf0926bd11645fd6ed348ff49c0450f96cae82862c3b8b",
+      "quote": "These measurements include all ML energy usage: research, development, testing, and\nproduction.",
+      "quote_span_check": "byte_exact",
+      "about": "the paper behind Google's training-versus-answering split",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+      "captured_at": "2026-12-14T22:27:48.097248Z"
+    },
+    {
+      "id": "meta-wu-2022",
+      "title": "Sustainable AI: Environmental Implications, Challenges and Opportunities",
+      "publisher": "Meta researchers (Wu et al.), MLSys 2022",
+      "date": "2022-08-29",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2022/file/462211f67c7d858f663355eff93b745e-Paper.pdf",
+      "pinned_path": "data/sources/ai-energy/meta-wu-2022.pdf",
+      "text_path": "data/sources/ai-energy/meta-wu-2022.txt",
+      "pinned_sha256": "sha256:ca2d6b82e342d8b75f9741f75ab5f106373d4cc1a5bb6fa7463d38c5298fc135",
+      "text_sha256": "sha256:b5c1710f48a7b51d635d719d7e737e55b0679252327be5088712d7bc4ec6645c",
+      "quote": "At Meta, we observe a rough power capacity\nbreakdown of 10:20:70 for AI infrastructures devoted to the three key phases",
+      "quote_span_check": "byte_exact",
+      "about": "Meta's split of its AI power capacity among experiments, training and answering",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:ca2d6b82e342d8b75f9741f75ab5f106373d4cc1a5bb6fa7463d38c5298fc135",
+      "captured_at": "2026-12-14T22:27:50.749413Z"
     }
   ],
   "story_sources": [
@@ -582,6 +633,27 @@
       "label": "The Verge",
       "meta": " · published 2026-12-12",
       "usage": "OpenAI's spokesperson on why the training figure is kept separate"
+    },
+    {
+      "id": "google-ml-energy-2022-02-15",
+      "group": "official",
+      "label": "Google Research",
+      "meta": " · published 2022-02-15",
+      "usage": "How much of AI energy went to training versus answering, at Google"
+    },
+    {
+      "id": "patterson-2022",
+      "group": "primary",
+      "label": "Patterson et al., IEEE Computer",
+      "meta": " · posted 2022-04-11",
+      "usage": "What Google's split measured"
+    },
+    {
+      "id": "meta-wu-2022",
+      "group": "primary",
+      "label": "Wu et al., MLSys 2022",
+      "meta": " · MLSys 2022",
+      "usage": "How Meta's AI capacity split between training and answering"
     }
   ],
   "story_type": "claim",

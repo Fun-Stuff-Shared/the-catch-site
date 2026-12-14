@@ -14,68 +14,72 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="AI energy" href="/events/ai-energy/" published="2026-12-09" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="typical-is-median median-water mean-water chart-median">{event.title}</h1>
-      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="typical-is-median" /><Cite c="footnote-3" /><Cite c="terms" /></p>
+      <h1 data-layer="fact" data-claims="typical-is-median google-figures excl-training google-scope">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="mean-water" /><Cite c="chart-median" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
         <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
         <ol>
           <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#one-question">What one question uses</a></li>
           <li><a href="#the-catch">The Catch</a></li>
-          <li><a href="#compare">What each company's figure counts</a></li>
+          <li><a href="#outside">What outside estimates found</a></li>
           <li><a href="#coverage">The coverage</a></li>
           <li><a href="#next">What happens next</a></li>
           <li><a href="#records">The records</a></li>
         </ol>
         </details>
       </nav>
-
       <section id="what-happened">
         <h2 data-layer="fact">What happened</h2>
-        <p data-layer="narrative">OpenAI published a report on December 9 estimating how much electricity, water and greenhouse gas it takes to answer a question in ChatGPT or its coding tool, Codex.<Cite c="openai-published" /> Its "typical" query is the median, the one in the middle: half of queries used less, half used more.<Cite c="typical-is-median" /> In July 2026 that query used {n.medianWh} watt-hours of electricity and {n.medianMl} milliliters of water at the data center, about the size of a sesame seed, OpenAI says.<Cite c="median-energy" /><Cite c="median-water" /> The report also gives the average query: {n.meanWh} watt-hours and {n.meanMl} milliliters.<Cite c="mean-energy" /><Cite c="mean-water" /></p>
-        <p data-layer="narrative">The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by Google Cloud, Azure and CoreWeave that cover just over a quarter of OpenAI's capacity for answering queries; OpenAI does not own them.<Cite c="sample" /><Cite c="csps" /> They cover ChatGPT and Codex, not OpenAI's API, and leave out the energy used to make the chips and buildings, and the report gives no total for all of ChatGPT. An outside expert reviewed drafts of the method without seeing the underlying data.<Cite c="excl-api" /><Cite c="excl-embodied" /><Cite c="no-total" /><Cite c="review-scope" /></p>
-        <p data-layer="narrative">They also leave out training. The report gives that separately, for one recent flagship model: {n.pretrainWh} watt-hours of pretraining energy for each query the model had served by October 7.<Cite c="excl-training" /></p>
-        <p data-layer="narrative">In May 2025, OpenAI declined to give MIT Technology Review figures on the energy its models use to answer queries; a month later, its chief executive, Sam Altman, put the average query at 0.34 watt-hours in a blog post that described no method.<Cite c="mittr-declined" /><Cite c="altman" /> OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.<Cite c="why-openai" /></p>
+        <p data-layer="narrative">OpenAI published a report on December 9 estimating how much electricity and water it takes to answer a question in ChatGPT or its coding tool, Codex.<Cite c="openai-published" /> Its "typical" question is the median, the one in the middle: half of questions used less, half used more.<Cite c="typical-is-median" /> In July 2026 that question used {n.medianWh} watt-hours of electricity and {n.medianMl} milliliters of water at the data center, about the size of a sesame seed, OpenAI says.<Cite c="median-energy" /><Cite c="median-water" /></p>
+        <p data-layer="narrative">OpenAI says it wrote the report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.<Cite c="why-openai" /> In May 2025 it had declined to give MIT Technology Review any figures; a month later, its chief executive, Sam Altman, put the average question at 0.34 watt-hours without describing a method.<Cite c="mittr-declined" /><Cite c="altman" /></p>
       </section>
-
+      <section id="one-question">
+        <h2 data-layer="fact">What one question uses, by the companies' own figures</h2>
+        <p data-layer="narrative">OpenAI's average question used {n.meanWh} watt-hours, almost nine times the median.<Cite c="mean-energy" /> At the data center it used {n.meanMl} milliliters of water, about {n.waterRatio} times the median.<Cite c="mean-water" /> OpenAI says power users pull the average up and that the median best represents most users.<Cite c="power-users" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>OpenAI's typical question and its average question, July 2026</strong></figcaption>
+          <table class="data-table pair-table">
+            <thead><tr><th>Per question</th><th class="num">Median, the typical question</th><th class="num">Average</th></tr></thead>
+            <tbody>{pair.map((r) => <tr><td>{r.what}</td><td class="num">{r.median}</td><td class="num">{r.mean}{r.c.map((id) => <Cite c={id} />)}</td></tr>)}</tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative">Google's median text prompt to its Gemini apps used 0.24 watt-hours in May 2025, a little less than OpenAI's median.<Cite c="google-figures" /> Its water figure, 0.26 milliliters, counts only water at the data center, and its figures cover text prompts only and leave out training.<Cite c="google-figures" /><Cite c="google-direct-water" /><Cite c="google-scope" /></p>
+        <p data-layer="narrative">Mistral, the French AI company, put one 400-token reply from its Le Chat assistant at 45 milliliters of water in July 2025. Its figure counts the making of the servers and does not separate water at the data center from water at power plants.<Cite c="mistral-figures" /><Cite c="mistral-no-energy" /></p>
+      </section>
       <section id="the-catch">
         <aside class="the-catch" data-layer="fact">
           <h2 class="tt-label">The Catch</h2>
           <ol>
             <li>
-              <h3>The chart rests on a median the report suspects is not cooling water</h3>
-              <p data-layer="narrative">OpenAI announced the report on X as a study of a "typical" query. The chart it posted, "How much water does ChatGPT use?", converts everyday volumes into queries at {n.medianMl} milliliters each, so a half-liter bottle of water equals {n.bottleMedian} queries. The word "median" appears only in the chart's footer.<Cite c="post-typical" /><Cite c="chart-median" /> The blog post gives the spread that the chart leaves out: {n.bottleP90} queries per bottle at the 90th percentile, about 1 milliliter each.<Cite c="blog-bottle-both" /><Cite c="comparisons-onsite" /><Cite c="mean-water" /> The report says in a footnote why its median may not be cooling water at all:<Cite c="footnote-3" /></p>
+              <h3>The small numbers are medians, and one may not be cooling water</h3>
+              <p data-layer="narrative">OpenAI announced the report on X as a study of a "typical" query, and the chart it posted turns the median into everyday volumes: a half-liter bottle of water equals {n.bottleMedian} questions. The word "median" appears only in the chart's footer.<Cite c="post-typical" /><Cite c="chart-median" /> The report says in a footnote that its median water figure may not be cooling water at all:<Cite c="footnote-3" /></p>
               <QuoteCard speaker="OpenAI's technical report" when="December 9, 2026" where="Footnote 3, Inference Water and Energy Use">
                 <p>"We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively cooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we treat it as true consumption."<Cite c="footnote-3" /></p>
               </QuoteCard>
-              <p data-layer="narrative">In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and its water measure is meant to count cooling water and leave out kitchens and bathrooms. If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway.<Cite c="terms" /><Cite c="footnote-3" /> The report does not say how many of its sampled queries ran at that data center.<Cite c="footnote-share" /> The average query used about {n.waterRatio} times the median's water at the data center and {n.energyRatio} times its electricity.<Cite c="mean-water" /><Cite c="mean-energy" /> Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.<Cite c="altman" /><Cite c="median-energy" /><Cite c="mean-energy" /></p>
-              <figure class="story-figure" data-layer="fact">
-                <figcaption><strong>OpenAI's typical query and its average query, July 2026</strong></figcaption>
-                <table class="data-table pair-table">
-                  <thead><tr><th>Per query</th><th class="num">Median, the typical query</th><th class="num">Average</th></tr></thead>
-                  <tbody>{pair.map((r) => <tr><td>{r.what}</td><td class="num">{r.median}</td><td class="num">{r.mean}{r.c.map((id) => <Cite c={id} />)}</td></tr>)}</tbody>
-                </table>
-              </figure>
-              <p data-layer="narrative">The water power plants use to make the electricity, in the table above, is a separate count, which the report says should not be added to the data center's because the two may draw on different watersheds.<Cite c="not-to-add" /><Cite c="indirect-water" /> OpenAI says the median and the average are far apart because power users pull the average up, and that the median best represents most users.<Cite c="power-users" /> For water it gives a second reason: its data centers cool in different ways, some recirculating the same water and others evaporating it.<Cite c="cooling-mix" /> The average is the number totals are built from: total energy divided by the number of queries.<Cite c="mean-is-total" /></p>
+              <p data-layer="narrative">In the report's terms, a data center cooled without evaporation uses almost no water day to day, and domestic water means kitchens and bathrooms, which the water measure is meant to leave out.<Cite c="terms" /> The report does not say how many of its sampled questions ran at that data center.<Cite c="footnote-share" /></p>
+              <p data-layer="narrative">Totals are built from the average, not the median: total energy divided by the number of questions.<Cite c="mean-is-total" /> OpenAI's report gives no total for ChatGPT and leaves out the energy used to make the chips and buildings.<Cite c="no-total" /><Cite c="excl-embodied" /></p>
             </li>
             <li>
-              <h3>Training is a separate number</h3>
-              <p data-layer="narrative">OpenAI measured the pretraining run, the first stage of training, on power meters in its data centers and divided the energy by every query the model has served in ChatGPT, Codex and the API. The result is about seven times the {n.medianWh} watt-hour median and a little below the {n.meanWh} watt-hour average.<Cite c="pretrain-method" /><Cite c="pretrain-ratio" /> It is a moving number: the report says it "has declined 34% month over month since the model's release" and will keep falling while the model answers queries.<Cite c="pretrain-falling" /> It counts energy only, since the report says the model was trained in a closed-loop data center that used "functionally zero water," and it leaves out the later stages, post-training and fine-tuning, though the report says pretraining takes "the majority of energy required to produce a model."<Cite c="pretrain-no-water" /><Cite c="pretrain-majority" /> The report says "we recommend against explicitly combining it with inference energy and water usage." An OpenAI spokesperson, Aaron McLear, gave the reason in an email to The Verge, published December 12: "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures."<Cite c="pretrain-recommend" /><Cite c="mclear" /></p>
+              <h3>Training is left out, and it is not small</h3>
+              <p data-layer="narrative">OpenAI gives training separately, for one recent flagship model. Its pretraining, the stage that takes most of the energy, came to {n.pretrainWh} watt-hours for each question the model had answered by October 7: about seven times the median question and a little below the average.<Cite c="excl-training" /><Cite c="pretrain-majority" /><Cite c="pretrain-ratio" /></p>
+              <p data-layer="narrative">It is a different kind of number. The report says it "has declined 34% month over month since the model's release," and it counts no water, since the model was trained in a closed-loop data center.<Cite c="pretrain-falling" /><Cite c="pretrain-no-water" /> The report says "we recommend against explicitly combining it with inference energy and water usage."<Cite c="pretrain-recommend" /></p>
+              <p data-layer="narrative">Mistral reports training the same way, separately: the emissions from training its Large 2 model equal those of about 18 billion of its replies.<Cite c="mistral-training" /><Cite c="mistral-training-ratio" /> Across all of a company's AI work, the splits on record are older. Google researchers found that from 2019 to 2021 about two-fifths of Google's machine-learning energy went to training and three-fifths to answering, and Meta researchers wrote in 2022 that about a fifth of Meta's AI power capacity was for training and 70 percent for answering.<Cite c="google-ml-split" /><Cite c="meta-split" /> OpenAI's report says it does not analyze training energy systematically, and Google's 2025 paper leaves training to future work.<Cite c="openai-no-training-analysis" /><Cite c="google-scope" /></p>
             </li>
             <li>
-              <h3>Generous inside its boundary, checked by no one with the data</h3>
-              <p data-layer="narrative">The per-query figures are not metered query by query: OpenAI splits each site's measured monthly energy among all the requests it served, mostly by how many tokens each used, and reads off the shares of its 0.1 percent sample.<Cite c="allocation" /> Within what it counts, OpenAI calls its method "intentionally an expansive estimate": each query carries a share of idle and spare machines, and the report expects its regional water averages, used for 76 percent of the capacity it covers in place of site measurements, to push the figures up.<Cite c="expansive" /> Its emissions come from the local grid, before any clean-energy purchases; at its Google-run sites, counting those purchases would cut them by 89 percent.<Cite c="location-based" /> John Bistline, head of science at Watershed, reviewed drafts of the method. The report says his review "did not include access to the underlying data or code, or independent verification of the results."<Cite c="review-scope" /></p>
+              <h3>Checked by no one with the data</h3>
+              <p data-layer="narrative">John Bistline, head of science at Watershed, reviewed drafts of OpenAI's method; the report says his review "did not include access to the underlying data or code, or independent verification of the results."<Cite c="review-scope" /> Google says no third party verified its figures.<Cite c="google-unverified" /> Mistral's study was audited by two consultancies, Resilio and Hubblo, though France's communications regulator says its published release cannot be verified.<Cite c="mistral-audit" /></p>
             </li>
           </ol>
         </aside>
       </section>
-
-      <section id="compare">
-        <h2 data-layer="fact">What each company's figure counts</h2>
-        <p data-layer="narrative">OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable."<Cite c="align" /> Google says no third party verified its figures; Mistral's was audited by two consultancies, though France's communications regulator says its published release cannot be verified.<Cite c="google-unverified" /><Cite c="mistral-audit" /></p>
-        <p data-layer="narrative">On electricity, OpenAI's median of {n.medianWh} watt-hours sits among the other medians and models, which run from 0.24 to 0.42; its average of {n.meanWh} is several times all of them.<Cite c="median-energy" /><Cite c="google-figures" /><Cite c="joule" /><Cite c="epoch" /><Cite c="jegham" /><Cite c="mean-energy" /> Mistral also reports training separately from its per-reply figure, in water as well as emissions: 281,000 cubic meters of water and 20.4 kilotonnes of CO2-equivalent for its Mistral Large 2 model, as of January 2025.<Cite c="mistral-figures" /><Cite c="mistral-training" /></p>
+      <section id="outside">
+        <h2 data-layer="fact">What outside estimates found</h2>
+        <p data-layer="narrative">Researchers outside the companies have modeled a question's energy from assumptions about chips and replies, without the companies' data.<Cite c="epoch" /><Cite c="joule" /><Cite c="jegham" /> Epoch AI estimated in February 2025 that a typical GPT-4o question used about 0.3 watt-hours, close to OpenAI's new median.<Cite c="epoch" /><Cite c="median-energy" /> Microsoft researchers, in the journal Joule, modeled a median of 0.31 watt-hours for the largest models.<Cite c="joule" /><Cite c="joule-journal" /> A preprint led by Nidhal Jegham put a short GPT-4o prompt at 0.42 watt-hours.<Cite c="jegham" /><Cite c="preprints" /> UC Riverside researchers estimated 16.9 milliliters of water per GPT-3 request, counting power plants as well as data centers and assuming 4 watt-hours a request.<Cite c="li" /><Cite c="li-4wh" /></p>
+        <p data-layer="narrative">OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable."<Cite c="align" /></p>
         <figure class="story-figure compare-figure" data-layer="fact">
-          <figcaption><strong>Per-query figures for AI chatbots: what each counts and who checked it</strong></figcaption>
+          <figcaption><strong>Per-question figures for AI chatbots: what each counts and who checked it</strong></figcaption>
           <table class="data-table compare-table">
             <thead><tr><th>Who</th><th>Figure</th><th>Counts</th><th>Leaves out</th><th>Checked by</th></tr></thead>
             <tbody>{compare.map((r) => (
@@ -90,20 +94,17 @@ import { event, n, pair, compare } from "../../../data/ai-energy-2026-12-09-open
           </table>
         </figure>
       </section>
-
       <section id="coverage">
         <h2 data-layer="fact">The coverage</h2>
-        <p data-layer="narrative">Any total built from these per-query figures depends on how many queries ChatGPT gets, and one report of OpenAI's figures got that count wrong.<Cite c="wired-month" /><Cite c="daily-prompts" /></p>
+        <p data-layer="narrative">Any total built from these per-question figures depends on how many questions ChatGPT gets, and one report of OpenAI's figures got that count wrong.<Cite c="wired-month" /><Cite c="daily-prompts" /></p>
         <div data-layer="fact">
           <OutletCheck outlet="Wired" date="December 9, 2026" claim={`wrote that OpenAI "said in July last year that users send 2.5 billion prompts to ChatGPT a month."`} verdict="It was a day, not a month. OpenAI's own paper of September 15, 2025, says users were sending more than 2.5 billion messages a day by July 2025." chip="wrong unit" status="warn" cites={[{ c: "wired-month" }, { c: "daily-prompts" }]} />
         </div>
       </section>
-
       <section id="next">
         <h2 data-layer="fact">What happens next</h2>
-        <p data-layer="narrative">OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.<Cite c="rented" /> It says it will publish the actual water use of future data centers it owns and operates, a pledge it made in its National Community Compact on November 5; Wired reports the company does not plan regular updates of the per-query water figures.<Cite c="next-sites" /><Cite c="compact-nov5" /></p>
+        <p data-layer="narrative">OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.<Cite c="rented" /> It says it will publish the actual water use of future data centers it owns and operates; Wired reports the company does not plan regular updates of the per-question water figures.<Cite c="next-sites" /></p>
       </section>
-
       <section id="records">
       <StorySources event={event.slug} />
       </section>

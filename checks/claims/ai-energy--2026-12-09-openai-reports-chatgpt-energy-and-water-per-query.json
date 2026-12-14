@@ -1288,6 +1288,85 @@
           "passage": "OpenAI does not own these data centers."
         }
       ]
+    },
+    {
+      "id": "google-ml-split",
+      "says": "Google researchers reported that, measured over one week each April in 2019, 2020 and 2021, machine learning was 10% to 15% of Google's total energy use, and about three-fifths of that machine-learning energy went to inference (answering) and two-fifths to training.",
+      "status": "fact",
+      "scope": "Google, 2019 to 2021",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "google-ml-energy-2022-02-15",
+          "passage": "Our data shows that ML training and inference are only 10%–15% of Google’s total energy use for each of the last three years, each year split ⅗ for inference and ⅖ for training."
+        },
+        {
+          "record": "patterson-2022",
+          "passage": "We retroactively performed these calculations based on data for one week of April in 2019, 2020, and\n2021."
+        },
+        {
+          "record": "patterson-2022",
+          "passage": "Across all three years, about ⅗ of ML energy use is for inference and ⅖\nfor training."
+        }
+      ]
+    },
+    {
+      "id": "meta-split",
+      "says": "Meta researchers wrote in 2022 that Meta's AI power capacity was split roughly 10:20:70 among experimentation, training and inference.",
+      "status": "said",
+      "by": "Meta researchers",
+      "scope": "Meta, 2022; power capacity, not measured energy",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "meta-wu-2022",
+          "passage": "At Meta, we observe a rough power capacity\nbreakdown of 10:20:70 for AI infrastructures devoted to the three key phases"
+        },
+        {
+          "record": "meta-wu-2022",
+          "passage": "Experimentation, Training, and Inference; (c)"
+        }
+      ]
+    },
+    {
+      "id": "mistral-training-ratio",
+      "says": "Mistral's reported training footprint for Mistral Large 2, 20.4 kilotonnes of CO2-equivalent, equals the emissions of about 18 billion of its 400-token Le Chat replies at 1.14 grams each.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "20,4 ktCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "1.14 gCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "the environmental footprint of training Mistral Large 2: as of January 2025, and after 18 months of usage"
+        }
+      ]
+    },
+    {
+      "id": "openai-no-training-analysis",
+      "says": "OpenAI's report says it does not do a systematic analysis of training energy and gives one recent flagship model's pretraining as an estimate of the magnitudes involved.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "While we don’t do a systematic\nanalysis of training energy, we present an estimate for a recent flagship model pretraining run in\norder to give a sense of the magnitudes involved."
+        }
+      ]
     }
   ]
 }
