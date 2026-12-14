@@ -1125,6 +1125,133 @@
           "passage": "Regulatory Authority for electronic communications, postal affairs and press distribution"
         }
       ]
+    },
+    {
+      "id": "pretrain-ratio",
+      "says": "OpenAI's pretraining figure of 2.43 watt-hours per query served so far is about seven times the 0.33 watt-hour median and a little below the 2.9 watt-hour average.",
+      "status": "fact",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "For this pretraining run, we estimate that as of\nOctober 7th, 2026, the amortized per-query energy use is 2.43 Wh."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median electricity use was 0.33 watt-hours per query"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy."
+        }
+      ]
+    },
+    {
+      "id": "pretrain-method",
+      "says": "OpenAI measured the pretraining run's energy on power meters in the data centers and divided it by every query the model has served, in ChatGPT, Codex and the API.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Recent model pretrains have\noccurred in sites where OpenAI has access to power meters installed in the data centers."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "dividing this by the total number of queries (ChatGPT, Codex, and API) served by that model over\nits (ongoing) lifetime"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-falling",
+      "says": "The report says the pretraining figure per query has declined 34% month over month since the model's release, and will keep decreasing as long as the model serves traffic.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "the amortized per-query energy use has declined 34% month\nover month since the model’s release"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "this number will keep decreasing the longer the model is actively"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-no-water",
+      "says": "The report says the model was trained in a closed-loop data center and \"consumed functionally zero water during its training.\"",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "This model was trained in a\nclosed-loop data center and consumed functionally zero water during its training."
+        }
+      ]
+    },
+    {
+      "id": "pretrain-majority",
+      "says": "The report says pretraining \"consumes the majority of energy required to produce a model,\" and it does not count post-training or fine-tuning.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "pretraining, which consumes\nthe majority of energy required to produce a model"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we do not account for any post-training or\nfinetuning"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-recommend",
+      "says": "Because the pretraining figure is an unfinished amortization, the report says \"we recommend against explicitly combining it with inference energy and water usage.\"",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "because it is an unfinished amortization, we recommend\nagainst explicitly combining it with inference energy and water usage"
+        }
+      ]
+    },
+    {
+      "id": "mclear",
+      "says": "OpenAI spokesperson Aaron McLear told The Verge on Dec. 12, 2026: \"That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.\"",
+      "status": "said",
+      "by": "Aaron McLear, OpenAI",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "verge-2026-12-12",
+          "passage": "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures"
+        },
+        {
+          "record": "verge-2026-12-12",
+          "passage": "OpenAI spokesperson Aaron McLear says in an email to The Verge"
+        }
+      ]
     }
   ]
 }

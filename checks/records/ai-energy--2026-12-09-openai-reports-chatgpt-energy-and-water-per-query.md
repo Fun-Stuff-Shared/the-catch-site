@@ -181,3 +181,9 @@ OpenAI says it will publish actual water use at data centers it owns and operate
 - Washington Post, Sept. 18, 2024, bottle of water per email: capture returned 738 bytes (paywall); the claim is carried by OpenAI's blog and Li et al.
 - Ars Technica on Mistral, July 25, 2025: duplicate of Mistral's own page.
 - Hugging Face AI Energy Score v2 (Luccioni, Dec. 4, 2025), "reasoning models use, on average, 30 times more energy": https://huggingface.co/blog/sasha/ai-energy-score-v2 (not admitted; not a ChatGPT per-query figure).
+
+## Since publication day (checked Dec. 14)
+
+- OpenAI's report PDF is byte-identical to the Dec. 9 capture (sha256 70a02b31...); no correction found.
+- The Verge, Dec. 12 (verge-2026-12-12): OpenAI spokesperson Aaron McLear on the pretraining figure, "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures" [verge-2026-12-12: "OpenAI spokesperson Aaron McLear says in an email to The Verge"]. Admitted for the training item.
+- Other coverage Dec. 10 to 14 (Quartz, TechXplore, Dataconomy, Benzinga) repeats the report's figures; nothing new at source.
