@@ -1128,7 +1128,7 @@
     },
     {
       "id": "pretrain-ratio",
-      "says": "OpenAI's pretraining figure of 2.43 watt-hours per query served so far is about seven times the 0.33 watt-hour median and a little below the 2.9 watt-hour average.",
+      "says": "OpenAI's pretraining figure, 2.43 watt-hours per query as of Oct. 7, 2026, is about seven times the 0.33 watt-hour median and a little below the 2.9 watt-hour average.",
       "status": "fact",
       "load": [
         "catch",
@@ -1169,7 +1169,7 @@
     },
     {
       "id": "pretrain-falling",
-      "says": "The report says the pretraining figure per query has declined 34% month over month since the model's release, and will keep decreasing as long as the model serves traffic.",
+      "says": "The report says the pretraining figure per query \"has declined 34% month over month since the model’s release,\" and will keep decreasing as long as the model serves traffic.",
       "status": "fact",
       "load": [
         "catch"
@@ -1236,7 +1236,7 @@
     },
     {
       "id": "mclear",
-      "says": "OpenAI spokesperson Aaron McLear told The Verge on Dec. 12, 2026: \"That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.\"",
+      "says": "OpenAI spokesperson Aaron McLear said in an email to The Verge, which published it on Dec. 12, 2026: \"That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.\"",
       "status": "said",
       "by": "Aaron McLear, OpenAI",
       "load": [
@@ -1250,6 +1250,42 @@
         {
           "record": "verge-2026-12-12",
           "passage": "OpenAI spokesperson Aaron McLear says in an email to The Verge"
+        }
+      ]
+    },
+    {
+      "id": "footnote-share",
+      "says": "The report does not say how many of its sampled queries ran at the data center its footnote describes.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively\ncooled data center that is also reporting domestic water withdrawals."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "In some cases, we could not verify whether the reported water use was consumptive water use or\nwithdrawals; in those cases, we treat the entire amount as consumptive water use"
+        }
+      ]
+    },
+    {
+      "id": "csps",
+      "says": "The three cloud providers whose data the report uses are Google Cloud, Azure and CoreWeave; OpenAI does not own the data centers.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Google Cloud, Azure, and CoreWeave, whose willingness to share their data has enabled this work."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "OpenAI does not own these data centers."
         }
       ]
     }

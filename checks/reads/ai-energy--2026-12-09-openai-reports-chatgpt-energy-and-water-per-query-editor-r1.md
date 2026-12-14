@@ -1,210 +1,204 @@
 # Editor read, round 1: ai-energy--2026-12-09-openai-reports-chatgpt-energy-and-water-per-query
 
-- must fix: 6
-- page: sha256:a9b65cfdb319606c2edca1a0f0285ab1f16c44159675855725a3d65e427a31e0
-- read: 2026-12-09T21:43:57+00:00
+- must fix: 4
+- page: sha256:ec3687de20aa32ef09631116e629c2aba930350e0737ca39ab04775f4fc362c1
+- read: 2026-12-14T22:05:09+00:00
 - model: opus
 - story type: claim
 
 ## Retell
 
-1. On December 9, 2026, OpenAI published a report on how much electricity, water and greenhouse gas it takes to answer one ChatGPT or Codex query, and its publicity compared a 'typical' query's water use to a sesame seed (0.002 milliliters).
-2. That 'typical' query is the median, and the average query used 0.97 milliliters of water at the data center, about 485 times as much, plus 2.9 watt-hours of electricity, almost nine times the median.
-3. A footnote in OpenAI's own report says the median query may have run at a data center that barely uses water for cooling, so the sesame-seed figure may not reflect a real query's water at all.
-4. The figures come from a 0.1 percent sample of July queries at three cloud providers covering about a quarter of OpenAI's capacity, and they leave out training, API traffic, hardware and any company-wide total; the only outside reviewer saw no data.
-5. Other per-query estimates, from Google, Mistral, Altman's 2025 blog post and academic studies, each count different things, so none of them can be lined up directly against OpenAI's.
+1. OpenAI put out a report on December 9 estimating the electricity, water and emissions behind a ChatGPT or Codex query, and it calls the typical query one that uses 0.33 watt-hours and 0.002 milliliters of water, about a sesame seed.
+2. That typical query is the median, and a footnote in OpenAI's own report suspects it ran at a data center that barely uses water for cooling, so the sesame seed may be mostly kitchen and bathroom water.
+3. The average query used 0.97 milliliters of water and 2.9 watt-hours, roughly 485 and 9 times the median, and the average is what any total would be built from.
+4. The figures come from a 0.1 percent sample at sites covering about a quarter of OpenAI's capacity, and they leave out training: a pretraining figure of 2.43 watt-hours per query is given separately, and OpenAI says not to add it.
+5. No one outside OpenAI checked the numbers against the data, other companies' figures count different things, and OpenAI says it has no data on any one data center's local water or grid impact.
 
-About: OpenAI's headline 'sesame seed' water figure uses the median query, which its own report doubts, while the average query, the number totals are built from, uses hundreds of times more.
+About: OpenAI's headline sesame-seed water figure is a median that its own report doubts, while the average query uses hundreds of times more.
 
 ## Answers
 
 ### 1. Relevance, sentence by sentence
 
-Most sentences serve the headline question (how much does a ChatGPT query really use, and is the sesame-seed figure fair). Side material: the Wired unit correction, which has nothing to do with the per-query claim; the training-run date and model detail; the 89 percent clean-energy adjustment; and several rows of the comparison table.
+Most sentences serve the question of how much a query really uses and whether the sesame seed is typical. A few are there only because they are true: Mistral's training totals, the Google-site clean-energy discount, and the Wired unit error, which feeds a total the page never builds.
 
-> wrote that OpenAI "said in July last year that users send 2.5 billion prompts to ChatGPT a month."
+> Mistral reported its training separately, in water as well as emissions: 281,000 cubic meters of water and 20.4 kilotonnes of CO2-equivalent for its Mistral Large 2 model, as of January 2025.
 > at its Google-run sites, counting those purchases would cut them by 89 percent
 
 ### 2. The stranger's reading
 
-The lede's 'a drop' reads as a decline, not a droplet. The Catch heading says the report doubts 'the median' in general, but the footnote doubts only the median water figure.
+Three spots invite a wrong reading: the heading says the report 'doubts' a figure it still counts; '34 percent month over month' can be read two ways; and the blog post 'does give the spread', which a reader may take as undercutting the claim that the chart hides it.
 
-> a drop OpenAI compares to a sesame seed
-> The chart is built on the median, and the report doubts it
+> The chart is built on a median water figure the report doubts
+> Without the ability to confirm this, however, we treat it as true consumption.
+> the report says it has fallen 34 percent month over month since the model's release
 
 ### 3. What a stranger needs to know first
 
-The page gives the history of the fight (OpenAI's 2025 refusal, Altman's 0.34 Wh number, the spread of public estimates) in What happened. Missing: how Altman's 2025 'average' compares with today's numbers, and who the three cloud providers are.
+The page gives OpenAI's earlier refusal and Altman's 2025 figure, and the spread of public estimates. A stranger is never told why per-query water draws attention at all (communities near data centers, the build-out), so the stakes come only at the very end.
 
-> In May 2025, OpenAI declined to give reporters any figures on the energy its models use
-> put the average query at 0.34 watt-hours in a blog post that described no method
+> In May 2025, OpenAI declined to give MIT Technology Review figures on the energy its models use to answer queries
+> OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.
 
 ### 4. What the reader walks away with
 
-What happened ends on why OpenAI wrote the report, not on what changed. The Catch section ends on a stray power-plant fact rather than its point. The comparison section ends on a list of who checked what, with no conclusion. The 'Generous' section lands with the reviewer quote.
+What happened gives only the median and its exclusions. The headline's point, that the average is about 500 times higher, is missing from it, so a reader leaving after What happened can't say what the catch is. The Catch section lands its point on the average being what totals are built from, but then trails into power-plant water and percentiles.
 
-> The report says his review "did not include access to the underlying data or code, or independent verification of the results."
-> Neither count includes the water power plants use to make the electricity, which the report puts at 11 milliliters for the average query at U.S. sites.
+> The average is also the number totals are built from: total energy divided by the number of queries.
+> In July 2026 that query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, about the size of a sesame seed, OpenAI says.
 
 ### 5. The plain top
 
-The first sentence states the news. The top is three paragraphs and does not argue. The second paragraph's limits list is factual, not a rebuttal.
+The first sentence states the news plainly: the report and what it measures. What happened runs four paragraphs and argues no side, but it leaves out the average the headline leads on (reported under Q4).
 
 > OpenAI published a report on December 9 estimating how much electricity, water and greenhouse gas it takes to answer a question in ChatGPT or its coding tool, Codex.
+> is the median, the one in the middle: half of queries used less, half used more.
 
 ### 6. Every name identified
 
-OpenAI, Codex and Altman are identified, and so is the median. Watershed and its role are not explained, and the training model is unnamed.
+OpenAI, Altman and the median are identified. The three cloud providers are never named, yet 'Google-run sites' appears later. Watershed and the National Community Compact are not explained.
 
+> traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries
 > John Bistline, head of science at Watershed, reviewed drafts of the method.
-> For one recent flagship model, OpenAI puts the energy used in its main training run
 
 ### 7. Model prose
 
-There is little filler. One sentence narrates a report choice without giving its reason.
+Mostly direct. The Verge spokesperson quote restates a recommendation already quoted from the report.
 
-> The report keeps it out of the headline figures and advises against adding the two.
+> That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.
 
 ### 8. Primary over outlet
 
-The core figures come from OpenAI's own report and blog post, which are primary records. The claim that OpenAI won't update the figures regularly rests on Wired alone. The method's 'expansive' generosity rests on OpenAI's own word.
+The core facts come from the primary report and footnote. Two claims rest on OpenAI's word alone: why median and average differ, and that the method overcounts. The no-regular-updates point rests on Wired.
 
+> OpenAI says the two are far apart because power users pull the average up, and that the median best represents most users.
 > Wired reports the company does not plan regular updates of the per-query water figures.
-> OpenAI calls its method "intentionally an expansive estimate"
 
 ### 9. The Catch
 
-The Catch is the right one: a reader would take the sesame seed as what a query typically uses. OpenAI's best defense (power users skew the average, and the median represents most users) is on the page. Two things are underplayed: the median's own power-plant water, and the alternative explanation, that the tiny median reflects which data center a query landed on rather than how light the query was.
+Yes: the likeliest mistake is taking the sesame seed as what a ChatGPT query uses, and the page turns on that. OpenAI's strongest defense, that most users are typical and the spread is published, is on the page but not set against the charge. Missing: how many queries ran at near-zero-water sites, which decides whether the median is an artifact of one site.
 
 > OpenAI says the two are far apart because power users pull the average up, and that the median best represents most users.
-> The average is also the number totals are built from: total energy divided by the number of queries.
+> If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway.
 
 ### 10. Said once
 
-The median definition appears in both the dek and the lede. The average-versus-median numbers appear in prose and again in the table right after.
+Training is told in What happened and again in its own section. The average figures appear in prose and in the table beside it. Altman's 0.34 shows up three times.
 
-> The typical figure is the median
-> Its "typical" query is the median, the one in the middle
+> The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median.
+> of 0.34 watt-hours is close to the new median, not the new average.
 
 ### 11. Shape means a visual
 
-The median-versus-average comparison and the cross-company comparison are both tables. The history (May 2025 refusal, June 2025 Altman number, December 2026 report) is told only in prose. The 250,000-versus-500 queries-per-bottle spread is a natural bar or distribution graphic but appears only as a sentence.
+The median-versus-average table and the comparison table carry their shapes. The 250,000 / 500 queries-per-bottle spread (median, 90th percentile, average) is a number against a baseline told only in prose. A three-point bar would show it at a glance.
 
-> next to the 250,000 median queries per bottle, it gives 500 queries at the 90th percentile
+> Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
 
 ### 12. Transitions
 
-Most transitions work. The Coverage item (the Wired unit error) arrives with nothing before it calling for it.
+The Coverage section comes in on query counts and totals that nothing before it asked for. The Mistral training sentence arrives inside an electricity comparison.
 
-> Wrong unit. It was a day, not a month.
+> Any total built from these per-query figures depends on how many queries ChatGPT gets, and one report of OpenAI's figures got that count wrong.
 
 ### 13. Headline
 
-Yes. The headline says who claimed what and what the catch is, though 'more' does not say more water. That is clear enough from context.
+Yes. The headline stands alone: OpenAI's typical query, the sesame seed, and the average at nearly 500 times. It doesn't say 'typical' means median, but the dek does.
 
 > OpenAI says a typical ChatGPT query uses a sesame seed of water. The average uses nearly 500 times more
 
 ### 14. Broken text
 
-Nothing reads broken. One table cell is confusing: Mistral's 'Leaves out' cell says 'Energy per reply', and its figure gives grams with no unit label for what is measured.
+Nothing reads broken. One table cell gives a unit the reader can't compare with the rest.
 
-> 1.14 g and 45 mL per 400-token reply
+> 0.34 Wh and 0.000085 gallons
 
 ### 15. Past stories
 
-None of the listed past stories cover AI energy use. The page names no event the site already covered.
+None of the published stories cover this event or its actors. The only site link is the AI energy topic.
 
-> OpenAI published a report on December 9 estimating how much electricity
+> In May 2025, OpenAI declined to give MIT Technology Review figures on the energy its models use to answer queries
 
 ### 16. Freshness
 
-A standard web search turned up no reporting after December 9 on this report, only 2025 coverage of Altman's figure and earlier estimates. Nothing new to add.
+Searches turned up only coverage of the same December 9 report, with no new filing or statement after December 12. Two items in that coverage, attributed to the report but which I haven't checked against it, are missing from the page: per-query water and energy fell between March and July 2026, and a hydropower-adjusted average of 5.7 mL.
 
-> https://www.datacenterdynamics.com/en/news/sam-altman-chatgpt-queries-consume-034-watt-hours-of-electricity-and-0000085-gallons-of-water/
-> https://spectrum.ieee.org/ai-energy-use?mode=reply
+> https://dataconomy.com/2026/12/14/openai-reports-chatgpt-energy-and-water-use-fell-sharply/
+> https://www.foxbusiness.com/technology/openai-reveals-chatgpt-water-electricity-usage-new-report
 
 ### 17. Source independence
 
-OpenAI's 'typical' claim is quoted first, from its X post and chart, then answered with OpenAI's own footnote. That is the claimant's own record, not an independent one, but here that strengthens the point. No record outside OpenAI checks the numbers: the outside reviewer saw no data.
+OpenAI's 'typical' framing is stated first, then answered from OpenAI's own footnote, a record OpenAI wrote but that cuts against its framing. No independent record checks the figures. The page says so, and the comparison table supplies outside estimates of different things.
 
-> OpenAI announced the report on X as a study of a "typical" query.
-> Without the ability to confirm this, however, we treat it as true consumption.
+> did not include access to the underlying data or code, or independent verification of the results.
+> appears only in the chart's footer.
 
 ### 18. Motive
 
-OpenAI's stated motive is attributed to it, and the context it cites (wildly divergent public estimates) is on the page. The table supports it with the Li figure.
+OpenAI's motive is attributed to it, and the earlier refusal and Altman's figure are on the page. The context OpenAI's critics invoke, local water and grid strain, comes only at the end.
 
 > OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.
+> OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid.
 
 ## Must fix
 
 Each is a lead. Check it against the page and the record before changing anything, then
 replace `open` with `fixed` or `declined: <the reason>`. Publishing waits on these.
 
-### E1 (question 3, gap, impact 4)
+### E1 (question 4, gap, impact 4)
 
-Altman called 0.34 Wh the average query. The new report's average is 2.9 Wh, and its median is 0.33 Wh. A reader needs to be told whether Altman's 'average' matches the new median, or whether OpenAI's own average is now about nine times what its CEO said. The page sets the numbers side by side (in the table) but never says this, and it is the most obvious question the history raises.
+What happened never gives the average (0.97 mL, 2.9 Wh), which is the headline's second sentence. A reader who stops here has the sesame seed and not the catch.
 
-> a month later, its chief executive, Sam Altman, put the average query at 0.34 watt-hours in a blog post that described no method.
+> In July 2026 that query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, about the size of a sesame seed, OpenAI says.
 
-Disposition: fixed
+Disposition: open
 
-### E2 (question 4, gap, impact 4)
+### E2 (question 2, sentence, impact 3)
 
-The Catch ends on a fact instead of its conclusion. The table shows that even the median query uses 0.91 mL at power plants, about 450 times the sesame seed, so the 'typical' total is nowhere near a seed. The prose never says this, and it leaves the reader without the takeaway: what a query realistically uses.
+A reader takes 'doubts' to mean OpenAI disowns the number. The footnote only suspects and then says 'we treat it as true consumption.' The heading should say 'suspects may be kitchen water' or something similar, so it matches the quote below it.
 
-> Neither count includes the water power plants use to make the electricity, which the report puts at 11 milliliters for the average query at U.S. sites.
+> The chart is built on a median water figure the report doubts
 
-Disposition: fixed
+Disposition: open
 
-### E3 (question 2, sentence, impact 3)
+### E3 (question 9, gap, impact 3)
 
-In a sentence full of numbers, 'a drop' reads as a decrease from an earlier figure. A reader may think water use fell to sesame-seed size, when the comparison is to the volume itself.
+The reader needs to know what share of queries ran at such non-evaporative sites, or that the report doesn't say. Without it they can't tell whether the median describes most users or is a quirk of one site.
 
-> In July 2026 that query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, a drop OpenAI compares to a sesame seed.
+> If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway.
 
-Disposition: fixed
+Disposition: open
 
-### E4 (question 2, sentence, impact 3)
+### E4 (question 9, sentence, impact 3)
 
-The footnote doubts the median's onsite water number only (the 0.002 mL query), not the median as a measure or the 0.33 Wh electricity figure. A reader would conclude that OpenAI distrusts its whole headline median.
+This reads as a rebuttal of the earlier point that 'median' appears only in the chart's footer, but the page never squares the two. Say plainly that the post discloses the spread while the chart and X post lead with the median.
 
-> The chart is built on the median, and the report doubts it
+> On the data center's water alone, OpenAI's blog post does give the spread.
 
-Disposition: fixed
-
-### E5 (question 4, gap, impact 3)
-
-The comparison section ends on who checked what and never says what it adds up to: whether OpenAI's numbers are high, low or in line with others, or that no clean comparison is possible. The reader is left holding a table.
-
-> Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and two consultancies reviewed Mistral's.
-
-Disposition: fixed
-
-### E6 (question 9, gap, impact 3)
-
-The page explains the terms but does not draw the consequence. If the median query happened to land at a dry-cooled site, then the sesame seed measures where the query ran, not that typical queries are frugal. It also cuts against OpenAI's 'power users' explanation for the water gap. The reader needs that link stated.
-
-> In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and domestic water is kitchens and bathrooms.
-
-Disposition: fixed
+Disposition: open
 
 ## Notes
 
 Smaller points, most reader impact first. Fix the ones worth it; nothing waits on them.
 
-- N1 (question 1, impact 2): The Wired correction is about message volume, not the per-query figures the story examines. The page never uses the 2.5 billion number to build a total, so the item reads as a stray side correction. ("Wrong unit. It was a day, not a month.")
-- N2 (question 2, impact 2): 500 queries per half-liter is about 1 mL each, almost the same as the 0.97 mL average. A reader sees an average close to the 90th percentile and gets no explanation of how skewed the distribution is. ("OpenAI's blog post does give the spread: next to the 250,000 median queries per bottle, it gives 500 queries at the 90th percentile.")
-- N3 (question 3, impact 2): The providers are not named here, though Google turns up later ('Google-run sites'). The page also never says what the missing three-quarters of capacity means for how representative the figures are. ("traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries")
-- N4 (question 6, impact 2): The page never says what Watershed is, or whether OpenAI hired it, so the reader cannot judge how independent the review was. ("John Bistline, head of science at Watershed, reviewed drafts of the method.")
-- N5 (question 6, impact 2): The model is unnamed, and the page does not say whether it is the one serving these queries. The reader also cannot tell whether 'per query served so far' means the training cost is shrinking with use. ("For one recent flagship model, OpenAI puts the energy used in its main training run at 2.43 watt-hours per query served so far, as of October 7, close to the average query's 2.9.")
-- N6 (question 7, impact 2): It gives OpenAI's advice but not its reason. A reader who sees 2.43 sitting next to 2.9 will wonder whether a query's true cost is roughly double the average. ("The report keeps it out of the headline figures and advises against adding the two.")
-- N7 (question 11, impact 2): A visual of queries per bottle at the median, the 90th percentile and the average, with power-plant water added, would show the skew at a glance. ("next to the 250,000 median queries per bottle, it gives 500 queries at the 90th percentile")
-- N8 (question 12, impact 2): No earlier section uses query volume or totals, so the reader cannot tell why message counts come up now. Reported under Q1 as a relevance issue too. ("wrote that OpenAI "said in July last year that users send 2.5 billion prompts to ChatGPT a month."")
-- N9 (question 14, impact 2): The cell does not say 1.14 g of what (CO2-equivalent, presumably), unlike the other rows. ("1.14 g and 45 mL per 400-token reply")
-- N10 (question 1, impact 1): An emissions adjustment at one provider's sites. It is true, but it does not bear on the water or median question the headline asks. ("at its Google-run sites, counting those purchases would cut them by 89 percent")
-- N11 (question 1, impact 1): The Epoch, Jegham and Li rows add a lot of reading for a point the prose already makes: everyone counts differently. A shorter table or one click down would do. ("Sam Altman, OpenAI June 2025")
-- N12 (question 8, impact 1): A company plan sourced only to an outlet. The page should say whether OpenAI said it on the record. ("Wired reports the company does not plan regular updates of the per-query water figures.")
-- N13 (question 10, impact 1): The table directly below repeats every number. The prose could keep just the ratios. ("The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median.")
-- N14 (question 10, impact 1): This repeats the table's 'Checked by' column. ("Google says no third party verified its figures, OpenAI's outside reviewer saw no data, and two consultancies reviewed Mistral's.")
-- N15 (question 18, impact 1): The page does not say who made the 'bottle per email' and 'five drops' estimates, or whether either is a row in the comparison table, so the reader cannot connect OpenAI's motive to the sources shown. ("OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt")
+- N1 (question 3, impact 3): The reader needs one line on why AI water use is contested, namely local water and grid strain from data centers. Without it they don't know why a sesame seed versus 1 mL matters. That concern only shows up in What happens next. ("OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.")
+- N2 (question 1, impact 2): A model-lifetime training total in cubic meters can't be compared with anything else on the page and doesn't bear on whether the sesame seed is typical. Cut it or move it into the table. ("Mistral reported its training separately, in water as well as emissions: 281,000 cubic meters of water and 20.4 kilotonnes of CO2-equivalent for its Mistral Large 2 model, as of January 2025.")
+- N3 (question 1, impact 2): It's a side detail about one provider that the page never names among the three. The reader gets a number with no use. ("at its Google-run sites, counting those purchases would cut them by 89 percent")
+- N4 (question 1, impact 2): The page never builds a total, so a correction to Wired's query count answers a question the reader didn't ask. Either use the 2.5 billion a day to show what the average implies, or move it down. ("Any total built from these per-query figures depends on how many queries ChatGPT gets, and one report of OpenAI's figures got that count wrong.")
+- N5 (question 2, impact 2): It's unclear whether this is 34 percent each month or 34 percent in total since release. The two readings imply very different starting values. ("the report says it has fallen 34 percent month over month since the model's release")
+- N6 (question 2, impact 2): The reader has to work out that 500 queries per bottle means about 1 mL each, roughly the average. Say it outright so the reader can see the 90th percentile sits near the average, not far above it. ("Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.")
+- N7 (question 4, impact 2): The Catch section ends on a percentile detail instead of its point, that totals rest on the average and the average is about 500 times the seed. Move the 'totals are built from' line to close the section. ("On the data center's water alone, OpenAI's blog post does give the spread.")
+- N8 (question 5, impact 2): A whole paragraph of the top goes to training, a side count that has its own section. It pushes the average out of What happened. ("They also leave out training. The report gives that separately, for one recent flagship model: 2.43 watt-hours of pretraining energy for each query the model has served so far.")
+- N9 (question 6, impact 2): The providers go unnamed here, then 'Google-run sites' turns up later as if already known. Name them where they first appear, or say the report doesn't. ("traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries")
+- N10 (question 6, impact 2): The page doesn't say what Watershed is (a carbon-accounting firm?) or whether it has a tie to OpenAI. That matters for how much his review counts. ("John Bistline, head of science at Watershed, reviewed drafts of the method.")
+- N11 (question 7, impact 2): It repeats the report's 'we recommend against explicitly combining it' in the same sentence. The second quote adds nothing. ("That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.")
+- N12 (question 8, impact 2): The section heading says 'Generous', but the only support is OpenAI's own expectation, with no outside check. Attribute the framing to OpenAI in the heading too. ("each query carries a share of idle and spare machines, and the report expects its regional water averages, used for 76 percent of the capacity it covers in place of site measurements, to push the figures up.")
+- N13 (question 10, impact 2): The 2.43 Wh is repeated in the Training section. State it once. ("They also leave out training. The report gives that separately, for one recent flagship model: 2.43 watt-hours of pretraining energy for each query the model has served so far.")
+- N14 (question 11, impact 2): The queries-per-bottle at the median, 90th percentile and average have a natural visual. In prose the reader has to do the division. ("Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.")
+- N15 (question 14, impact 2): Every other row is in milliliters. Gallons leave the reader unable to compare Altman's water figure (about 0.32 mL) with the median or average. ("0.34 Wh and 0.000085 gallons")
+- N16 (question 16, impact 2): Coverage from December 14 reports that the report shows mean energy down 27% and mean onsite water down 49% from March to July 2026. If the report says so, the reader should know the July figures are a falling snapshot. ("https://dataconomy.com/2026/12/14/openai-reports-chatgpt-energy-and-water-use-fell-sharply/")
+- N17 (question 17, impact 2): The page never states plainly that no outside party has measured or audited OpenAI's figures, only that one reviewer saw the method. Put that verdict in one line near the top. ("Google says no third party verified its figures")
+- N18 (question 6, impact 1): The compact isn't explained. The reader doesn't know what document this is. ("a pledge it made in its National Community Compact on November 5")
+- N19 (question 8, impact 1): This rests on an outlet's word. Say whether the report or OpenAI confirms it. ("Wired reports the company does not plan regular updates of the per-query water figures.")
+- N20 (question 10, impact 1): It repeats the 0.91 and 11 mL already in the table directly above. ("The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's because the two may draw on different watersheds")
+- N21 (question 12, impact 1): The Mistral training sentence that follows breaks off from this electricity comparison with no bridge. ("On electricity, OpenAI's median of 0.33 watt-hours sits among the other medians and models, which run from 0.24 to 0.42; its average of 2.9 is several times all of them.")
+- N22 (question 16, impact 1): Coverage cites a report figure of 5.7 mL for the average with hydropower counted as using no water, a range the page's 11 mL leaves out. Check it against the report. ("https://www.foxbusiness.com/technology/openai-reveals-chatgpt-water-electricity-usage-new-report")

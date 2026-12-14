@@ -44,7 +44,7 @@ export const compare = [
   },
   {
     who: "Sam Altman, OpenAI", when: "June 2025",
-    figure: "0.34 Wh and 0.000085 gallons (the \"average query\")", figureC: ["altman"],
+    figure: "0.34 Wh and 0.000085 gallons, about 0.32 mL (the \"average query\")", figureC: ["altman"],
     counts: "Not stated", countsC: ["altman"],
     leaves: "Not stated", leavesC: ["altman"],
     checked: "No method published", checkedC: ["altman"],
