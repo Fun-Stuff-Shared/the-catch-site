@@ -29,6 +29,7 @@ export const n = {
 export const pair = [
   { what: "Electricity", median: `${per.energy.median} Wh`, mean: `${per.energy.mean} Wh`, c: ["median-energy", "mean-energy"] },
   { what: "Water at the data center", median: `${per.onsite.median} mL`, mean: `${per.onsite.mean} mL`, c: ["median-water", "mean-water"] },
+  { what: "Water at power plants (U.S. sites)", median: `${per.grid.median} mL`, mean: `${per.grid.mean} mL`, c: ["indirect-water"] },
 ];
 
 // The per-query figures side by side: what each counts, what it leaves out, who checked it.
@@ -48,8 +49,8 @@ export const compare = [
     checked: "No method published", checkedC: ["altman"],
   },
   {
-    who: "Google", when: "Aug. 2025",
-    figure: "0.24 Wh, 0.26 mL, 0.03 g (median)", figureC: ["google-figures"],
+    who: "Google", when: "May 2025",
+    figure: "0.24 Wh, 0.26 mL, 0.03 g CO2-equivalent (median)", figureC: ["google-figures"],
     counts: "Gemini Apps text prompts, May 2025; emissions after clean-energy purchases, plus hardware manufacturing", countsC: ["google-figures", "google-scope"],
     leaves: "Training; water at power plants", leavesC: ["google-scope", "google-direct-water"],
     checked: "Not verified by a third party, Google says", checkedC: ["google-unverified"],
@@ -94,7 +95,7 @@ export const compare = [
 export const event = {
   slug: "ai-energy/2026-12-09-openai-reports-chatgpt-energy-and-water-per-query",
   title: "ChatGPT and Gemini's per-question water and energy figures are medians that leave out training",
-  dek: "OpenAI's December 9 report puts its average question at nearly 500 times the water of the typical one in its chart.",
+  dek: "OpenAI's December 9 report puts its average question at nearly 500 times the water of the typical one it posted on X.",
   name: "OpenAI's report on electricity, water and emissions per ChatGPT query",
   date: "2026-12-09",
   updated: "2026-12-14",

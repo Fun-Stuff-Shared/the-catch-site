@@ -187,3 +187,12 @@ OpenAI says it will publish actual water use at data centers it owns and operate
 - OpenAI's report PDF is byte-identical to the Dec. 9 capture (sha256 70a02b31...); no correction found.
 - The Verge, Dec. 12 (verge-2026-12-12): OpenAI spokesperson Aaron McLear on the pretraining figure, "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures" [verge-2026-12-12: "OpenAI spokesperson Aaron McLear says in an email to The Verge"]. Admitted for the training item.
 - Other coverage Dec. 10 to 14 (Quartz, TechXplore, Dataconomy, Benzinga) repeats the report's figures; nothing new at source.
+
+## Rewrite, Dec. 14: the broader story
+
+Three sentences for the top:
+1. By their own figures, a typical question to ChatGPT or Google's Gemini uses about a quarter to a third of a watt-hour of electricity and well under a milliliter of water at the data center.
+2. Those small numbers are medians that leave out training, the chips and any total; OpenAI's own average question uses about nine times the electricity and nearly 500 times the water of its median.
+3. Training one recent OpenAI model has cost about seven times a typical question's energy for every question it had answered by October, and the older splits on record, Google's for 2019 to 2021 and Meta's for 2022, put training at a fifth to two-fifths of their AI energy or capacity.
+
+Training share, at source: google-ml-energy-2022-02-15 and patterson-2022 (Google, one week each April 2019 to 2021, ML energy split three-fifths inference, two-fifths training); meta-wu-2022 (Meta, rough power capacity 10:20:70, experimentation, training, inference). The IEA's Energy and AI report (captured, capture-oneoff-20261214T222812Z) gives no training share; not admitted. No current split from OpenAI or Google: OpenAI's report says it does not do a systematic analysis of training energy; Google's 2025 paper leaves training out.
