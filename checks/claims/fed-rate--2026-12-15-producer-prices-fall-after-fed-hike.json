@@ -78,9 +78,9 @@
   },
   {
    "id": "gasoline-drop",
-   "says": "Wholesale gasoline prices fell 15.6 percent in November, and gasoline accounts for over 80 percent of the drop in goods prices.",
+   "says": "Wholesale gasoline prices, what refiners and suppliers charge, fell 15.6 percent in November, and gasoline accounts for over 80 percent of the drop in goods prices.",
    "status": "fact",
-   "short": "Gasoline: -15.6%",
+   "short": "Wholesale gasoline: -15.6%",
    "load": [
     "figure",
     "spine"
@@ -178,7 +178,7 @@
   },
   {
    "id": "fuel-margins",
-   "says": "Over 40 percent of the rise in services prices came from gas stations' margins, which rose 27.4 percent; a margin is the gap between what a station charges and what it pays for fuel.",
+   "says": "Over 40 percent of the rise in services prices came from margins for fuel and lubricant retailing, which rose 27.4 percent; BLS measures a retail margin as the selling price minus what it would cost to replace the same item.",
    "status": "fact",
    "short": "Fuel retail margins: +27.4%",
    "load": [
@@ -213,7 +213,7 @@
   },
   {
    "id": "chips-up",
-   "says": "Prices for printed circuit assemblies rose 31.2 percent in November.",
+   "says": "Prices for printed circuit assemblies, boards, modules and modems, counted together, rose 31.2 percent in November.",
    "status": "fact",
    "load": [
     "figure"
@@ -240,7 +240,7 @@
   },
   {
    "id": "intermediate-services",
-   "says": "Prices businesses pay for services rose 7.5 percent over the year, the most since 2022.",
+   "says": "Prices for services businesses buy as inputs to production rose 7.5 percent over the year, the most since 2022.",
    "status": "fact",
    "load": [
     "figure"
@@ -307,7 +307,7 @@
   },
   {
    "id": "gas-path",
-   "says": "Gasoline was $2.94 a gallon the week before the war, peaked at $4.48 on September 21, and was $4.15 the week before the November 3 election.",
+   "says": "Gasoline was $2.94 a gallon the week before the war, hit $4.50 in May, was $4.48 on September 21, and was $4.15 on November 2, the day before the election.",
    "status": "fact",
    "load": [
     "figure"
@@ -324,6 +324,10 @@
     {
      "record": "eia-gas-history",
      "passage": "| 2026-Nov | 11/02 | 4.153 | 11/09 | 3.995 | 11/16 | 3.805 | 11/23 | 3.642 | 11/30 | 3.505 |"
+    },
+    {
+     "record": "eia-gas-history",
+     "passage": "| 2026-May | 05/04 | 4.452 | 05/11 | 4.500 | 05/18 | 4.490 | 05/25 | 4.475 |"
     }
    ]
   },
@@ -403,8 +407,8 @@
   {
    "id": "projections-path",
    "says": "Officials' median judgment of the right rate is 4.6 percent at the end of 2027 and 4.1 percent at the end of 2028; these are year-end judgments, not a forecast of when rates first fall.",
-   "status": "expected",
-   "by": "Fed officials' median projection",
+   "status": "said",
+   "by": "Fed officials' projections of appropriate policy, which the Fed says are not forecasts",
    "short": "Median: 4.6% at end-2027",
    "load": [
     "figure",
@@ -419,9 +423,9 @@
   },
   {
    "id": "dots-2027",
-   "says": "Seventeen of 18 officials project a higher rate at the end of 2027 than today; one projects two cuts.",
-   "status": "expected",
-   "by": "Fed officials' projections",
+   "says": "Seventeen of 18 officials judge the right rate at the end of 2027 to be higher than today's; one puts it half a point lower.",
+   "status": "said",
+   "by": "Fed officials' projections of appropriate policy",
    "load": [
     "figure",
     "spine"
@@ -624,7 +628,7 @@
   },
   {
    "id": "cpi-nov",
-   "says": "Consumer prices fell 0.1 percent in November and are up 3.7 percent over the year; outside food and energy, up 2.9 percent.",
+   "says": "Consumer prices fell 0.1 percent in November after seasonal adjustment and are up 3.7 percent over the year; outside food and energy, up 2.9 percent.",
    "status": "fact",
    "load": [
     "figure"
@@ -642,7 +646,7 @@
   },
   {
    "id": "ppi-cpi-differ",
-   "says": "The producer and consumer indexes measure different things: the producer index leaves out rent and imports, which the consumer index counts.",
+   "says": "The producer and consumer indexes measure different things: the producer index leaves out imports and owners' equivalent rent, the CPI's biggest item, which the consumer index counts.",
    "status": "fact",
    "load": [
     "spine"
@@ -655,12 +659,16 @@
     {
      "record": "bls-ppi-2026-11-tables",
      "passage": "The scope of the CPI includes imports."
+    },
+    {
+     "record": "bls-pc-ppi-vs-cpi",
+     "passage": "The most heavily weighted item in the All Items CPI, owners’ equivalent rent, accounts for approximately 24 percent of the overall index."
     }
    ]
   },
   {
    "id": "wages",
-   "says": "Hourly pay rose 3.0 percent over the year to November, less than prices.",
+   "says": "Average hourly pay for private-sector workers rose 3.0 percent over the year to November, less than prices.",
    "status": "fact",
    "load": [
     "figure"
@@ -678,7 +686,7 @@
   },
   {
    "id": "prime-rate",
-   "says": "The prime rate rose to 7.25 percent from 7.00 on December 10, the day after the Fed's increase; card rates are set as prime plus a markup.",
+   "says": "The prime rate rose to 7.25 percent from 7.00 on December 10, the day after the Fed's increase; most credit cards carry a variable rate with prime built in.",
    "status": "fact",
    "short": "Prime: 7.25%",
    "load": [
@@ -696,6 +704,10 @@
     {
      "record": "bankrate-cards-2026-12",
      "passage": "Your credit card APR has two parts: the Prime Rate, plus a markup your card issuer chooses."
+    },
+    {
+     "record": "bankrate-cards-2026-12",
+     "passage": "Because most cards carry a variable APR with the Prime Rate baked in, a Fed rate change passes straight through to your rate"
     }
    ]
   },
@@ -715,7 +727,7 @@
   },
   {
    "id": "car-rate",
-   "says": "A 60-month new-car loan at a bank averaged 7.54 percent in the third quarter.",
+   "says": "Banks' most common rate on a 60-month new-car loan averaged 7.54 percent in the third-quarter survey.",
    "status": "fact",
    "load": [
     "figure"
@@ -725,11 +737,12 @@
      "record": "fed-g19-2026-10",
      "passage": "| 60-month | 4.82 | 5.36 | 7.83 | 8.16 | 7.65 | 7.64 | 7.24 | 7.53 | 7.14 | 7.54 | 7.54 | n.a. | n.a. |"
     }
-   ]
+   ],
+   "scope": "the first week of August, the middle month of the quarter"
   },
   {
    "id": "mortgage-rate",
-   "says": "The 30-year mortgage averaged 7.23 percent the week of the increase, up from 7.21 percent a week earlier and 6.22 percent a year earlier.",
+   "says": "In Freddie Mac's weekly survey, the 30-year fixed-rate mortgage averaged 7.23 percent the week of the increase, up from 7.21 percent a week earlier and 6.22 percent a year earlier.",
    "status": "fact",
    "short": "30-year mortgage: 7.23%",
    "load": [
@@ -745,7 +758,7 @@
   },
   {
    "id": "mortgage-tenyear",
-   "says": "Mortgage rates follow the 10-year Treasury yield, which Warsh says has barely changed since the Fed began raising in September.",
+   "says": "Warsh says the benchmark for a typical 30-year fixed-rate mortgage is the 10-year Treasury yield, which has barely changed since the Fed began raising in September.",
    "status": "said",
    "by": "Kevin Warsh, Fed chair",
    "load": [
@@ -760,9 +773,9 @@
   },
   {
    "id": "savings-rate",
-   "says": "The average savings account pays 0.39 percent and a one-year CD 1.81 percent.",
+   "says": "In the FDIC's November figures, the average savings account paid 0.39 percent and a one-year CD 1.81 percent.",
    "status": "fact",
-   "scope": "as of November 16",
+   "scope": "published November 16 from end-of-October data; savings at the $2,500 tier, CDs averaged over $10,000 and $100,000",
    "load": [
     "figure"
    ],
@@ -863,9 +876,9 @@
   },
   {
    "id": "goolsbee-shift",
-   "says": "Goolsbee says supply-shock inflation is turning into demand-driven inflation.",
+   "says": "Goolsbee said he is concerned that supply-shock inflation is turning into demand-driven inflation.",
    "status": "said",
-   "by": "Austan Goolsbee, Chicago Fed president, to CNBC",
+   "by": "Austan Goolsbee, Chicago Fed president, at the Chicago Fed's outlook symposium, as CNBC reports",
    "load": [
     "person"
    ],
@@ -897,7 +910,7 @@
   },
   {
    "id": "poll-inflation",
-   "says": "73 percent of Americans in CNBC's December survey disapprove of Trump's handling of inflation and the cost of living; 24 percent approve.",
+   "says": "73 percent of registered voters in CNBC's December survey disapprove of Trump's handling of inflation and the cost of living; 24 percent approve.",
    "status": "fact",
    "scope": "CNBC All-America Economic Survey, published December 12",
    "load": [
@@ -907,12 +920,16 @@
     {
      "record": "cnbc-poll-inflation-2026-12-12",
      "passage": "said they disapproved of Trump's handling of inflation and the cost of living, compared with 24% who said they approved."
+    },
+    {
+     "record": "cnbc-poll-inflation-2026-12-12",
+     "passage": "CNBC's survey of 1,000 registered U.S. voters"
     }
    ]
   },
   {
    "id": "democrats-push",
-   "says": "Democrats, who won both chambers on affordability, point to tariff cuts and restoring solar and wind tax credits as ways to lower prices, Schumer says.",
+   "says": "Democrats won both chambers with prices a top issue; Schumer names tariff cuts as quick price relief and restoring solar and wind tax credits as a way to lower electric bills.",
    "status": "said",
    "by": "Chuck Schumer, as AP reports",
    "load": [
@@ -964,7 +981,7 @@
   },
   {
    "id": "heloc-rate",
-   "says": "After the increase, the average rate on a home-equity line of credit jumped 0.18 point to 7.66 percent, Bankrate's survey found.",
+   "says": "Bankrate's survey dated December 9 put the average rate on a $30,000 home-equity line at 7.66 percent, up 0.18 point, a jump it tied to the Fed's increase.",
    "status": "fact",
    "scope": "Bankrate survey, December 9",
    "load": [
@@ -1019,7 +1036,7 @@
   },
   {
    "id": "pc-ppi",
-   "says": "The part of the wholesale index covering what consumers buy, which BLS says most closely aligns with consumer prices, is up 5.6 percent over the year; outside food, energy and trade, 4.3 percent.",
+   "says": "Prices domestic producers get for what they sell to consumers, the part of the wholesale index BLS says most closely aligns with consumer prices, are up 5.6 percent over the year; outside food, energy and trade services, 4.3 percent. It includes some purchases paid by employers or government, such as medical care.",
    "status": "fact",
    "load": [
     "figure",
@@ -1042,7 +1059,7 @@
   },
   {
    "id": "fed-note-passthrough",
-   "says": "A Fed staff study finds higher fuel prices pass into core consumer prices over about a year and a half; they had already added about 0.4 point to core inflation through September, with more to come through 2027.",
+   "says": "A Fed staff study estimates higher fuel prices pass into core consumer prices over about a year and a half, had already added about 0.4 point to core inflation through September, and, on EIA's forecast, would raise the core price level a little more into 2027.",
    "status": "said",
    "by": "a Federal Reserve staff economist's note, December 11 (not the Board's view)",
    "load": [
@@ -1066,7 +1083,7 @@
   },
   {
    "id": "eia-oil-fragile",
-   "says": "The Energy Information Administration says November's oil drop came partly from October exports refilling depleted stocks, that shut-ins rose in November, and that attacks pushed oil back up in early December.",
+   "says": "The Energy Information Administration says November's oil drop came partly from October exports refilling depleted stocks, estimates that shut-ins rose in November, and says attacks pushed oil back up in early December.",
    "status": "said",
    "by": "the Energy Information Administration",
    "load": [
@@ -1120,7 +1137,7 @@
   },
   {
    "id": "eia-gas-why",
-   "says": "The Energy Information Administration says pump prices are falling this quarter mainly because refineries are running hard, at a record 96 percent in November, and because people drive less in winter.",
+   "says": "The Energy Information Administration says pump prices are falling this quarter mainly because refineries are running hard, at 96 percent in November, the highest for any November on record, and because demand for gasoline is lower in winter.",
    "status": "said",
    "by": "the Energy Information Administration",
    "load": [
@@ -1139,7 +1156,7 @@
   },
   {
    "id": "tariffs-mpls",
-   "says": "Minneapolis Fed economists estimated tariffs were adding 0.2 to 0.4 point to core consumer inflation as of July, and AI-driven computer demand about 0.4 point more.",
+   "says": "Minneapolis Fed economists estimated tariffs were adding 0.2 to 0.4 point to core consumer inflation as of July; a price swing in computer equipment, which they tie mainly to AI demand, added about 0.4 point more.",
    "status": "said",
    "by": "Minneapolis Fed economists, August 28",
    "scope": "as of July",
@@ -1159,7 +1176,7 @@
   },
   {
    "id": "spr-drawdown",
-   "says": "The Strategic Petroleum Reserve fell from about 415 million barrels in February to 267 million on December 4, part of a coordinated 400-million-barrel release.",
+   "says": "The Strategic Petroleum Reserve's stocks fell from about 415 million barrels in February to 267 million on December 4; the U.S. release was part of a coordinated 400-million-barrel action.",
    "status": "fact",
    "load": [
     "figure"
@@ -1195,7 +1212,7 @@
   },
   {
    "id": "barkin-jobs-route",
-   "says": "Barkin said in November that if AI underdelivers and investment and spending pull back, or if AI displaces more workers than expected, the Fed's attention would move to the jobs side of its mandate.",
+   "says": "Barkin said in November that if AI underdelivers and investment and spending pull back, or if AI displaces more workers than expected and spending pulls back, the Fed's attention would move to the jobs side of its mandate.",
    "status": "said",
    "by": "Thomas Barkin, Richmond Fed president, November 9",
    "load": [
