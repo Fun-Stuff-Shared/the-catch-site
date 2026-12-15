@@ -27,6 +27,7 @@ export const n = {
   gasNow: dollars(gas.now),
   gasPrewar: dollars(gas.prewar),
   gasSeptember: dollars(gas.september),
+  gasMay: "$4.50",
   gasBelowSeptember: "about a dollar",
   gasAbovePrewar: `about ${cents(aboveRounded)}`,
   prime: "7.25%",
@@ -40,7 +41,7 @@ export const n = {
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
   title: "Gas pulled wholesale prices down in November, but other prices kept rising",
-  dek: `Drivers are paying less for gas, while the prime rate, which most credit cards build in, rose the day after the Fed's December 9 rate increase.`,
+  dek: `The Fed, which raised rates on December 9, says inflation remains elevated; President Trump says there is "no real inflation."`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
   updated: "2026-12-15",

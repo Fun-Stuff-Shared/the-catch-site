@@ -21,5 +21,25 @@
         "problem": "The text says borrowing 'got more expensive' as a result of the Fed's increase; the claims support prime and HELOC rates rising, but not borrowing generally."
       }
     ]
+  },
+  "324f31fd49b2ad8f": {
+    "text": "The report came six days after the Fed raised rates, saying inflation remains elevated.",
+    "claims": [
+      "fed-hike",
+      "ppi-fell"
+    ],
+    "round": "24",
+    "findings": [
+      {
+        "kind": "beyond",
+        "claim": null,
+        "problem": "\"Six days after\" implies the report was released on December 15, but neither claim gives the release date of the producer price report."
+      },
+      {
+        "kind": "actor",
+        "claim": "fed-hike",
+        "problem": "The phrase \"saying inflation remains elevated\" comes after the whole clause, so a reader can take the report as the one saying it, when the claim gives that statement to the Fed."
+      }
+    ]
   }
 }
