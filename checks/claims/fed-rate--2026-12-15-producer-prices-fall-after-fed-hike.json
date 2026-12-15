@@ -203,9 +203,7 @@
    "id": "trade-margins-up",
    "says": "Wholesalers' and retailers' margins rose 0.8 percent in November.",
    "status": "fact",
-   "load": [
-    "spine"
-   ],
+   "load": [],
    "evidence": [
     {
      "record": "bls-ppi-2026-11",
@@ -406,10 +404,10 @@
   },
   {
    "id": "projections-path",
-   "says": "Officials' median projection puts the rate at 4.6 percent at the end of 2027, and below today's only in 2028, at 4.1.",
+   "says": "Officials' median judgment of the right rate is 4.6 percent at the end of 2027 and 4.1 percent at the end of 2028; these are year-end judgments, not a forecast of when rates first fall.",
    "status": "expected",
    "by": "Fed officials' median projection",
-   "short": "Median: 4.6% end-2027",
+   "short": "Median: 4.6% at end-2027",
    "load": [
     "figure",
     "spine"
@@ -1000,6 +998,119 @@
     {
      "record": "hill-cassidy-2026-12-13",
      "passage": "“His prescription is more populism. I reject that populism gives an elected official, a politician, the ability to pick winners and losers.”"
+    }
+   ]
+  },
+  {
+   "id": "ap-pipeline",
+   "says": "The producer price index measures prices before they reach consumers and can give an early look at where consumer inflation might be headed, AP explains.",
+   "status": "said",
+   "by": "the Associated Press",
+   "load": [],
+   "evidence": [
+    {
+     "record": "ap-ppi-2026-12-15",
+     "passage": "producer price index – which measures inflation before it reaches consumers"
+    },
+    {
+     "record": "ap-ppi-2026-12-15",
+     "passage": "Wholesale prices can offer an early look at where consumer inflation might be headed."
+    }
+   ]
+  },
+  {
+   "id": "pc-ppi",
+   "says": "The part of the wholesale index covering what consumers buy is up 5.6 percent over the year; outside food, energy and trade, 4.3 percent.",
+   "status": "fact",
+   "load": [
+    "figure",
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "bls-ppi-2026-11-tables",
+     "passage": "Personal consumption. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . FD 49501 64.449 5.6 0.2 0.3 1.4 0.1 -0.1"
+    },
+    {
+     "record": "bls-ppi-2026-11-tables",
+     "passage": "Personal consumption less foods, energy, and trade services4. . . . . . . . . . . . . . . . . . FD 49511 42.534 4.3 0.4 0.3 0.5 0.2 0.3"
+    }
+   ]
+  },
+  {
+   "id": "fed-note-passthrough",
+   "says": "A Fed staff study finds higher fuel prices pass into core consumer prices over about a year and a half; they had already added about 0.4 point to core inflation through September, with more to come through 2027.",
+   "status": "said",
+   "by": "a Federal Reserve staff note, December 11",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "fed-note-refined-passthrough-2026-12-11",
+     "passage": "The increase in refined product prices is estimated to have already added about 0.4 percentage point to core inflation through September 2026"
+    },
+    {
+     "record": "fed-note-refined-passthrough-2026-12-11",
+     "passage": "I find that pass-through builds steadily for about a year and a half"
+    },
+    {
+     "record": "fed-note-refined-passthrough-2026-12-11",
+     "passage": "With the EIA forecast (dashed line), the effect peaks at about 0.65 percent in September 2027 and then recedes to about 0.6 percent at the end of 2027."
+    }
+   ]
+  },
+  {
+   "id": "eia-oil-fragile",
+   "says": "The Energy Information Administration says November's oil drop came partly from October exports refilling depleted stocks, that shut-ins rose in November, and that attacks pushed oil back up in early December.",
+   "status": "said",
+   "by": "the Energy Information Administration",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "eia-steo-global-oil-2026-12",
+     "passage": "Prices fell in early November in part due to increased crude oil exports from the Middle East in October, which helped to replenish depleted global oil inventories."
+    },
+    {
+     "record": "eia-steo-global-oil-2026-12",
+     "passage": "We estimate that crude oil production shut-ins increased in November."
+    },
+    {
+     "record": "eia-steo-global-oil-2026-12",
+     "passage": "attacks on oil infrastructure in the region and constrained oil flows through the Strait of Hormuz helped push Brent spot prices back above the November average during the first week of December."
+    }
+   ]
+  },
+  {
+   "id": "wh-case",
+   "says": "The White House says consumer prices fell in November for the first time since June and that inflation has run at 1.9 percent over the past six months.",
+   "status": "said",
+   "by": "the White House, December 10",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "wh-gas-prices-2026-12-10",
+     "passage": "Prices actually dropped in November for the first time since June, and underlying inflation cooled."
+    },
+    {
+     "record": "wh-gas-prices-2026-12-10",
+     "passage": "Inflation is on target. Inflation has run at just 1.9% over the past six months, right in line with the Federal Reserve’s 2% target."
+    }
+   ]
+  },
+  {
+   "id": "trade-margin-def",
+   "says": "A trade margin in the wholesale index is the gap between what a seller charges and what it pays to replace the item, not its profit.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "bls-trade-margins-explainer",
+     "passage": "PPIs for retail (and wholesale) trade reflect changes in gross margins received by producers; that is, the difference between the selling price for a good and the acquisition price to replace that same item."
     }
    ]
   }
