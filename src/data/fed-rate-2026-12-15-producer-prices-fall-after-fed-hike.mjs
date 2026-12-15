@@ -3,6 +3,7 @@
 // Gasoline: eia-gas-history, weekly U.S. regular, $/gal: 2.937 (Feb 23), 4.478 (Sep 21), 4.153 (Nov 2), 3.393 (Dec 14).
 // Rates: fed-h15-2026-12-14 (prime 7.00 to 7.25 on Dec 10), bankrate-heloc-2026-12 (7.66), fdic-national-rates-2026-11 (0.39).
 // Pay and prices: bls-jobs-2026-11 (3.0), bls-cpi-nov-2026 (3.7).
+// Mortgages: freddie-pmms-2026-12-10 (7.23 the week of December 9, 7.21 a week earlier).
 const gas = { prewar: 2.937, september: 4.478, election: 4.153, now: 3.393 };
 const cents = (x) => `${Math.round(x * 100)} cents`;
 const dollars = (x) => `$${x.toFixed(2)}`;
@@ -17,6 +18,9 @@ export const n = {
   ppiOct: "6.3%",
   gasolinePpi: "15.6%",
   core: "0.4%",
+  coreYear: "4.9%",
+  mortgage: "7.23%",
+  mortgageBefore: "7.21%",
   pcPpi: "5.6%",
   cpiYear: "3.7%",
   pceOct: "3.8%",
@@ -36,7 +40,7 @@ export const n = {
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
   title: "Cheaper gas pulled wholesale prices down, but most Fed officials say rates should go higher",
-  dek: `Gasoline at the producer level fell ${n.gasolinePpi} in November, while prices outside food, energy and store and wholesaler markups rose ${n.core}, as in October.`,
+  dek: `Gasoline drove November's dip, while other prices kept rising at October's pace.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
   updated: "2026-12-15",
