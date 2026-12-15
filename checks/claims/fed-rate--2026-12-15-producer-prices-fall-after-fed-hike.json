@@ -174,7 +174,7 @@
   },
   {
    "id": "fuel-margins",
-   "says": "Over 40 percent of the rise in services prices came from fuel retailers' margins, which rose 27.4 percent as wholesale gasoline fell faster than what retailers charged.",
+   "says": "Over 40 percent of the rise in services prices came from gas stations' margins, which rose 27.4 percent; a margin is the gap between what a station charges and what it pays for fuel.",
    "status": "fact",
    "short": "Fuel retail margins: +27.4%",
    "load": [
@@ -187,15 +187,11 @@
     },
     {
      "record": "bls-ppi-2026-11-tables",
-     "passage": "Fuels and lubricants retailing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58 F 22.4 -1.8 -11.1 -18.7 23.5 27.4"
-    },
-    {
-     "record": "bls-ppi-2026-11-tables",
-     "passage": "Gasoline. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 05 71 38.5 -3.4 3.9 20.3 0.5 -15.6"
-    },
-    {
-     "record": "bls-ppi-2026-11-tables",
      "passage": "Trade indexes measure changes in margins received by wholesalers and retailers."
+    },
+    {
+     "record": "bls-trade-margins-explainer",
+     "passage": "PPIs for retail (and wholesale) trade reflect changes in gross margins received by producers; that is, the difference between the selling price for a good and the acquisition price to replace that same item."
     }
    ]
   },
@@ -1018,7 +1014,7 @@
   },
   {
    "id": "pc-ppi",
-   "says": "The part of the wholesale index covering what consumers buy is up 5.6 percent over the year; outside food, energy and trade, 4.3 percent.",
+   "says": "The part of the wholesale index covering what consumers buy, which BLS says most closely aligns with consumer prices, is up 5.6 percent over the year; outside food, energy and trade, 4.3 percent.",
    "status": "fact",
    "load": [
     "figure",
@@ -1032,6 +1028,10 @@
     {
      "record": "bls-ppi-2026-11-tables",
      "passage": "Personal consumption less foods, energy, and trade services4. . . . . . . . . . . . . . . . . . FD 49511 42.534 4.3 0.4 0.3 0.5 0.2 0.3"
+    },
+    {
+     "record": "bls-pc-ppi-vs-cpi",
+     "passage": "Within the PPI, the index that most closely aligns with the CPI for All Items is the Personal Consumption PPI"
     }
    ]
   },
@@ -1056,7 +1056,8 @@
      "record": "fed-note-refined-passthrough-2026-12-11",
      "passage": "With the EIA forecast (dashed line), the effect peaks at about 0.65 percent in September 2027 and then recedes to about 0.6 percent at the end of 2027."
     }
-   ]
+   ],
+   "scope": "data through September 2026, before November's fuel drop"
   },
   {
    "id": "eia-oil-fragile",
@@ -1170,6 +1171,56 @@
     {
      "record": "doe-spr-awards-2026-10-29",
      "passage": "Today’s awards are part of DOE’s execution of President Trump’s 172-million-barrel release, which contributes to a coordinated 400-million-barrel action by International Energy Agency (IEA) member nations’ strategic reserves."
+    }
+   ]
+  },
+  {
+   "id": "gas-margins-history",
+   "says": "When crude oil plunged in late 2014, gas stations' margins spiked because stations were slow to pass the lower prices on to drivers, a BLS study found.",
+   "status": "said",
+   "by": "the Bureau of Labor Statistics, 2015 study of 2014",
+   "scope": "2014 to 2015",
+   "load": [],
+   "evidence": [
+    {
+     "record": "bls-gas-margins-2015",
+     "passage": "It reveals that gasoline stations delayed fully passing along lower prices to consumers."
+    }
+   ]
+  },
+  {
+   "id": "barkin-jobs-route",
+   "says": "Barkin said in November that if AI underdelivers and investment and spending pull back, or if AI displaces more workers than expected, the Fed's attention would move to the jobs side of its mandate.",
+   "status": "said",
+   "by": "Thomas Barkin, Richmond Fed president, November 9",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "barkin-speech-2026-11-09",
+     "passage": "If it underdelivers, business investment could pull back, stock prices could follow, and so too could asset-fueled consumer spending."
+    },
+    {
+     "record": "barkin-speech-2026-11-09",
+     "passage": "AI could overdeliver and displace more workers than expected, resulting in a pullback in spending."
+    },
+    {
+     "record": "barkin-speech-2026-11-09",
+     "passage": "Either scenario would move attention to the maximum employment part of our mandate."
+    }
+   ]
+  },
+  {
+   "id": "fed-target-yoy",
+   "says": "The Fed's 2 percent target is measured over a year.",
+   "status": "said",
+   "by": "the Associated Press",
+   "load": [],
+   "evidence": [
+    {
+     "record": "ap-ppi-2026-12-15",
+     "passage": "Inflation has remained persistently above the Federal Reserve’s 2% year-over-year target"
     }
    ]
   }
