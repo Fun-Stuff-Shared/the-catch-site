@@ -98,7 +98,7 @@ Review r3: the consumer slice is the part BLS says most closely aligns with cons
 
 ## The story
 
-Wholesale prices fell 0.1 percent in November because gasoline dropped 15.6 percent, while prices outside food, energy and trade rose 0.4 percent for a second month.
+Wholesale prices fell 0.1 percent in November because gasoline dropped 15.6 percent, while prices outside food, energy and store and wholesaler markups rose 0.4 percent for a second month.
 Drivers are paying about a dollar a gallon less than at September's peak, though still more than before the Iran war, and after the Fed's increase the prime rate rose, lifting card and home-equity rates, while the longer-term rates that mortgages follow have barely moved since September.
 The report came six days after the Fed raised rates, saying inflation remains elevated, while Trump says "there is no real inflation" and wants a "giant" cut.
 Over the year wholesale prices are up 5.7 percent, and a Fed staff study published last week estimated that this year's jump in fuel costs was still working its way into other consumer prices.
@@ -273,3 +273,4 @@ No statement from Trump or the White House on the producer-price report was foun
 - USTR's November Section 301 proposals on 14 economies: held (capture-oneoff-20261128T201404Z) but the release prints no date.
 - IEA December Oil Market Report and World Energy Outlook on demand contraction and the reserve release (review r4): not capturable; EIA's demand figure and the reserve drawdown are admitted instead.
 - Review r4's tariff point: the Minneapolis Fed (data through July) and New York Fed (survey published July 8) predate the Section 301 duties of July 24, so they measure an earlier regime; noted in Q1, not on the page.
+- Review r5 (stopped here; no finding changes the plan's substance): S1's "trade" now says store and wholesaler markups, since BLS's "trade services" are margins, not tariffs or imports. Record only: intermediate services 7.5% with loan services 20% of November's rise; employer-paid medical care and interest components in the consumer slice; Q3 profits and unit labor costs; the September and October decisions (on the Dec. 9 page, linked). "Wholesale prices" stays as the common name, with the page's first mention saying what the index measures: prices businesses get for what they sell.
