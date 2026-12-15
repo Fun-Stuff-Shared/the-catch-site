@@ -39,14 +39,13 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
-  title: "Cheaper gas pulled wholesale prices down, but most Fed officials say rates should go higher",
-  dek: `Gasoline drove November's dip, while other prices kept rising at October's pace.`,
+  title: "Gas pulled wholesale prices down, but other prices kept rising, and Fed officials still signal more increases",
+  dek: `Drivers are paying less for gas, but rates on most credit cards and on home-equity lines rose after the Fed's December 9 increase.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
   updated: "2026-12-15",
   kpis: [
     { value: `-${n.ppiMonth}`, label: "wholesale prices in November, after seasonal adjustment", cites: [{ c: "ppi-fell" }] },
-    { value: `+${n.core}`, label: "prices outside food, energy and store and wholesaler markups, the same as October", cites: [{ c: "core-ppi" }] },
     { value: n.ppiYear, label: "rise in wholesale prices over the year to November", cites: [{ c: "ppi-12mo" }] },
   ],
   household: [
