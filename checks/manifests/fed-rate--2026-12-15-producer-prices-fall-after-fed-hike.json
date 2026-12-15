@@ -8,7 +8,35 @@
     "development-trump-federal-reserve-rate-demand"
   ],
   "story_title": "Wholesale prices fell on cheaper gas, but other prices rose for a second month",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "fed-increase-2026-12-09",
+      "date": "2026-12-09",
+      "label": "The Fed raises its rate to 4 to 4¼ percent",
+      "section_anchor": "what-happened",
+      "records": [
+        "fomc-statement-dec-2026"
+      ]
+    },
+    {
+      "id": "prime-2026-12-10",
+      "date": "2026-12-10",
+      "label": "The prime rate rises to 7.25 percent",
+      "section_anchor": "for-you",
+      "records": [
+        "fed-h15-2026-12-14"
+      ]
+    },
+    {
+      "id": "ppi-2026-12-15",
+      "date": "2026-12-15",
+      "label": "November wholesale prices: down 0.1 percent on gasoline",
+      "section_anchor": "what-happened",
+      "records": [
+        "bls-ppi-2026-11"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "bls-ppi-2026-11",
@@ -1373,5 +1401,64 @@
       "usage": "what the November fuel-margin jump means"
     }
   ],
-  "story_type": "data"
+  "story_type": "data",
+  "completed_by": "claude (fed-rate author session @fed-ppi, worktree 2026-12-15-producer-prices-fall-after-fed-hike)",
+  "date_completed": "2026-12-15",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "58 records pinned under data/sources/fed-rate and data/sources/coverage: the November and October PPI releases and tables, the November CPI and jobs releases, the December FOMC statement, projections and press-conference transcript, EIA's gasoline, oil and reserve data and December outlook, the Fed's H.15 and G.19, FDIC rates, the Fed staff pass-through note, Williams's and Barkin's speeches, the White House statement, and the coverage of the report and the officials' remarks."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The data module computes the gas price's fall since September 21 and rise since the week before the war from EIA's weekly figures, refusing to build unless they are $1.085 and $0.456; every other figure is carried as its record prints it."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Yahoo Finance's 'peak of 6.5% in October' and '80% of the overall decrease' were checked against BLS's revised Table A and release text; AP's 'nearly 39%' against BLS Table 2; marketing's figures against the release. The page carries no coverage section."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; its dates ahead (December 23, January 13, January 14, January 26-27) come from BEA's and BLS's release schedules, the PPI release and the Fed's 2027 calendar."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "The fed-rate subject figures add wholesale prices up 5.7 percent over the 12 months to November, from the December 15 BLS release."
+    }
+  },
+  "figures": [
+    {
+      "figure": "ppi_month",
+      "label": "Change in wholesale prices (PPI final demand) in November, seasonally adjusted",
+      "value": -0.1,
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "bls-ppi-2026-11",
+        "quote_span": "The Producer Price Index for final demand fell 0.1 percent in November, seasonally adjusted"
+      }
+    },
+    {
+      "figure": "ppi_12mo",
+      "label": "Rise in wholesale prices over the 12 months to November",
+      "value": 5.7,
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "bls-ppi-2026-11",
+        "quote_span": "On an unadjusted basis, the index for final demand increased 5.7 percent for the 12 months ended in November."
+      }
+    },
+    {
+      "figure": "gasoline_ppi_month",
+      "label": "Change in gasoline prices at the producer level in November",
+      "value": -15.6,
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "bls-ppi-2026-11",
+        "quote_span": "Over 80 percent of the November decrease in the index for final demand goods can be traced to prices for gasoline, which fell 15.6 percent."
+      }
+    }
+  ]
 }
