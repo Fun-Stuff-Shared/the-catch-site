@@ -91,60 +91,56 @@ Survives: A and C together; B is ruled out for November by rising trade margins.
 ## The story
 
 Wholesale prices fell 0.1 percent in November because gasoline dropped 15.6 percent, while prices outside food, energy and trade rose 0.4 percent for a second month.
-Drivers are paying about a dollar a gallon less than at September's peak, though still more than before the Iran war, and the Fed's increase raised card and home-equity rates while mortgage rates barely moved.
+Drivers are paying about a dollar a gallon less than at September's peak, though still more than before the Iran war, and after the Fed's increase the prime rate rose, lifting card and home-equity rates, while mortgage rates barely moved.
 The report came six days after the Fed raised rates, saying inflation remains elevated, while Trump says "there is no real inflation" and wants a "giant" cut.
-Over the year wholesale prices are up 5.7 percent, and a Fed official expects businesses to try to pass those costs on to shoppers early next year.
-After the report, traders saw an 85 percent chance of another increase at the January 26-27 meeting, and officials' median projection does not show rates below today's until 2028.
+Over the year wholesale prices are up 5.7 percent, and Richmond Fed president Thomas Barkin expects businesses to try to pass costs on early next year, though the wholesale and consumer indexes count different things.
+Officials' median projection has rates rising next year and not falling below today's until 2028, with 17 of 18 expecting higher rates, and the next decision comes January 26-27.
 
 ## The plan
 
-Headline: Wholesale prices fell in November on cheaper gasoline, but other prices kept climbing
-(The working title, "...a week after the Fed raised rates", names a timing, not a finding; the catch is that the fall is one item. Candidate to set in the manifest after the lead's word.)
+Headline (set in the manifest): Wholesale prices fell on cheaper gas, but other prices rose for a second month
 
 What a stranger needs first:
-- What the producer price index is: prices businesses get for what they sell, before it reaches stores; an early look at where consumer prices may go. Where: a clause at its first mention in What happened. [ap-ppi-2026-12-15: "Wholesale prices can offer an early look at where consumer inflation might be headed."]
-- The war: began February 28; gasoline went from $2.94 to a $4.48 peak in September. Where: the section on why prices are moving, one clause, linking iran-war/2026-09-15-cbo-estimates-38-billion-war-cost. [brookings-fuel-2026-11-30: "The conflict with Iran that began on February 28, 2026"]
-- The Fed's December 9 increase and Trump's demand for cuts: one clause each, linking the Dec. 9 page; not retold. [fomc-statement-dec-2026: "approved the following statement for release by a 12-0 vote"]
+- What the producer price index is: prices businesses get for what they sell, before stores; an early look at consumer prices. Where: a clause at its first mention in What happened. [ap-ppi-2026-12-15: "Wholesale prices can offer an early look at where consumer inflation might be headed."]
+- The war: began February 28. Where: one clause in Why prices are moving, linking iran-war/2026-09-15-cbo-estimates-38-billion-war-cost. [brookings-fuel-2026-11-30: "The conflict with Iran that began on February 28, 2026"]
+- The Fed's December 9 increase and Trump's push for cuts: a clause each, linking the Dec. 9 page; not retold. [fomc-statement-dec-2026: "approved the following statement for release by a 12-0 vote"]
 - Prices decided the midterms: one clause, linking midterms-2026/2026-11-03-why-voters-turned-on-republicans. [washex-ppi-2026-12-15: "Democrats regained control of the House and the Senate in the midterm elections in large part because of voter discontent with inflation and affordability."]
 
-Recipe sections: none (no recipe covers a producer-price report).
+Recipe sections: none. Five sections, one or two numbers a sentence.
 
-What happened (sentence 1): opens on "did prices fall?"
-1. What fell? Wholesale prices, 0.1 percent; gasoline 15.6 percent did over 80 percent of the goods drop. [claims ppi-fell, gasoline-drop]
-2. What didn't? Prices outside food, energy and trade, up 0.4 percent for a second month. [core-ppi]
-3. Where it stands: up 5.7 percent over the year, from 3.1 percent a year earlier. [ppi-12mo, ppi-year-ago]
-4. Link the Dec. 9 page for the increase and the email.
+1. What happened (sentence 1): opens on "did prices fall?"
+- What fell: wholesale prices, 0.1 percent; gasoline 15.6 percent. [ppi-fell, gasoline-drop]
+- What didn't: prices outside food, energy and trade, up 0.4 percent for a second month. [core-ppi]
+- Where it stands: up 5.7 percent over the year. [ppi-12mo]
 
-What it means for you (sentence 2; Q4): opens on "does any of this reach me?"
-1. Gas: $3.39, about a dollar under September's $4.48 peak, still 46 cents over the $2.94 before the war; EIA expects it to keep falling through February. [gas-now, gas-path, eia-forecast]
-2. Loans: the prime rate went to 7.25 percent the day after the increase, so card and home-equity rates rise; the 30-year mortgage barely moved (7.23 percent) because it follows the 10-year yield, which fell. [prime-rate, mortgage-rate, mortgage-tenyear]
-3. Savers: 0.39 percent on savings. [savings-rate]
-4. Pay: up 3.0 percent, against prices up 3.7 percent. [wages]
+2. What it means for you (sentence 2; Q4): opens on "does this reach me?"
+- Gas: $3.39, about a dollar under September's peak, 46 cents over prewar; EIA expects it to keep falling through February. [gas-now, gas-path, eia-forecast]
+- Loans: prime rose to 7.25 percent the day after; card rates are prime plus a markup; home-equity lines jumped to 7.66 percent. [prime-rate, heloc-rate]
+- Mortgages barely moved, 7.23 percent, because they follow the 10-year yield, not the Fed's rate. [mortgage-rate, mortgage-tenyear]
+- Pay up 3.0 percent, prices 3.7 percent. Savers earn 0.39 percent. [wages, savings-rate]
 
-Why prices are moving (Q1): opens on "why did gas fall when the war hasn't ended?"
-1. Gulf crude is getting out again, about 80 percent of prewar, and the Navy escorts tankers; oil fell for the first time since June. [oil-why, brent-peak]
-2. What keeps rising: chips and computers for AI data centers; services, part of it a quirk (fuel retailers' margins widen when wholesale gasoline falls faster than the pump). [ap-ai-demand, chips-up, fuel-margins]
-3. Fed officials disagree on whether this fades: Williams expects inflation just above 2 percent next year as tariffs, energy and AI demand ease; Goolsbee says supply shocks are turning into demand inflation. [williams-causes, goolsbee-shift]
+3. Why prices are moving (Q1, Q5; sentence 4): opens on "why did gas fall while the war goes on?"
+- Gulf crude is getting out again and oil fell for the first time since June. [oil-why]
+- Still rising: AI chips and computers; part of the services rise is a quirk in fuel retailers' margins. [ap-ai-demand, fuel-margins]
+- Will it reach stores? Barkin, of the Richmond Fed, expects businesses to push first-quarter increases; next to it, BLS's note that the two indexes count different things (no rent or imports in the wholesale one; gasoline up 38.5 percent in it, 22.2 in consumer prices). [barkin-passthrough, ppi-cpi-differ, gasoline-year, cpi-gasoline]
+- Officials split on whether it fades: Williams yes; Goolsbee says supply shocks are turning into demand inflation. [williams-causes, goolsbee-shift]
 
-Trump and the Fed (sentences 3 and 4; Q2): opens on "is there inflation?"
-1. Trump's words: "no real inflation, there is deflation"; "a giant one"; after the increase, "They hurt the country." [trump-no-inflation, trump-after-hike, trump-disappointed]
-2. The report against them: one month down, on gasoline; up 5.7 percent over the year. The Fed: "Inflation remains elevated." [ppi-12mo, fed-hike]
-3. The politics: 73 percent disapprove of Trump on inflation (CNBC poll); Democrats, who won both chambers on affordability, name tariff cuts and solar and wind credits. [poll-inflation, democrats-push]
+4. The fight over prices (sentence 3; Q2): opens on "is there inflation?"
+- Trump: "no real inflation, there is deflation"; "a giant one"; after the increase, "They hurt the country." [trump-no-inflation, trump-disappointed]
+- Against the report: one month down, on gasoline; 5.7 percent up over the year. The Fed: "elevated." [ppi-12mo, fed-hike]
+- Democrats, who won Congress on prices: Schumer names tariff cuts and solar and wind credits. [democrats-push]
+- A Republican: Cassidy says voters are right that the economy is not working for them. [cassidy-prices]
+- The public: 73 percent disapprove of Trump on inflation. [poll-inflation]
 
-Will it reach store shelves? (sentence 4; Q5): opens on "will I pay more?"
-1. Barkin expects businesses to push first-quarter increases, from fuel and freight to chips; Kashkari sees oil flowing into other prices and hopes it reverses. [barkin-passthrough, kashkari-oil]
-2. Why the two indexes differ: the producer index leaves out rent and imports; gasoline is up 38.5 percent in one and 22.2 percent in the other. [ppi-cpi-differ, gasoline-year, cpi-gasoline]
-3. Consumer prices: up 3.7 percent, 2.9 outside food and energy. [cpi-nov]
+5. When rates could come down (sentence 5; Q3): opens on "when do rates fall?"
+- Warsh's test: underlying inflation moving to 2 percent "clearly and at sufficient speed." [warsh-condition]
+- The median: higher next year, below today's only in 2028; 17 of 18 see higher; Cook: "two or three more hikes." [projections-path, dots-2027, cook-more]
+- Waller's routes and his "sustained proof". [waller-conditions]
+- Dates: November PCE December 23; December consumer prices January 13; the Fed January 26-27. [next-pce, next-cpi, next-fomc]
 
-What would bring rates down (sentence 5; Q3): opens on "when do rates fall?"
-1. Warsh's test: underlying inflation moving to 2 percent "clearly and at sufficient speed." [warsh-condition]
-2. The median: 4.6 percent at the end of 2027, below today's only in 2028; 17 of 18 see higher next year. [projections-path, dots-2027]
-3. Waller's routes: fading tariffs, lower oil, slower AI build-out, with "sustained proof". [waller-conditions]
-4. Dates: November PCE Dec. 23; December consumer prices Jan. 13; the Fed Jan. 26-27; traders 85 percent for an increase after the report. [next-pce, next-cpi, next-fomc, market-january-after]
+Dropped from the page: the coverage check (two Yahoo slips, record only); market odds (Yahoo unsourced; CNBC's FedWatch pre-release; FedWatch itself not capturable).
 
-How the coverage did (the Catch, small): Yahoo Finance gave gasoline 80 percent of the overall drop (BLS: of the goods drop) and called October's 6.5 percent a peak (revised to 6.3, level with September). [yahoo-80-percent, yahoo-peak]
-
-Background held: the farm bill (House 376-43, Senate cloture 83-6; SNAP cuts delayed to 2030; year-round E15 and six GOP senators' objection); Schumer and Shapiro on food costs; Talarico's gas-tax suspension idea; Section 301 tariff plans and the India deal; the Cook hearing; Cassidy and Vance on kitchen-table worries; Musalem's 18-month path; Goolsbee's consumer-electronics line; MBA's 7.35 percent mortgage; card and car-loan rates; diesel at $5.02; intermediate services at 7.5 percent; Warsh on independence (on the Dec. 9 page).
+Background held: the farm bill (House 376-43, Senate cloture 83-6; SNAP cuts delayed to 2030; E15 and six GOP senators' objection); Shapiro; Talarico gas-tax idea (an interview remark, not a bill); Section 301 tariffs; India deal; the Cook hearing; Vance; Musalem; diesel $5.02; card 22.36 and car 7.54 (Q3); MBA 7.35; intermediate services 7.5; Warsh on independence (Dec. 9 page); the Yahoo slips.
 
 ## The event
 
@@ -236,6 +232,8 @@ Agreed by all: the monthly fall came from gasoline. [bls-ppi-2026-11: "Over 80 p
 ## Reactions
 
 Ben Ayers, Nationwide: two more increases expected early in 2027. [ap-ppi-2026-12-15: "“The pace of inflation at the end of 2026 will be too hot for many (Fed officials),” Ben Ayers, senior economist at Nationwide, wrote in a commentary. “We expect two additional rate hikes in early 2027 as the Fed looks to bolster its inflation-fighting credibility in the new year.”"]
+Bill Cassidy, Republican senator: voters' sense the economy is not working for them "is correct"; he rejects Vance's populist fix. [hill-cassidy-2026-12-13: "“His prescription is more populism. I reject that populism gives an elected official, a politician, the ability to pick winners and losers.”"]
+Home-equity lines: average 7.66 percent after the increase. [bankrate-heloc-2026-12: "The average rate for a $30,000 HELOC jumped 18 basis points to 7.66%, according to Bankrate’s national survey of lenders."]
 Chris Zaccarelli, Northlight: "the core numbers continue to disappoint". [washex-ppi-2026-12-15: "“While headline PPI numbers beat expectations, the core numbers continue to disappoint,” said Chris Zaccarelli, chief investment officer for Northlight Asset Management."]
 Stephen Brown, Capital Economics: strengthens the case for a January increase. [yahoo-ppi-2026-12-15: "Stephen Brown, chief North America economist for Capital Economics, said November's PPI reading strengthens the case for another interest rate hike at the Fed's January meeting."]
 Farm bill, the live price fight in Congress: delays SNAP cuts to 2030; six Republican senators object to its E15 gasoline mandate. [hill-farm-bill-2026-12-14: "The 1,370-page package delays cuts to federal food assistance programs that were included in President Trump’s One Big Beautiful Bill Act for two years until 2030."] [hill-farm-bill-2026-12-14: "“Doubling down on new federal mandates will likely hurt both small refiners and consumers, not help them,” the senators warned."] [benzinga-farm-bill-2026-12-15: "The Senate voted 83-6 on Monday to invoke cloture on the motion to proceed to H.R. 11270, the Farm, Food, and National Security Act of 2026."]

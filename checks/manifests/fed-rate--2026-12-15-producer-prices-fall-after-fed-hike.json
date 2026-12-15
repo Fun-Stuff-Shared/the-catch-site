@@ -7,7 +7,7 @@
   "v2_subjects": [
     "development-trump-federal-reserve-rate-demand"
   ],
-  "story_title": "Wholesale prices fell in November on cheaper gasoline, a week after the Fed raised rates",
+  "story_title": "Wholesale prices fell on cheaper gas, but other prices rose for a second month",
   "sub_events": [],
   "records": [
     {
@@ -693,6 +693,40 @@
       "capture_run": "quarry-wire-scheduled-20261215T110025Z",
       "capture_raw_sha256": "sha256:c69f0e791b3691063697707ee1c1a9f5d393d440d55ce0b55c828db7719b9f9a",
       "captured_at": "2026-12-15T11:42:47.764497Z"
+    },
+    {
+      "id": "bankrate-heloc-2026-12",
+      "title": "Current home equity line of credit (HELOC) rates for December 2026",
+      "publisher": "Bankrate",
+      "date": "2026-12-09",
+      "url": "https://www.bankrate.com/home-equity/heloc-rates/",
+      "pinned_path": "data/sources/coverage/bankrate-heloc-2026-12.html",
+      "text_path": "data/sources/coverage/bankrate-heloc-2026-12.txt",
+      "pinned_sha256": "sha256:ff6e0d266c76291619138ae40779f90bccea0436ff3eda7fba559ffa05e1c8c9",
+      "text_sha256": "sha256:29bb3b5de00a595a798523c436c4a98a51345f39aad8981c03f3eab03d7ebc2e",
+      "quote": "The average rate for a $30,000 HELOC jumped 18 basis points to 7.66%, according to Bankrate’s national survey of lenders.",
+      "quote_span_check": "byte_exact",
+      "about": "Bankrate's weekly survey of home-equity line rates, after the increase",
+      "capture_run": "capture-oneoff-20261215T152648Z",
+      "capture_raw_sha256": "sha256:ff6e0d266c76291619138ae40779f90bccea0436ff3eda7fba559ffa05e1c8c9",
+      "captured_at": "2026-12-15T15:26:55.555490Z"
+    },
+    {
+      "id": "hill-cassidy-2026-12-13",
+      "title": "Sen. Bill Cassidy rejects JD Vance's populist economic prescription",
+      "publisher": "The Hill",
+      "date": "2026-12-13",
+      "url": "https://thehill.com/homenews/senate/6277347-cassidy-rejects-vance-populism/",
+      "pinned_path": "data/sources/coverage/hill-cassidy-2026-12-13.html",
+      "text_path": "data/sources/coverage/hill-cassidy-2026-12-13.txt",
+      "pinned_sha256": "sha256:6fa59cfca986f0e4261042d9c4c2ea7286ecf3cd05e6606b01ac07aebf382a1d",
+      "text_sha256": "sha256:22125925399e4c032981708d25a3d621703aa8ec377fb6f825ea62c6093c9afb",
+      "quote": "“His diagnosis is that we have to take care of – my words, not his – kitchen table issues for the American people right now; they have a sense that the economy is not working for them. That sense is correct,” Cassidy continued.",
+      "quote_span_check": "byte_exact",
+      "about": "The Hill on a Republican senator on affordability",
+      "capture_run": "quarry-wire-scheduled-20261213T170015Z",
+      "capture_raw_sha256": "sha256:6fa59cfca986f0e4261042d9c4c2ea7286ecf3cd05e6606b01ac07aebf382a1d",
+      "captured_at": "2026-12-13T17:34:01.642721Z"
     }
   ],
   "story_sources": [
@@ -989,6 +1023,20 @@
       "label": "The Hill, Senate advances farm bill delaying SNAP cuts",
       "meta": " · The Hill · published 2026-12-14",
       "usage": "the farm bill fight over food aid and fuel"
+    },
+    {
+      "id": "bankrate-heloc-2026-12",
+      "group": "coverage",
+      "label": "Bankrate, HELOC rates for December",
+      "meta": " · Bankrate · survey of 2026-12-09",
+      "usage": "home-equity line rates rising with the Fed"
+    },
+    {
+      "id": "hill-cassidy-2026-12-13",
+      "group": "coverage",
+      "label": "The Hill, Cassidy rejects Vance's populist prescription",
+      "meta": " · The Hill · published 2026-12-13",
+      "usage": "a Republican senator on prices"
     }
   ],
   "story_type": "data"
