@@ -20,7 +20,7 @@ const tariffStory = "/events/tariffs/2026-11-25-us-proposes-tariffs-on-14-econom
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="The federal funds rate" href="/events/fed-rate/" published="2026-12-15" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="ppi-fell gasoline-drop core-ppi fed-hike">{event.title}</h1>
+      <h1 data-layer="fact" data-claims="ppi-fell gasoline-drop core-ppi">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="gas-path" /><Cite c="gas-now" /><Cite c="prime-rate" /><Cite c="fed-hike" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
@@ -41,7 +41,7 @@ const tariffStory = "/events/tariffs/2026-11-25-us-proposes-tariffs-on-14-econom
         <KpiStrip kpis={event.kpis} />
         <p data-layer="narrative">Wholesale prices, what businesses get for the goods and services they sell, dipped {n.ppiMonth} in November as gasoline got cheaper.<Cite c="ppi-fell" /><Cite c="gasoline-drop" /> Leaving out food, energy and store markups, prices kept rising at the same pace as in October.<Cite c="core-ppi" /> Over the past year wholesale prices are up {n.ppiYear}.<Cite c="ppi-12mo" /></p>
         <p data-layer="narrative">Drivers are paying less for gas than in the fall.<Cite c="gas-path" /><Cite c="gas-now" /> Borrowing got more expensive: the prime rate, which most credit cards build in, rose the day after the Fed's <a href={fedIncrease}>December 9 rate increase</a>, and the average home-equity rate in Bankrate's survey rose too.<Cite c="prime-rate" /><Cite c="heloc-rate" /><Cite c="fed-hike" /></p>
-        <p data-layer="narrative">The Fed says inflation remains elevated, and most of its officials judge that rates should be higher at the end of 2027 than they are now.<Cite c="fed-hike" /><Cite c="dots-2027" /> Its next decision is January 26-27.<Cite c="next-fomc" /></p>
+        <p data-layer="narrative">The Fed says inflation remains elevated, and most of its officials judge that rates should be higher at the end of 2027 than they are now.<Cite c="fed-hike" /><Cite c="dots-2027" /> President Trump says "there is no real inflation" and wants a "giant" rate cut.<Cite c="trump-no-inflation" /> The Fed's next decision is January 26-27.<Cite c="next-fomc" /></p>
       </section>
 
       <section id="for-you">

@@ -39,7 +39,7 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
-  title: "Gas pulled wholesale prices down in November, but other prices kept rising, and the Fed says inflation is still too high",
+  title: "Gas pulled wholesale prices down in November, but other prices kept rising",
   dek: `Drivers are paying less for gas, while the prime rate, which most credit cards build in, rose the day after the Fed's December 9 rate increase.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",

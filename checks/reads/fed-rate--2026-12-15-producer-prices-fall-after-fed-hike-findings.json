@@ -1,1 +1,25 @@
-{}
+{
+  "d1149b61ca00d23f": {
+    "text": "Drivers are paying less for gas, but borrowing got more expensive after the Fed's December 9 rate increase.",
+    "claims": [
+      "fed-hike",
+      "gas-now",
+      "gas-path",
+      "heloc-rate",
+      "prime-rate"
+    ],
+    "round": "22",
+    "findings": [
+      {
+        "kind": "beyond",
+        "claim": "gas-path",
+        "problem": "The text says drivers are paying less for gas, but the claims only give the path through December 14 at $3.39, and no claim says it is lower than recent prices or compares the two periods in the way the block implies."
+      },
+      {
+        "kind": "beyond",
+        "claim": "fed-hike",
+        "problem": "The text says borrowing 'got more expensive' as a result of the Fed's increase; the claims support prime and HELOC rates rising, but not borrowing generally."
+      }
+    ]
+  }
+}
