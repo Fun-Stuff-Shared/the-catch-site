@@ -1,0 +1,1372 @@
+{
+  "story": "ai-energy--2026-12-09-openai-reports-chatgpt-energy-and-water-per-query",
+  "claims": [
+    {
+      "id": "openai-published",
+      "says": "On Dec. 9, 2026, OpenAI published a technical report and a blog post estimating the electricity, water and emissions used to answer a ChatGPT or Codex query.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We estimate the electricity and water required to answer a query in ChatGPT or Codex."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "December 9, 2026"
+        },
+        {
+          "record": "openai-post-2026-12-09",
+          "passage": "we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query"
+        }
+      ]
+    },
+    {
+      "id": "post-typical",
+      "says": "OpenAI's post on X said the report covers the energy, water and emissions \"used to answer a typical ChatGPT or Codex query.\"",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-post-2026-12-09",
+          "passage": "we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query"
+        }
+      ]
+    },
+    {
+      "id": "typical-is-median",
+      "says": "OpenAI's \"typical query\" is the median: half of queries used less and half used more.",
+      "status": "fact",
+      "short": "Typical = median",
+      "load": [
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "the median, or typical query (half used less, half used more)"
+        }
+      ]
+    },
+    {
+      "id": "median-energy",
+      "says": "The median ChatGPT or Codex query in July 2026 used 0.33 watt-hours of electricity.",
+      "status": "fact",
+      "scope": "July 2026",
+      "short": "0.33 Wh median",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median electricity use was 0.33 watt-hours per query"
+        }
+      ]
+    },
+    {
+      "id": "mean-energy",
+      "says": "The average query used 2.9 watt-hours, almost nine times the median.",
+      "status": "fact",
+      "scope": "July 2026",
+      "short": "2.9 Wh average",
+      "load": [
+        "figure",
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median electricity use was 0.33 watt-hours per query"
+        }
+      ]
+    },
+    {
+      "id": "median-water",
+      "says": "The median query used 0.002 milliliters of water at the data center, which OpenAI likened to a sesame seed.",
+      "status": "fact",
+      "scope": "July 2026",
+      "short": "0.002 mL median",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median onsite water consumption\n     was 0.002 milliliters per query"
+        },
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Median: 0.002 milliliters, a drop about the size of a sesame seed."
+        }
+      ]
+    },
+    {
+      "id": "mean-water",
+      "says": "The average query used 0.97 milliliters of water at the data center, about 485 times the median.",
+      "status": "fact",
+      "scope": "July 2026",
+      "short": "0.97 mL average",
+      "load": [
+        "figure",
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The\n90th-percentile query by water consumption uses 1.0 mL and the mean query consumes 0.97 mL."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median onsite water consumption\n     was 0.002 milliliters per query"
+        }
+      ]
+    },
+    {
+      "id": "indirect-water",
+      "says": "Water used at power plants to make the electricity, counted for U.S. sites only, was 0.91 milliliters for the median query and 11 milliliters on average.",
+      "status": "fact",
+      "short": "0.91 mL median, 11 mL average (U.S.)",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The median query by indirect water consumption uses 0.91 mL of indirect water; the 90th-percentile\nquery uses 11 mL of indirect water; and the mean uses 11 mL."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We limit our emissions and indirect water analysis to the United States based on data availability."
+        }
+      ]
+    },
+    {
+      "id": "emissions",
+      "says": "Emissions, for U.S. sites and based on the local grid, were 0.15 grams of CO2-equivalent for the median query and 1.5 grams on average.",
+      "status": "fact",
+      "short": "0.15 g median, 1.5 g average (U.S.)",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Median emissions are 0.15 g CO2 e; the 90th-percentile query emits 1.5 g CO2 e; and the mean query\nemits 1.5 g CO2 e."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "These reflect hourly average, location-based emissions."
+        }
+      ]
+    },
+    {
+      "id": "footnote-3",
+      "says": "OpenAI's report says it suspects the 0.002 milliliter median query \"may be served by a non-evaporatively cooled data center that is also reporting domestic water withdrawals,\" and counts it as consumption because it could not confirm this.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively\ncooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we\ntreat it as true consumption."
+        }
+      ]
+    },
+    {
+      "id": "chart-median",
+      "says": "The water chart attached to OpenAI's post, titled \"How much water does ChatGPT use?\", converts everyday volumes into queries at the onsite median of 0.002 milliliters, so a 500 milliliter bottle equals 250,000 queries; the word \"median\" appears only in its footer line.",
+      "status": "fact",
+      "short": "Chart: median only",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-chart-2026-12-09",
+          "passage": "How much water does ChatGPT use?"
+        },
+        {
+          "record": "openai-chart-2026-12-09",
+          "passage": "Onsite median: 0.002 mL/query"
+        },
+        {
+          "record": "openai-chart-2026-12-09",
+          "passage": "Bottle of water\n500 mL\n\n250,000\nqueries"
+        }
+      ]
+    },
+    {
+      "id": "blog-bottle-both",
+      "says": "OpenAI's blog post gives both numbers for a half-liter bottle: about 250,000 median queries, or 500 at the 90th percentile.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "A half-liter bottle of water: about 250,000 median queries, or 500 at the 90th percentile."
+        }
+      ]
+    },
+    {
+      "id": "comparisons-onsite",
+      "says": "OpenAI's everyday comparisons leave out water used to generate electricity.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "These comparisons are by volume and don’t include water used to generate electricity."
+        }
+      ]
+    },
+    {
+      "id": "power-users",
+      "says": "OpenAI says power users skew the averages and that the median best represents most users.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "ChatGPT and Codex per-query means are heavily skewed by power users"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we expect the median\nvalues to be most representative of most users"
+        }
+      ]
+    },
+    {
+      "id": "mean-is-total",
+      "says": "The average per query is the total energy used divided by the number of queries.",
+      "status": "fact",
+      "load": [
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Computing average energy used per query is simple: one could take the energy used by a data\ncenter over a month and divide by the number of queries served by that data center."
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "says": "The figures come from 0.1% of queries in July 2026, traced to data centers run by three cloud providers covering just over a quarter of OpenAI's inference capacity.",
+      "status": "fact",
+      "short": "0.1% sample, July 2026, ~27% of fleet",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we sampled 0.1% of queries, including\n     text, image, and audio requests"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "data center records from three\n     cloud providers covering more than a quarter of OpenAI’s inference capacity"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Due to varying availability of data from our CSPs, we select July 2026 as our period of analysis."
+        }
+      ]
+    },
+    {
+      "id": "excl-training",
+      "says": "The headline figures leave out training; OpenAI puts pretraining for one recent flagship model at 2.43 watt-hours per query served so far, as of Oct. 7, 2026, a number that will keep falling as the model serves more queries; because it is an unfinished amortization, the report says \"we recommend against explicitly combining it with inference energy and water usage.\"",
+      "status": "fact",
+      "short": "No training (2.43 Wh/query so far, separate)",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "The headline numbers don’t include training"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "For this pretraining run, we estimate that as of\nOctober 7th, 2026, the amortized per-query energy use is 2.43 Wh."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "because it is an unfinished amortization, we recommend\nagainst explicitly combining it with inference energy and water usage"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "this number will keep decreasing the longer the model is actively"
+        }
+      ]
+    },
+    {
+      "id": "excl-posttraining",
+      "says": "The report does not count post-training or fine-tuning.",
+      "status": "fact",
+      "short": "No post-training",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we do not account for any post-training or\nfinetuning"
+        }
+      ]
+    },
+    {
+      "id": "excl-embodied",
+      "says": "The report leaves out building data centers, manufacturing servers and chips, and users' devices.",
+      "status": "fact",
+      "short": "No chips, buildings",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We do not consider any lifecycle or embodied energy, water, or emissions from construction,\nserver manufacturing, or end user devices."
+        },
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "API traffic, building data centers, or manufacturing chips"
+        }
+      ]
+    },
+    {
+      "id": "excl-api",
+      "says": "The report covers ChatGPT and Codex and not OpenAI's API traffic, under 10% of tokens; it says leaving out the API does not change the ChatGPT and Codex per-query results.",
+      "status": "fact",
+      "short": "ChatGPT and Codex only, not the API",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "as it lacks a conception of a user query"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "API traffic\naccounts for less than 10% of total token volume"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Excluding API traffic does not affect the reported per-query results for ChatGPT and Codex"
+        }
+      ]
+    },
+    {
+      "id": "excl-onsite-gen",
+      "says": "The report does not count energy or emissions from onsite generators.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We also don’t account for any energy or emissions from onsite generation, including backup and\nbehind-the-meter generators."
+        }
+      ]
+    },
+    {
+      "id": "no-total",
+      "says": "The report gives no total footprint and says it does not show how any data center affects a community's water or grid.",
+      "status": "fact",
+      "short": "No total given",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid."
+        }
+      ]
+    },
+    {
+      "id": "expansive",
+      "says": "OpenAI calls its estimate \"intentionally an expansive estimate,\" charging each request a share of idle and spare machines, and expects its regional water averages, used for 76% of the capacity it covers, to bias the figures upward.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "This is intentionally an expansive estimate, as it assigns each request a share of resources that were\nnot actively serving it."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "where we use regional WUE averages, we expect this to bias our estimates upward"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Weighted by compute capacity, 24% of our data has a monthly, site-specific WUE figure and 76% of\nour data uses cloud-region averages."
+        }
+      ]
+    },
+    {
+      "id": "location-based",
+      "says": "OpenAI's emissions are location-based, from the local grid, not reduced by clean-energy purchases; at its Google sites, market-based emissions would be 89% lower.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "These reflect hourly average, location-based emissions."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "For our Google\nsites, we find that market-based emissions are 89% lower than our location-based estimates."
+        }
+      ]
+    },
+    {
+      "id": "review-scope",
+      "says": "John Bistline, head of science at Watershed, reviewed drafts of OpenAI's method; his review \"did not include access to the underlying data or code, or independent verification of the results.\"",
+      "status": "fact",
+      "short": "Method reviewed by Watershed; no data access",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Dr. John Bistline, Head of Science at Watershed, reviewed drafts of our methodology for estimating\nper-query energy and water consumption"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "His review focused on the methodology and did not include access to\nthe underlying data or code, or independent verification of the results."
+        }
+      ]
+    },
+    {
+      "id": "why-openai",
+      "says": "OpenAI says it wrote the report because earlier estimates, from a bottle of water per email to five drops per prompt, measured different things.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Early on, some estimates suggested that generating a single 100-word email used the equivalent of a bottle of water"
+        },
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "The short answer is that different studies measure different things."
+        }
+      ]
+    },
+    {
+      "id": "first-claim",
+      "says": "OpenAI says it believes this is the first industry study to report both data center water and the water used to generate the electricity.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "We believe this is the first industry study to report both the water consumed at data centers and the water consumed to generate the electricity used to answer AI queries."
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "says": "OpenAI says average electricity per query fell 27% and average data center water fell 49% from March to July 2026.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "From March to July, average electricity per query fell 27% and average water at the data center fell 49%, even though the average query used more tokens."
+        }
+      ]
+    },
+    {
+      "id": "align",
+      "says": "OpenAI's report says its results \"align well\" with other industry estimates and also that they are \"not directly comparable.\"",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Our results align well with other comparable industry estimates."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Our\nresults are not directly comparable to those for two reasons"
+        }
+      ]
+    },
+    {
+      "id": "altman",
+      "says": "In June 2025, Sam Altman wrote that the average ChatGPT query used about 0.34 watt-hours and about 0.000085 gallons of water, without describing a method.",
+      "status": "said",
+      "by": "Sam Altman",
+      "short": "0.34 Wh, 0.000085 gal, average; no method published",
+      "load": [
+        "person",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "altman-gentle-singularity-2025-06-10",
+          "passage": "the average query uses about 0.34 watt-hours, about what an oven would use in a little over one second"
+        },
+        {
+          "record": "altman-gentle-singularity-2025-06-10",
+          "passage": "It also uses about 0.000085 gallons of water; roughly one fifteenth of a teaspoon."
+        },
+        {
+          "record": "altman-post-2025-06-10",
+          "passage": "date: Tue Jun 10 21:15:43 +0000 2025"
+        }
+      ]
+    },
+    {
+      "id": "google-figures",
+      "says": "Google reported that the median Gemini Apps text prompt in May 2025 used 0.24 watt-hours, emitted 0.03 grams of CO2-equivalent and consumed 0.26 milliliters of water.",
+      "status": "said",
+      "by": "Google",
+      "short": "0.24 Wh, 0.26 mL, 0.03 g, median text prompt",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "we estimate the median Gemini Apps text prompt uses 0.24 watt-hours (Wh) of energy, emits 0.03 grams of carbon dioxide equivalent (gCO2e), and consumes 0.26 milliliters (or about five drops) of water"
+        },
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "A point-in-time analysis quantified the energy consumed per median Gemini App text-generation prompt, considering data from May 2025."
+        }
+      ]
+    },
+    {
+      "id": "google-scope",
+      "says": "Google's figures count text prompts only, use market-based emissions that credit clean-energy purchases, include hardware manufacturing emissions, and leave out training.",
+      "status": "fact",
+      "short": "Text only; market-based; no training",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "google-paper-2025-08",
+          "passage": "We\nconsider MB GHG emissions for all metrics presented in this"
+        },
+        {
+          "record": "google-paper-2025-08",
+          "passage": "While including embodied (Scope 3) emissions is not common"
+        },
+        {
+          "record": "google-paper-2025-08",
+          "passage": "We leave the measurement of AI model"
+        },
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "A point-in-time analysis quantified the energy consumed per median Gemini App text-generation prompt, considering data from May 2025."
+        }
+      ]
+    },
+    {
+      "id": "google-unverified",
+      "says": "Google said its data and claims had not been verified by an independent third party.",
+      "status": "said",
+      "by": "Google",
+      "short": "Not verified by a third party",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "The data and claims have not been verified by an independent third-party."
+        }
+      ]
+    },
+    {
+      "id": "mistral-figures",
+      "says": "In July 2025, Mistral reported 1.14 grams of CO2-equivalent and 45 milliliters of water for one 400-token Le Chat response, counting upstream impacts such as server manufacturing.",
+      "status": "said",
+      "by": "Mistral",
+      "short": "1.14 g, 45 mL per 400-token reply, life cycle",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "the marginal impacts of inference, more precisely the use of our AI assistant Le Chat for a 400-token response - excluding users’ terminals:"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "1.14 gCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "45 mL of water,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "They also include “upstream emissions” – impacts from manufacturing servers for instance, and not just energy use."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "In July 2025, Mistral shared some of the findings"
+        }
+      ]
+    },
+    {
+      "id": "mistral-review",
+      "says": "Mistral's study was done with Carbone 4 and France's ecological transition agency, ADEME, and peer-reviewed by the consultancies Resilio and Hubblo.",
+      "status": "said",
+      "by": "Mistral",
+      "short": "Carbone 4, ADEME; reviewed by Resilio, Hubblo",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "in collaboration with Carbone 4, a leading consultancy in CSR and sustainability, and the French ecological transition agency (ADEME)"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "To ensure robustness, this study was also peer-reviewed by Resilio and Hubblo, two consultancies specializing in environmental audits in the digital industry."
+        }
+      ]
+    },
+    {
+      "id": "mistral-training",
+      "says": "Mistral reported training separately: 20.4 kilotonnes of CO2-equivalent and 281,000 cubic meters of water for Mistral Large 2 as of January 2025.",
+      "status": "said",
+      "by": "Mistral",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "20,4 ktCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "281 000 m3 of water consumed,"
+        }
+      ]
+    },
+    {
+      "id": "joule",
+      "says": "Microsoft researchers, in a 2026 paper in the journal Joule, modeled a median of 0.31 watt-hours per query for frontier-scale models of more than 200 billion parameters on H100 chips, under the paper's large-scale deployment assumptions.",
+      "status": "fact",
+      "short": "0.31 Wh, modeled",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "microsoft-joule-2026",
+          "passage": "For frontier-scale models (>200B parameters) on H100 nodes, we estimate a median energy of 0.31 Wh/query"
+        },
+        {
+          "record": "microsoft-joule-2026",
+          "passage": "We introduce a bottom-up framework estimating inference energy from token throughput, node power, and overhead under large-scale deployment assumptions."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Joule, 10(8):102430, 2026"
+        }
+      ]
+    },
+    {
+      "id": "epoch",
+      "says": "Epoch AI estimated in February 2025, from assumptions about chips and tokens, that a typical GPT-4o query used about 0.3 watt-hours.",
+      "status": "fact",
+      "short": "~0.3 Wh, modeled",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "We find that typical ChatGPT queries using GPT-4o likely consume roughly 0.3 watt-hours"
+        },
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "I assume that OpenAI uses Nvidia H100 GPUs for ChatGPT inference."
+        }
+      ]
+    },
+    {
+      "id": "jegham",
+      "says": "Researchers led by Nidhal Jegham, in a preprint last revised in 2025, modeled 0.42 watt-hours for a short GPT-4o prompt, from public API performance data.",
+      "status": "fact",
+      "short": "0.42 Wh, modeled",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "jegham-2025",
+          "passage": "Our framework estimates 0.42 Wh (±0.13 Wh) for a short GPT-4o prompt"
+        },
+        {
+          "record": "jegham-2025",
+          "passage": "The framework combines public API performance\n                                                      data with company-specific environmental multipliers"
+        },
+        {
+          "record": "jegham-2025",
+          "passage": "arXiv:2505.09598v6 [cs.CY] 24 Nov 2025"
+        }
+      ]
+    },
+    {
+      "id": "li",
+      "says": "UC Riverside researchers, in a preprint last revised in 2025, modeled 16.9 milliliters of water per GPT-3 request under U.S. averages, counting both data center and power plant water.",
+      "status": "fact",
+      "short": "16.9 mL, modeled, incl. power plants",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "li-thirsty-2025",
+          "passage": "U.S. Average   1.170     0.550      3.142      0.708      4.731      5.439      2.200     14.704    16.904        29.6"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Li et al. [2025] and Shehabi et al. [2024] report both direct and indirect water use"
+        },
+        {
+          "record": "li-thirsty-2025",
+          "passage": "arXiv:2304.03271v5 [cs.LG] 26 Mar 2025"
+        }
+      ]
+    },
+    {
+      "id": "mittr-declined",
+      "says": "In May 2025, OpenAI declined to give MIT Technology Review figures on inference energy.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "mittr-2025-05-20",
+          "passage": "OpenAI declined to provide figures or make anyone available for an interview"
+        }
+      ]
+    },
+    {
+      "id": "wired-month",
+      "says": "Wired wrote on Dec. 9, 2026, that OpenAI \"said in July last year that users send 2.5 billion prompts to ChatGPT a month.\"",
+      "status": "said",
+      "by": "Wired",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wired-2026-12-09",
+          "passage": "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month"
+        }
+      ]
+    },
+    {
+      "id": "daily-prompts",
+      "says": "OpenAI's own research paper, published Sept. 15, 2025, says ChatGPT users were sending more than 2.5 billion messages a day by July 2025.",
+      "status": "fact",
+      "short": "2.5 billion a day (OpenAI, July 2025)",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-usage-paper-2025-09-15",
+          "passage": "who were collectively sending more\nthan 2.5 billion messages per day, or about 29,000 messages per second"
+        },
+        {
+          "record": "openai-usage-paper-2025-09-15",
+          "passage": "September 15, 2025"
+        },
+        {
+          "record": "verge-2025-07-21",
+          "passage": "OpenAI spokesperson Rob Friedlander confirmed to The Verge that the numbers reported by Axios are correct."
+        }
+      ]
+    },
+    {
+      "id": "next-sites",
+      "says": "OpenAI says it will publish actual water use at future data centers it owns and operates; Wired reports it does not plan regular query-level water updates.",
+      "status": "said",
+      "by": "OpenAI; Wired",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "every future data center we own and operate will have a custom water plan, and we’ll report the actual amount of water we use publicly"
+        },
+        {
+          "record": "wired-2026-12-09",
+          "passage": "OpenAI says that while it doesn’t plan to regularly release updated query-level water data, it is planning on making water metrics public at the data centers it is building."
+        }
+      ]
+    },
+    {
+      "id": "gamazaychikov",
+      "says": "Boris Gamazaychikov told Wired the data center build-out is meant for a world where the heavy end of use is the main kind.",
+      "status": "said",
+      "by": "Boris Gamazaychikov, to Wired",
+      "load": [],
+      "evidence": [
+        {
+          "record": "wired-2026-12-09",
+          "passage": "the AI data center build-out is meant to support a world where that’s the predominant type of use"
+        }
+      ]
+    },
+    {
+      "id": "google-direct-water",
+      "says": "Google's water figure counts only water used at the data center, not at power plants.",
+      "status": "fact",
+      "short": "Data center water only",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Elsworth et al. [2025] consider only direct water use"
+        }
+      ]
+    },
+    {
+      "id": "mistral-no-energy",
+      "says": "Mistral's figures give no energy use per reply and do not separate data center water from power plant water.",
+      "status": "fact",
+      "short": "No energy figure; water not split",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "However, they do not isolate per-query energy nor do they differentiate between direct"
+        }
+      ]
+    },
+    {
+      "id": "epoch-assumptions",
+      "says": "Epoch AI's estimate assumes a 500-token text reply and leaves out image generation.",
+      "status": "fact",
+      "short": "Assumes a 500-token text reply",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "I assume that a typical number of output tokens per query is 500 tokens"
+        },
+        {
+          "record": "epoch-2025-02-07",
+          "passage": "we don’t consider the cost of generating images here"
+        }
+      ]
+    },
+    {
+      "id": "preprints",
+      "says": "The Jegham and Li estimates are preprints posted to arXiv.",
+      "status": "fact",
+      "short": "Preprint",
+      "load": [],
+      "evidence": [
+        {
+          "record": "jegham-2025",
+          "passage": "arXiv:2505.09598v6 [cs.CY] 24 Nov 2025"
+        },
+        {
+          "record": "li-thirsty-2025",
+          "passage": "arXiv:2304.03271v5 [cs.LG] 26 Mar 2025"
+        }
+      ]
+    },
+    {
+      "id": "li-4wh",
+      "says": "Li and colleagues assumed a GPT-3 request used 4 watt-hours in 2020.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Li et al. [2025] make the\nassumption that a GPT-3 request consumes 4 Wh in 2020"
+        }
+      ]
+    },
+    {
+      "id": "joule-journal",
+      "says": "The Microsoft researchers' estimate was published in the journal Joule.",
+      "status": "fact",
+      "short": "Published in Joule",
+      "load": [],
+      "evidence": [
+        {
+          "record": "microsoft-joule-2026",
+          "passage": "we estimate a median energy of 0.31 Wh/query"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Energy use of AI inference, efficiency pathways,\n  and test-time scaling. Joule"
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "says": "OpenAI's figures include image and audio requests; Google's cover text prompts.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we sampled 0.1% of queries, including\n     text, image, and audio requests"
+        },
+        {
+          "record": "google-blog-2025-08-21",
+          "passage": "A point-in-time analysis quantified the energy consumed per median Gemini App text-generation prompt"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "says": "In OpenAI's report, a closed-loop, non-evaporative cooling system uses functionally no water day to day; the report's water measure is meant to capture cooling water and to exclude domestic water, meaning kitchens and bathrooms.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The day-to-day water used by a closed-loop system is functionally\nzero."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "This captures operational water usage for cooling, but excludes domestic withdrawals\n(kitchens, bathrooms)."
+        }
+      ]
+    },
+    {
+      "id": "rented",
+      "says": "OpenAI says that because it rents data center capacity rather than building its own, it does not have data on how any particular data center affects a community's water or grid.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid."
+        },
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Because we’ve rented capacity rather than built our own, we don’t have that data."
+        }
+      ]
+    },
+    {
+      "id": "cooling-mix",
+      "says": "OpenAI says water use varies more than electricity in part because the data centers in its study cool in different ways: some recirculate the same water, others evaporate it.",
+      "status": "said",
+      "by": "OpenAI",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-blog-2026-12-09",
+          "passage": "Water use varies even more, in part because the data centers in our study use different cooling systems. Some use closed-loop cooling, recirculating the same water with very little ongoing water consumption. Others cool through evaporation, which consumes water but can use less electricity."
+        }
+      ]
+    },
+    {
+      "id": "not-to-add",
+      "says": "OpenAI's report says data center water and power-plant water should not be considered together, because they may be in different watersheds.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "These two footprints should not be\nconsidered together."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "They may exist in entirely different watersheds"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "says": "OpenAI's energy count covers the chips, other server parts, networking, cooling, electrical losses and idle capacity.",
+      "status": "fact",
+      "short": "Servers, cooling, idle capacity",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Our accounting includes not only\naccelerator (e.g., GPU) energy but also CPUs, memory, networking, cooling, electrical losses, and\nidle or unavailable capacity required to operate inference at scale."
+        }
+      ]
+    },
+    {
+      "id": "allocation",
+      "says": "OpenAI's per-query figures come from splitting each site's measured monthly energy among all the requests the site served, mostly in proportion to the tokens each used, and then reading off the shares of a 0.1% sample of queries; they are an allocation, not a meter on each query.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Monthly site-level IT energy reported by our CSPs serves as the ground truth for total resource"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we allocate all IT energy measured at an inference site across\nthe requests that site served"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "allocating the engine’s hourly GPU energy in proportion to active tokens"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We sample 0.1% of all ChatGPT and Codex queries made during July 2026."
+        }
+      ]
+    },
+    {
+      "id": "compact-nov5",
+      "says": "On Nov. 5, 2026, OpenAI's National Community Compact already pledged to publish site-level water and electricity use at future campuses it owns and operates.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "Today we’re publishing our National Community Compact"
+        },
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "prioritize closed-loop or low-water cooling, and publish site-level water and electricity use"
+        },
+        {
+          "record": "openai-compact-2026-11-05",
+          "passage": "The compact sets out what communities can expect from OpenAI at future campuses that we own and operate."
+        }
+      ]
+    },
+    {
+      "id": "mistral-audit",
+      "says": "Carbone 4 thanks Resilio and Hubblo for an independent audit of Mistral's study; France's communications regulator, Arcep, says that with only a news release published, the information cannot be verified, particularly the modeling's key parameters.",
+      "status": "fact",
+      "short": "Audited by Resilio and Hubblo; Arcep says it cannot be verified",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "carbone4-mistral-2025-07-24",
+          "passage": "We also thank Resilio and Hubblo for their independent audit of the study."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "Only a single news\nrelease was made available on the Mistral website, which makes it impossible to verify the information provided, and\nparticularly the key parameters of the modelling."
+        },
+        {
+          "record": "arcep-genai-2026-05",
+          "passage": "Regulatory Authority for electronic communications, postal affairs and press distribution"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-ratio",
+      "says": "OpenAI's pretraining figure, 2.43 watt-hours per query as of Oct. 7, 2026, is about seven times the 0.33 watt-hour median and a little below the 2.9 watt-hour average.",
+      "status": "fact",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "For this pretraining run, we estimate that as of\nOctober 7th, 2026, the amortized per-query energy use is 2.43 Wh."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "median electricity use was 0.33 watt-hours per query"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy."
+        }
+      ]
+    },
+    {
+      "id": "pretrain-method",
+      "says": "OpenAI measured the pretraining run's energy on power meters in the data centers and divided it by every query the model has served, in ChatGPT, Codex and the API.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Recent model pretrains have\noccurred in sites where OpenAI has access to power meters installed in the data centers."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "dividing this by the total number of queries (ChatGPT, Codex, and API) served by that model over\nits (ongoing) lifetime"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-falling",
+      "says": "The report says the pretraining figure per query \"has declined 34% month over month since the model’s release,\" and will keep decreasing as long as the model serves traffic.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "the amortized per-query energy use has declined 34% month\nover month since the model’s release"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "this number will keep decreasing the longer the model is actively"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-no-water",
+      "says": "The report says the model was trained in a closed-loop data center and \"consumed functionally zero water during its training.\"",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "This model was trained in a\nclosed-loop data center and consumed functionally zero water during its training."
+        }
+      ]
+    },
+    {
+      "id": "pretrain-majority",
+      "says": "The report says pretraining \"consumes the majority of energy required to produce a model,\" and it does not count post-training or fine-tuning.",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "pretraining, which consumes\nthe majority of energy required to produce a model"
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "we do not account for any post-training or\nfinetuning"
+        }
+      ]
+    },
+    {
+      "id": "pretrain-recommend",
+      "says": "Because the pretraining figure is an unfinished amortization, the report says \"we recommend against explicitly combining it with inference energy and water usage.\"",
+      "status": "said",
+      "by": "OpenAI's report",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "because it is an unfinished amortization, we recommend\nagainst explicitly combining it with inference energy and water usage"
+        }
+      ]
+    },
+    {
+      "id": "mclear",
+      "says": "OpenAI spokesperson Aaron McLear said in an email to The Verge, which published it on Dec. 12, 2026: \"That figure falls as the model answers more queries, so we recommend against adding it to the headline figures.\"",
+      "status": "said",
+      "by": "Aaron McLear, OpenAI",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "verge-2026-12-12",
+          "passage": "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures"
+        },
+        {
+          "record": "verge-2026-12-12",
+          "passage": "OpenAI spokesperson Aaron McLear says in an email to The Verge"
+        }
+      ]
+    },
+    {
+      "id": "footnote-share",
+      "says": "The report does not say how many of its sampled queries ran at the data center its footnote describes.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively\ncooled data center that is also reporting domestic water withdrawals."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "In some cases, we could not verify whether the reported water use was consumptive water use or\nwithdrawals; in those cases, we treat the entire amount as consumptive water use"
+        }
+      ]
+    },
+    {
+      "id": "csps",
+      "says": "The three cloud providers whose data the report uses are Google Cloud, Azure and CoreWeave; OpenAI does not own the data centers.",
+      "status": "fact",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "Google Cloud, Azure, and CoreWeave, whose willingness to share their data has enabled this work."
+        },
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "OpenAI does not own these data centers."
+        }
+      ]
+    },
+    {
+      "id": "google-ml-split",
+      "says": "Google researchers reported that, measured over one week each April in 2019, 2020 and 2021, machine learning was 10% to 15% of Google's total energy use, and about three-fifths of that machine-learning energy went to inference (answering) and two-fifths to training.",
+      "status": "fact",
+      "scope": "Google, 2019 to 2021",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "google-ml-energy-2022-02-15",
+          "passage": "Our data shows that ML training and inference are only 10%–15% of Google’s total energy use for each of the last three years, each year split ⅗ for inference and ⅖ for training."
+        },
+        {
+          "record": "patterson-2022",
+          "passage": "We retroactively performed these calculations based on data for one week of April in 2019, 2020, and\n2021."
+        },
+        {
+          "record": "patterson-2022",
+          "passage": "Across all three years, about ⅗ of ML energy use is for inference and ⅖\nfor training."
+        }
+      ]
+    },
+    {
+      "id": "meta-split",
+      "says": "Meta researchers wrote in 2022 that Meta's AI power capacity was split roughly 10:20:70 among experimentation, training and inference.",
+      "status": "said",
+      "by": "Meta researchers",
+      "scope": "Meta, 2022; power capacity, not measured energy",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "meta-wu-2022",
+          "passage": "At Meta, we observe a rough power capacity\nbreakdown of 10:20:70 for AI infrastructures devoted to the three key phases"
+        },
+        {
+          "record": "meta-wu-2022",
+          "passage": "Experimentation, Training, and Inference; (c)"
+        }
+      ]
+    },
+    {
+      "id": "mistral-training-ratio",
+      "says": "Mistral's reported training footprint for Mistral Large 2, 20.4 kilotonnes of CO2-equivalent as of January 2025 and after 18 months of usage, equals the emissions of about 18 billion of its 400-token Le Chat replies at 1.14 grams each.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "20,4 ktCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "1.14 gCO₂e,"
+        },
+        {
+          "record": "mistral-lca-2025-07-22",
+          "passage": "the environmental footprint of training Mistral Large 2: as of January 2025, and after 18 months of usage"
+        }
+      ]
+    },
+    {
+      "id": "openai-no-training-analysis",
+      "says": "OpenAI's report says it does not do a systematic analysis of training energy and gives one recent flagship model's pretraining as an estimate of the magnitudes involved.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "openai-report-2026-12-09",
+          "passage": "While we don’t do a systematic\nanalysis of training energy, we present an estimate for a recent flagship model pretraining run in\norder to give a sense of the magnitudes involved."
+        }
+      ]
+    }
+  ]
+}

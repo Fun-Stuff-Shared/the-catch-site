@@ -1,0 +1,121 @@
+AI energy [link: /events/ai-energy/] · Dec. 9, 2026
+OpenAI says a typical ChatGPT query uses a sesame seed of water. The average uses nearly 500 times more
+The typical figure is the median, and OpenAI's own report says that query may have run at a data center that uses almost no water for cooling.
+What happened
+OpenAI published a report on December 9 estimating how much electricity, water and greenhouse gas it takes to answer a question in ChatGPT or its coding tool, Codex. Its "typical" query is the median, the one in the middle: half of queries used less, half used more. In July 2026 that query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, about the size of a sesame seed, OpenAI says.
+The figures come from a sample of 0.1 percent of July's queries, traced to data centers run by three cloud providers that cover just over a quarter of OpenAI's capacity for answering queries. They cover ChatGPT and Codex, not OpenAI's API, and leave out the energy used to make the chips and buildings, and the report gives no total for all of ChatGPT.
+They also leave out training. The report gives that separately, for one recent flagship model: 2.43 watt-hours of pretraining energy for each query the model has served so far.
+In May 2025, OpenAI declined to give MIT Technology Review figures on the energy its models use to answer queries; a month later, its chief executive, Sam Altman, put the average query at 0.34 watt-hours in a blog post that described no method. OpenAI says it wrote the new report because public estimates ranged from a bottle of water per email to five drops per prompt, and those studies measured different things.
+The Catch
+The chart is built on a median water figure the report doubts
+OpenAI announced the report on X as a study of a "typical" query. The chart it posted, "How much water does ChatGPT use?", converts everyday volumes into queries at 0.002 milliliters each, so a half-liter bottle of water equals 250,000 queries. The word "median" appears only in the chart's footer. The report itself questions that number in a footnote:
+OpenAI's technical report · December 9, 2026 · Footnote 3, Inference Water and Energy Use
+"We suspect that the median query by onsite water use, consuming 0.002 mL, may be served by a non-evaporatively cooled data center that is also reporting domestic water withdrawals. Without the ability to confirm this, however, we treat it as true consumption."
+In the report's terms, a non-evaporatively cooled data center uses almost no water day to day, and its water measure is meant to count cooling water and leave out kitchens and bathrooms. If the footnote's suspicion is right, the sesame seed is kitchen and bathroom water at a site that barely uses water for cooling, counted anyway. The average query used 0.97 milliliters at the data center, about 485 times the median, and 2.9 watt-hours of electricity, almost nine times the median. Altman's 2025 "average" of 0.34 watt-hours is close to the new median, not the new average.
+OpenAI's typical query and its average query, July 2026
+Per query
+Median, the typical query
+Average
+Electricity
+0.33 Wh
+2.9 Wh
+Water at the data center
+0.002 mL
+0.97 mL
+Water at power plants (U.S. sites)
+0.91 mL
+11 mL
+Emissions, CO2-equivalent (U.S. sites)
+0.15 g
+1.5 g
+OpenAI says the two are far apart because power users pull the average up, and that the median best represents most users. For water it gives a second reason: its data centers cool in different ways, some recirculating the same water and others evaporating it. The average is also the number totals are built from: total energy divided by the number of queries.
+The water power plants use to make the electricity is a separate count, which the report says should not be added to the data center's because the two may draw on different watersheds: 0.91 milliliters for the median query at U.S. sites, 11 for the average. On the data center's water alone, OpenAI's blog post does give the spread. Next to the 250,000 median queries per half-liter bottle, it says 500 queries at the 90th percentile.
+Training is a separate number
+OpenAI measured the pretraining run, the first stage of training, on power meters in its data centers and divided the energy by every query the model has served in ChatGPT, Codex and the API. The result, 2.43 watt-hours as of October 7, is about seven times the 0.33 watt-hour median and a little below the 2.9 watt-hour average. It is a moving number: the report says it has fallen 34 percent month over month since the model's release and will keep falling while the model answers queries. It counts energy only, since the report says the model was trained in a closed-loop data center that used "functionally zero water," and it leaves out the later stages, post-training and fine-tuning, though the report says pretraining takes "the majority of energy required to produce a model." The report says "we recommend against explicitly combining it with inference energy and water usage," and an OpenAI spokesperson, Aaron McLear, told The Verge on December 12: "That figure falls as the model answers more queries, so we recommend against adding it to the headline figures."
+Generous inside its boundary, checked by no one with the data
+The per-query figures are not metered query by query: OpenAI splits each site's measured monthly energy among all the requests it served, mostly by how many tokens each used, and reads off the shares of its 0.1 percent sample. Within what it counts, OpenAI calls its method "intentionally an expansive estimate": each query carries a share of idle and spare machines, and the report expects its regional water averages, used for 76 percent of the capacity it covers in place of site measurements, to push the figures up. Its emissions come from the local grid, before any clean-energy purchases; at its Google-run sites, counting those purchases would cut them by 89 percent. John Bistline, head of science at Watershed, reviewed drafts of the method. The report says his review "did not include access to the underlying data or code, or independent verification of the results."
+What each company's figure counts
+OpenAI's report says its results "align well" with other industry estimates and also that they are "not directly comparable." Google says no third party verified its figures; Mistral's was audited by two consultancies, though France's communications regulator says its published release cannot be verified.
+On electricity, OpenAI's median of 0.33 watt-hours sits among the other medians and models, which run from 0.24 to 0.42; its average of 2.9 is several times all of them. Mistral reported its training separately, in water as well as emissions: 281,000 cubic meters of water and 20.4 kilotonnes of CO2-equivalent for its Mistral Large 2 model, as of January 2025.
+Per-query figures for AI chatbots: what each counts and who checked it
+Who
+Figure
+Counts
+Leaves out
+Checked by
+OpenAI Dec. 2026
+0.33 Wh and 0.002 mL (median); 2.9 Wh and 0.97 mL (average)
+ChatGPT and Codex queries (not the API), including images and audio, July 2026, allocated from site totals; servers, cooling, idle machines; power-plant water and emissions for U.S. sites
+Training, making the chips and buildings; no total
+Watershed's head of science reviewed the method; no access to data
+Sam Altman, OpenAI June 2025
+0.34 Wh and 0.000085 gallons (the "average query")
+Not stated
+Not stated
+No method published
+Google Aug. 2025
+0.24 Wh, 0.26 mL, 0.03 g (median)
+Gemini Apps text prompts, May 2025; emissions after clean-energy purchases, plus hardware manufacturing
+Training; water at power plants
+Not verified by a third party, Google says
+Mistral July 2025
+1.14 g CO2-equivalent and 45 mL per 400-token reply
+Life cycle, including server manufacturing; training reported separately
+Energy per reply; data center and power-plant water not split
+With Carbone 4 and ADEME; audited by Resilio and Hubblo; France's regulator says it cannot be verified
+Microsoft researchers 2026
+0.31 Wh (median)
+A model of AI models over 200 billion parameters on H100 chips, not measured traffic
+Measured traffic
+Published in Joule
+Epoch AI Feb. 2025
+About 0.3 Wh (GPT-4o)
+An estimate from assumed chips and a 500-token text reply
+Images
+Outside estimate, no OpenAI data
+Jegham and colleagues 2025
+0.42 Wh (short GPT-4o prompt)
+A model built from public API performance data
+Measured traffic
+Preprint
+Li and colleagues, UC Riverside 2025
+16.9 mL per GPT-3 request
+Data center and power-plant water, U.S. average, assuming 4 Wh a request
+Measured traffic
+Preprint
+The coverage
+Any total built from these per-query figures depends on how many queries ChatGPT gets, and one report of OpenAI's figures got that count wrong.
+Wired, December 9, 2026
+wrote that OpenAI "said in July last year that users send 2.5 billion prompts to ChatGPT a month."
+Wrong unit. It was a day, not a month.
+OpenAI's own paper of September 15, 2025, says users were sending more than 2.5 billion messages a day by July 2025.
+What happens next
+OpenAI says that because it rents its data centers, it has no data on how any one of them affects a community's water or grid. It says it will publish the actual water use of future data centers it owns and operates, a pledge it made in its National Community Compact on November 5; Wired reports the company does not plan regular updates of the per-query water figures.
+Sources
+The records
+Primary documents
+1 OpenAI, Inference Water and Energy Use (technical report) · published 2026-12-09
+2 OpenAI, How much water and electricity does AI use? · published 2026-12-09
+3 Elsworth et al., Measuring the environmental impact of delivering AI at Google Scale · arXiv 2508.15734, 2025
+4 Oviedo et al. (Microsoft), Joule · published online 2026-04-22
+5 OpenAI, How People Use ChatGPT · published 2025-09-15
+Official data
+6 OpenAI on X · posted 2026-12-09
+7 OpenAI chart on X, How much water does ChatGPT use? · posted 2026-12-09
+8 Sam Altman, The Gentle Singularity · published 2025-06-10 (date from Altman's X post)
+9 Sam Altman on X · posted 2025-06-10
+10 Google Cloud blog, Measuring the environmental impact of AI inference · published 2025-08-21
+11 Mistral AI, Our contribution to a global environmental standard for AI · published 2025-07-22
+12 OpenAI, Setting a new standard for responsible AI infrastructure · published 2026-11-05 (date from the page's metadata)
+13 Arcep, generative AI and environmental issues · published May 2026
+14 Carbone 4 · published 2025-07-24
+Coverage checked
+15 Epoch AI, How much energy does ChatGPT use? · published 2025-02-07
+16 Jegham et al., How Hungry is AI? · arXiv 2505.09598 v6, 2025-11-24
+17 Li, Yang, Islam and Ren, Making AI Less Thirsty · arXiv 2304.03271
+18 MIT Technology Review · published 2025-05-20
+19 WIRED · published 2026-12-09
+20 The Verge · published 2025-07-21
+21 Ethan Mollick on X · posted 2026-12-09
+22 Andy Masley on X · posted 2026-12-09
+23 The Verge · published 2026-12-12

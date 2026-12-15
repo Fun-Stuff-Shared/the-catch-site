@@ -1,0 +1,742 @@
+{
+  "subject": "ai-energy",
+  "event": "ai-energy/2026-12-09-openai-reports-chatgpt-energy-and-water-per-query",
+  "story": "/events/ai-energy/2026-12-09-openai-reports-chatgpt-energy-and-water-per-query/",
+  "date": "2026-12-09",
+  "v2": true,
+  "v2_subjects": [
+    "development-ai-data-center-water-and-power-use"
+  ],
+  "story_title": "OpenAI says a ChatGPT query uses little energy and water. What its figure counts",
+  "sub_events": [
+    {
+      "id": "mittr-declined-2025-05-20",
+      "date": "2025-05-20",
+      "label": "OpenAI declines to give inference energy figures",
+      "section_anchor": "what-happened",
+      "records": [
+        "mittr-2025-05-20"
+      ]
+    },
+    {
+      "id": "altman-2025-06-10",
+      "date": "2025-06-10",
+      "label": "Altman puts the average query at 0.34 watt-hours",
+      "section_anchor": "what-happened",
+      "records": [
+        "altman-gentle-singularity-2025-06-10",
+        "altman-post-2025-06-10"
+      ]
+    },
+    {
+      "id": "openai-report-2026-12-09",
+      "date": "2026-12-09",
+      "label": "OpenAI publishes its per-query report",
+      "section_anchor": "what-happened",
+      "records": [
+        "openai-report-2026-12-09",
+        "openai-blog-2026-12-09",
+        "openai-post-2026-12-09"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "openai-report-2026-12-09",
+      "title": "Inference Water and Energy Use",
+      "publisher": "OpenAI",
+      "date": "2026-12-09",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "pinned_path": "data/sources/ai-energy/openai-report-2026-12-09.pdf",
+      "text_path": "data/sources/ai-energy/openai-report-2026-12-09.txt",
+      "pinned_sha256": "sha256:70a02b319c8f1c315ac7396ce07d8a82e52cdce7b623775ed2b85840cb7e3cdb",
+      "text_sha256": "sha256:23d100915b1a64bff128ec281920a7b5c1b2b0b5bb28c06ab8da74151557eef9",
+      "quote": "In July\n     2026, median electricity use was 0.33 watt-hours per query",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's technical report on per-query energy, water and emissions for ChatGPT and Codex, July 2026 data",
+      "capture_run": "capture-oneoff-20261209T212440Z",
+      "capture_raw_sha256": "sha256:70a02b319c8f1c315ac7396ce07d8a82e52cdce7b623775ed2b85840cb7e3cdb",
+      "captured_at": "2026-12-09T21:24:46.333789Z"
+    },
+    {
+      "id": "openai-blog-2026-12-09",
+      "title": "How much water and electricity does AI use?",
+      "publisher": "OpenAI",
+      "date": "2026-12-09",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "pinned_path": "data/sources/ai-energy/openai-blog-2026-12-09.html",
+      "text_path": "data/sources/ai-energy/openai-blog-2026-12-09.txt",
+      "pinned_sha256": "sha256:3f375543b7828bcf5446e01a89f0e245b305e71c7fdd99a0e19530e8bddb87b9",
+      "text_sha256": "sha256:8fcaeb76102d72ef8d80840de6dd4e52d470d1731c6a1ddbefb320f4a2451e80",
+      "quote": "That’s why we’re reporting three numbers for each measure: the median, or typical query (half used less, half used more); the average; and the 90th percentile, which includes some of the biggest queries.",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's blog post summarizing the report",
+      "capture_run": "capture-oneoff-20261209T212331Z",
+      "capture_raw_sha256": "sha256:3f375543b7828bcf5446e01a89f0e245b305e71c7fdd99a0e19530e8bddb87b9",
+      "captured_at": "2026-12-09T21:23:35.210066Z"
+    },
+    {
+      "id": "openai-post-2026-12-09",
+      "title": "OpenAI post announcing the report",
+      "publisher": "OpenAI on X",
+      "date": "2026-12-09",
+      "url": "https://x.com/OpenAI/status/2130769873542205743",
+      "pinned_path": "data/sources/ai-energy/openai-post-2026-12-09.source.txt",
+      "text_path": "data/sources/ai-energy/openai-post-2026-12-09.txt",
+      "pinned_sha256": "sha256:979fb24757efcc3cff24948e8d9f14050662eb3091d63dfefe170a2afd297b94",
+      "text_sha256": "sha256:979fb24757efcc3cff24948e8d9f14050662eb3091d63dfefe170a2afd297b94",
+      "quote": "So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's X post announcing the report, with a water chart",
+      "capture_status": "read with fxtwitter (api.fxtwitter.com) because capture does not fetch X posts; text and timestamp as returned"
+    },
+    {
+      "id": "openai-chart-2026-12-09",
+      "title": "How much water does ChatGPT use? (chart)",
+      "publisher": "OpenAI on X",
+      "date": "2026-12-09",
+      "url": "https://pbs.twimg.com/media/HZICOfsXwAAKeAN.png",
+      "pinned_path": "data/sources/ai-energy/openai-chart-2026-12-09.png",
+      "text_path": "data/sources/ai-energy/openai-chart-2026-12-09.txt",
+      "pinned_sha256": "sha256:03e348f272afef403c0050cdaca52e831bf37faa838392b5cbb12dec1030cf45",
+      "text_sha256": "sha256:4983102b9e6e9cb74808028d9e600bc1e94e688ef1507dcad74f67bd5bbd10a9",
+      "quote": "Onsite median: 0.002 mL/query",
+      "quote_span_check": "byte_exact",
+      "about": "the water chart attached to OpenAI's post",
+      "capture_status": "first of 16 images attached to OpenAI's Dec. 9 post (the other 15 are the dot columns of the same chart); downloaded from pbs.twimg.com and OCR'd with Mistral OCR; OCR read the fraction as 1/8 and was corrected to 1/5 against the image"
+    },
+    {
+      "id": "altman-gentle-singularity-2025-06-10",
+      "title": "The Gentle Singularity",
+      "publisher": "Sam Altman's blog",
+      "date": "2025-06-10",
+      "url": "https://blog.samaltman.com/the-gentle-singularity",
+      "pinned_path": "data/sources/ai-energy/altman-gentle-singularity-2025-06-10.html",
+      "text_path": "data/sources/ai-energy/altman-gentle-singularity-2025-06-10.txt",
+      "pinned_sha256": "sha256:d243b3fd4f658be442dbee82c2856a7d43a15e524f01ff58958265e1527435c6",
+      "text_sha256": "sha256:76ba900e77645f7e5c62f11efc965561f28b66b0b07b9b6ae49889026642891e",
+      "quote": "the average query uses about 0.34 watt-hours",
+      "quote_span_check": "byte_exact",
+      "about": "Altman's essay giving a per-query figure",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:d243b3fd4f658be442dbee82c2856a7d43a15e524f01ff58958265e1527435c6",
+      "captured_at": "2026-12-09T21:25:03.773160Z"
+    },
+    {
+      "id": "altman-post-2025-06-10",
+      "title": "Altman post announcing The Gentle Singularity",
+      "publisher": "Sam Altman on X",
+      "date": "2025-06-10",
+      "url": "https://x.com/sama/status/1932547247243505924",
+      "pinned_path": "data/sources/ai-energy/altman-post-2025-06-10.source.txt",
+      "text_path": "data/sources/ai-energy/altman-post-2025-06-10.txt",
+      "pinned_sha256": "sha256:305a300072c68ff4e77383c903f217f7dd50dd9e0ffd4139e07af7b5a7d52233",
+      "text_sha256": "sha256:305a300072c68ff4e77383c903f217f7dd50dd9e0ffd4139e07af7b5a7d52233",
+      "quote": "wrote a new post, the gentle singularity.",
+      "quote_span_check": "byte_exact",
+      "about": "Altman's post dating the essay",
+      "capture_status": "read with bird because capture does not fetch X posts; the essay itself prints no date"
+    },
+    {
+      "id": "google-blog-2025-08-21",
+      "title": "Measuring the environmental impact of AI inference",
+      "publisher": "Google Cloud Blog",
+      "date": "2025-08-21",
+      "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+      "pinned_path": "data/sources/ai-energy/google-blog-2025-08-21.html",
+      "text_path": "data/sources/ai-energy/google-blog-2025-08-21.txt",
+      "pinned_sha256": "sha256:75b6ea561006632dafa2da9f9e7709ea8042644579a2e6b6c26a418cba1e3d09",
+      "text_sha256": "sha256:e2319111a46ac0b723b89e7bad53da58a78d4f121c1f42c38c137759201e3d17",
+      "quote": "The data and claims have not been verified by an independent third-party.",
+      "quote_span_check": "byte_exact",
+      "about": "Google's post on per-prompt Gemini energy, water and emissions",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:75b6ea561006632dafa2da9f9e7709ea8042644579a2e6b6c26a418cba1e3d09",
+      "captured_at": "2026-12-09T21:25:01.642103Z"
+    },
+    {
+      "id": "google-paper-2025-08",
+      "title": "Measuring the environmental impact of delivering AI at Google Scale",
+      "publisher": "Google (arXiv preprint)",
+      "date": "2025-08-21",
+      "url": "https://arxiv.org/pdf/2508.15734",
+      "pinned_path": "data/sources/ai-energy/google-paper-2025-08.pdf",
+      "text_path": "data/sources/ai-energy/google-paper-2025-08.txt",
+      "pinned_sha256": "sha256:348b58c832076258e1792a710fab3f0ac60f02001857532a7136771b52b30339",
+      "text_sha256": "sha256:8b3ad110a5a5d165ffa12a7400aacf69d6913bcab7c529c2422de077538a49f6",
+      "quote": "We leave the measurement of AI model",
+      "quote_span_check": "byte_exact",
+      "about": "Google's technical paper behind the Gemini figures",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:348b58c832076258e1792a710fab3f0ac60f02001857532a7136771b52b30339",
+      "captured_at": "2026-12-09T21:25:02.625343Z"
+    },
+    {
+      "id": "mistral-lca-2025-07-22",
+      "title": "Our contribution to a global environmental standard for AI",
+      "publisher": "Mistral AI",
+      "date": "2025-07-22",
+      "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+      "pinned_path": "data/sources/ai-energy/mistral-lca-2025-07-22.html",
+      "text_path": "data/sources/ai-energy/mistral-lca-2025-07-22.txt",
+      "pinned_sha256": "sha256:15a9995e35e305bdf6af43808f89eb960eca631ddcda2a8b7263d51edf920b46",
+      "text_sha256": "sha256:d324fd3e67cd9d217407f42b6e9fd37841449ce0ffffe3f98e2686f482fee02b",
+      "quote": "in collaboration with Carbone 4, a leading consultancy in CSR and sustainability, and the French ecological transition agency (ADEME)",
+      "quote_span_check": "byte_exact",
+      "about": "Mistral's life-cycle analysis of its models",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:15a9995e35e305bdf6af43808f89eb960eca631ddcda2a8b7263d51edf920b46",
+      "captured_at": "2026-12-09T21:25:03.210793Z"
+    },
+    {
+      "id": "microsoft-joule-2026",
+      "title": "Energy use of AI inference, efficiency pathways, and test-time scaling",
+      "publisher": "Joule (Microsoft authors)",
+      "date": "2026-04-22",
+      "url": "https://www.cell.com/joule/fulltext/S2542-4351(26)00114-5",
+      "pinned_path": "data/sources/ai-energy/microsoft-joule-2026.source.txt",
+      "text_path": "data/sources/ai-energy/microsoft-joule-2026.txt",
+      "pinned_sha256": "sha256:07b814427c83a68341aaf37a282188d1bcd49a7b5081566e87449dc5a7d35e18",
+      "text_sha256": "sha256:07b814427c83a68341aaf37a282188d1bcd49a7b5081566e87449dc5a7d35e18",
+      "quote": "we estimate a median energy of 0.31 Wh/query (interquartile range [IQR] 0.16–0.60)",
+      "quote_span_check": "byte_exact",
+      "about": "Microsoft researchers' modeled per-query inference estimate, peer-reviewed in Joule",
+      "capture_status": "capture news (run capture-oneoff-20261209T212606Z) saved the page but its text dropped the summary; the summary, context and highlights were extracted from the saved HTML"
+    },
+    {
+      "id": "epoch-2025-02-07",
+      "title": "How much energy does ChatGPT use?",
+      "publisher": "Epoch AI",
+      "date": "2025-02-07",
+      "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+      "pinned_path": "data/sources/coverage/epoch-2025-02-07.html",
+      "text_path": "data/sources/coverage/epoch-2025-02-07.txt",
+      "pinned_sha256": "sha256:706df4ecd59c7b8b623b0ca772c6c3215f4e85726379189371aa1d7aa99d5df6",
+      "text_sha256": "sha256:8b02456150d71402b19e968ce4655b4a6b2810f38028f0b85b93b4d11e33c28d",
+      "quote": "We find that typical ChatGPT queries using GPT-4o likely consume roughly 0.3 watt-hours",
+      "quote_span_check": "byte_exact",
+      "about": "Epoch AI's independent estimate of ChatGPT query energy",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:706df4ecd59c7b8b623b0ca772c6c3215f4e85726379189371aa1d7aa99d5df6",
+      "captured_at": "2026-12-09T21:25:04.338292Z"
+    },
+    {
+      "id": "jegham-2025",
+      "title": "How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference",
+      "publisher": "arXiv preprint (University of Rhode Island and others)",
+      "date": "2025-11-24",
+      "url": "https://arxiv.org/pdf/2505.09598",
+      "pinned_path": "data/sources/coverage/jegham-2025.pdf",
+      "text_path": "data/sources/coverage/jegham-2025.txt",
+      "pinned_sha256": "sha256:cf71deb2abe43c270fa20d098a9ecc0e73dd69e093da6d681055ed7bde56f53e",
+      "text_sha256": "sha256:ca7e8d76461eda23ef9f5d5bb28dc2bce7e14af3dff171350657547a7b9006a2",
+      "quote": "Our framework estimates 0.42 Wh (±0.13 Wh) for a short GPT-4o prompt",
+      "quote_span_check": "byte_exact",
+      "about": "academic modeled estimate of per-prompt energy for 30 models",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:cf71deb2abe43c270fa20d098a9ecc0e73dd69e093da6d681055ed7bde56f53e",
+      "captured_at": "2026-12-09T21:25:05.613995Z"
+    },
+    {
+      "id": "li-thirsty-2025",
+      "title": "Making AI Less Thirsty: Uncovering and Addressing the Secret Water Footprint of AI Models",
+      "publisher": "arXiv preprint (UC Riverside, UT Arlington)",
+      "date": "2025-03-26",
+      "url": "https://arxiv.org/pdf/2304.03271",
+      "pinned_path": "data/sources/coverage/li-thirsty-2025.pdf",
+      "text_path": "data/sources/coverage/li-thirsty-2025.txt",
+      "pinned_sha256": "sha256:eb2cb1678ff54142698acdb4be736d6923504cd4e5c1e418b6bab97b9b406d56",
+      "text_sha256": "sha256:0380aaadd7553826924e6b30fc760b6e54e40caee299265637b721ee831e20b5",
+      "quote": "GPT-3 needs to “drink” (i.e., consume) a 500ml bottle of water for roughly 10 – 50",
+      "quote_span_check": "byte_exact",
+      "about": "UC Riverside researchers' modeled water footprint of GPT-3",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:eb2cb1678ff54142698acdb4be736d6923504cd4e5c1e418b6bab97b9b406d56",
+      "captured_at": "2026-12-09T21:25:10.617632Z"
+    },
+    {
+      "id": "mittr-2025-05-20",
+      "title": "We did the math on AI’s energy footprint. Here’s the story you haven’t heard.",
+      "publisher": "MIT Technology Review",
+      "date": "2025-05-20",
+      "url": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+      "pinned_path": "data/sources/coverage/mittr-2025-05-20.html",
+      "text_path": "data/sources/coverage/mittr-2025-05-20.txt",
+      "pinned_sha256": "sha256:fe9e4dffc86b433225c5683c30d18416e8b277bd688b3d9b09c5d51f2afdd6d7",
+      "text_sha256": "sha256:f0129405f2453fbd77d95b255b1d4ed165f7a9ae2180692cece0eafedbdeafcd",
+      "quote": "OpenAI declined to provide figures or make anyone available for an interview",
+      "quote_span_check": "byte_exact",
+      "about": "MIT Technology Review's 2025 investigation of AI energy use",
+      "capture_run": "capture-oneoff-20261209T212457Z",
+      "capture_raw_sha256": "sha256:fe9e4dffc86b433225c5683c30d18416e8b277bd688b3d9b09c5d51f2afdd6d7",
+      "captured_at": "2026-12-09T21:25:06.986191Z"
+    },
+    {
+      "id": "wired-2026-12-09",
+      "title": "OpenAI Power Users Are Driving a Massive Amount of Water and Energy Use",
+      "publisher": "WIRED",
+      "date": "2026-12-09",
+      "url": "https://www.wired.com/story/openai-power-users-water-and-energy-use/",
+      "pinned_path": "data/sources/coverage/wired-2026-12-09.html",
+      "text_path": "data/sources/coverage/wired-2026-12-09.txt",
+      "pinned_sha256": "sha256:3f8b34b2816e2e1f028931c14a451cdf69dca26c0589f20b118fb9088c9077a3",
+      "text_sha256": "sha256:80dfaf1a5a270c223b033ba3164d10d001dd912768960c075cd004a9340b527b",
+      "quote": "OpenAI said in July last year that users send 2.5 billion prompts to ChatGPT a month",
+      "quote_span_check": "byte_exact",
+      "about": "Wired's report on OpenAI's figures",
+      "capture_run": "capture-oneoff-20261209T212854Z",
+      "capture_raw_sha256": "sha256:3f8b34b2816e2e1f028931c14a451cdf69dca26c0589f20b118fb9088c9077a3",
+      "captured_at": "2026-12-09T21:28:56.762774Z"
+    },
+    {
+      "id": "verge-2025-07-21",
+      "title": "OpenAI says ChatGPT users send over 2.5 billion prompts every day",
+      "publisher": "The Verge",
+      "date": "2025-07-21",
+      "url": "https://www.theverge.com/news/710867/openai-chatgpt-daily-prompts-2-billion",
+      "pinned_path": "data/sources/coverage/verge-2025-07-21.html",
+      "text_path": "data/sources/coverage/verge-2025-07-21.txt",
+      "pinned_sha256": "sha256:4bcb00635f027e3409a0fa346ddcdfe81a52f597476e9d4648224a618f8cbbb5",
+      "text_sha256": "sha256:61d143246601d29845a3e1b3a5a819f5af6c5bf0835ec4b4ae4b8eeafdcf9ed4",
+      "quote": "OpenAI spokesperson Rob Friedlander confirmed to The Verge that the numbers reported by Axios are correct.",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's confirmed 2025 count of daily ChatGPT prompts",
+      "capture_run": "capture-oneoff-20261209T212854Z",
+      "capture_raw_sha256": "sha256:4bcb00635f027e3409a0fa346ddcdfe81a52f597476e9d4648224a618f8cbbb5",
+      "captured_at": "2026-12-09T21:28:57.245937Z"
+    },
+    {
+      "id": "mollick-post-2026-12-09",
+      "title": "Ethan Mollick on OpenAI's figures",
+      "publisher": "Ethan Mollick on X",
+      "date": "2026-12-09",
+      "url": "https://x.com/emollick/status/2130775776727335120",
+      "pinned_path": "data/sources/coverage/mollick-post-2026-12-09.source.txt",
+      "text_path": "data/sources/coverage/mollick-post-2026-12-09.txt",
+      "pinned_sha256": "sha256:a679cc4301bdc8b40d899bdfa1102999f20fe3f7deaec93ceb11f03c5f0a4fa4",
+      "text_sha256": "sha256:a679cc4301bdc8b40d899bdfa1102999f20fe3f7deaec93ceb11f03c5f0a4fa4",
+      "quote": "Surprisingly, the median query of 0.33 Wh is exactly where LLMs were two years ago",
+      "quote_span_check": "byte_exact",
+      "about": "a Wharton professor's reaction",
+      "capture_status": "read with fxtwitter because capture does not fetch X posts"
+    },
+    {
+      "id": "masley-post-2026-12-09",
+      "title": "Andy Masley on OpenAI's post",
+      "publisher": "Andy Masley on X",
+      "date": "2026-12-09",
+      "url": "https://x.com/AndyMasley/status/2130773649028460962",
+      "pinned_path": "data/sources/coverage/masley-post-2026-12-09.source.txt",
+      "text_path": "data/sources/coverage/masley-post-2026-12-09.txt",
+      "pinned_sha256": "sha256:b8c7a966abdd30b71b0d462c8cb37e479369cf1f550cc71c21bc0e335f444662",
+      "text_sha256": "sha256:b8c7a966abdd30b71b0d462c8cb37e479369cf1f550cc71c21bc0e335f444662",
+      "quote": "They're clearly omitting offsite water use",
+      "quote_span_check": "byte_exact",
+      "about": "a writer on AI resource claims, quoting OpenAI's post",
+      "capture_status": "read with fxtwitter because capture does not fetch X posts"
+    },
+    {
+      "id": "openai-usage-paper-2025-09-15",
+      "title": "How People Use ChatGPT",
+      "publisher": "OpenAI (Economic Research)",
+      "date": "2025-09-15",
+      "url": "https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf",
+      "pinned_path": "data/sources/ai-energy/openai-usage-paper-2025-09-15.pdf",
+      "text_path": "data/sources/ai-energy/openai-usage-paper-2025-09-15.txt",
+      "pinned_sha256": "sha256:520987fffd87b88ce3866ef9139f90f1a270cf522c1bd96f6f52745feb457a6e",
+      "text_sha256": "sha256:1caff9a354a57390448ff3b82ce825ca59c969c0abb875b3ce94870b7b2ca1ae",
+      "quote": "than 2.5 billion messages per day, or about 29,000 messages per second.",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's own paper on ChatGPT usage, with its daily message count",
+      "capture_run": "capture-oneoff-20261209T213327Z",
+      "capture_raw_sha256": "sha256:520987fffd87b88ce3866ef9139f90f1a270cf522c1bd96f6f52745feb457a6e",
+      "captured_at": "2026-12-09T21:33:31.037335Z"
+    },
+    {
+      "id": "openai-compact-2026-11-05",
+      "title": "Setting a new standard for responsible AI infrastructure",
+      "publisher": "OpenAI",
+      "date": "2026-11-05",
+      "url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/",
+      "pinned_path": "data/sources/ai-energy/openai-compact-2026-11-05.html",
+      "text_path": "data/sources/ai-energy/openai-compact-2026-11-05.txt",
+      "pinned_sha256": "sha256:0ffa1ecc62dd6125931cee4fb531d7cfecfc2ab70732b0b8b6ad5f3b06d0630e",
+      "text_sha256": "sha256:f01baa2d4a1e4e063bdcf1d41fcfffba1e07c8f65c8429fac60e8f4dad01d2de",
+      "quote": "Today we’re publishing our National Community Compact",
+      "quote_span_check": "byte_exact",
+      "about": "OpenAI's Nov. 5 National Community Compact announcement",
+      "capture_run": "capture-oneoff-20261209T222555Z",
+      "capture_raw_sha256": "sha256:0ffa1ecc62dd6125931cee4fb531d7cfecfc2ab70732b0b8b6ad5f3b06d0630e",
+      "captured_at": "2026-12-09T22:25:58.760043Z"
+    },
+    {
+      "id": "arcep-genai-2026-05",
+      "title": "Generative AI and environmental issues",
+      "publisher": "Arcep (Regulatory Authority for electronic communications, postal affairs and press distribution)",
+      "date": "2026-05-01",
+      "url": "https://www.arcep.fr/uploads/tx_gspublication/report-generative-AI-environmental-issues_may2026.pdf",
+      "pinned_path": "data/sources/ai-energy/arcep-genai-2026-05.pdf",
+      "text_path": "data/sources/ai-energy/arcep-genai-2026-05.txt",
+      "pinned_sha256": "sha256:e55dbf8997a4c54b258da046f2112b5900ec20098190bd85632672624240ba12",
+      "text_sha256": "sha256:0c17da5dc4062b87694dde3e4b3604ac6885daec57e3c75f5ec00d735f60e355",
+      "quote": "Only a single news",
+      "quote_span_check": "byte_exact",
+      "about": "the French communications regulator's report on generative AI's environmental footprint",
+      "capture_run": "capture-oneoff-20261209T222555Z",
+      "capture_raw_sha256": "sha256:e55dbf8997a4c54b258da046f2112b5900ec20098190bd85632672624240ba12",
+      "captured_at": "2026-12-09T22:26:03.765870Z"
+    },
+    {
+      "id": "carbone4-mistral-2025-07-24",
+      "title": "Carbone 4 on its Mistral AI life-cycle study",
+      "publisher": "Carbone 4",
+      "date": "2025-07-24",
+      "url": "https://carbone4.com/en/news/ia-generative-mission-mistral-ai",
+      "pinned_path": "data/sources/ai-energy/carbone4-mistral-2025-07-24.html",
+      "text_path": "data/sources/ai-energy/carbone4-mistral-2025-07-24.txt",
+      "pinned_sha256": "sha256:d3997edc3fc5babc65636e63e609f374b05582c039faa567c9adf919a27d2102",
+      "text_sha256": "sha256:b44ae5f5747d9e3ffcbfce7f3b8c120414048fcf3151be03620be90314b5fa8f",
+      "quote": "We also thank Resilio and Hubblo for their independent audit of the study.",
+      "quote_span_check": "byte_exact",
+      "about": "the consultancy that ran Mistral's life-cycle study",
+      "capture_run": "capture-oneoff-20261209T222555Z",
+      "capture_raw_sha256": "sha256:d3997edc3fc5babc65636e63e609f374b05582c039faa567c9adf919a27d2102",
+      "captured_at": "2026-12-09T22:26:05.373719Z"
+    },
+    {
+      "id": "verge-2026-12-12",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "publisher": "The Verge",
+      "date": "2026-12-12",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "pinned_path": "data/sources/coverage/verge-2026-12-12.html",
+      "text_path": "data/sources/coverage/verge-2026-12-12.txt",
+      "pinned_sha256": "sha256:49969e08f5aeb51c7e48e3f065e4eb0db7331fb9493be407b85bbd1c28c3c997",
+      "text_sha256": "sha256:aabfb1703d2fffe97def797d1fcf25659cc36b03e9ba5c35c95bd82baa598adb",
+      "quote": "“That figure falls as the model answers more queries, so we recommend against adding it to the headline figures,” OpenAI spokesperson Aaron McLear says in an email to The Verge.",
+      "quote_span_check": "byte_exact",
+      "about": "The Verge's Dec. 12 follow-up, with OpenAI's spokesperson on the training figure",
+      "capture_run": "capture-oneoff-20261214T215603Z",
+      "capture_raw_sha256": "sha256:49969e08f5aeb51c7e48e3f065e4eb0db7331fb9493be407b85bbd1c28c3c997",
+      "captured_at": "2026-12-14T21:56:08.147246Z"
+    },
+    {
+      "id": "google-ml-energy-2022-02-15",
+      "title": "Good News About the Carbon Footprint of Machine Learning Training",
+      "publisher": "Google Research",
+      "date": "2022-02-15",
+      "url": "https://research.google/blog/good-news-about-the-carbon-footprint-of-machine-learning-training/",
+      "pinned_path": "data/sources/ai-energy/google-ml-energy-2022-02-15.html",
+      "text_path": "data/sources/ai-energy/google-ml-energy-2022-02-15.txt",
+      "pinned_sha256": "sha256:d21a6246515673c7b9033c671f7162a20a0b04608c00388aec3a8f4d12f13232",
+      "text_sha256": "sha256:ee48d6d92c760bea6263934b918536c304d6cb3a0d1a7434276ae29b62d53d64",
+      "quote": "Our data shows that ML training and inference are only 10%–15% of Google’s total energy use for each of the last three years, each year split ⅗ for inference and ⅖ for training.",
+      "quote_span_check": "byte_exact",
+      "about": "Google's split of its machine-learning energy between training and answering, 2019 to 2021",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:d21a6246515673c7b9033c671f7162a20a0b04608c00388aec3a8f4d12f13232",
+      "captured_at": "2026-12-14T22:27:46.153774Z"
+    },
+    {
+      "id": "patterson-2022",
+      "title": "The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
+      "publisher": "Google researchers (Patterson et al.), IEEE Computer",
+      "date": "2022-04-11",
+      "url": "https://arxiv.org/pdf/2204.05149",
+      "pinned_path": "data/sources/ai-energy/patterson-2022.pdf",
+      "text_path": "data/sources/ai-energy/patterson-2022.txt",
+      "pinned_sha256": "sha256:99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+      "text_sha256": "sha256:c10db47875accf6831cf0926bd11645fd6ed348ff49c0450f96cae82862c3b8b",
+      "quote": "These measurements include all ML energy usage: research, development, testing, and\nproduction.",
+      "quote_span_check": "byte_exact",
+      "about": "the paper behind Google's training-versus-answering split",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+      "captured_at": "2026-12-14T22:27:48.097248Z"
+    },
+    {
+      "id": "meta-wu-2022",
+      "title": "Sustainable AI: Environmental Implications, Challenges and Opportunities",
+      "publisher": "Meta researchers (Wu et al.), MLSys 2022",
+      "date": "2022-08-29",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2022/file/462211f67c7d858f663355eff93b745e-Paper.pdf",
+      "pinned_path": "data/sources/ai-energy/meta-wu-2022.pdf",
+      "text_path": "data/sources/ai-energy/meta-wu-2022.txt",
+      "pinned_sha256": "sha256:ca2d6b82e342d8b75f9741f75ab5f106373d4cc1a5bb6fa7463d38c5298fc135",
+      "text_sha256": "sha256:b5c1710f48a7b51d635d719d7e737e55b0679252327be5088712d7bc4ec6645c",
+      "quote": "At Meta, we observe a rough power capacity\nbreakdown of 10:20:70 for AI infrastructures devoted to the three key phases",
+      "quote_span_check": "byte_exact",
+      "about": "Meta's split of its AI power capacity among experiments, training and answering",
+      "capture_run": "capture-oneoff-20261214T222737Z",
+      "capture_raw_sha256": "sha256:ca2d6b82e342d8b75f9741f75ab5f106373d4cc1a5bb6fa7463d38c5298fc135",
+      "captured_at": "2026-12-14T22:27:50.749413Z"
+    }
+  ],
+  "story_sources": [
+    {
+      "id": "openai-report-2026-12-09",
+      "group": "primary",
+      "label": "OpenAI, Inference Water and Energy Use (technical report)",
+      "meta": " · published 2026-12-09",
+      "usage": "Every OpenAI figure, what it counts, what it leaves out, and who reviewed it"
+    },
+    {
+      "id": "openai-blog-2026-12-09",
+      "group": "primary",
+      "label": "OpenAI, How much water and electricity does AI use?",
+      "meta": " · published 2026-12-09",
+      "usage": "How OpenAI presented the figures to the public, and the comparisons it chose"
+    },
+    {
+      "id": "openai-post-2026-12-09",
+      "group": "official",
+      "label": "OpenAI on X",
+      "meta": " · posted 2026-12-09",
+      "usage": "How OpenAI announced the report"
+    },
+    {
+      "id": "openai-chart-2026-12-09",
+      "group": "official",
+      "label": "OpenAI chart on X, How much water does ChatGPT use?",
+      "meta": " · posted 2026-12-09",
+      "usage": "Which figure the shared chart is built on"
+    },
+    {
+      "id": "altman-gentle-singularity-2025-06-10",
+      "group": "official",
+      "label": "Sam Altman, The Gentle Singularity",
+      "meta": " · published 2025-06-10 (date from Altman's X post)",
+      "usage": "Altman's 2025 per-query figure, given without a method"
+    },
+    {
+      "id": "altman-post-2025-06-10",
+      "group": "official",
+      "label": "Sam Altman on X",
+      "meta": " · posted 2025-06-10",
+      "usage": "Dates the essay"
+    },
+    {
+      "id": "google-blog-2025-08-21",
+      "group": "official",
+      "label": "Google Cloud blog, Measuring the environmental impact of AI inference",
+      "meta": " · published 2025-08-21",
+      "usage": "Google's per-prompt figures and its note that no third party verified them"
+    },
+    {
+      "id": "google-paper-2025-08",
+      "group": "primary",
+      "label": "Elsworth et al., Measuring the environmental impact of delivering AI at Google Scale",
+      "meta": " · arXiv 2508.15734, 2025",
+      "usage": "What Google's figures count: market-based emissions, embodied hardware, no training"
+    },
+    {
+      "id": "mistral-lca-2025-07-22",
+      "group": "official",
+      "label": "Mistral AI, Our contribution to a global environmental standard for AI",
+      "meta": " · published 2025-07-22",
+      "usage": "Mistral's per-response figures, what they include and who reviewed them"
+    },
+    {
+      "id": "microsoft-joule-2026",
+      "group": "primary",
+      "label": "Oviedo et al. (Microsoft), Joule",
+      "meta": " · published online 2026-04-22",
+      "usage": "A modeled estimate OpenAI's report compares itself to"
+    },
+    {
+      "id": "epoch-2025-02-07",
+      "group": "coverage",
+      "label": "Epoch AI, How much energy does ChatGPT use?",
+      "meta": " · published 2025-02-07",
+      "usage": "An outside estimate made from assumptions"
+    },
+    {
+      "id": "jegham-2025",
+      "group": "coverage",
+      "label": "Jegham et al., How Hungry is AI?",
+      "meta": " · arXiv 2505.09598 v6, 2025-11-24",
+      "usage": "An outside modeled estimate for GPT-4o"
+    },
+    {
+      "id": "li-thirsty-2025",
+      "group": "coverage",
+      "label": "Li, Yang, Islam and Ren, Making AI Less Thirsty",
+      "meta": " · arXiv 2304.03271",
+      "usage": "The source of the bottle-of-water estimates, counting power-plant water"
+    },
+    {
+      "id": "mittr-2025-05-20",
+      "group": "coverage",
+      "label": "MIT Technology Review",
+      "meta": " · published 2025-05-20",
+      "usage": "Before 2025's disclosures, OpenAI and Google declined to give figures"
+    },
+    {
+      "id": "wired-2026-12-09",
+      "group": "coverage",
+      "label": "WIRED",
+      "meta": " · published 2026-12-09",
+      "usage": "How coverage carried the figures, and outside reaction"
+    },
+    {
+      "id": "verge-2025-07-21",
+      "group": "coverage",
+      "label": "The Verge",
+      "meta": " · published 2025-07-21",
+      "usage": "The daily prompt count Wired misstated as monthly"
+    },
+    {
+      "id": "mollick-post-2026-12-09",
+      "group": "coverage",
+      "label": "Ethan Mollick on X",
+      "meta": " · posted 2026-12-09",
+      "usage": "Reaction"
+    },
+    {
+      "id": "masley-post-2026-12-09",
+      "group": "coverage",
+      "label": "Andy Masley on X",
+      "meta": " · posted 2026-12-09",
+      "usage": "Reaction to the chart"
+    },
+    {
+      "id": "openai-usage-paper-2025-09-15",
+      "group": "primary",
+      "label": "OpenAI, How People Use ChatGPT",
+      "meta": " · published 2025-09-15",
+      "usage": "OpenAI's own daily message count, against Wired's monthly"
+    },
+    {
+      "id": "openai-compact-2026-11-05",
+      "group": "official",
+      "label": "OpenAI, Setting a new standard for responsible AI infrastructure",
+      "meta": " · published 2026-11-05 (date from the page's metadata)",
+      "usage": "The earlier pledge to publish site-level water and electricity use"
+    },
+    {
+      "id": "arcep-genai-2026-05",
+      "group": "official",
+      "label": "Arcep, generative AI and environmental issues",
+      "meta": " · published May 2026",
+      "usage": "Whether Mistral's figures can be checked from outside"
+    },
+    {
+      "id": "carbone4-mistral-2025-07-24",
+      "group": "official",
+      "label": "Carbone 4",
+      "meta": " · published 2025-07-24",
+      "usage": "Who audited Mistral's study"
+    },
+    {
+      "id": "verge-2026-12-12",
+      "group": "coverage",
+      "label": "The Verge",
+      "meta": " · published 2026-12-12",
+      "usage": "OpenAI's spokesperson on why the training figure is kept separate"
+    },
+    {
+      "id": "google-ml-energy-2022-02-15",
+      "group": "official",
+      "label": "Google Research",
+      "meta": " · published 2022-02-15",
+      "usage": "How much of AI energy went to training versus answering, at Google"
+    },
+    {
+      "id": "patterson-2022",
+      "group": "primary",
+      "label": "Patterson et al., IEEE Computer",
+      "meta": " · posted 2022-04-11",
+      "usage": "What Google's split measured"
+    },
+    {
+      "id": "meta-wu-2022",
+      "group": "primary",
+      "label": "Wu et al., MLSys 2022",
+      "meta": " · MLSys 2022",
+      "usage": "How Meta's AI capacity split between training and answering"
+    }
+  ],
+  "story_type": "claim",
+  "event_record": "/events/ai-energy/",
+  "completed_by": "claude (ai-energy author session, worktree 2026-12-09-openai-reports-chatgpt-energy-and-water-per-query)",
+  "date_completed": "2026-12-09",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "19 records pinned under data/sources/ai-energy and data/sources/coverage with text and hash, led by OpenAI's technical report PDF, its blog post, its X post and the chart image with its OCR text, and the Google, Mistral, Altman, Microsoft-authored Joule, Epoch, Jegham and Li sources in the comparison table."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page divides OpenAI's average by its median: 0.97 mL over 0.002 mL is 485 times for water at the data center, and 2.9 Wh over 0.33 Wh is 8.8, almost nine times, for electricity; the data module refuses to build if the water ratio is not 485."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Wired's 'users send 2.5 billion prompts to ChatGPT a month' was compared with OpenAI's own September 15, 2025 paper, which says more than 2.5 billion messages per day by July 2025."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; every figure is dated to July 2026, OpenAI's study month, or to the date of the study it comes from."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new ai-energy subject page and data module describe the December 9 report and carry the average query's 0.97 mL and 2.9 Wh as current figures."
+    }
+  },
+  "figures": [
+    {
+      "figure": "median_onsite_water",
+      "label": "Water at the data center, median ChatGPT or Codex query, July 2026",
+      "value": "0.002",
+      "unit": "mL",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "median onsite water consumption was 0.002 milliliters per query"
+      }
+    },
+    {
+      "figure": "mean_onsite_water",
+      "label": "Water at the data center, average query, July 2026",
+      "value": "0.97",
+      "unit": "mL",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "The 90th-percentile query by water consumption uses 1.0 mL and the mean query consumes 0.97 mL."
+      }
+    },
+    {
+      "figure": "median_energy",
+      "label": "Electricity, median query, July 2026",
+      "value": "0.33",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "median electricity use was 0.33 watt-hours per query"
+      }
+    },
+    {
+      "figure": "mean_energy",
+      "label": "Electricity, average query, July 2026",
+      "value": "2.9",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "The mean query uses 2.9 Wh, of which 2.5 Wh is IT energy."
+      }
+    },
+    {
+      "figure": "pretrain_energy",
+      "label": "Pretraining energy per query served so far, one flagship model, as of Oct. 7, 2026",
+      "value": "2.43",
+      "unit": "Wh",
+      "kind": "sourced",
+      "source": {
+        "source_id": "openai-report-2026-12-09",
+        "quote_span": "For this pretraining run, we estimate that as of October 7th, 2026, the amortized per-query energy use is 2.43 Wh."
+      }
+    }
+  ]
+}

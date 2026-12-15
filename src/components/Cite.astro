@@ -14,5 +14,8 @@ const cites = evidence.map((e) => {
   if (pageEvent && cite.event !== pageEvent) throw new Error(`cite_outside_page_sources:${e.record} on ${pageEvent} (found in ${cite.event})`);
   return { ...e, n: cite.n };
 });
+// Attribute values are escaped here, including < and >, which Astro leaves raw: the build's regex passes over the HTML stop at a raw > inside an attribute.
+const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const html = cites.map((e) => `<sup class="src-ref"><a href="#src-${e.n}" data-record-href="/records/${esc(e.record)}/"${e.passage == null ? "" : ` data-passage="${esc(e.passage)}"`}${c == null ? "" : ` data-claim="${esc(c)}"`} aria-label="Source ${e.n}: read the evidence">${e.n}</a></sup>`).join("");
 ---
-{cites.map((e) => <sup class="src-ref"><a href={`#src-${e.n}`} data-record-href={`/records/${e.record}/`} data-passage={e.passage} data-claim={c} aria-label={`Source ${e.n}: read the evidence`}>{e.n}</a></sup>)}
+<Fragment set:html={html} />
