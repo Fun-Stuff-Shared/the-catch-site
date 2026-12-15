@@ -78,7 +78,7 @@
   },
   {
    "id": "gasoline-drop",
-   "says": "Wholesale gasoline prices, what refiners and suppliers charge, fell 15.6 percent in November, and gasoline accounts for over 80 percent of the drop in goods prices.",
+   "says": "Gasoline prices at the producer level fell 15.6 percent in November, and gasoline accounts for over 80 percent of the drop in goods prices.",
    "status": "fact",
    "short": "Wholesale gasoline: -15.6%",
    "load": [
@@ -267,14 +267,18 @@
   },
   {
    "id": "brent-peak",
-   "says": "Brent crude has dropped sharply since hitting $116 a barrel in October, as the U.S. Navy escorts tankers through the Strait of Hormuz.",
+   "says": "Brent crude averaged $96 a barrel in November, $28 below October, the Energy Information Administration says; AP ties the drop to U.S. Navy escorts of tankers through the Strait of Hormuz.",
    "status": "said",
-   "by": "the Associated Press",
+   "by": "the Energy Information Administration and the Associated Press",
    "load": [],
    "evidence": [
     {
+     "record": "eia-steo-global-oil-2026-12",
+     "passage": "The Brent crude oil spot price decreased to an average of $96 per barrel (b) in November, $28/b lower than in October."
+    },
+    {
      "record": "ap-ppi-2026-12-15",
-     "passage": "Since hitting $116 a barrel in October, the price of the benchmark Brent crude oil has dropped sharply as the U.S. Navy escorts oil tankers through the Strait of Hormuz, which Iran had shut down for months after the fighting started."
+     "passage": "the price of the benchmark Brent crude oil has dropped sharply as the U.S. Navy escorts oil tankers through the Strait of Hormuz"
     }
    ]
   },
@@ -328,6 +332,14 @@
     {
      "record": "eia-gas-history",
      "passage": "| 2026-May | 05/04 | 4.452 | 05/11 | 4.500 | 05/18 | 4.490 | 05/25 | 4.475 |"
+    },
+    {
+     "record": "ap-voter-poll-2026-11",
+     "passage": "Tuesday’s midterm elections for the House and the Senate"
+    },
+    {
+     "record": "ap-voter-poll-2026-11",
+     "passage": "Oct. 22 to Nov. 3 in all other states"
     }
    ]
   },
@@ -466,13 +478,17 @@
   },
   {
    "id": "waller-january",
-   "says": "Waller says a quarter point in December plus one in January is the same as half a point in December.",
+   "says": "Explaining his December vote, Waller said that with markets pricing a January increase, a quarter point in December plus one in January was the same as half a point in December.",
    "status": "said",
    "by": "Christopher Waller, Fed governor",
    "load": [
     "person"
    ],
    "evidence": [
+    {
+     "record": "yahoo-waller-2026-12-11",
+     "passage": "market pricing was about 70% on the January hike before the meeting, and now it's about 75%"
+    },
     {
      "record": "yahoo-waller-2026-12-11",
      "passage": "\"So I felt like 25 in December, 25 in January, it's the same as 50 in December.\""
@@ -668,7 +684,7 @@
   },
   {
    "id": "wages",
-   "says": "Average hourly pay for private-sector workers rose 3.0 percent over the year to November, less than prices.",
+   "says": "Average hourly pay on private nonfarm payrolls rose 3.0 percent over the year to November, less than prices.",
    "status": "fact",
    "load": [
     "figure"
@@ -929,7 +945,7 @@
   },
   {
    "id": "democrats-push",
-   "says": "Democrats won both chambers with prices a top issue; Schumer names tariff cuts as quick price relief and restoring solar and wind tax credits as a way to lower electric bills.",
+   "says": "Schumer names tariff cuts as quick price relief and restoring solar and wind tax credits as a way to lower electric bills.",
    "status": "said",
    "by": "Chuck Schumer, as AP reports",
    "load": [
@@ -943,10 +959,6 @@
     {
      "record": "ap-democrats-affordability-2026-12-11",
      "passage": "“If we restore the tax credits for solar and wind, in particular, that’s going to lower people’s electric costs right away,” Schumer said in an interview"
-    },
-    {
-     "record": "washex-ppi-2026-12-15",
-     "passage": "Democrats regained control of the House and the Senate in the midterm elections in large part because of voter discontent with inflation and affordability."
     }
    ]
   },
@@ -1036,7 +1048,7 @@
   },
   {
    "id": "pc-ppi",
-   "says": "Prices domestic producers get for what they sell to consumers, the part of the wholesale index BLS says most closely aligns with consumer prices, are up 5.6 percent over the year; outside food, energy and trade services, 4.3 percent. It includes some purchases paid by employers or government, such as medical care.",
+   "says": "Prices domestic producers get for goods and services bound for consumers, sold directly or through stores, are up 5.6 percent over the year; outside food, energy and trade services, 4.3 percent. BLS says this part of the index most closely aligns with consumer prices; it includes some purchases paid by employers or government, such as medical care.",
    "status": "fact",
    "load": [
     "figure",
@@ -1156,7 +1168,7 @@
   },
   {
    "id": "tariffs-mpls",
-   "says": "Minneapolis Fed economists estimated tariffs were adding 0.2 to 0.4 point to core consumer inflation as of July; a price swing in computer equipment, which they tie mainly to AI demand, added about 0.4 point more.",
+   "says": "Minneapolis Fed economists estimated tariffs were adding 0.2 to 0.4 point to core consumer inflation as of July; a price swing in video and information processing equipment, which they tie mainly to AI demand, added about 0.4 point more.",
    "status": "said",
    "by": "Minneapolis Fed economists, August 28",
    "scope": "as of July",
@@ -1285,6 +1297,19 @@
     {
      "record": "yahoo-waller-2026-12-11",
      "passage": "it doesn't mean you're committing to do it, but you're at least leaning"
+    }
+   ]
+  },
+  {
+   "id": "dems-won-prices",
+   "says": "Democrats won control of the House and Senate in large part because voters were unhappy about inflation and affordability, the Washington Examiner reports.",
+   "status": "said",
+   "by": "the Washington Examiner",
+   "load": [],
+   "evidence": [
+    {
+     "record": "washex-ppi-2026-12-15",
+     "passage": "Democrats regained control of the House and the Senate in the midterm elections in large part because of voter discontent with inflation and affordability."
     }
    ]
   }
