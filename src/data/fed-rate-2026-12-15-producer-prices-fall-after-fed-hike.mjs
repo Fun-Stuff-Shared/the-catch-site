@@ -35,7 +35,7 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
-  title: "Cheaper gas pulled wholesale prices down, but most Fed officials see higher rates",
+  title: "Cheaper gas pulled wholesale prices down, but most Fed officials say rates should go higher",
   dek: `Gasoline at the producer level fell ${n.gasolinePpi} in November, while prices outside food, energy and store and wholesaler markups rose ${n.core}, as in October.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
@@ -49,7 +49,7 @@ export const event = {
     { value: n.gasNow, label: "a gallon of regular gas on December 14", cites: [{ c: "gas-now" }] },
     { value: n.prime, label: `the prime rate from December 10, up from ${n.primeBefore}`, cites: [{ c: "prime-rate" }] },
     { value: n.heloc, label: "average rate on a $30,000 home-equity line, Bankrate's December 9 survey", cites: [{ c: "heloc-rate" }] },
-    { value: n.savings, label: "national rate on a savings account, FDIC, November figures", cites: [{ c: "savings-rate" }] },
+    { value: n.savings, label: "national rate on a savings account, FDIC, end of October", cites: [{ c: "savings-rate" }] },
   ],
 };
 
