@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 // Every number is printed on an admitted record or computed from one.
 // PPI: bls-ppi-2026-11 (USDL 26-1858) and its tables; October's first print bls-ppi-2026-10.
 // Gasoline: eia-gas-history, weekly U.S. regular, $/gal: 2.937 (Feb 23), 4.478 (Sep 21), 4.153 (Nov 2), 3.393 (Dec 14).
@@ -11,6 +13,44 @@ const belowSeptember = gas.september - gas.now;
 const abovePrewar = gas.now - gas.prewar;
 const aboveRounded = 3.39 - 2.94;
 if (Math.abs(belowSeptember - 1.085) > 0.001 || Math.abs(abovePrewar - 0.456) > 0.001) throw new Error("gas arithmetic does not match the records");
+
+const MONTHS = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+const weekly = readFileSync(join(process.cwd(), "data/sources/fed-rate/eia-gas-history.txt"), "utf8")
+  .split("\n")
+  .filter((line) => /^\| 2026-[A-Z][a-z]{2} \|/.test(line))
+  .flatMap((line) => {
+    const cells = line.split("|").map((c) => c.trim()).filter(Boolean);
+    const month = MONTHS[cells[0].slice(5)];
+    const weeks = [];
+    for (let k = 1; k + 1 < cells.length; k += 2) {
+      const [mm, dd] = cells[k].split("/");
+      if (mm !== month) throw new Error(`gas week ${cells[k]} outside ${cells[0]}`);
+      weeks.push({ date: `2026-${mm}-${dd}`, value: Number(cells[k + 1]) });
+    }
+    return weeks;
+  });
+const at = (date) => {
+  const week = weekly.find((w) => w.date === date);
+  if (!week) throw new Error(`no gas week ${date}`);
+  return week.value;
+};
+if (at("2026-02-23") !== gas.prewar || at("2026-09-21") !== gas.september || at("2026-11-02") !== gas.election || at("2026-12-14") !== gas.now) throw new Error("gas series does not match the records");
+const peakWeek = weekly.reduce((max, w) => (w.value > max.value ? w : max));
+if (peakWeek.date !== "2026-05-11") throw new Error("gas peak moved");
+
+export const gasChart = {
+  start: weekly[0],
+  changes: weekly.slice(1, -1),
+  end: weekly.at(-1),
+  yRange: [2.4, 5.0],
+  ariaLabel: `Weekly U.S. average retail price of regular gasoline, January 5 to December 14, 2026: ${dollars(weekly[0].value)} a gallon in early January, ${dollars(gas.prewar)} in the last reading before the war with Iran began, a peak of ${dollars(peakWeek.value)} on May 11, ${dollars(gas.september)} on September 21, then falling to ${dollars(gas.now)} on December 14.`,
+  annotations: [
+    { date: "2026-02-23", value: 2.55, text: `War with Iran: ${dollars(gas.prewar)}` },
+    { date: peakWeek.date, value: peakWeek.value, text: `May peak: ${dollars(peakWeek.value)}`, anchor: "middle" },
+    { date: "2026-09-21", value: gas.september, text: `Falling since September`, anchor: "middle" },
+    { date: "2026-12-14", value: 3.05, text: `${dollars(gas.now)} on Dec. 14`, anchor: "end", accent: true },
+  ],
+};
 
 export const n = {
   ppiMonth: "0.1%",
@@ -40,8 +80,8 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
-  title: "Gas pulled wholesale prices down in November, but other prices kept rising",
-  dek: `The Fed, which raised rates on December 9, says inflation remains elevated; President Trump says there is "no real inflation."`,
+  title: "Cheaper gas is hiding prices that are still climbing",
+  dek: `The Fed raised rates on December 9 because inflation remains elevated; President Trump says there is "no real inflation" and wants a "giant" cut.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
   updated: "2026-12-15",
