@@ -2,7 +2,7 @@
 
 - must fix: 10
 - page: sha256:447e7b5051e700979d62ba6104c644cd2414ca9c66fddbcc8711b43ea52e4468
-- closed: sha256:88ea0298220995b665891023f8a092e1cbc4fb4ef6f20d7d76c2a98ec412bd07
+- closed: sha256:a1fa95593c7b686a929196c70d2bbe0e4a91e7d53ff29e7042121d0dc1f295fa
 - read: 2026-12-15T17:02:08+00:00
 - model: opus
 - story type: data
@@ -275,7 +275,7 @@ What the story view says now that it did not when it was read (- before, + now).
 ```
 -Cheaper gas pulled wholesale prices down, but most Fed officials say rates should go higher
 -Gasoline drove November's dip, while other prices kept rising at October's pace.
-+Cheaper gas is hiding prices that are still climbing
++Wholesale prices dipped in November as gas fell, but other prices kept rising
 +The Fed raised rates on December 9 because inflation remains elevated; President Trump says there is "no real inflation" and wants a "giant" cut.
 --0.1%
 -wholesale prices in November, after seasonal adjustment
@@ -285,7 +285,8 @@ What the story view says now that it did not when it was read (- before, + now).
 -rise in wholesale prices over the year to November
 -Wholesale prices, what businesses get for the goods and services they sell, fell 0.1% in November as gasoline got cheaper. They can give an early look at where consumer prices might be headed. On December 9 the Fed raised its key rate [link: /events/fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates/] a quarter point, to 4 to 4¼ percent, saying inflation remains elevated. Over the past year wholesale prices are up 5.7%, down from 6.3% in October, and the Fed makes its next rate decision in late January.
 -Goods prices fell while services rose. Gasoline prices at the producer level fell 15.6%, which accounts for more than 80 percent of the fall in goods prices. Underlying prices, which leave out food, energy and the markups stores and wholesalers earn, rose 0.4%, the same pace as in October, so the month's fall came mostly from gasoline.
-+The war with Iran [link: /events/iran-war/2026-09-15-cbo-estimates-38-billion-war-cost/] drove gas prices up after it began in February. They peaked in May and have been falling since September, and in November that drop pulled wholesale prices, what businesses get for what they sell, down 0.1%. Wholesale prices can give an early look at where consumer prices are headed. But other prices kept climbing as fast as they did in October, so the relief at the pump is hiding inflation that has not eased.
++Wholesale prices dipped 0.1% in November as gasoline got cheaper, but other prices kept climbing as fast as they did in October. Wholesale prices are what producers charge for goods and services before they reach shoppers, so they can give an early look at where consumer prices are headed.
++Gas prices climbed after the war with Iran [link: /events/iran-war/2026-09-15-cbo-estimates-38-billion-war-cost/] began in February, peaked in May and have fallen every week since late September.
 +Regular gasoline, U.S. average retail price, dollars a gallon, weekly, 2026. Source: U.S. Energy Information Administration.
 +For households, that means cheaper fill-ups but not cheaper living: consumer prices are up 3.7% over the past year, faster than pay. Borrowing also got more expensive after the Fed's rate increase [link: /events/fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates/].
 +That puts the White House and the Fed on opposite sides of the fight over interest rates. The White House says inflation is on target, while most Fed officials judge that rates should be higher at the end of 2027 than they are now. Prices have already weighed on Trump's party: Republicans lost the midterms [link: /events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/] in November, with voters blaming his tariffs, his war with Iran and his unkept promise to bring down prices.

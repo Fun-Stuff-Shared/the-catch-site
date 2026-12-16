@@ -20,7 +20,7 @@ const tariffStory = "/events/tariffs/2026-11-25-us-proposes-tariffs-on-14-econom
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="The federal funds rate" href="/events/fed-rate/" published="2026-12-15" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="ppi-fell gasoline-drop core-ppi war-gas">{event.title}</h1>
+      <h1 data-layer="fact" data-claims="ppi-fell gasoline-drop core-ppi">{event.title}</h1>
       <p class="story-dek" data-layer="fact">{event.dek}<Cite c="fed-hike" /><Cite c="trump-no-inflation" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
@@ -38,7 +38,8 @@ const tariffStory = "/events/tariffs/2026-11-25-us-proposes-tariffs-on-14-econom
 
       <section id="what-happened">
         <h2 data-layer="fact">What happened</h2>
-        <p data-layer="narrative">The <a href={warCost}>war with Iran</a> drove gas prices up after it began in February. They peaked in May and have been falling since September, and in November that drop pulled wholesale prices, what businesses get for what they sell, down {n.ppiMonth}.<Cite c="war-start" /><Cite c="war-gas" /><Cite c="gas-path" /><Cite c="gas-now" /><Cite c="ppi-fell" /><Cite c="gasoline-drop" /><Cite c="goods-services" /> Wholesale prices can give an early look at where consumer prices are headed.<Cite c="ap-pipeline" /> But other prices kept climbing as fast as they did in October, so the relief at the pump is hiding inflation that has not eased.<Cite c="core-ppi" /><Cite c="ppi-12mo" /><Cite c="ppi-oct-revised" /></p>
+        <p data-layer="narrative">Wholesale prices dipped {n.ppiMonth} in November as gasoline got cheaper, but other prices kept climbing as fast as they did in October.<Cite c="ppi-fell" /><Cite c="gasoline-drop" /><Cite c="goods-services" /><Cite c="core-ppi" /> Wholesale prices are what producers charge for goods and services before they reach shoppers, so they can give an early look at where consumer prices are headed.<Cite c="ap-pipeline" /><Cite c="pc-ppi" /><Cite c="ppi-12mo" /><Cite c="ppi-oct-revised" /></p>
+        <p data-layer="narrative">Gas prices climbed after the <a href={warCost}>war with Iran</a> began in February, peaked in May and have fallen every week since late September.<Cite c="war-start" /><Cite c="war-gas" /><Cite c="gas-path" /><Cite c="gas-now" /></p>
         <div class="gas-chart" data-layer="fact">
           <StepChart start={gasChart.start} changes={gasChart.changes} end={gasChart.end} annotations={gasChart.annotations} yRange={gasChart.yRange} unit="$" monthLabels width={520} height={220} ariaLabel={gasChart.ariaLabel} caption="Regular gasoline, U.S. average retail price, dollars a gallon, weekly, 2026. Source: U.S. Energy Information Administration." />
         </div>

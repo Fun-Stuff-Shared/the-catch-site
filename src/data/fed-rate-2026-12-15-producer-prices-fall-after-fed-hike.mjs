@@ -80,7 +80,7 @@ export const n = {
 
 export const event = {
   slug: "fed-rate/2026-12-15-producer-prices-fall-after-fed-hike",
-  title: "Cheaper gas is hiding prices that are still climbing",
+  title: "Wholesale prices dipped in November as gas fell, but other prices kept rising",
   dek: `The Fed raised rates on December 9 because inflation remains elevated; President Trump says there is "no real inflation" and wants a "giant" cut.`,
   name: "November wholesale prices, a week after the Fed's increase",
   date: "2026-12-15",
