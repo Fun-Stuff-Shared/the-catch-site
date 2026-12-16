@@ -1,0 +1,94 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import StepChart from "../../../components/story/StepChart.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { event, n, nextDates, gasChart } from "../../../data/fed-rate-2026-12-15-producer-prices-fall-after-fed-hike.mjs";
+const fedIncrease = "/events/fed-rate/2026-12-09-trump-presses-fed-governors-for-lower-rates/";
+const warCost = "/events/iran-war/2026-09-15-cbo-estimates-38-billion-war-cost/";
+const midterms = "/events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/";
+const cookStory = "/events/lisa-cook/2026-10-09-trump-orders-hearing-on-cook/";
+const tariffStory = "/events/tariffs/2026-11-25-us-proposes-tariffs-on-14-economies/";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/fed-rate/">The federal funds rate</a><span>December 15, 2026</span></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="The federal funds rate" href="/events/fed-rate/" published="2026-12-15" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="ppi-fell gasoline-drop core-ppi">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="fed-hike" /><Cite c="trump-no-inflation" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#for-you">What it means for households</a></li>
+          <li><a href="#why">Why prices are moving</a></li>
+          <li><a href="#the-fight">The fight over prices</a></li>
+          <li><a href="#rates">What it would take for rates to come down</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <p data-layer="narrative">Wholesale prices dipped {n.ppiMonth} in November as gasoline got cheaper, but other prices kept climbing as fast as they did in October.<Cite c="ppi-fell" /><Cite c="gasoline-drop" /><Cite c="goods-services" /><Cite c="core-ppi" /> Wholesale prices are what producers charge for goods and services before they reach shoppers, so they can give an early look at where consumer prices are headed.<Cite c="ap-pipeline" /><Cite c="pc-ppi" /><Cite c="ppi-12mo" /><Cite c="ppi-oct-revised" /></p>
+        <p data-layer="narrative">Gas prices climbed after the <a href={warCost}>war with Iran</a> began in February, peaked in May and have fallen every week since late September.<Cite c="war-start" /><Cite c="war-gas" /><Cite c="gas-path" /><Cite c="gas-now" /></p>
+        <div class="gas-chart" data-layer="fact">
+          <StepChart start={gasChart.start} changes={gasChart.changes} end={gasChart.end} annotations={gasChart.annotations} yRange={gasChart.yRange} unit="$" monthLabels width={520} height={220} ariaLabel={gasChart.ariaLabel} caption="Regular gasoline, U.S. average retail price, dollars a gallon, weekly, 2026. Source: U.S. Energy Information Administration." />
+        </div>
+        <p data-layer="narrative">For households, that means cheaper fill-ups but not cheaper living: consumer prices are up {n.cpiYear} over the past year, faster than pay.<Cite c="cpi-nov" /><Cite c="wages" /> Borrowing also got more expensive after the Fed's <a href={fedIncrease}>rate increase</a>.<Cite c="fed-hike" /><Cite c="prime-rate" /><Cite c="heloc-rate" /></p>
+        <p data-layer="narrative">That puts the White House and the Fed on opposite sides of the fight over interest rates. The White House says inflation is on target, while most Fed officials judge that rates should be higher at the end of 2027 than they are now.<Cite c="wh-case" /><Cite c="dots-2027" /><Cite c="next-fomc" /> Prices have already weighed on Trump's party: Republicans <a href={midterms}>lost the midterms</a> in November, with voters blaming his tariffs, his war with Iran and his unkept promise to bring down prices.<Cite c="ap-voter-prices" /></p>
+      </section>
+
+      <section id="for-you">
+        <h2 data-layer="fact">What it means for households</h2>
+        <p data-layer="narrative">Drivers are getting relief. Gas still costs more than it did before the war, but the Energy Information Administration expects pump prices to keep falling through February.<Cite c="gas-now" /><Cite c="gas-path" /><Cite c="gas-year-ago" /><Cite c="eia-forecast" /></p>
+        <p data-layer="narrative">Borrowers with credit cards are paying more. Most cards have the prime rate built into their variable rates, and the prime rate rose a quarter point the day after the increase.<Cite c="prime-rate" /><Cite c="card-rate" /> In Bankrate's survey dated the day of the increase, the average rate on a home-equity line rose too.<Cite c="heloc-rate" /> Fixed-rate mortgages work differently, Kevin Warsh, the Fed's chair, says: a typical 30-year loan follows the 10-year Treasury yield, which has barely moved since the Fed began raising rates in September.<Cite c="mortgage-tenyear" /><Cite c="mortgage-rate" /> What the increase means for savers does not show up yet: the latest national savings rates are from the end of October, before it.<Cite c="savings-rate" /></p>
+      </section>
+
+      <section id="why">
+        <h2 data-layer="fact">Why prices are moving</h2>
+        <p data-layer="narrative">Gas got cheaper even though the war goes on, mainly because refineries are running at the highest rate for any November on record and Americans buy less gasoline in winter.<Cite c="war-start" /><Cite c="oil-why" /><Cite c="eia-gas-why" /><Cite c="energy-drop" /> But attacks and constrained shipping through the Strait of Hormuz helped push oil back up in early December.<Cite c="eia-oil-fragile" /><Cite c="oil-demand" /> And gas stations' margins, the gap between what they charge and what they pay for fuel, jumped in November, so pump prices fell by less than what stations pay for their gas. When crude oil plunged in 2014, stations were also slow to pass the lower prices on to drivers.<Cite c="fuel-margins" /><Cite c="trade-margin-def" /><Cite c="trade-margins-up" /><Cite c="gas-margins-history" /></p>
+        <p data-layer="narrative">Other prices are rising for reasons beyond the pump. The war's fuel costs are spreading: higher fuel prices work their way into the price of other goods and services, over about a year and a half by a Fed staff study's estimate.<Cite c="war-gas" /><Cite c="fed-note-passthrough" /><Cite c="kashkari-oil" /><Cite c="intermediate-services" /> Computers and electronic components got more expensive as tech companies build data centers for AI.<Cite c="ap-ai-demand" /><Cite c="chips-up" /> Fed economists also point to <a href={tariffStory}>tariffs</a>: Minneapolis Fed economists estimated they were adding a few tenths of a point to inflation as of July, and John Williams, president of the New York Fed, says that effect has largely faded.<Cite c="tariffs-mpls" /><Cite c="williams-causes" /></p>
+        <p data-layer="narrative">Thomas Barkin, president of the Federal Reserve Bank of Richmond, expects businesses to push through more price increases early next year, from fuel and freight to chips and steel.<Cite c="fed-note-passthrough" /><Cite c="barkin-passthrough" /><Cite c="pc-ppi" /><Cite c="ppi-cpi-differ" /></p>
+        <p data-layer="narrative">Fed officials disagree on whether the pressure fades. Williams expects inflation to end next year just above the Fed's goal.<Cite c="williams-causes" /> Austan Goolsbee, president of the Chicago Fed, sees a harder problem taking shape:<Cite c="goolsbee-shift" /></p>
+        <QuoteCard speaker="Austan Goolsbee" when="Reported December 11, 2026" where="Chicago Fed outlook symposium" label="Chicago Fed president">
+          <p>"I'm ... concerned that what's happening is we're seeing the transformation of supply-shock inflation into demand-driven inflation."<Cite c="goolsbee-shift" /></p>
+        </QuoteCard>
+      </section>
+
+      <section id="the-fight">
+        <h2 data-layer="fact">The fight over prices</h2>
+        <p data-layer="narrative">Before the Fed's increase, President Trump wrote:<Cite c="trump-no-inflation" /><Cite c="fed-hike" /></p>
+        <QuoteCard speaker="Donald Trump" when="December 6, 2026" where="Truth Social" label="President">
+          <p>"THERE IS NO REAL INFLATION, THERE IS DEFLATION."<Cite c="trump-no-inflation" /></p>
+          <p>"WE DON’T NEED A LITTLE RATE CUT, WE NEED A GIANT ONE."<Cite c="trump-no-inflation" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">The day after, he said the increase had hurt the country.<Cite c="trump-disappointed" /> The two sides are measuring inflation over different stretches of time. The White House points to inflation of {n.whSix} over the past six months, close to the Fed's 2 percent goal.<Cite c="wh-case" /><Cite c="cpi-nov" /> The Fed measures that goal over a year, and its preferred measure, the PCE price index, rose {n.pceOct} in the year to October.<Cite c="fed-target-yoy" /><Cite c="pce-october" /></p>
+        <p data-layer="narrative">Both parties are now talking about prices. Democratic leaders say they will make life more affordable, and Chuck Schumer names tariff cuts as quick relief.<Cite c="democrats-push" /><Cite c="ap-voter-prices" /> Sen. Bill Cassidy, a Louisiana Republican, says voters who feel the economy is not working for them are right.<Cite c="cassidy-prices" /> Most registered voters in CNBC's December survey disapproved of Trump's handling of inflation and the cost of living.<Cite c="poll-inflation" /></p>
+      </section>
+
+      <section id="rates">
+        <h2 data-layer="fact">What it would take for rates to come down</h2>
+        <p data-layer="narrative">Warsh describes what the Fed needs to see before it changes course:<Cite c="warsh-condition" /></p>
+        <QuoteCard speaker="Kevin Warsh" when="December 9, 2026" where="Press conference" label="Fed chair">
+          <p>"We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed."<Cite c="warsh-condition" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">For now, the Fed is leaning the other way. Governor <a href={cookStory}>Lisa Cook</a> says "two or three more hikes are in order."<Cite c="cook-more" /><Cite c="projections-path" /><Cite c="dots-2027" /><Cite c="waller-leaning" /></p>
+        <p data-layer="narrative">Governor Christopher Waller says a cut late next year will depend on the data: easing tariff effects, lower oil prices or a slower AI build-out could eventually bring prices down, but the Fed would need sustained proof.<Cite c="waller-conditions" /> Barkin sees another path: if AI disappoints, or costs more jobs than expected, and people spend less as a result, the Fed would turn its attention to jobs.<Cite c="barkin-jobs-route" /></p>
+        <DecisionTimeline entries={nextDates} heading="What comes next" />
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>

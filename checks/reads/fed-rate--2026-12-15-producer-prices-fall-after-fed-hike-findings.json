@@ -1,0 +1,106 @@
+{
+  "d1149b61ca00d23f": {
+    "text": "Drivers are paying less for gas, but borrowing got more expensive after the Fed's December 9 rate increase.",
+    "claims": [
+      "fed-hike",
+      "gas-now",
+      "gas-path",
+      "heloc-rate",
+      "prime-rate"
+    ],
+    "round": "22",
+    "findings": [
+      {
+        "kind": "beyond",
+        "claim": "gas-path",
+        "problem": "The text says drivers are paying less for gas, but the claims only give the path through December 14 at $3.39, and no claim says it is lower than recent prices or compares the two periods in the way the block implies."
+      },
+      {
+        "kind": "beyond",
+        "claim": "fed-hike",
+        "problem": "The text says borrowing 'got more expensive' as a result of the Fed's increase; the claims support prime and HELOC rates rising, but not borrowing generally."
+      }
+    ]
+  },
+  "324f31fd49b2ad8f": {
+    "text": "The report came six days after the Fed raised rates, saying inflation remains elevated.",
+    "claims": [
+      "fed-hike",
+      "ppi-fell"
+    ],
+    "round": "24",
+    "findings": [
+      {
+        "kind": "beyond",
+        "claim": null,
+        "problem": "\"Six days after\" implies the report was released on December 15, but neither claim gives the release date of the producer price report."
+      },
+      {
+        "kind": "actor",
+        "claim": "fed-hike",
+        "problem": "The phrase \"saying inflation remains elevated\" comes after the whole clause, so a reader can take the report as the one saying it, when the claim gives that statement to the Fed."
+      }
+    ]
+  },
+  "fc90145616da15e9": {
+    "text": "The weekly figures are in the EIA's published series.",
+    "claims": [
+      "gas-now",
+      "gas-path",
+      "war-start"
+    ],
+    "round": "27",
+    "findings": [
+      {
+        "kind": "beyond",
+        "claim": null,
+        "problem": "None of the cited claims names the EIA as the source of the weekly gas prices, so the reader is told a sourcing fact the claims do not hold."
+      }
+    ]
+  },
+  "641cce1764114c29": {
+    "text": "The war with Iran drove gas prices up after it began in February. They peaked in May and have been falling since September, and in November that drop pulled wholesale prices, what businesses get for what they sell, down 0.1%. Wholesale prices can give an early look at where consumer prices are headed. But other prices kept climbing as fast as they did in October, so the relief at the pump is hiding inflation that has not eased.",
+    "claims": [
+      "ap-pipeline",
+      "core-ppi",
+      "gas-now",
+      "gas-path",
+      "gasoline-drop",
+      "goods-services",
+      "ppi-12mo",
+      "ppi-fell",
+      "ppi-oct-revised",
+      "war-gas",
+      "war-start"
+    ],
+    "round": "41",
+    "findings": [
+      {
+        "kind": "status",
+        "claim": "ap-pipeline",
+        "problem": "The Associated Press's statement that wholesale prices can give an early look at consumer prices still reads as the page's own flat fact, with no attribution to AP."
+      }
+    ]
+  },
+  "e9d056af510252a6": {
+    "text": "Other prices are rising for three reasons. First, the war's fuel costs are spreading: higher fuel prices work their way into the price of other goods and services, over about a year and a half by a Fed staff study's estimate. Second, tariffs added to inflation: Minneapolis Fed economists put their effect at a few tenths of a point as of July, and John Williams, president of the New York Fed, says it has largely faded. Third, computers and electronic components got more expensive as tech companies build data centers for AI.",
+    "claims": [
+      "ap-ai-demand",
+      "chips-up",
+      "fed-note-passthrough",
+      "intermediate-services",
+      "kashkari-oil",
+      "tariffs-mpls",
+      "war-gas",
+      "williams-causes"
+    ],
+    "round": "43",
+    "findings": [
+      {
+        "kind": "status",
+        "claim": "williams-causes",
+        "problem": "The block states as its own fact that other prices are rising for these three reasons and that tariffs added to inflation, but the causes are what John Williams says and what Minneapolis Fed economists estimated, so a reader would take a view and an estimate as settled fact."
+      }
+    ]
+  }
+}
