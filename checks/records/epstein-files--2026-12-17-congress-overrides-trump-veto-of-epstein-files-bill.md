@@ -81,7 +81,7 @@ Survives: C, as the Catch's finding: Republicans did not change their votes; he 
 
 ## The plan
 
-Headline: Congress overrides Trump's Epstein veto, which his own Justice Department's filings undercut
+Headline: Congress overrides Trump's Epstein veto; his DOJ hadn't released files he said were out
 
 What a stranger needs first:
 - Who Epstein was, and Trump's tie to him: a clause where Epstein is first named (convicted sex offender, died in jail in 2019; Trump and he were friends before a falling-out) [ap-override-2026-12-17: "Trump and Epstein were friends for years before they had a falling-out."]

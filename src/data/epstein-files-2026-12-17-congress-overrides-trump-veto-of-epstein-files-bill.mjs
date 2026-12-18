@@ -44,8 +44,8 @@ export const promiseTimeline = [
 
 export const event = {
   slug: "epstein-files/2026-12-17-congress-overrides-trump-veto-of-epstein-files-bill",
-  title: "Congress overrides Trump's Epstein veto, which his own Justice Department's filings undercut",
-  dek: `Trump wrote that every permissible Epstein file was out; six days earlier, his department told a judge it had no date to publish thousands its lawyers counted as covered.`,
+  title: "Congress overrides Trump's Epstein veto; his DOJ hadn't released files he said were out",
+  dek: `It is the first override of Trump's second term, on files he said in 2024 he would release.`,
   name: "Congress overrides Trump's veto of the second Epstein files bill",
   date: "2026-12-17",
   updated: "2026-12-18",
