@@ -36,16 +36,16 @@ export const republicanVotes = {
 export const promiseTimeline = [
   { date: "Nov. 19, 2025", title: "After months of calling it a hoax, Trump signs the first Epstein files law.", cites: [{ c: "first-law-signed" }] },
   { date: "Jan. 30, 2026", title: `The Justice Department says its release of nearly ${n.pagesOut} pages complies with the law.`, cites: [{ c: "doj-jan30-half" }] },
-  { date: "June 25, 2026", title: "A federal judge rules for the journalist Katie Phang in her suit to enforce the law.", cites: [{ c: "phang-conceded" }] },
-  { date: "Dec. 1, 2026", title: `The House passes the second bill, ${n.housePassage}; the Senate passes it without objection.`, cites: [{ c: "house-passed-dec1" }] },
+  { date: "June 25, 2026", title: "A federal judge rules for the journalist Katie Phang in her suit over the department's compliance with the law.", cites: [{ c: "phang-conceded" }] },
+  { date: "Dec. 1, 2026", title: `The House passes the second bill, ${n.housePassage}; the Senate then passes it without objection.`, cites: [{ c: "house-passed-dec1" }] },
   { date: "Dec. 16, 2026", title: "Trump vetoes it just before midnight.", cites: [{ c: "veto-before-midnight" }] },
   { date: "Dec. 17, 2026", title: "The House and Senate override the veto.", cites: [{ c: "override-votes" }], current: true },
 ];
 
 export const event = {
   slug: "epstein-files/2026-12-17-congress-overrides-trump-veto-of-epstein-files-bill",
-  title: "Congress overrides Trump's Epstein veto; his DOJ still holds files he said were released",
-  dek: `The House voted ${n.houseOverride} and the Senate ${n.senateOverride}, the first override of Trump's second term.`,
+  title: "Congress overrides Trump's Epstein veto, which his own Justice Department's filings undercut",
+  dek: `Trump wrote that every permissible Epstein file was out; six days earlier, his department told a judge it had no date to publish thousands its lawyers counted as covered.`,
   name: "Congress overrides Trump's veto of the second Epstein files bill",
   date: "2026-12-17",
   updated: "2026-12-18",
