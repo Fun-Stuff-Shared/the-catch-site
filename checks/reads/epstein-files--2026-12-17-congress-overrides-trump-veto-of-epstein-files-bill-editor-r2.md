@@ -2,7 +2,7 @@
 
 - must fix: 8
 - page: sha256:6aafa2b50e19166039415b5b85eefd93ef1a99e9bead4929eb225d7d943102fe
-- closed: sha256:16bbb894d085d0c1e53e4028b55c79caf1e8301a76a1eae7b0ec91636b96fcfa
+- closed: sha256:c56004d2e656282fbb5047635af387d289e75bef905a706f31c557e9b7f98e25
 - read: 2026-12-18T10:40:16+00:00
 - model: opus
 - story type: other
@@ -243,5 +243,5 @@ What the story view says now that it did not when it was read (- before, + now).
 +The journalist Katie Phang sued over the department's compliance, and in June Judge Emmet G. Sullivan granted her a preliminary ruling. The department had not answered her arguments that it was breaking the law, so for that ruling he treated them as conceded; the department says it has never acknowledged a violation.
 +His orders since have turned up records the department had not published. In November he ordered it to publish redacted copies of three sets of FBI interview notes, copies the department had made itself but not released; the department appealed. He also ordered it to review foreign-language records, and an appeals court refused to pause that order. By Dec. 10, the department said in a filing under penalty of perjury, its lawyers had found 5,724 of those records fall under the law, and it told the judge:
 -Blanche says the department would not comply with a law it judged invalid, so the courts will decide what it must release, and survivors sued on both sides the day the law passed. Lara Blume McGee sued under the new law the day it passed, to get records the department has not disclosed. Three other survivors sued the same day over the opposite problem: they say the department published victims' names it had been asked to black out, including 180 of 350 names their lawyers gave it.
-+Because Blanche is challenging the law, the courts will decide what the department must release, and survivors sued on both sides the day the law passed. Lara Blume McGee sued under the new law to get records the department has not disclosed. Three other survivors sued the same day over the opposite problem: they say the department published victims' names it had been asked to black out, including 180 of 350 names their lawyers gave it.
++Blanche says the department will fight parts of the law in court, and survivors sued on both sides the day the law passed. Lara Blume McGee sued under the new law to get records the department has not disclosed. Three other survivors sued the same day over the opposite problem: they say the department published victims' names it had been asked to black out, including 180 of 350 names their lawyers gave it.
 ```
