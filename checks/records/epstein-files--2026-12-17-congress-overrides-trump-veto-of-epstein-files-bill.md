@@ -76,12 +76,12 @@ Survives: C, as the Catch's finding: Republicans did not change their votes; he 
 1. On Dec. 17, Congress overrode President Trump's veto of the second Epstein files law, 415-5 in the House and 98-1 in the Senate, letting survivors, states and members of Congress sue the Justice Department for Epstein records it still holds.
 2. It was the first override of his second term: Republicans had passed the same bill two weeks earlier, and unlike on his vetoes in January, they would not change their votes for him.
 3. Trump, who said in 2024 he would release the Epstein files and signed the first law in 2025, vetoed this one at the deadline, calling it unconstitutional and saying his department had already released every permissible document.
-4. It had not: six days earlier his Justice Department told a federal judge its lawyers had marked 5,724 foreign-language Epstein records as covered by the law and it had no date to publish them.
+4. His department had not finished: its own January letter said foreign-language pages had not been produced, and six days before the veto it told a federal judge its lawyers had marked 5,724 of them as covered by the law, with no date to publish them.
 5. Attorney General Todd Blanche says the department will fight parts of the law in court, and the first survivor sued under it the day it passed.
 
 ## The plan
 
-Headline: Congress overrides Trump's Epstein veto; his own Justice Department is still reviewing files
+Headline: Congress overrides Trump's Epstein veto; his DOJ still holds files he said were released
 
 What a stranger needs first:
 - Who Epstein was, and Trump's tie to him: a clause where Epstein is first named (convicted sex offender, died in jail in 2019; Trump and he were friends before a falling-out) [ap-override-2026-12-17: "Trump and Epstein were friends for years before they had a falling-out."]
@@ -166,6 +166,10 @@ The administration: the law is unconstitutional, and DOJ already complied [wh-fa
 
 ## What coverage says that the records do not
 
+- Trump's veto message: Congress had "never before" let state attorneys general sue federal officials over their compliance with federal law [veto-message-2026-12-16: "Never before in our Nation’s History has Congress passed a law allowing 50 State attorneys general"]. The Laken Riley Act he signed on Jan. 29, 2025 does exactly that for immigration release decisions [laken-riley-act-2025: "shall have standing to bring an action against the Attorney General or Secretary of Homeland Security"], and Massie says Act II copied it [aol-hill-massie-laken-riley-2026-12-17: "copied [the Laken Riley] bill to give standing to the [state] attorneys general."].
+- DOJ's own Jan. 30 letter said foreign-language pages and technically incompatible files "have not been produced" [doj-production-letter-2026-01-30: "those pages have not been produced."]; that predates and anchors the catch.
+- AP's "The president has not been accused of wrongdoing in connection with Epstein" [ap-override-2026-12-17: "The president has not been accused of wrongdoing in connection with Epstein."] is contradicted by the Phang opinion's description of withheld FBI notes of an accuser (claim check r1). The page does not use AP's sentence or the allegation.
+
 - Trump's veto message, repeated without the court record by AP: "we have already released every permissible Epstein document" [veto-message-2026-12-16: "we have already released every permissible Epstein document"]. The Phang record: DOJ conceded violating the law [phang-pi-opinion-2026-06-25: "Attorney General conceded that he is in violation of the Act."], and on Dec. 10 had no date to publish records under review [phang-status-report-2026-12-10: "declaration explains, “the Department does not yet have an anticipated timing for commencing"]. The claim does not hold.
 - The Times frames Dec. 17 as the break [nyt-grip-2026-12-17: "If there was a moment when President Trump’s ironclad grip over the Republican Party officially started to break, perhaps history will show it was Dec. 17, 2026."]. The roll calls show Republicans already there on Dec. 1.
 - Massie called it "the most decisive veto override in American history" [massie-post-2026-12-17-decisive: "the most decisive veto override in American history"]; Khanna, "the largest veto override in 150 years" [khanna-post-2026-12-17: "the largest veto override in 150 years"]. Not checked against the historical tallies; not used.
@@ -198,7 +202,9 @@ Jeffries [jeffries-post-2026-12-17: "by a vote of 415-5."]; Schumer [schumer-pos
 - https://www.vpm.org/npr-news/2026-01-30/doj-releases-tranche-of-epstein-files-says-it-has-met-its-legal-obligations : NPR on the Jan. 30 release; 403. CNBC admitted instead.
 - https://www.congress.gov/bill/119th-congress/house-bill/185 : CRS summary; 403. The bill text is admitted.
 - https://history.house.gov/Institution/Presidential-Vetoes/Presidential-Vetoes/ : override history; robots.txt disallows.
-- https://www.courtlistener.com/docket/73721948/state-of-new-mexico-v-us-department-of-justice/ : New Mexico's suit under the first law; captured with capture docket, held as background, not admitted.
+- https://www.courtlistener.com/docket/73721948/state-of-new-mexico-v-us-department-of-justice/ : New Mexico's Administrative Procedure Act suit for its Zorro Ranch investigation records (review r2 corrects the brief: it is not a suit under the first law); New Mexico says it helped draft Act II's state provisions; captured with capture docket, held as background, not admitted.
 - https://x.com/RepThomasMassie/status/2133694991797043365 : Massie asking whether Ogles's bill is "a Trojan horse"; not needed.
 - https://www.youtube.com/watch?v=4ateVe9vIjU : Khanna video; auto-caption only.
 - Trump's Truth Social "again and again" post: not opened; CBS's quote admitted.
+
+Review r2 findings declined as background: Fazaga and the "each redaction" change; CBS on classified material; Semafor and Politico on White House lobbying against the override (the vote finding stands); the DOJ-FBI memo's July 6 date; the DOJ inspector general's audit and Oversight Democrats' Dec. 15 roadmap (not used, to keep What happens next to the court fight).

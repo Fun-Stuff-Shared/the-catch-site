@@ -34,9 +34,8 @@ export const republicanVotes = {
 };
 
 export const promiseTimeline = [
-  { date: "June 2024", title: "Asked on Fox whether he would declassify the Epstein files, Trump says, \"Yeah, yeah, I would.\"", cites: [{ c: "trump-2024-fox" }] },
   { date: "Nov. 19, 2025", title: "After months of calling it a hoax, Trump signs the first Epstein files law.", cites: [{ c: "first-law-signed" }] },
-  { date: "Jan. 30, 2026", title: `The Justice Department says its release of about ${n.pagesOut} pages meets the law, and that no more will be released.`, cites: [{ c: "doj-jan30-half" }] },
+  { date: "Jan. 30, 2026", title: `The Justice Department says its release of nearly ${n.pagesOut} pages complies with the law.`, cites: [{ c: "doj-jan30-half" }] },
   { date: "June 25, 2026", title: "A federal judge rules for the journalist Katie Phang in her suit to enforce the law.", cites: [{ c: "phang-conceded" }] },
   { date: "Dec. 1, 2026", title: `The House passes the second bill, ${n.housePassage}; the Senate passes it without objection.`, cites: [{ c: "house-passed-dec1" }] },
   { date: "Dec. 16, 2026", title: "Trump vetoes it just before midnight.", cites: [{ c: "veto-before-midnight" }] },
@@ -45,7 +44,7 @@ export const promiseTimeline = [
 
 export const event = {
   slug: "epstein-files/2026-12-17-congress-overrides-trump-veto-of-epstein-files-bill",
-  title: "Congress overrides Trump's Epstein veto; his own Justice Department is still reviewing files",
+  title: "Congress overrides Trump's Epstein veto; his DOJ still holds files he said were released",
   dek: `The House voted ${n.houseOverride} and the Senate ${n.senateOverride}, the first override of Trump's second term.`,
   name: "Congress overrides Trump's veto of the second Epstein files bill",
   date: "2026-12-17",
