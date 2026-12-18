@@ -46,8 +46,8 @@ Question 3 (Zain's angle): What did Trump promise in 2024, and what happened to 
 
 | Evidence | A | B | C |
 |---|---|---|---|
-| June 2024, asked on Fox whether he would declassify the files [politifact-trump-shift-2025-11-17: "“Yeah, yeah, I would,” Trump said."], with a hedge about "phony stuff" [politifact-trump-shift-2025-11-17: "but I think I would."]; Sept. 2024 [lexfridman-trump-2024-09-03: "I’d be inclined to do the Epstein. I’d have no problem with it."] | C | C | C |
-| In 2025 he called it a hoax and opposed the bill, then reversed and signed it [politico-trump-signs-2025-11-19: "Trump had virulently opposed the legislation, calling it a Democratic “hoax,” but reversed course earlier this week"] | C | C | |
+| June 2024, asked on Fox whether he would declassify the files [rev-trump-will-cain-2024-06-04: "Yeah. Yeah, I would."], with a hedge about "phony stuff" [rev-trump-will-cain-2024-06-04: "you don’t want to affect people’s lives if it’s phony stuff in there"]; video at 35:27 [fox-trump-will-cain-video-2024-06-03: "Would you declassify the Epstein files? Yeah. Yeah, I would."]; Sept. 2024 [lexfridman-trump-2024-09-03: "I’d be inclined to do the Epstein. I’d have no problem with it."] | C | C | C |
+| In 2025 he called it a hoax and opposed the bill, then reversed and signed it [politico-trump-signs-2025-11-19: "Trump had virulently opposed the legislation, calling it a Democratic “hoax,” but reversed course earlier this week"]; his July 16, 2025 post [trump-truth-epstein-hoax-2025-07-16: "Their new SCAM is what we will forever call the Jeffrey Epstein Hoax"] | C | C | |
 | DOJ said its 3.5 million pages completed the law and no more would come [doj-production-letter-2026-01-30: "Today's production marks the Department's compliance"]; the 6 million collected were "potentially responsive", with duplicates, so the difference is not a count of what was held back [doj-production-letter-2026-01-30: "necessarily means that the number of non-duplicative, responsive pages is"]; about 200,000 pages were withheld or redacted on privilege [doj-production-letter-2026-01-30: "approximately 200,000 pages have been redacted or withheld based on various privileges."] | C | C | |
 | By Dec. 10 DOJ's lawyers had marked 5,724 foreign-language records responsive, unpublished [collier-declaration-2026-12-10: "marked 5,724 of those as responsive."] | C | I: records DOJ itself counts as covered were not out | |
 
@@ -87,7 +87,7 @@ What a stranger needs first:
 - Who Epstein was, and Trump's tie to him: a clause where Epstein is first named (convicted sex offender, died in jail in 2019; Trump and he were friends before a falling-out) [ap-override-2026-12-17: "Trump and Epstein were friends for years before they had a falling-out."]
 - The first law: what it ordered, 30 days, Trump fought it then signed it: How it came to this [efta-2025-public-law: "Approved November 19, 2025."] [politico-trump-signs-2025-11-19: "Trump had virulently opposed the legislation"]
 - What an override is: two-thirds of both chambers; once it passes, the bill is law and cannot be vetoed again: clause in What happened [hill-dumbstruck-2026-12-17: "But he cannot veto a bill twice. Once Congress overrides a veto, the measure automatically becomes law."]
-- The 2024 promise in his words: How it came to this [politifact-trump-shift-2025-11-17: "“Yeah, yeah, I would,” Trump said."]
+- The 2024 promise in his words: How it came to this [rev-trump-will-cain-2024-06-04: "Yeah. Yeah, I would."]
 - Massie: the Republican sponsor, beaten in his primary by a Trump-backed candidate: clause in The vote [hill-dumbstruck-2026-12-17: "Massie, who lost his House seat after Trump backed his primary opponent"]
 - Democrats take Congress Jan. 3 after the midterms: clause in What happens next [ap-midterm-count-2026-11-10: "Democrats are on track to hold 54 Senate seats in January"]
 
@@ -98,7 +98,7 @@ What happened (sentence 1, with 2's first clause):
 4. Where it stands: law now; DOJ says it will fight parts in court (one clause).
 
 How it came to this (sentence 3's background): opens on "what did Trump promise?"
-1. 2024: "Yeah, yeah, I would"; Fridman. 2. 2025: called it a hoax, fought the bill, signed it. 3. Jan. 2026: DOJ released about 3.5 million of 6 million pages and said no more. 4. June 2026: a judge found DOJ conceded violating the law. 5. Dec. 1-2: Act II passes 419-4 and by unanimous consent. 6. Dec. 15: Blanche-Scharf letter. 7. Dec. 16, 11:58 p.m.: veto.
+1. 2024: "Yeah. Yeah, I would"; Fridman. 2. 2025: called it a hoax, fought the bill, signed it. 3. Jan. 2026: DOJ released about 3.5 million of 6 million pages and said no more. 4. June 2026: a judge found DOJ conceded violating the law. 5. Dec. 1-2: Act II passes 419-4 and by unanimous consent. 6. Dec. 15: Blanche-Scharf letter. 7. Dec. 16, 11:58 p.m.: veto.
 
 The vote (sentence 2): opens on "did Republicans turn on Trump?"
 1. No: 208-4 before the veto, 204-5 after. 2. Who moved: Edwards, Ogles toward him; Sessions away. 3. The five Republican noes and Tuberville, in their words (McClintock, Tuberville). 4. Johnson voted to override and still defended the veto's reasoning.
@@ -124,9 +124,9 @@ Epstein's survivors, who gain the right to sue for their own records and for wit
 
 | Date | What happened | Source |
 |---|---|---|
-| 2024-06 | Asked on Fox whether he would declassify the files: "Yeah, yeah, I would" | [politifact-trump-shift-2025-11-17: "“Would you declassify the Epstein files?” Campos-Duffy said."] |
+| 2024-06 | Asked on Fox whether he would declassify the files: "Yeah. Yeah, I would" | [rev-trump-will-cain-2024-06-04: "Would you declassify the Epstein files?"] |
 | 2024-09-03 | To Lex Fridman: "I’d have no problem with it." | [lexfridman-trump-2024-09-03: "I’d have no problem with it."] |
-| 2025-07 | Calls the case "pretty boring stuff" and a "hoax" | [politifact-trump-shift-2025-11-17: "calling the case “pretty boring stuff” in July"] |
+| 2025-07 | Calls the case "pretty boring stuff" and a "hoax" | [politifact-trump-shift-2025-11-17: "calling the case “pretty boring stuff” in July"] [trump-truth-epstein-hoax-2025-07-16: "Their new SCAM is what we will forever call the Jeffrey Epstein Hoax"] |
 | 2025-11-16 | Tells House Republicans to vote for release | [politifact-trump-shift-2025-11-17: "Then, on Nov. 16, he told House Republicans to vote in favor of the release."] |
 | 2025-11-19 | Signs the first law | [wh-hr4405-signed-2025-11-19: "On Wednesday, November 19, 2025, the President signed into law:"] |
 | 2026-01-30 | DOJ releases about 3.5 million of 6 million pages, says no more | [cnbc-doj-release-2026-01-30: "He said that no more documents would be released."] |

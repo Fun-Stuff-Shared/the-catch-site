@@ -946,6 +946,55 @@
       "capture_run": "capture-oneoff-20261218T100524Z",
       "capture_raw_sha256": "sha256:8e9d47f2be2dd2a409059cbcd1435cd220e70adaf649e1ba1eee80cf94e39c1f",
       "captured_at": "2026-12-18T10:05:32.163445Z"
+    },
+    {
+      "id": "rev-trump-will-cain-2024-06-04",
+      "title": "Donald Trump Will Cain Fox Interview Transcript",
+      "publisher": "Rev",
+      "date": "2024-06-04",
+      "url": "https://www.rev.com/transcripts/donald-trump-interview-on-the-will-cain-show",
+      "pinned_path": "data/sources/epstein-files/rev-trump-will-cain-2024-06-04.html",
+      "text_path": "data/sources/epstein-files/rev-trump-will-cain-2024-06-04.txt",
+      "pinned_sha256": "sha256:07a975177b0384f6288824711a1b5434532e15e77c64631325717e5d4ca949cb",
+      "text_sha256": "sha256:c16fe7311a4411a33834af279c018009d5f91820d5fe156fceb4971eb7abd8c8",
+      "quote": "Yeah. Yeah, I would.",
+      "quote_span_check": "byte_exact",
+      "about": "Rev's transcript of the full Fox & Friends Weekend interview with Trump as streamed on the Will Cain Show; Campos-Duffy's question at 35:27 and Trump's answer at 35:29 to 35:44",
+      "capture_run": "capture-oneoff-20261218T201845Z",
+      "capture_raw_sha256": "sha256:07a975177b0384f6288824711a1b5434532e15e77c64631325717e5d4ca949cb",
+      "captured_at": "2026-12-18T20:18:49.200006Z"
+    },
+    {
+      "id": "trump-truth-epstein-hoax-2025-07-16",
+      "title": "Donald J. Trump, Truth Social post of July 16, 2025 (archived by Trump's Truth)",
+      "publisher": "Truth Social, via trumpstruth.org",
+      "date": "2025-07-16",
+      "url": "https://www.trumpstruth.org/statuses/32018",
+      "pinned_path": "data/sources/epstein-files/trump-truth-epstein-hoax-2025-07-16.html",
+      "text_path": "data/sources/epstein-files/trump-truth-epstein-hoax-2025-07-16.txt",
+      "pinned_sha256": "sha256:79bfb273f774e1384a53b8f01b16c5a20a910a144c96109a7d7a2af106cae698",
+      "text_sha256": "sha256:36a4b9999761536c730c431505bc6ad207efeabdf057da4119bbdf99be26530c",
+      "quote": "Their new SCAM is what we will forever call the Jeffrey Epstein Hoax, and my PAST supporters have bought into this “bullshit,” hook, line, and sinker.",
+      "quote_span_check": "byte_exact",
+      "about": "Trump's July 16, 2025 Truth Social post calling the Epstein case a Democratic hoax; original at https://truthsocial.com/@realDonaldTrump/114863203348237352, which capture could not read (it returned only the site name), so the archive copy is pinned",
+      "capture_run": "capture-oneoff-20261218T201851Z",
+      "capture_raw_sha256": "sha256:79bfb273f774e1384a53b8f01b16c5a20a910a144c96109a7d7a2af106cae698",
+      "captured_at": "2026-12-18T20:18:53.595450Z"
+    },
+    {
+      "id": "fox-trump-will-cain-video-2024-06-03",
+      "title": "EXCLUSIVE full interview with Former President Donald Trump! | Will Cain Show",
+      "publisher": "Fox News (YouTube)",
+      "date": "2024-06-03",
+      "url": "https://www.youtube.com/watch?v=HVKRNcQUbRY&t=2127s",
+      "pinned_path": "data/sources/epstein-files/fox-trump-will-cain-video-2024-06-03.opus",
+      "text_path": "data/sources/epstein-files/fox-trump-will-cain-video-2024-06-03.txt",
+      "pinned_sha256": "sha256:a6a9ad309a6b275982ad24cd06105dd242a19ac460349b859623e58cf39347fd",
+      "text_sha256": "sha256:8f0ac3c875b3560cabe61bd813f2256c5d777e33e1ecc43143d4218f2ce0062d",
+      "quote": "Would you declassify the Epstein files? Yeah. Yeah, I would.",
+      "quote_span_check": "byte_exact",
+      "about": "the video of the interview at 35:27, Campos-Duffy's question and Trump's answer",
+      "capture_status": "Fox News's YouTube upload of the full interview (uploaded 2024-06-03, 79:33). Capture cannot fetch video; the audio from about 35:20 to 35:50 pulled with yt-dlp and pinned as Opus, transcribed locally with whisper large-v3-turbo in two parts (a single pass over the whole excerpt dropped Trump's first \"I would\" where the two speakers overlap; both whisper medium and large-v3-turbo on the shorter part hear \"Yeah. Yeah, I would.\"). Speakers named from the Rev transcript of the same interview."
     }
   ],
   "story_sources": [
@@ -1003,7 +1052,7 @@
       "group": "coverage",
       "label": "PolitiFact, ‘We have nothing to hide.’ How Donald Trump shifted on releasing the Jeffrey Epstein files",
       "meta": " · published 2025-11-17",
-      "usage": "The June 2024 Fox answer and his 2025 shifts"
+      "usage": "That his campaign shared the June 2024 clip, and his 2025 shifts"
     },
     {
       "id": "cnbc-doj-release-2026-01-30",
@@ -1340,6 +1389,27 @@
       "label": "The Hill (via AOL), Why Massie pointed to the Laken Riley Act",
       "meta": " · published 2026-12-17",
       "usage": "Massie's account of the model"
+    },
+    {
+      "id": "rev-trump-will-cain-2024-06-04",
+      "group": "primary",
+      "label": "Rev, Donald Trump Will Cain Fox Interview Transcript",
+      "meta": " · published 2024-06-04",
+      "usage": "Trump's June 2024 answer on declassifying the Epstein files, in his words"
+    },
+    {
+      "id": "trump-truth-epstein-hoax-2025-07-16",
+      "group": "primary",
+      "label": "Donald J. Trump, Truth Social post, July 16, 2025 (archived copy)",
+      "meta": " · published 2025-07-16",
+      "usage": "Trump calling the case the Democrats' \"Jeffrey Epstein Hoax\""
+    },
+    {
+      "id": "fox-trump-will-cain-video-2024-06-03",
+      "group": "primary",
+      "label": "Fox News, EXCLUSIVE full interview with Former President Donald Trump! | Will Cain Show (video, 35:27)",
+      "meta": " · published 2024-06-03",
+      "usage": "The video of Trump's June 2024 answer on the Epstein files"
     }
   ],
   "story_type": "other",
