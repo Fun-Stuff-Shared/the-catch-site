@@ -2,7 +2,7 @@
 
 - must fix: 8
 - page: sha256:6aafa2b50e19166039415b5b85eefd93ef1a99e9bead4929eb225d7d943102fe
-- closed: sha256:c56004d2e656282fbb5047635af387d289e75bef905a706f31c557e9b7f98e25
+- closed: sha256:b0b6830cfa7ed4af49b337a4feb4c67b5b6ff8e84f19e276930af029c496856a
 - read: 2026-12-18T10:40:16+00:00
 - model: opus
 - story type: other
@@ -230,7 +230,9 @@ What the story view says now that it did not when it was read (- before, + now).
 +Congress made the second Epstein files bill law on Dec. 17 over President Trump's veto, by votes of 415-5 in the House and 98-1 in the Senate, both led by his own party, the first override of his second term. Overriding a veto takes two-thirds of both chambers, and the only other time Congress had done it to Trump was a defense bill in January 2021, in his first term.
 +The Epstein files are the Justice Department's records on Jeffrey Epstein, the convicted sex offender who died in 2019: its investigations and prosecutions of him, records on his convicted accomplice Ghislaine Maxwell, and his flight logs. A first law, signed in November 2025, ordered the department to publish them, and in January 2026 the department said it had. The department argued in court that the first law gave no one the right to sue to enforce it. The new law gives survivors and states that right, to take the department to court over files it is holding back, and gives it to members of Congress who say the department has not complied once its time to respond to their written request has run.
 +Trump vetoed the bill, writing that his department had already released every Epstein document it could. It had not finished: days earlier it had told a federal judge that thousands of records its own lawyers found fall under the law were still unpublished, with no date to publish them. Todd Blanche, the attorney general, says the department will fight parts of the new law in court and would not comply with a law it judged invalid.
+-"Yeah, yeah, I would."
 -In office, he called the case a Democratic hoax and fought the first bill before signing it. His department then declared the job done, and when Congress passed a second bill to enforce the first, he vetoed it. He said he would release the files, signed the law ordering it, and then blocked the law written to make it happen.
++"Yeah. Yeah, I would."
 +In office, he called the case a Democratic hoax and fought the first bill before signing it. His department then declared the job done, and when Congress passed a second bill to enforce the first, he vetoed it. He said he would release the files, signed the law ordering it, and then vetoed the law written to make it happen.
 -Lawmakers had widely expected Trump to let the bill become law without signing it. Instead he called it unconstitutional, said it would expose victims and tie up the Justice Department, and objected that it would make a crime of department and FBI officials doing their jobs. Before the veto, the department had called the bill "deeply flawed" and told congressional leaders it was unconstitutional.
 -He also wrote that Congress had never before let state officials sue federal officials over how they carry out federal law. But he had signed a law that does part of that: the Laken Riley Act, in January 2025, lets state attorneys general sue federal officials over some immigration decisions, and Massie says his bill copied it.
@@ -244,4 +246,75 @@ What the story view says now that it did not when it was read (- before, + now).
 +His orders since have turned up records the department had not published. In November he ordered it to publish redacted copies of three sets of FBI interview notes, copies the department had made itself but not released; the department appealed. He also ordered it to review foreign-language records, and an appeals court refused to pause that order. By Dec. 10, the department said in a filing under penalty of perjury, its lawyers had found 5,724 of those records fall under the law, and it told the judge:
 -Blanche says the department would not comply with a law it judged invalid, so the courts will decide what it must release, and survivors sued on both sides the day the law passed. Lara Blume McGee sued under the new law the day it passed, to get records the department has not disclosed. Three other survivors sued the same day over the opposite problem: they say the department published victims' names it had been asked to black out, including 180 of 350 names their lawyers gave it.
 +Blanche says the department will fight parts of the law in court, and survivors sued on both sides the day the law passed. Lara Blume McGee sued under the new law to get records the department has not disclosed. Three other survivors sued the same day over the opposite problem: they say the department published victims' names it had been asked to black out, including 180 of 350 names their lawyers gave it.
++23 Rev, Donald Trump Will Cain Fox Interview Transcript · published 2024-06-04
++24 Donald J. Trump, Truth Social post, July 16, 2025 (archived copy) · published 2025-07-16
++25 Fox News, EXCLUSIVE full interview with Former President Donald Trump! | Will Cain Show (video, 35:27) · published 2024-06-03
+-23 The White House, President Trump Calls on Congress to Pass The Epstein Victims Bill of Rights · published 2026-12-17
+-24 The White House, Congressional Bill H.R. 4405 Signed into Law · published 2025-11-19
+-25 Office of Sen. Jack Reed, In Rebuke to White House, Congress Overrides Trump’s Epstein Files Veto · published 2026-12-17
+-26 House Oversight Committee Democrats (Rep. Robert Garcia), Letter to Attorney General Todd Blanche requesting documents under EFTA II · published 2026-12-17
+-27 Rep. Thomas Massie, Post on X by Rep. Thomas Massie · published 2026-12-17
+-28 Rep. Ro Khanna, Post on X by Rep. Ro Khanna · published 2026-12-17
+-29 Sen. Tom Cotton, Post on X by Sen. Tom Cotton · published 2026-12-17
+-30 Sen. Tommy Tuberville, Post on X by Sen. Tommy Tuberville · published 2026-12-17
+-31 Rep. Tom McClintock, Post on X by Rep. Tom McClintock · published 2026-12-17
+-32 Rep. Andy Ogles, Post on X by Rep. Andy Ogles · published 2026-12-17
+-33 Sen. Chuck Schumer, Post on X by Sen. Chuck Schumer · published 2026-12-17
+-34 Rep. Hakeem Jeffries, Post on X by Rep. Hakeem Jeffries · published 2026-12-17
+-35 Rapid Response 47 (White House), quoting Trump, Post on X by Rapid Response 47 (White House), quoting Trump · published 2026-12-17
+-36 Oklahoma Attorney General Gentner Drummond, Post on X by Oklahoma Attorney General Gentner Drummond · published 2026-12-17
+-37 U.S. Department of Justice and the White House, Letter from Attorney General Todd Blanche and White House Counsel Will Scharf to Leader Thune and Speaker Johnson on H.R. 185 · published 2026-12-15
++26 The White House, President Trump Calls on Congress to Pass The Epstein Victims Bill of Rights · published 2026-12-17
++27 The White House, Congressional Bill H.R. 4405 Signed into Law · published 2025-11-19
++28 Office of Sen. Jack Reed, In Rebuke to White House, Congress Overrides Trump’s Epstein Files Veto · published 2026-12-17
++29 House Oversight Committee Democrats (Rep. Robert Garcia), Letter to Attorney General Todd Blanche requesting documents under EFTA II · published 2026-12-17
++30 Rep. Thomas Massie, Post on X by Rep. Thomas Massie · published 2026-12-17
++31 Rep. Ro Khanna, Post on X by Rep. Ro Khanna · published 2026-12-17
++32 Sen. Tom Cotton, Post on X by Sen. Tom Cotton · published 2026-12-17
++33 Sen. Tommy Tuberville, Post on X by Sen. Tommy Tuberville · published 2026-12-17
++34 Rep. Tom McClintock, Post on X by Rep. Tom McClintock · published 2026-12-17
++35 Rep. Andy Ogles, Post on X by Rep. Andy Ogles · published 2026-12-17
++36 Sen. Chuck Schumer, Post on X by Sen. Chuck Schumer · published 2026-12-17
++37 Rep. Hakeem Jeffries, Post on X by Rep. Hakeem Jeffries · published 2026-12-17
++38 Rapid Response 47 (White House), quoting Trump, Post on X by Rapid Response 47 (White House), quoting Trump · published 2026-12-17
++39 Oklahoma Attorney General Gentner Drummond, Post on X by Oklahoma Attorney General Gentner Drummond · published 2026-12-17
++40 U.S. Department of Justice and the White House, Letter from Attorney General Todd Blanche and White House Counsel Will Scharf to Leader Thune and Speaker Johnson on H.R. 185 · published 2026-12-15
+-38 PolitiFact, ‘We have nothing to hide.’ How Donald Trump shifted on releasing the Jeffrey Epstein files · published 2025-11-17
+-39 CNBC, Epstein files: Victims blast DOJ for incomplete release of documents · published 2026-01-30
+-40 USA Today, Blanche says DOJ will challenge parts of new Epstein files law in court · published 2026-12-17
+-41 Politico, Trump signs Epstein bill he once labored to kill · published 2025-11-19
+-42 Politico, The data behind Dems’ new Jeffrey Epstein ads · published 2026-10-05
+-43 Associated Press, Midterm races that are still too early to call · published 2026-11-10
+-44 Associated Press, Epstein records bill becomes law as Congress overrides Trump’s veto · published 2026-12-17
+-45 The Washington Post, Congress overriding Trump’s Epstein veto is rare moment in modern U.S. politics · published 2026-12-17
+-46 The New York Times, Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick · published 2026-12-17
+-47 The Hill, Republicans dumbstruck by Trump decision to veto Epstein bill · published 2026-12-17
+-48 The Hill, Trump expected to sign second House-passed Epstein bill: GOP rep · published 2026-12-02
+-49 The Hill, Trump offers first comments on Epstein files bill since it passed House, Senate · published 2026-12-04
+-50 The Hill, House overrides Trump veto of Epstein files bill · published 2026-12-17
+-51 The Hill, Tom Cotton urges House override of Donald Trump Epstein bill veto · published 2026-12-17
+-52 ABC News, Congress overrides Trump veto of 2nd Epstein Files Transparency Act · published 2026-12-17
+-53 CBS News, House votes to override Trump's veto of Epstein files bill · published 2026-12-17
+-54 The New York Times, When Will New Epstein Files Be Released? It Could Take a While. · published 2026-12-17
+-55 USA Today, A new Epstein files bill is now law. Here's what it does · published 2026-12-17
+-56 The Hill (via AOL), Why Massie pointed to the Laken Riley Act · published 2026-12-17
++41 PolitiFact, ‘We have nothing to hide.’ How Donald Trump shifted on releasing the Jeffrey Epstein files · published 2025-11-17
++42 CNBC, Epstein files: Victims blast DOJ for incomplete release of documents · published 2026-01-30
++43 USA Today, Blanche says DOJ will challenge parts of new Epstein files law in court · published 2026-12-17
++44 Politico, Trump signs Epstein bill he once labored to kill · published 2025-11-19
++45 Politico, The data behind Dems’ new Jeffrey Epstein ads · published 2026-10-05
++46 Associated Press, Midterm races that are still too early to call · published 2026-11-10
++47 Associated Press, Epstein records bill becomes law as Congress overrides Trump’s veto · published 2026-12-17
++48 The Washington Post, Congress overriding Trump’s Epstein veto is rare moment in modern U.S. politics · published 2026-12-17
++49 The New York Times, Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick · published 2026-12-17
++50 The Hill, Republicans dumbstruck by Trump decision to veto Epstein bill · published 2026-12-17
++51 The Hill, Trump expected to sign second House-passed Epstein bill: GOP rep · published 2026-12-02
++52 The Hill, Trump offers first comments on Epstein files bill since it passed House, Senate · published 2026-12-04
++53 The Hill, House overrides Trump veto of Epstein files bill · published 2026-12-17
++54 The Hill, Tom Cotton urges House override of Donald Trump Epstein bill veto · published 2026-12-17
++55 ABC News, Congress overrides Trump veto of 2nd Epstein Files Transparency Act · published 2026-12-17
++56 CBS News, House votes to override Trump's veto of Epstein files bill · published 2026-12-17
++57 The New York Times, When Will New Epstein Files Be Released? It Could Take a While. · published 2026-12-17
++58 USA Today, A new Epstein files bill is now law. Here's what it does · published 2026-12-17
++59 The Hill (via AOL), Why Massie pointed to the Laken Riley Act · published 2026-12-17
 ```
