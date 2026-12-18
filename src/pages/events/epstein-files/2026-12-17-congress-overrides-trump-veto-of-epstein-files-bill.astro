@@ -1,0 +1,93 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import DataTable from "../../../components/story/DataTable.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { event, n, republicanVotes, promiseTimeline } from "../../../data/epstein-files-2026-12-17-congress-overrides-trump-veto-of-epstein-files-bill.mjs";
+const midterms = "/events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/";
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/epstein-files/">The Epstein files</a><span>December 17, 2026</span></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="The Epstein files" href="/events/epstein-files/" published="2026-12-17" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="override-votes veto-every-permissible doj-dec10-no-date">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="override-votes" /><Cite c="first-override-second-term" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#promise">From a campaign answer to a veto</a></li>
+          <li><a href="#the-vote">Republicans had already voted for it</a></li>
+          <li><a href="#why">Why Trump vetoed it</a></li>
+          <li><a href="#catch">The Catch</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <p data-layer="narrative">Congress made the second Epstein files bill law on Dec. 17 over President Trump's veto, by votes of {n.houseOverride} in the House and {n.senateOverride} in the Senate.<Cite c="override-votes" /> Overriding a veto takes two-thirds of both chambers, and Congress had not done it once in Trump's second term; the only other time, in either of his terms, was a defense bill in January 2021.<Cite c="override-two-thirds" /><Cite c="first-override-second-term" /><Cite c="only-other-override-2021" /></p>
+        <p data-layer="narrative">The law lets survivors of Jeffrey Epstein, the convicted sex offender who died in 2019, along with state prosecutors and members of Congress, sue the Justice Department over Epstein records it has held back or blacked out.<Cite c="epstein-who" /><Cite c="law-who-may-sue" /> It also bars the department from holding records back on legal privileges, as it did with about {n.privilegePages} pages, but sets no new date for releasing them.<Cite c="law-privilege-bar" /><Cite c="doj-withheld-privilege" /><Cite c="law-no-new-date" /></p>
+        <p data-layer="narrative">Trump vetoed the bill saying his department had already released every Epstein document it was allowed to.<Cite c="veto-every-permissible" /> Six days earlier, the department had told a federal judge that its lawyers had marked {n.foreignResponsive} foreign-language Epstein records as covered by the law, and that it did not yet know when it would start publishing them.<Cite c="foreign-responsive" /><Cite c="doj-dec10-no-date" /> Attorney General Todd Blanche says the department will fight parts of the new law in court.<Cite c="blanche-court" /></p>
+      </section>
+
+      <section id="promise">
+        <h2 data-layer="fact">From a campaign answer to a veto</h2>
+        <p data-layer="narrative">As a candidate in 2024, Trump said he would release the Epstein files. Asked on Fox in June whether he would declassify them, he said yes, while warning there could be "phony stuff" in them, and his campaign shared the clip.<Cite c="trump-2024-fox" /><Cite c="trump-2024-campaign-shared" /> That September he told the podcaster Lex Fridman he would "have no problem with it."<Cite c="trump-2024-fridman" /></p>
+        <QuoteCard speaker="Donald Trump" when="June 2024" where="Fox & Friends" label="Candidate">
+          <p>"Yeah, yeah, I would."<Cite c="trump-2024-fox" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">In office, he fought the first Epstein files bill, calling the case a Democratic hoax, then signed it in November 2025.<Cite c="first-law-signed" /> That law ordered the Justice Department to publish all its Epstein records within 30 days, holding back only a few kinds of material, such as victims' personal information.<Cite c="first-law-order" /> In January 2026 the department said its release of about {n.pagesOut} pages completed what the law required, and that no more would come.<Cite c="doj-jan30-half" /> The second bill lets survivors, states and members of Congress take the department to court themselves.<Cite c="law-who-may-sue" /></p>
+        <DecisionTimeline entries={promiseTimeline} heading="What happened" />
+      </section>
+
+      <section id="the-vote">
+        <h2 data-layer="fact">Republicans had already voted for it</h2>
+        <p data-layer="narrative">The override took no Republican revolt. House Republicans voted {n.rPassage} for the bill on Dec. 1, when Trump had not said whether he would sign it, and {n.rOverride} to override his veto.<Cite c="house-r-before-after" /><Cite c="trump-silent-dec4" /> Between the two votes, Trump went from saying nothing to a veto, and the Republican vote barely moved. That was not how his other vetoes went: in January, only {n.janOverride1} and {n.janOverride2} House Republicans voted to override them, and both stood.<Cite c="trump-silent-dec4" /><Cite c="veto-before-midnight" /><Cite c="jan-vetoes-sustained" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <DataTable columns={republicanVotes.columns} rows={republicanVotes.rows} caption={republicanVotes.caption} />
+        </figure>
+        <p data-layer="narrative">The veto moved two House Republicans to his side, Chuck Edwards of North Carolina and Andy Ogles of Tennessee, while Pete Sessions of Texas, who had opposed the bill, voted to override.<Cite c="veto-moved-two" /> In the Senate, Tommy Tuberville of Alabama was the only vote to sustain the veto.<Cite c="five-r-noes" /></p>
+      </section>
+
+      <section id="why">
+        <h2 data-layer="fact">Why Trump vetoed it</h2>
+        <p data-layer="narrative">Lawmakers had expected Trump to let the bill become law without signing it.<Cite c="expected-unsigned" /> Instead he called it unconstitutional, said it would expose victims and tie up the Justice Department, and offered to sign a version that did not make prosecutors liable.<Cite c="veto-reasons" /> The department had made the same objections before the bill passed, and the day before the veto Blanche and the White House counsel wrote to congressional leaders that it was unconstitutional.<Cite c="doj-opposed-before" /> Speaker Mike Johnson voted to override but agreed with Trump that the bill invites state attorneys general to wage "lawfare" on the department.<Cite c="johnson-override" /></p>
+        <p data-layer="narrative">Some Republicans see other reasons. Rep. Thomas Massie of Kentucky, who sponsored the bill and lost his primary to a Trump-backed challenger, says Trump is "afraid of these files"; Rep. Anna Paulina Luna of Florida blames the Justice Department's advice.<Cite c="massie-afraid" /><Cite c="luna-doj" /> Trump has not been accused of wrongdoing in connection with Epstein, whom he counted as a friend for years before they fell out.<Cite c="trump-not-accused" /><Cite c="epstein-who" /></p>
+        <p data-layer="narrative">Trump wrote that he would veto the bill "again and again if it is resubmitted."<Cite c="trump-again-and-again" /> He cannot: once Congress overrides a veto, the bill is law.<Cite c="cannot-veto-twice" /></p>
+      </section>
+
+      <section id="catch">
+        <h2 data-layer="fact">The Catch: the files Trump says are out</h2>
+        <p data-layer="narrative">The center of Trump's case was that his department had nothing more it could give. In his veto message he wrote:<Cite c="veto-every-permissible" /></p>
+        <QuoteCard speaker="Donald Trump" when="December 16, 2026" where="Veto message to the House" label="President">
+          <p>"we have already released every permissible Epstein document without violating the privacy rights of victims."<Cite c="veto-every-permissible" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">In June, a federal judge in Washington ruled for the journalist Katie Phang in her suit to enforce the first law. The department had not answered her arguments that it was breaking the law, so he treated them as conceded; the department says it has never acknowledged a violation.<Cite c="phang-conceded" /> The judge ordered it to start reviewing and producing foreign-language records that may be covered by the law, and in October an appeals court refused to pause that order.<Cite c="phang-foreign-order" /><Cite c="dc-circuit-no-stay" /> By Dec. 10, six days before the veto, department lawyers had marked {n.foreignResponsive} of those records as responsive to the law. The department told the judge:<Cite c="foreign-responsive" /><Cite c="doj-dec10-no-date" /></p>
+        <QuoteCard speaker="U.S. Justice Department" when="December 10, 2026" where="Status report to the court, Phang v. Blanche" label="Court filing">
+          <p>"the Department does not yet have an anticipated timing for commencing publication of the documents"<Cite c="doj-dec10-no-date" /></p>
+        </QuoteCard>
+        <p data-layer="narrative">The judge has also ordered the department to publish three sets of FBI interview notes that it had already blacked out itself; the department appealed.<Cite c="notes-publish-order" /> So when Trump wrote that every permissible document was out, his department held thousands of records its own lawyers had marked as covered by the law and had not published.<Cite c="veto-every-permissible" /><Cite c="foreign-responsive" /> The White House said the next day that the administration had "fully complied."<Cite c="wh-fully-complied" /> The department is appealing the judge's orders, and says the foreign-language records still need victims' information blacked out before they can be released.<Cite c="phang-appeal-briefed" /><Cite c="foreign-responsive" /></p>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">Blanche says the department will not comply with parts of the law it judges unconstitutional, which sends the fight to the courts.<Cite c="blanche-court" /> Survivors are already there, pulling both ways. Lara Blume McGee sued under the new law the day it passed to force out more records, and three other survivors sued the same day over the opposite problem, saying the department published victims' names it had been asked to black out.<Cite c="mcgee-sued" /><Cite c="bensky-sued" /> The appeal in Phang's case is pending.<Cite c="phang-appeal-briefed" /></p>
+        <p data-layer="narrative">In January, Democrats take control of both chambers after <a href={midterms}>winning the midterms</a>.<Cite c="dems-take-congress" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>

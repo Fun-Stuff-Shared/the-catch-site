@@ -7,8 +7,37 @@
   "v2_subjects": [
     "development-trump-and-second-epstein-files-bill"
   ],
-  "story_title": "Congress overrides Trump's veto of the Epstein files bill",
-  "sub_events": [],
+  "story_title": "Congress overrides Trump's Epstein veto; his own Justice Department is still reviewing files",
+  "sub_events": [
+    {
+      "id": "house-passage-2026-12-01",
+      "date": "2026-12-01",
+      "label": "The House passes the second Epstein files bill, 419-4",
+      "section_anchor": "the-vote",
+      "records": [
+        "house-roll-333"
+      ]
+    },
+    {
+      "id": "veto-2026-12-16",
+      "date": "2026-12-16",
+      "label": "Trump vetoes the bill",
+      "section_anchor": "why",
+      "records": [
+        "veto-message-2026-12-16"
+      ]
+    },
+    {
+      "id": "override-2026-12-17",
+      "date": "2026-12-17",
+      "label": "The House (415-5) and Senate (98-1) override the veto",
+      "section_anchor": "what-happened",
+      "records": [
+        "house-roll-379",
+        "senate-floor-log-2026-12-17"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "hr185-engrossed",
@@ -740,6 +769,149 @@
       "quote_span_check": "byte_exact",
       "about": "DOJ's Dec. 10 status report on the foreign-language records",
       "capture_status": "Fetched from the CourtListener REST API (v4 docket-entries, docket 73246595) with the API token on 2026-12-18; CourtListener docket pages are not captured as HTML (robots.txt disallows them)."
+    },
+    {
+      "id": "collier-declaration-2026-12-10",
+      "title": "Declaration of Shantrell Nicole Collier, Phang v. Blanche",
+      "publisher": "U.S. Justice Department (court filing)",
+      "date": "2026-12-10",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.291779/gov.uscourts.dcd.291779.73.1.pdf",
+      "pinned_path": "data/sources/epstein-files/collier-declaration-2026-12-10.pdf",
+      "text_path": "data/sources/epstein-files/collier-declaration-2026-12-10.txt",
+      "pinned_sha256": "sha256:6d4187d0a07381e7ad0d95caf4bae3d6e629db54dd47d476c053622215d176e8",
+      "text_sha256": "sha256:e1af088866b9529ad9aae63b221ee497398789e819968d7dafea0bcd20e7cf92",
+      "quote": "Department attorneys have viewed 7,296",
+      "quote_span_check": "byte_exact",
+      "about": "DOJ's sworn count of foreign-language Epstein records under review",
+      "capture_run": "capture-oneoff-20261218T095233Z",
+      "capture_raw_sha256": "sha256:6d4187d0a07381e7ad0d95caf4bae3d6e629db54dd47d476c053622215d176e8",
+      "captured_at": "2026-12-18T09:52:40.020963Z"
+    },
+    {
+      "id": "doj-production-letter-2026-01-30",
+      "title": "Epstein Files Transparency Act: Production of Department Materials",
+      "publisher": "U.S. Justice Department, Office of the Deputy Attorney General",
+      "date": "2026-01-30",
+      "url": "https://www.justice.gov/opa/media/1426091/dl",
+      "pinned_path": "data/sources/epstein-files/doj-production-letter-2026-01-30.pdf",
+      "text_path": "data/sources/epstein-files/doj-production-letter-2026-01-30.txt",
+      "pinned_sha256": "sha256:40e4fd583cd30e927da99ccf822abb1196408243e053034a314fdcbc08b05206",
+      "text_sha256": "sha256:fd47cd96ded0d2fc64254bba0307e7ffbe34840bcf05c4617fb87dd71ad24f2c",
+      "quote": "Today's production marks the Department's compliance",
+      "quote_span_check": "byte_exact",
+      "about": "DOJ's account of its final production under the first law",
+      "capture_run": "capture-oneoff-20261218T095233Z",
+      "capture_raw_sha256": "sha256:40e4fd583cd30e927da99ccf822abb1196408243e053034a314fdcbc08b05206",
+      "captured_at": "2026-12-18T09:52:40.462030Z"
+    },
+    {
+      "id": "senate-veto-list-trump",
+      "title": "Vetoes by President Donald J. Trump",
+      "publisher": "U.S. Senate",
+      "date": "2026-12-17",
+      "url": "https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm",
+      "pinned_path": "data/sources/epstein-files/senate-veto-list-trump.html",
+      "text_path": "data/sources/epstein-files/senate-veto-list-trump.txt",
+      "pinned_sha256": "sha256:3d7e3a625cb93afb6c8762a164c6c9cadcfaf4ecfb9b806d44e8f4f12ecd1787",
+      "text_sha256": "sha256:e3d5fb39761aed418d71b5701d94102b1b32b6efc6246970422b5f0b64d3ff13",
+      "quote": "Veto overridden by the House on Dec 17 by vote No. 379 (415-5).",
+      "quote_span_check": "byte_exact",
+      "about": "The Senate's list of Trump's second-term vetoes",
+      "capture_run": "capture-oneoff-20261218T095233Z",
+      "capture_raw_sha256": "sha256:3d7e3a625cb93afb6c8762a164c6c9cadcfaf4ecfb9b806d44e8f4f12ecd1787",
+      "captured_at": "2026-12-18T09:52:42.723901Z"
+    },
+    {
+      "id": "bensky-complaint-2026-12-17",
+      "title": "Bensky v. Blanche, individual and class-action complaint",
+      "publisher": "U.S. District Court for the Southern District of New York",
+      "date": "2026-12-17",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.679794/gov.uscourts.nysd.679794.1.0.pdf",
+      "pinned_path": "data/sources/epstein-files/bensky-complaint-2026-12-17.pdf",
+      "text_path": "data/sources/epstein-files/bensky-complaint-2026-12-17.txt",
+      "pinned_sha256": "sha256:06cdfa23be5a6578720ddfabe461f131598aaa7af7afc7b43d873c64f6252fc0",
+      "text_sha256": "sha256:1b4f9c75d46c4cba282feaa49c5bb7c396a3bc5570b6f0410e45810493ed8ace",
+      "quote": "INDIVIDUAL AND CLASS-ACTION COMPLAINT",
+      "quote_span_check": "byte_exact",
+      "about": "Survivors suing over exposure of their names",
+      "capture_run": "capture-oneoff-20261218T092805Z",
+      "capture_raw_sha256": "sha256:06cdfa23be5a6578720ddfabe461f131598aaa7af7afc7b43d873c64f6252fc0",
+      "captured_at": "2026-12-18T09:28:25.289413Z"
+    },
+    {
+      "id": "house-roll-2026-8",
+      "title": "House roll call 8 of 2026",
+      "publisher": "Office of the Clerk, U.S. House of Representatives",
+      "date": "2026-01-08",
+      "url": "https://clerk.house.gov/evs/2026/roll008.xml",
+      "pinned_path": "data/sources/epstein-files/house-roll-2026-8.xml",
+      "text_path": "data/sources/epstein-files/house-roll-2026-8.txt",
+      "pinned_sha256": "sha256:87041b8ed63b4bbbbb355c3c2f234ca74fb30f5116745db49b4097c715108519",
+      "text_sha256": "sha256:6d2b6ad9380a695fac682f8c89dbded47c711fe43689ce97b3fded1beaeb4bf1",
+      "quote": "Question: Passage, Objections of the President To The Contrary Notwithstanding",
+      "quote_span_check": "byte_exact",
+      "about": "House fails to override Trump's veto of H.R. 504",
+      "capture_status": "Fetched from the House Clerk's roll-call XML with curl on 2026-12-18; the text is a line-per-member rendering of the XML"
+    },
+    {
+      "id": "house-roll-2026-9",
+      "title": "House roll call 9 of 2026",
+      "publisher": "Office of the Clerk, U.S. House of Representatives",
+      "date": "2026-01-08",
+      "url": "https://clerk.house.gov/evs/2026/roll009.xml",
+      "pinned_path": "data/sources/epstein-files/house-roll-2026-9.xml",
+      "text_path": "data/sources/epstein-files/house-roll-2026-9.txt",
+      "pinned_sha256": "sha256:2580c2580335c97031e9e527f0cba43d534840ece671b1ebd1e7b71e0e4baf0e",
+      "text_sha256": "sha256:0d5d57d49a277228029c1ce29c375a1355bc14f8fb8fbdf2424ee5236e20d47d",
+      "quote": "Question: Passage, Objections of the President To The Contrary Notwithstanding",
+      "quote_span_check": "byte_exact",
+      "about": "House fails to override Trump's veto of H.R. 131",
+      "capture_status": "Fetched from the House Clerk's roll-call XML with curl on 2026-12-18; the text is a line-per-member rendering of the XML"
+    },
+    {
+      "id": "phang-doj-response-2026-07-02",
+      "title": "Phang v. Blanche, No. 1:26-cv-01417, entry 19",
+      "publisher": "dcd via CourtListener",
+      "date": "2026-07-02",
+      "url": "https://www.courtlistener.com/docket/73246595/19/phang-v-blanche/",
+      "pinned_path": "data/sources/epstein-files/phang-doj-response-2026-07-02.json",
+      "text_path": "data/sources/epstein-files/phang-doj-response-2026-07-02.txt",
+      "pinned_sha256": "sha256:777f769896904e9614de3af24122cb8b6ef13097bfaabc843c540c6dcab9919e",
+      "text_sha256": "sha256:79697d716d222bf8eb1b0d5115dc81a209d0ff4ca3ce7bdb0f33053162881a98",
+      "quote": "Department has not knowingly violated, nor has it ever acknowledged violating, the EFTA as it",
+      "quote_span_check": "byte_exact",
+      "about": "DOJ's response disputing that it conceded a violation",
+      "capture_status": "Fetched from the CourtListener REST API (v4 docket-entries, docket 73246595) with the API token on 2026-12-18; CourtListener docket pages are not captured as HTML (robots.txt disallows them)."
+    },
+    {
+      "id": "phang-order-2026-11-09-publish",
+      "title": "Phang v. Blanche, No. 1:26-cv-01417, entry 64",
+      "publisher": "dcd via CourtListener",
+      "date": "2026-11-09",
+      "url": "https://www.courtlistener.com/docket/73246595/64/phang-v-blanche/",
+      "pinned_path": "data/sources/epstein-files/phang-order-2026-11-09-publish.json",
+      "text_path": "data/sources/epstein-files/phang-order-2026-11-09-publish.txt",
+      "pinned_sha256": "sha256:71d12a4fa7bd3401a6562cef84dd91f3831e0a2af529ca719c213c3548f0eca8",
+      "text_sha256": "sha256:6eb0eed1c77342b84b82709bbd5411a88687d42dae32e56a8012788681cdcd02",
+      "quote": "ORDERED that Defendant shall publish in the Epstein Library",
+      "quote_span_check": "byte_exact",
+      "about": "Order to publish FBI notes DOJ had already redacted",
+      "capture_status": "Fetched from the CourtListener REST API (v4 docket-entries, docket 73246595) with the API token on 2026-12-18; CourtListener docket pages are not captured as HTML (robots.txt disallows them)."
+    },
+    {
+      "id": "phang-docket",
+      "title": "Docket, PHANG v. BLANCHE, No. 1:26-cv-01417",
+      "publisher": "dcd via CourtListener",
+      "date": "2026-12-18",
+      "url": "https://www.courtlistener.com/docket/73246595/phang-v-blanche/",
+      "pinned_path": "data/sources/epstein-files/phang-docket.json",
+      "text_path": "data/sources/epstein-files/phang-docket.txt",
+      "pinned_sha256": "sha256:5fbc40e2a1cf6fbf67db5b04b9e5c3702674aaa411109ea1b8a1e5dff3b83591",
+      "text_sha256": "sha256:80b0259ec04a65a435e2a2e4ee857b83a4db056803db5f90b3da22a821c950b9",
+      "quote": "NOTICE OF APPEAL TO DC CIRCUIT COURT as to 64 Order by TODD W. BLANCHE.",
+      "quote_span_check": "byte_exact",
+      "about": "The docket of Phang v. Blanche",
+      "capture_status": "Fetched from the CourtListener REST API (v4 dockets and docket-entries, docket 73246595) with the API token on 2026-12-18; CourtListener docket pages are not captured as HTML (robots.txt disallows them)."
     }
   ],
   "story_sources": [
@@ -1057,7 +1229,140 @@
       "label": "Phang v. Blanche (D.D.C.), DOJ's Dec. 10 status report on the foreign-language records",
       "meta": " · filed 2026-12-10",
       "usage": "The catch: six days before the veto, DOJ said it had no date to publish them"
+    },
+    {
+      "id": "collier-declaration-2026-12-10",
+      "group": "primary",
+      "label": "U.S. Justice Department (court filing), Declaration of Shantrell Nicole Collier, Phang v. Blanche",
+      "meta": " · published 2026-12-10",
+      "usage": "The catch: records DOJ itself marked responsive, unpublished"
+    },
+    {
+      "id": "doj-production-letter-2026-01-30",
+      "group": "primary",
+      "label": "U.S. Justice Department, Office of the Deputy Attorney General, Epstein Files Transparency Act: Production of Department Materials",
+      "meta": " · published 2026-01-30",
+      "usage": "What DOJ withheld and why; the 6 million is a potentially-responsive count"
+    },
+    {
+      "id": "senate-veto-list-trump",
+      "group": "primary",
+      "label": "U.S. Senate, Vetoes by President Donald J. Trump",
+      "meta": " · published 2026-12-17",
+      "usage": "His three second-term vetoes and their fate"
+    },
+    {
+      "id": "bensky-complaint-2026-12-17",
+      "group": "primary",
+      "label": "U.S. District Court for the Southern District of New York, Bensky v. Blanche, individual and class-action complaint",
+      "meta": " · published 2026-12-17",
+      "usage": "What happens next: survivors on both sides"
+    },
+    {
+      "id": "house-roll-2026-8",
+      "group": "primary",
+      "label": "House Clerk, roll call 8 of 2026",
+      "meta": " · 2026-01-08",
+      "usage": "Q4: Republicans on his other vetoes"
+    },
+    {
+      "id": "house-roll-2026-9",
+      "group": "primary",
+      "label": "House Clerk, roll call 9 of 2026",
+      "meta": " · 2026-01-08",
+      "usage": "Q4: Republicans on his other vetoes"
+    },
+    {
+      "id": "phang-doj-response-2026-07-02",
+      "group": "primary",
+      "label": "Phang v. Blanche (D.D.C.), DOJ's response disputing that it conceded a violation",
+      "meta": " · filed 2026-07-02",
+      "usage": "The catch: DOJ's side"
+    },
+    {
+      "id": "phang-order-2026-11-09-publish",
+      "group": "primary",
+      "label": "Phang v. Blanche (D.D.C.), Order to publish FBI notes DOJ had already redacted",
+      "meta": " · filed 2026-11-09",
+      "usage": "The catch: records ready but unpublished"
+    },
+    {
+      "id": "phang-docket",
+      "group": "primary",
+      "label": "Phang v. Blanche (D.D.C.), docket",
+      "meta": " · fetched 2026-12-18",
+      "usage": "DOJ's appeals"
     }
   ],
-  "story_type": "other"
+  "story_type": "other",
+  "completed_by": "claude (epstein-files author session @epstein-override, worktree 2026-12-17-congress-overrides-trump-veto-of-epstein-files-bill)",
+  "date_completed": "2026-12-18",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "45 records pinned under data/sources/epstein-files and data/sources/coverage: the bill's text and the 2025 law, Trump's veto message, the House Clerk's roll calls 333 and 379, the Senate floor log, the Blanche-Scharf letter, four filings from Phang v. Blanche, the McGee complaint, Garcia's letter, the White House fact sheet, Trump's 2024 remarks, officials' posts, and the coverage of the veto and override."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes nothing; every vote count and page count is carried as its record prints it, and the data module refuses to build unless the Republican tallies are 208-4 and 204-5."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Trump's 'already released every permissible Epstein document' was checked against the Phang v. Blanche opinion, orders and Dec. 10 status report; the Times's Dec. 17 'break' framing against the two House roll calls; The Hill's 'promises to release all' against Trump's 2024 words. The page carries no coverage section."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; its forward items (Blanche's court challenge, the Phang appeal, the Democratic majorities in January) are stated from dated records."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new subject page, The Epstein files, lists this story with the House and Senate override votes as its figures."
+    }
+  },
+  "figures": [
+    {
+      "figure": "house_override_yea",
+      "label": "House votes to override the veto",
+      "value": 415,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "house-roll-379",
+        "quote_span": "Total: yea 415, nay 5, present 0, not voting 12"
+      }
+    },
+    {
+      "figure": "senate_override_yea",
+      "label": "Senate votes to override the veto",
+      "value": 98,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "senate-floor-log-2026-12-17",
+        "quote_span": "2:01 p.m. Passed 98-1, Shall H.R.185 pass, the objections of the President of the United States to the contrary notwithstanding. Senator Tuberville voted no. Senator Murphy did not vote."
+      }
+    },
+    {
+      "figure": "house_r_passage_yea",
+      "label": "House Republicans voting for the bill on Dec. 1, before the veto",
+      "value": 208,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "house-roll-333",
+        "quote_span": "Republican: yea 208, nay 4, present 0, not voting 6"
+      }
+    },
+    {
+      "figure": "house_r_override_yea",
+      "label": "House Republicans voting to override on Dec. 17",
+      "value": 204,
+      "unit": "votes",
+      "kind": "sourced",
+      "source": {
+        "source_id": "house-roll-379",
+        "quote_span": "Republican: yea 204, nay 5, present 0, not voting 9"
+      }
+    }
+  ]
 }

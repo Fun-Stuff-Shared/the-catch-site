@@ -391,42 +391,49 @@
     },
     {
       "id": "doj-jan30-half",
-      "says": "On Jan. 30, 2026, the Justice Department said it had produced about 3.5 million of the 6 million pages it collected, and that no more would be released.",
+      "says": "On Jan. 30, 2026, the department said its release of about 3.5 million pages completed what the law required and that no more would be released; it had collected more than 6 million potentially responsive pages, including duplicates.",
       "status": "said",
       "by": "Todd Blanche, then deputy attorney general",
-      "short": "3.5 million of 6 million pages",
+      "short": "3.5 million pages released; DOJ said that was all",
       "load": [
         "figure"
       ],
       "evidence": [
         {
           "record": "cnbc-doj-release-2026-01-30",
-          "passage": "\"We're releasing more than 3 million pages today, and not the 6 million pages that we collected,\" Blanche said. \"That means that the department produced approximately 3½ million pages in compliance with the act.\""
+          "passage": "That means that the department produced approximately 3½ million pages in compliance with the act."
         },
         {
           "record": "cnbc-doj-release-2026-01-30",
           "passage": "He said that no more documents would be released."
+        },
+        {
+          "record": "doj-production-letter-2026-01-30",
+          "passage": "Today's production marks the Department's compliance"
+        },
+        {
+          "record": "doj-production-letter-2026-01-30",
+          "passage": "necessarily means that the number of non-duplicative, responsive pages is"
         }
       ]
     },
     {
       "id": "doj-withheld-privilege",
-      "says": "Among the records the department held back were ones it said were covered by attorney-client and other privileges.",
-      "status": "said",
-      "by": "The Justice Department",
+      "says": "The department withheld or redacted about 200,000 pages on privileges such as attorney-client privilege.",
+      "status": "fact",
       "load": [
         "spine"
       ],
       "evidence": [
         {
-          "record": "cnbc-doj-release-2026-01-30",
-          "passage": "documents covered by attorney-client privilege and other privileges"
+          "record": "doj-production-letter-2026-01-30",
+          "passage": "approximately 200,000 pages have been redacted or withheld based on various privileges."
         }
       ]
     },
     {
       "id": "phang-conceded",
-      "says": "In June, a federal judge in Washington ruled for the journalist Katie Phang in her suit under the first law, writing that the Attorney General had conceded he was violating it.",
+      "says": "In June, a federal judge in Washington ruled for the journalist Katie Phang in her suit under the first law; because the department had not answered her arguments that it was violating the law, he treated them as conceded. The department says it has never acknowledged violating the law.",
       "status": "fact",
       "load": [
         "catch"
@@ -434,11 +441,19 @@
       "evidence": [
         {
           "record": "phang-pi-opinion-2026-06-25",
-          "passage": "Attorney General conceded that he is in violation of the Act."
+          "passage": "as a journalist covering the Epstein story"
+        },
+        {
+          "record": "phang-pi-opinion-2026-06-25",
+          "passage": "By not responding substantively, the Attorney General has conceded Ms. Phang’s merits arguments"
         },
         {
           "record": "phang-pi-opinion-2026-06-25",
           "passage": "For the foregoing reasons, the Court GRANTS Ms. Phang’s Motion for Preliminary Injunction"
+        },
+        {
+          "record": "phang-doj-response-2026-07-02",
+          "passage": "Department has not knowingly violated, nor has it ever acknowledged violating, the EFTA as it"
         }
       ]
     },
@@ -949,6 +964,105 @@
         {
           "record": "mcclintock-post-2026-12-17",
           "passage": "The President was right to veto this legislation and has substantial grounds to challenge it constitutionally."
+        }
+      ]
+    },
+    {
+      "id": "override-two-thirds",
+      "says": "Overriding a veto takes a two-thirds vote in both the House and the Senate.",
+      "status": "fact",
+      "load": [],
+      "evidence": [
+        {
+          "record": "hill-cotton-2026-12-17",
+          "passage": "A two-thirds vote in both chambers of Congress is required to override a presidential veto."
+        }
+      ]
+    },
+    {
+      "id": "foreign-responsive",
+      "says": "By Dec. 10, department lawyers had marked 5,724 foreign-language Epstein records as responsive to the law, and the department was still finding reviewers fluent in those languages to black out victims' information before publishing them.",
+      "short": "5,724 records marked responsive, not yet published",
+      "status": "said",
+      "by": "The Justice Department, in a sworn declaration",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "collier-declaration-2026-12-10",
+          "passage": "individual records tagged as foreign language. Department attorneys have viewed 7,296 records, including 6,251 of the foreign language files and marked 5,724 of those as responsive."
+        },
+        {
+          "record": "collier-declaration-2026-12-10",
+          "passage": "the Department is identifying attorney reviewers who have proficiency in the relevant languages to complete the redaction process."
+        }
+      ]
+    },
+    {
+      "id": "notes-publish-order",
+      "says": "In November the judge ordered the department to publish three sets of FBI interview notes that it had already redacted itself; the department appealed.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "phang-order-2026-11-09-publish",
+          "passage": "Since Defendant states that the handwritten notes have been redacted pursuant to the Attorney Review Protocol for Epstein Files, the Court will ORDER Defendant to publish the redacted documents in the Epstein Library."
+        },
+        {
+          "record": "phang-docket",
+          "passage": "NOTICE OF APPEAL TO DC CIRCUIT COURT as to 64 Order by TODD W. BLANCHE."
+        }
+      ]
+    },
+    {
+      "id": "jan-vetoes-sustained",
+      "says": "In January, when the House voted on Trump's two other second-term vetoes, 24 and 35 Republicans voted to override, and both vetoes stood.",
+      "status": "fact",
+      "load": [
+        "spine",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "house-roll-2026-8",
+          "passage": "Republican: yea 24, nay 188"
+        },
+        {
+          "record": "house-roll-2026-9",
+          "passage": "Republican: yea 35, nay 177"
+        },
+        {
+          "record": "senate-veto-list-trump",
+          "passage": "The House sustained the veto on Jan 8, 2026 by vote No. 9 (248-177)."
+        },
+        {
+          "record": "senate-veto-list-trump",
+          "passage": "The House sustained the veto on Jan 8, 2026 by vote No. 8 (236-188)."
+        }
+      ]
+    },
+    {
+      "id": "bensky-sued",
+      "says": "Three other survivors sued the same day, saying the department failed to black out victims' names, including 180 of 350 names their lawyers had given it.",
+      "status": "alleged",
+      "by": "Danielle Bensky, Marina Lacerda and Enisa Berisha",
+      "load": [],
+      "evidence": [
+        {
+          "record": "bensky-complaint-2026-12-17",
+          "passage": "Department of Justice’s (“DOJ”) failure to properly redact the personally identifying and other sensitive information of the victims of Jeffrey Epstein"
+        },
+        {
+          "record": "bensky-complaint-2026-12-17",
+          "passage": "Nevertheless, the DOJ failed to redact 180 of those 350 names, more than half, in at least one document."
+        },
+        {
+          "record": "bensky-complaint-2026-12-17",
+          "passage": "Filed 12/17/26"
         }
       ]
     }
