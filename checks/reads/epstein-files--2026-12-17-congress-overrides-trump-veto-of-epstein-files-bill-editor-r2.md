@@ -2,7 +2,7 @@
 
 - must fix: 8
 - page: sha256:6aafa2b50e19166039415b5b85eefd93ef1a99e9bead4929eb225d7d943102fe
-- closed: sha256:b0b6830cfa7ed4af49b337a4feb4c67b5b6ff8e84f19e276930af029c496856a
+- closed: sha256:0f41db2bb54c08c4103ebc0a4cf90476295fa8a2989562d2d6e91dc21607ed59
 - read: 2026-12-18T10:40:16+00:00
 - model: opus
 - story type: other
@@ -233,7 +233,7 @@ What the story view says now that it did not when it was read (- before, + now).
 -"Yeah, yeah, I would."
 -In office, he called the case a Democratic hoax and fought the first bill before signing it. His department then declared the job done, and when Congress passed a second bill to enforce the first, he vetoed it. He said he would release the files, signed the law ordering it, and then blocked the law written to make it happen.
 +"Yeah. Yeah, I would."
-+In office, he called the case a Democratic hoax and fought the first bill before signing it. His department then declared the job done, and when Congress passed a second bill to enforce the first, he vetoed it. He said he would release the files, signed the law ordering it, and then vetoed the law written to make it happen.
++In office, he called it the Democrats' "Jeffrey Epstein Hoax" and fought the first bill before signing it. His department then declared the job done, and when Congress passed a second bill to enforce the first, he vetoed it. He said he would release the files, signed the law ordering it, and then vetoed the law written to make it happen.
 -Lawmakers had widely expected Trump to let the bill become law without signing it. Instead he called it unconstitutional, said it would expose victims and tie up the Justice Department, and objected that it would make a crime of department and FBI officials doing their jobs. Before the veto, the department had called the bill "deeply flawed" and told congressional leaders it was unconstitutional.
 -He also wrote that Congress had never before let state officials sue federal officials over how they carry out federal law. But he had signed a law that does part of that: the Laken Riley Act, in January 2025, lets state attorneys general sue federal officials over some immigration decisions, and Massie says his bill copied it.
 -Some Republicans see other reasons. Rep. Thomas Massie of Kentucky, who sponsored the bill and lost his primary to a Trump-backed challenger, says Trump is "afraid of these files"; Rep. Anna Paulina Luna of Florida blames the Justice Department's advice.
