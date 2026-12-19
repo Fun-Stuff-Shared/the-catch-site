@@ -1,0 +1,211 @@
+# A gunman in swastika armor kills a volunteer guard at a Milwaukee mosque: the record
+
+Every fact line ends with its source: the record id and the record's words in square brackets, or `[lead: URL]` for something found but not admitted, with the reason. A fact with neither is not in the record.
+
+The Milwaukee Police Department publishes no text of its own that could be captured; its Dec. 11 release reaches this record through Reason's quotation of it, and its later statements through the Journal Sentinel, Fox News and We Are Milwaukee. The gunman's document is described here only through outlets that obtained it (AP, Newsweek, the Journal Sentinel); it was not captured, and police had not verified it as of Dec. 12. The livestream was not viewed.
+
+## The explanations
+
+Question 1: why did he do it, and what fed it?
+- A. His own white-supremacist, neo-Nazi ideology, built online: race grievances about a "white race" being replaced, swastika armor, a Christchurch-style livestream (police, officials quoted by UPI, ISD). If true: the armor and writings carry neo-Nazi material; the writing targets Muslims as replacers. Should not find: a text with no ideology, or a non-racial motive.
+- B. Mainstream anti-Muslim political rhetoric fed it: Republicans calling Muslims invaders and El-Sayed a "jihadist" built a "permission structure" (Mamdani, the Muslim Caucus, CAIR, Sarsour). If true: his writing echoes that rhetoric or its targets. Should not find: a writing that names only fringe sources and rejects mainstream politics.
+- C. A media figure inspired him: the document dedicates the attack to Piers Morgan as his "main source of info and inspiration" (the document, via Newsweek). If true: Morgan's content is echoed. Should not find: a dedication with no link to anything Morgan said.
+- D. He was part of the week's coordinated threat wave against mosques (implied by CAIR's "tragically predictable" framing; Tlaib's "coordinated effort"). If true: a shared sender, wording or timing; Wisconsin among the targets; investigators linking them. Should not find: "not immediately clear whether related."
+- E. A lone, disturbed young man with no real ideology, naming famous people for attention (Morgan's "sick, lost, delusional loner"). If true: no coherent ideology, no planning. Should not find: months of planning and a worked-out racial program.
+
+| Evidence | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Police recovered "ballistic armor with a swastika" [ap-milwaukee-attack-2026-12-11: "wearing ballistic armor with a swastika on it"] | C | | | | I: an ideological emblem worn into the attack, independent of the document |
+| Officials: the writing "references new-Nazi and militant ideologues" and showed "anti-Muslim hate and replacement conspiracy theories" [upi-livestream-2026-12-12: "The writing indicated the attack was based on anti-Muslim hate and replacement conspiracy theories, officials said."] | C | C | | | I |
+| Document: planned for months, quit his job, gathered weapons, planned the livestream [ap-milwaukee-attack-2026-12-11: "said he planned the attack for months and had quietly quit his job, been acquiring weapons and planned to livestream his attack"] | C | | | | I |
+| Document repeatedly invokes the "Great Replacement" [newsweek-writings-2026-12-11: “Throughout, the author repeatedly invokes the "Great Replacement,"”] | C | C | | | I |
+| Document criticizes "Trump's MAGA supporters, liberals and modern-day Christians" [newsweek-writings-2026-12-11: "The author also criticizes both ends of the American political spectrum"] | C | I, for a version in which he acted for Republicans; no bearing on the climate version | | | |
+| Document names Mamdani and Sadiq Khan as destroying their cities through demographic change [newsweek-writings-2026-12-11: "accusing the two Muslim politicians of destroying their cities by facilitating demographic changes"] | C | C | | | |
+| Document names Morgan but "does not identify any specific comments or interviews by Morgan" [newsweek-writings-2026-12-11: "does not identify any specific comments or interviews by Morgan that influenced the writer"] | | | no support | | C |
+| CAIR on the threat emails, Dec. 9: "nothing more than intimidation tactics" [cair-threat-probe-2026-12-09: "Although we believe these threats are nothing more than intimidation tactics"]; AP: link "not immediately clear" [ap-milwaukee-attack-2026-12-11: "It was not immediately clear whether Friday’s shooting was related."] | | | | no support | |
+| Police: not yet verified the document [jsonline-identified-2026-12-12: "Law enforcement are aware of the document and investigating it, but have yet to verify its authenticity"] | qualifies every document row | | | | |
+
+Survives: A, on the armor alone, which police recovered, and the officials' description of the writing. B survives as a claim about the climate: no record can rule it in or out, because it is a claim about influence, and the document cuts both ways (it attacks Trump's supporters and also names the Muslim politicians his critics say were targeted by GOP rhetoric). Ruled out: E, by the swastika armor and the officials' account of the writing; the document's months of planning add to it. Unproven: C (the dedication names no content; Morgan says it was a taunt); D (no record links the emails to him; where its evidence would be, the FBI's statements and CAIR's own lists, nothing links them, and CAIR itself called the emails intimidation). The result turns on the armor row (police, primary) and the officials' description of the writing; it would change only if police found the armor was not his, which nothing suggests. The document rows rest on an unverified text, which is the one qualifier: the page attributes what the document says to the document, "a document police have not verified."
+
+So the page states as its finding that the attack was a white-supremacist attack on Muslims; it attributes the B dispute to its holders.
+
+Question 2: who stopped him?
+- A. An armed bystander who happened to be there (the police chief's "armed individual who observed the shooting"; The Hill, USA Today, the Journal Sentinel, Newsweek, Fox News, Trump's "happened to be standing there").
+- B. The mosque's second volunteer guard on duty that Friday (Perry, Sarsour, Clark; a senior law-enforcement official to CNN).
+- C. A worshipper who grabbed the gunman's own rifle (a question put to Sarsour, which he could not answer).
+
+| Evidence | A | B | C |
+|---|---|---|---|
+| Police release: "An armed individual who observed the shooting, engaged the suspect, and shot him" [mpd-release-via-reason-2026-12-16: "An armed individual who observed the shooting, engaged the suspect, and shot him, stopping the threat."] | C | C | C |
+| Perry: "another person working security fired the shots" [ap-mosque-leaders-2026-12-12: "Perry confirmed that another person working security fired the shots that stopped the gunman"] | I | C | |
+| Senior law-enforcement official to CNN: a second volunteer guard, a longtime member [cnn-second-guard-2026-12-13: "a second volunteer security guard, a longtime member of the mosque whose identity has not been released, shot the attacker, according to a senior law enforcement official"] | I | C | |
+| Video: a man behind a column "returns fire" [nyt-what-to-know-2026-12-12: "then takes aim at a man hiding behind a column, who returns fire"] | | C | I |
+| His lawyer: he "possessed a legal semiautomatic firearm" [dailycaller-guard-lawyer-2026-12-17: "his client possessed a legal semiautomatic firearm"] | | C | I |
+
+Survives: B. Ruled out: A as a passerby, by Perry and the law-enforcement official; C by the video and his lawyer. The police release fits all three and decides nothing. The deciding rows are Perry's statement (the mosque's own) and CNN's law-enforcement source; the result would change only if police named a stranger, which no record suggests.
+
+Question 3 (record, not dispute): what do officials call it? MPD calls it a "targeted attack on the Muslim community" and investigates it as a hate crime and a homicide; police and the FBI had not called it terrorism as of Dec. 17 [wemilwaukee-terrorism-label-2026-12-17: "The Milwaukee Police Department is investigating the attack as a hate crime and a homicide, a department spokesperson said."]. Mosque leaders asked that it be called terrorism [ap-mosque-leaders-2026-12-12: "called for law enforcement and elected officials to characterize the previous day’s attack as an act of terrorism"].
+
+Question 4 (platform): did Kick stop the stream, and where did the video spread?
+- A. Kick acted within a minute (Kick's CEO). B. The stream ran for minutes; the spread happened on X, not Kick.
+
+| Evidence | A | B |
+|---|---|---|
+| Kick's statement: "The broadcast ended minutes after the attack commenced" [jsonline-identified-2026-12-12: "The broadcast ended minutes after the attack commenced."] | I, for 60 seconds from the attack | C |
+| Kick's CEO: "within 60 seconds of the occurrence" [x-craven-via-nawfal-2026-12-13: "We had taken action on that stream within 60 seconds of the occurrence."] | C | |
+| Content found "through a report" [cbs58-kick-2026-12: "the content was identified through a report"] | | C |
+| ISD: 20 X posts, 18.8 million views in five hours; no raw footage found on TikTok, Facebook or Instagram [isd-virality-2026-12-12: "Analysts identified 20 posts of the livestreamed attack video, which collectively received 18.8 million views in the first five hours."] | | C |
+
+Survives: B. A is ruled out as stated against the attack's start by Kick's own written statement; the CEO's "occurrence" may mean the report, which nobody has timed. How many watched live is unknown: Kick did not say [rollingstone-punchline-2026-12: "The company didn’t say how many people watched live."].
+
+## The story
+
+1. On Dec. 11, a 19-year-old in swastika-marked armor, livestreaming on Kick, opened fire outside Milwaukee's Islamic Da'wa Center during Friday prayers, killing a volunteer guard and wounding another man before a second volunteer guard shot him dead.
+2. The man killed was David "Dawud" Alston, 21, who had taken a security shift at the mosque he grew up in; the gunman was Kaiden Fitterer of Edgerton, Wisconsin.
+3. It came in a year in which CAIR counted more than double the attacks on mosques of 2025, and two days after emailed bomb threats to mosques in at least 14 states that no record ties to him.
+4. Police call it a targeted attack on Muslims and his armor and writing are white supremacist; what is disputed is whether Republican anti-Muslim rhetoric fed it, as Muslim leaders and Democrats say and the Republican Party rejects.
+5. Police and the FBI are still investigating whether he had help, the district attorney must rule on the guard who shot him, and with the gunman dead no trial will test the evidence.
+
+## The plan
+
+Headline: set last, once the page exists. Working: "Gunman livestreams attack on Milwaukee mosque, killing a volunteer guard."
+
+What a stranger needs first:
+- The Da'wa Center is one of Milwaukee's oldest mosques, about half its congregants Black: where the mosque is first named [ap-milwaukee-attack-2026-12-11: "about half of its congregants are African American"].
+- Mosques like this one guard themselves with armed volunteers, on a rota: where the guards first appear [ap-mosque-leaders-2026-12-12: "All of our security individuals are all volunteers."].
+- The year: San Diego in May, Texas arsons, CAIR's count: in How it came to this [nyt-mosque-attacks-2026-12-11: "In May, two teenagers shot and killed three people at the Islamic Center of San Diego"].
+- The livestream-and-manifesto pattern began at Christchurch in 2019: a clause where the livestream is first named [isd-virality-2026-12-12: "the man who killed 51 Muslim worshippers in New Zealand in 2019"].
+- The midterms: Trump called El-Sayed a "jihadist"; a record eight Muslims were elected: in The sides [ap-year-of-trauma-2026-12-12: "calling him a “jihadist” who was “on the side of the terrorists.”"].
+
+What happened (sentence 1, and the catch stated once):
+1. What happened? The attack, in the parking lot, during prayers; one killed, one wounded; the gunman shot by the mosque's second volunteer guard before he got inside [nbc-what-we-know-2026-12-12: "The gunman was shot before he could enter the mosque."].
+2. Who was he? 19, from Edgerton, armor with a swastika; his writing, which police have not verified, is white supremacist [jsonline-identified-2026-12-12: "but have yet to verify its authenticity"].
+3. Where does it stand? A hate-crime and homicide investigation; no trial possible [wemilwaukee-terrorism-label-2026-12-17: "Because the gunman is dead, federal prosecutors cannot bring charges against him."].
+
+The people (sentence 2): opens on who David Alston was.
+1. 21, Dawud, grew up at the mosque, stepson of an imam [cnn-second-guard-2026-12-13: "Alston, the stepson of an imam, grew up at the mosque"].
+2. Why was he on guard? The mosque's volunteers rotate each Friday; he took the post that day [ap-mosque-leaders-2026-12-12: "He said Alston volunteered and took his spot during the prayer service."].
+3. The wounded man: Antonio McGee, 40 [ap-mosque-leaders-2026-12-12: "When we locked eyes, instantly, he opened fire"].
+4. The guard who stopped him: unnamed, a longtime member, has a lawyer, not yet formally cleared [dailycaller-guard-lawyer-2026-12-17: "had not yet been cleared by authorities"].
+5. The gunman: Fitterer, 2025 Milton High graduate, no adult arrests, legally able to buy the rifle and armor [jsonline-identified-2026-12-12: "it appears he would have been legally permitted to purchase and possess a rifle and body armor"].
+
+How it came to this (sentence 3): opens on whether the attack came out of nowhere.
+1. CAIR's count of attacks on mosques: 70 by Dec. 9, 89 by Dec. 17 [ap-mosque-security-grants-2026-12-18: "identifying 89 incidents this year through Dec. 17"].
+2. The threat emails, Dec. 9, at least 14 states; CAIR then called them intimidation [cair-threat-probe-2026-12-09: "Although we believe these threats are nothing more than intimidation tactics"].
+3. Is there a link? None shown [ap-milwaukee-attack-2026-12-11: "It was not immediately clear whether Friday’s shooting was related."].
+4. Security money: Muslim groups got 3.8 percent of $850 million in federal security grants [ap-mosque-security-grants-2026-12-18: "Muslim groups got 3.8% of the $850 million in safety grants"].
+
+The sides (sentence 4): opens on what is and is not in dispute.
+1. Not in dispute: a white-supremacist attack on Muslims (Q1 result).
+2. The rhetoric camp, in its words: Mamdani's "permission structure"; the Muslim Caucus [congress-muslim-caucus-2026-12-11: "they contribute to a climate in which hatred and violence can flourish"].
+3. The Republican answer: the RNC [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms"].
+4. What the document cuts both ways on: attacks Trump's MAGA supporters; names Mamdani and Khan [newsweek-writings-2026-12-11: "The author also criticizes both ends of the American political spectrum"].
+5. Morgan: the dedication; his reply [hill-piers-morgan-2026-12-15: "took some sick pleasure in trying to embarrass or insult me on the way out"].
+
+The Catch: opens on who stopped the gunman.
+1. Coverage and the president called him an "armed bystander" who "happened to be standing there" [hill-piers-morgan-2026-12-15: "before an armed bystander shot and killed Fitterer"]; [aljazeera-trump-2026-12-13: "a very brave person that happened to be standing there"].
+2. He was the mosque's second volunteer guard on duty (Q2 result) [cnn-second-guard-2026-12-13: "a second volunteer security guard, a longtime member of the mosque"].
+3. Why it matters: not luck but a volunteer rota mosques run because they lack paid security [nyt-bystander-2026-12-12: "has relied on volunteers, instead of paid security teams, to protect congregants"].
+
+The video (Q4): opens on what happened to the livestream.
+1. Kick: new account, ended "minutes after", banned under its terrorism policy; did not say how many watched [cbs58-kick-2026-12: "The channel was permanently banned and removed under the platform's terrorism policy"].
+2. Spread on X: 18.8 million views in five hours; X served it to a test account set up as a 15-year-old [isd-virality-2026-12-12: "a new account registered as a 15-year-old boy was served livestreamed attack footage by X’s recommender algorithm"].
+3. X did not respond to NPR; X left the industry's counterterrorism consortium [npr-x-viral-2026-12-17: "X did not respond to my questions about the reposting of that video."].
+
+What happens next (sentence 5):
+1. The investigation: planning, guns, help [wisn-investigation-2026-12-17: "It is unclear at this point how long Fitterer had been planning the attack, where he got the guns and whether he was working alone."].
+2. The DA's ruling on the guard [wisn-investigation-2026-12-17: "which is considered a formality"].
+3. No trial [wisn-investigation-2026-12-17: "Because there is not likely to be a trial, many of the details may never be public."].
+
+Background held: the Jake Lang confrontation on Dec. 12 and the GiveSendGo fundraiser; Omar's unverified claim of threats; Moore's Congressional Record remarks; the Sharia-Free America Caucus; the arsons in Texas and pigs in Georgia; the NYT count of armed civilian stops (29 of 634); the memes about the gunman; Kick's CEO's 60-second line beyond the one row; the funeral; the $600,000 fundraiser.
+
+## The event
+
+On Friday, Dec. 11, 2026, at about 1:18 p.m., a 19-year-old drove to the Milwaukee Islamic Da'wa Center on North Teutonia Avenue during Friday prayers, got out with a rifle and opened fire in the parking lot [nbc-what-we-know-2026-12-12: "Police were first called to the mosque at 1:18 p.m. local time, Norman said."]. He killed one man and wounded another, then was shot by an armed man before he could enter, and died at a hospital [nbc-what-we-know-2026-12-12: "The gunman was shot before he could enter the mosque."]. Police recovered rifles, magazines and armor with a swastika on it, and called it a targeted attack on the Muslim community [ap-milwaukee-attack-2026-12-11: "wearing ballistic armor with a swastika on it"]. A law-enforcement official told CNN the gunman was shot about 30 seconds into the attack [cnn-second-guard-2026-12-13: "security shot the gunman roughly 30 seconds into the attack"].
+
+## The people it happens to
+
+- David Alston, 21, known as Dawud, killed; the medical examiner confirmed his identity [nbc-what-we-know-2026-12-12: "The victim who was killed was David Alston, 21, the Milwaukee County Medical Examiner’s office confirmed."]. Stepson of an imam, grew up at the mosque [cnn-second-guard-2026-12-13: "Alston, the stepson of an imam, grew up at the mosque"]. Perry said he took Perry's post that Friday, for the first time [upi-livestream-2026-12-12: "Alston volunteered to act as a security guard Friday for the first time"]; his aunt said he drove from Chicago on weekends to volunteer as a guard [nbc-what-we-know-2026-12-12: "he would drive to Milwaukee from Chicago, where he lives, to volunteer as a security guard on the weekends"]. The two accounts differ on whether it was his first shift.
+- Antonio McGee, 40, wounded in the arm, sitting on a wall at the lot's edge [ap-mosque-leaders-2026-12-12: "When we locked eyes, instantly, he opened fire"].
+- The man who shot the gunman: a second volunteer guard, a longtime member, unnamed [cnn-second-guard-2026-12-13: "a second volunteer security guard, a longtime member of the mosque whose identity has not been released, shot the attacker, according to a senior law enforcement official"]; not physically hurt [ap-mosque-leaders-2026-12-12: "He did not name the person but said he was not physically injured"].
+- Kaiden Fitterer, 19, of Edgerton; police confirmed his name Dec. 12 [jsonline-identified-2026-12-12: "Sgt. Jamar Lucky, Milwaukee police's public information officer, confirmed the shooter's identity to the Milwaukee Journal Sentinel on Dec. 12."]; wrestled for Milton High [nyt-suspect-2026-12-11: "Mr. Fitterer, 19, lived in Edgerton, Wis., where he wrestled for Milton High School."]; never arrested as an adult [jsonline-identified-2026-12-12: "A Wisconsin Department of Justice background check showed he has never been arrested as an adult."].
+- About 150 people were inside [nyt-what-to-know-2026-12-12: "One worshiper, Keenan Brown, said there were around 150 men, women and children inside the building when the shooting began."].
+
+## How it came to this
+
+| Date | What happened | Source |
+|---|---|---|
+| 2019 | Christchurch: the livestream-and-manifesto pattern | [isd-virality-2026-12-12: "the man who killed 51 Muslim worshippers in New Zealand in 2019"] |
+| May 2026 | Two teenagers kill three at the Islamic Center of San Diego | [nyt-mosque-attacks-2026-12-11: "In May, two teenagers shot and killed three people at the Islamic Center of San Diego"] |
+| Nov. 2026 | Midterms: Trump calls El-Sayed a "jihadist"; a record eight Muslims elected | [ap-year-of-trauma-2026-12-12: "a record eight Muslims elected to Congress"] |
+| Dec. 1 | Fires at two Texas mosques | [nyt-mosque-attacks-2026-12-11: "On Dec. 1, fires broke out at two mosques less than 20 miles apart in Texas’ Rio Grande Valley."] |
+| Dec. 9 | Emailed threats to mosques and schools in at least 14 states; CAIR counts 70 incidents for the year | [cair-threat-probe-2026-12-09: "threatening emails sent to dozens of mosques and Islamic private schools in at least 14 different states earlier today"] |
+| Dec. 11 | The attack | above |
+| Dec. 12 | Police confirm the gunman's name; mosque reopens | [jsonline-identified-2026-12-12: "confirmed the shooter's identity"] |
+| Dec. 15 | Alston's funeral | [ap-alston-funeral-2026-12-15: "Hundreds gathered Tuesday at the funeral of a 21-year-old who was killed at a Milwaukee mosque last week"] |
+
+## Why: the stated reasons
+
+- The gunman's own, as described by those who obtained his document (unverified by police): race grievances over the "white race"; the "Great Replacement"; months of planning [ap-milwaukee-attack-2026-12-11: "contains a litany of race-based grievances over what the man says are demographic changes in the United States harming the"]; [newsweek-writings-2026-12-11: “Throughout, the author repeatedly invokes the "Great Replacement,"”].
+- Officials: the writing referenced neo-Nazi and militant ideologues [upi-livestream-2026-12-12: "Fitterer posted a link to a livestream of the shooting on Telegram and to his own writing, which references new-Nazi and militant ideologues."].
+
+## The sides
+
+- Rhetoric fed it: Mamdani [mtp-mamdani-2026-12-13: "creates a permission structure for this kind of violence"]; the Muslim Caucus [congress-muslim-caucus-2026-12-11: "When elected officials demonize Muslims, question our belonging, and portray our faith as a threat, they contribute to a climate in which hatred and violence can flourish."]; El-Sayed [ap-year-of-trauma-2026-12-12: "It appears that the terrorist had been radicalized by online extremism and anti-Muslim hate speech"]; Sarsour [guardian-details-2026-12-12: "because of the amount of hate language that politicians have been using against Muslims and other minorities"].
+- The Republican Party: [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms, unlike Democrats who allow hardened criminals to terrorize New York City"]. No Wisconsin Republican statement was found (see Unknowns).
+- Morgan: the dedication was likely a taunt, though rhetoric "played a part" [hill-piers-morgan-2026-12-15: "vitriol on social media and divisive political rhetoric both played a part"].
+- Both sides agree it was a hateful act; the RNC "condemns" it. What they fight about is responsibility for the climate.
+
+## The numbers
+
+| Figure | What it counts | As of | Source |
+|---|---|---|---|
+| 70 vs 33 | CAIR-documented incidents targeting Islamic places of worship, 2026 vs 2025 | Dec. 9 | [cair-threat-probe-2026-12-09: "CAIR also released a report documenting 70 incidents targeting Islamic places of worship nationwide in 2026 to date."] |
+| 89 | CAIR preliminary count of incidents targeting Islamic institutions in 2026 | Dec. 17 | [ap-mosque-security-grants-2026-12-18: "identifying 89 incidents this year through Dec. 17"] |
+| at least 14 states, dozens of institutions | Threat emails, CAIR's first count | Dec. 9 | [cair-threat-probe-2026-12-09: "in at least 14 different states"] |
+| more than 100 mosques and schools, dozens of states | Same emails, CAIR's count the day of the attack | Dec. 11 | [cair-tragically-predictable-2026-12-11: "targeting more than 100 mosques and Islamic schools across dozens of states just this week"] |
+| 29 states | CAIR officials' count, as reported | Dec. 12 | [ap-year-of-trauma-2026-12-12: "CAIR officials said scores of mosques and Islamic schools in 29 states received bomb threats"] |
+| 18.8 million | Views of 20 X posts of the video in five hours | Dec. 11–12 | [isd-virality-2026-12-12: "collectively received 18.8 million views in the first five hours"] |
+| 8.3 million | Views on X of the document, in part or whole, in nine hours | Dec. 11–12 | [isd-virality-2026-12-12: "were seen over 8.3 million times in the first nine hours after the attack"] |
+| 3.8% of $850 million | Federal safety grants to Muslim groups, Jan. 2017–May 2026, per CAIR's letter | Dec. 18 | [ap-mosque-security-grants-2026-12-18: "Muslim groups got 3.8% of the $850 million in safety grants from January 2017 to May 2026."] |
+| 29 of 634 | Active attacks 2000–2025 ended by a civilian shooting the attacker (ALERRT) | 2025 | [nyt-bystander-2026-12-12: "only 29 ended when a civilian shot the attacker"] |
+
+## What coverage says that the records do not
+
+- "Armed bystander": The Hill [hill-piers-morgan-2026-12-15: "before an armed bystander shot and killed Fitterer"], USA Today [usatoday-omar-2026-12-15: "who was fatally shot by an armed bystander"], the Journal Sentinel [jsonline-identified-2026-12-12: "before being fatally shot by a bystander"]; Trump [aljazeera-trump-2026-12-13: "a very brave person that happened to be standing there"]. The man was the mosque's second volunteer guard on duty [cnn-second-guard-2026-12-13: "a second volunteer security guard, a longtime member of the mosque"]; [ap-mosque-leaders-2026-12-12: "another person working security fired the shots that stopped the gunman"]. The police release's "armed individual who observed the shooting" is accurate but does not say he was on guard.
+- AP's funeral story says Alston guarded "alongside Antonio McGee" [ap-alston-funeral-2026-12-15: "Alston had volunteered for a shift guarding the building that day alongside Antonio McGee"]; AP's own Dec. 12 story says McGee was sitting on a wall and the guard who stopped the gunman was not physically injured [ap-mosque-leaders-2026-12-12: "He did not name the person but said he was not physically injured"], so McGee, who was shot, was not that guard. The same story says "The shooter died at the scene" [ap-alston-funeral-2026-12-15: "The shooter died at the scene."]; police said he died at a hospital [nbc-what-we-know-2026-12-12: "The gunman was shot before he could enter the mosque."].
+- WISN's live page says the DA "ruled it self-defense, and the man was cleared" [wisn-latest-2026-12-18: "The Milwaukee District Attorney's office reviewed the case, ruled it self-defense, and the man was cleared of all charges."]; WISN's own Dec. 17 report says the ruling is still to come [wisn-investigation-2026-12-17: "The district attorney's office must officially determine that the mosque member's actions were actions were justified as self-defense"], and the guard's lawyer said Dec. 17 he had not been cleared [dailycaller-guard-lawyer-2026-12-17: "the guard had not been cleared of criminal charges while online threats and attacks continued against him"]. No DA record was found.
+- "Threats against 100+ mosques": CAIR's Dec. 11 figure [cair-tragically-predictable-2026-12-11: "targeting more than 100 mosques and Islamic schools across dozens of states just this week"] grew from its Dec. 9 "dozens ... in at least 14 different states" [cair-threat-probe-2026-12-09: "dozens of mosques and Islamic private schools in at least 14 different states"]; ISD says "at least 17 states" [isd-virality-2026-12-12: "a series of violent threats being sent to mosques in at least 17 states"]. The figure is CAIR's and moved; it counts emails, not attacks; nothing ties the emails to the gunman.
+- Kick's CEO: "within 60 seconds" [x-craven-via-nawfal-2026-12-13: "We had taken action on that stream within 60 seconds of the occurrence."] against Kick's own statement [jsonline-identified-2026-12-12: "The broadcast ended minutes after the attack commenced."].
+
+## What is next
+
+- The investigation into his planning, guns and any help [wisn-investigation-2026-12-17: "whether he was working alone"]; FBI counterterrorism agents looking for associates [cnn-second-guard-2026-12-13: "Counterterrorism agents from the FBI are also digging into the gunman’s past"].
+- The DA's ruling on the guard [wisn-investigation-2026-12-17: "which is considered a formality"].
+- No trial [wemilwaukee-terrorism-label-2026-12-17: "Because the gunman is dead, federal prosecutors cannot bring charges against him."]; the FBI could still call it terrorism (same record).
+
+## Reactions
+
+- Trump [aljazeera-trump-2026-12-13: "We are learning more about it, but it is a terrible thing"].
+- CAIR asked for a hate-crime investigation [cair-tragically-predictable-2026-12-11: "investigate it as a potential hate crime"].
+- The Muslim Caucus asked DOJ and the FBI to investigate anti-Muslim motive [congress-muslim-caucus-2026-12-11: "We call on the Department of Justice and the FBI to conduct a swift and thorough investigation, including into anti-Muslim motive."].
+- Omar said the gunman had sent her threats; USA Today and the Post could not confirm [usatoday-omar-2026-12-15: "Neither the Post nor USA TODAY could immediately determine whether Fitterer made the posts."].
+
+## Unknowns
+
+- How many watched the stream live: Kick did not say (Rolling Stone, above); searched Kick's statement in the Journal Sentinel and CBS 58.
+- The DA's ruling on the guard: searched WISN, Daily Caller, the grok sweep; no DA release found.
+- Whether he had help, where he got the guns: WISN Dec. 17, above.
+- Whether police have authenticated the document: last word Dec. 12, not verified (Journal Sentinel).
+- A Wisconsin Republican statement: the grok sweep found none; the RNC's is the party's reply on record.
+- Whether the threat emails reached the Da'wa Center: CAIR's Dec. 9 state list does not include Wisconsin [cair-threat-probe-2026-12-09: "Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania, Texas, Oklahoma, Kentucky, Georgia and, California"].
+
+## Leads not admitted
+
+- [lead: https://www.newsbreak.com/deltias-gaming-378674616/5066809872388-we-had-taken-action-on-that-stream-within-60-seconds-kick-ceo-addresses-milwaukee-shooting-broadcast-live-on-the-platform] Kick CEO; duplicate of the X post admitted.
+- [lead: https://en.wikipedia.org/wiki/2026_Milwaukee_mosque_shooting] Wikipedia; not a record; used only for leads.
+- [lead: https://www.wisn.com/article/what-we-know-about-kaiden-fitterer-suspect-in-mke-mosque-shooting/74699262] Wisconsin DOJ "not on its radar"; captured but not needed.
+- [lead: https://washingtonmonthly.com/2026/12/18/how-gun-laws-prevent-tracing-milwaukee-shooting/] Trump's "a little bit lucky" line; not found in a transcript.
+- [lead: https://baptistnews.com/article/think-jake-lang-is-an-outlier-not-so-fast/] Lang's speech praising the gunman; propaganda the page does not need.
+- Search results naming Marinette as his hometown and a 25-year-old wounded man: contradicted by the Journal Sentinel and AP; not admitted.
+- Sam Parker "psyop" posts (grok, via Wikipedia): not retrieved; contradicted by the named gunman and the searched family home.
