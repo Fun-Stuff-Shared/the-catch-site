@@ -2,7 +2,7 @@
 
 - must fix: 10
 - page: sha256:5a6dd2584baf7b100edfdb7ae77d9f1a715e1abd3ae03a624d54653fdf26e13a
-- closed: sha256:f740b23dec3abba52bb4f741acd63225ebe0a9522d30c2ce8a84a23b6a01a0a8
+- closed: sha256:36b9aec4ebeab1e59d066c3b1b99faa5122ed059cec32b51db8deaa74a1db50d
 - read: 2026-12-19T04:01:10+00:00
 - model: opus
 - story type: other
@@ -259,10 +259,150 @@ Smaller points, most reader impact first. Fix the ones worth it; nothing waits o
 What the story view says now that it did not when it was read (- before, + now).
 
 ```
+-Gunman in swastika armor kills a Milwaukee mosque guard; a second guard stops him
++Milwaukee mosque guard killed; second guard stops gunman
 -On Friday, December 11, a 19-year-old got out of his car outside the Islamic Da'wa Center in Milwaukee during afternoon prayers and began shooting, then walked into the parking lot still firing. He wore armor with a swastika on it and streamed the attack live on Kick, a video platform. He killed David Alston, a 21-year-old volunteer guard, and wounded a second person. Another volunteer guard at the mosque shot him before he could get inside, where about 150 people had gathered, a worshipper said, and he died at a hospital.
-+On Friday, December 11, a 19-year-old got out of his car outside the Islamic Da'wa Center in Milwaukee during afternoon prayers and began shooting, then walked into the parking lot still firing. He wore armor with a swastika on it and streamed the attack live on Kick, a video platform. He killed David Alston, a 21-year-old volunteer guard, and wounded a second person. Another volunteer guard at the mosque shot him before he could get inside, where about 150 people had gathered, a worshipper said. The gunman died at a hospital.
+-Police named him as Kaiden Fitterer of Edgerton, Wisconsin. It was a white-supremacist attack on Muslims: police called it a targeted attack on the Muslim community, and the armor he wore bore a swastika. Officials said his writing showed the attack was based on anti-Muslim hate and the conspiracy theory that white people are being replaced; on December 12, a police official said they had yet to verify that he wrote it. The Da'wa Center is one of the oldest mosques in the Milwaukee area, and about half its congregants are Black.
+-Milwaukee police, working with the FBI, are investigating the attack as a hate crime and a homicide. The gunman cannot be charged because he is dead, and investigators have not said whether anyone helped him. Muslim leaders and Democrats say anti-Muslim talk from politicians fed the attack; the Republican National Committee answered by condemning violence and turning the criticism on Democrats.
++On Friday, December 11, a 19-year-old got out of his car outside the Islamic Da'wa Center in Milwaukee during afternoon prayers and began shooting, then walked into the parking lot still firing. He wore armor with a swastika on it and streamed the attack live on Kick, a video platform. He killed David Alston, 21, a volunteer guard known as Dawud, and wounded a second person. Before the gunman could get inside, a man the police chief said was affiliated with the mosque shot him. About 150 people were inside, a worshipper said. The gunman died at a hospital.
++Police named him as Kaiden Fitterer of Edgerton, Wisconsin. It was a white-supremacist attack on Muslims: police called it a targeted attack on the Muslim community. Officials said writing attributed to him showed the attack was based on anti-Muslim hate and the conspiracy theory that white people are being replaced. The Da'wa Center is one of the oldest mosques in the Milwaukee area, and about half its congregants are Black.
++Milwaukee police, working with the FBI, are investigating the attack as a hate crime and a homicide.
+-Alston, who also went by Dawud, grew up at the mosque and was the stepson of an imam, said Salah Sarsour, the president of the Islamic Society of Milwaukee. Will Perry, the center's former director, said its guards are all volunteers who carry their own guns, that who stands guard changes from one Friday to the next, and that Alston took the post that Friday.
+-Alston was the first to confront the gunman, Sarsour said. Al Jazeera and a CAIR official say Alston returned fire; the police release does not say whether he fired. The gunman also wounded Antonio McGee, 40, who said the gunman opened fire the moment their eyes met.
+-The guard who shot the gunman has not been named. The district attorney must rule on whether that shooting was self-defense, a finding local reporting expects; his lawyer said on December 16 that he had not yet been cleared.
++Alston grew up at the mosque and was the stepson of an imam, said Salah Sarsour of the Islamic Society of Milwaukee. Will Perry, the center's former director, said its guards are all volunteers who carry their own guns. He said the post rotates among them each Friday, and that on December 11 Alston volunteered and took it.
++Sarsour, the society's president, said Alston was the first to confront the gunman. Al Jazeera and CAIR's Edward Ahmed Mitchell say Alston returned fire; the police release does not say whether he fired. The gunman also wounded Antonio McGee, 40, who said the gunman opened fire the moment their eyes met.
++The man who shot the gunman was the mosque's second volunteer guard on duty that Friday, according to a senior law-enforcement official quoted by CNN and the mosque's former director. The official described him as a longtime member; he has not been named. The district attorney still has to decide whether the guard's shooting was self-defense; local reporting expects it will be. His lawyer said on December 16 that he had not yet been cleared.
+-The Hill, USA Today and the Milwaukee Journal Sentinel reported that a bystander shot the gunman. The day after the attack, President Trump told reporters it was a terrible thing and credited someone who happened to be there:
++The Hill, USA Today and the Milwaukee Journal Sentinel reported that a bystander shot the gunman. The police release called him "an armed individual who observed the shooting."
+-He was the mosque's second volunteer guard on duty that Friday, according to a senior law-enforcement official quoted by CNN and the mosque's former director; the official described him as a longtime member, and the police chief said on the day of the attack that he was affiliated with the mosque. The police release called him "an armed individual who observed the shooting."
+-Like many places of worship on limited budgets, the Da'wa Center relies on volunteers rather than paid security, and that Friday one of those volunteers stopped the gunman.
+-What drove him
+-A document attributed to Fitterer, which police said on December 12 they had yet to verify, says the attack was done in the name of accelerationism, which seeks society's collapse in order to build a white ethnostate, and that he planned to attack another mosque if he survived. It also says he planned for months, quit his job and gathered weapons.
++Like many places of worship on limited budgets, the Da'wa Center relies on volunteers rather than paid security.
++What an unverified document says
++Police said on December 12 that they had yet to verify a document attributed to Fitterer. CNN reported that the document says the attack was done in the name of accelerationism, an ideology that seeks society's collapse in order to build a white ethnostate, and that he planned to attack another mosque if he survived. AP and Newsweek reported that it also says he planned for months, quit his job and gathered weapons.
+-The fight over what fed it
+-Muslim leaders and Democrats say anti-Muslim rhetoric from elected officials helped bring the attack about. The incoming Congressional Muslim Caucus and Rep. Gwen Moore of Wisconsin said officials who demonize Muslims "contribute to a climate in which hatred and violence can flourish." New York's mayor, Zohran Mamdani, said on Meet the Press on December 13 that Muslims are "described again and again as invaders, as outsiders, as people worthy of suspicion," and went further:
++Debate over anti-Muslim rhetoric
++The incoming Congressional Muslim Caucus and Rep. Gwen Moore of Wisconsin said officials who demonize Muslims "contribute to a climate in which hatred and violence can flourish."
 +The gunman's document attacks Trump's MAGA supporters along with liberals, and it accuses two Muslim politicians, Mamdani and London's mayor, Sadiq Khan, of destroying their cities through demographic change.
 -The gunman's document attacks Trump's MAGA supporters along with liberals, and it accuses two Muslim politicians, Mamdani and London's mayor, Sadiq Khan, of destroying their cities through demographic change.
++Trump had not posted about the attack on Truth Social as of 11 p.m. Eastern that night, TheWrap reported. Three days later, HuffPost reported that he had been nearly mute about it, and that the White House did not answer its questions about why.
++Laura Loomer, a far-right activist and informal adviser to Trump, posted on X while police were still at the scene. She called the mosque a place "where there was supposedly a shooting today," wrote that "All of these Muslim centers need to be SHUT DOWN" and called them "demon worship centers." Hours after the shooting, she wrote: "The saddest news I saw today was the death of Punch the Monkey." The next day, she wrote of the men who stopped the shooting: "It was heavily armed jihadi sympathizers INSIDE A MOSQUE with ties to promoters of the Muslim Brotherhood." The journalist Mehdi Hasan tagged the FBI in reply to one of her posts, writing: "She's inciting further attacks on American mosques."
 -Two days before the attack, CAIR said threatening emails had gone to mosques and Islamic schools in at least 14 states, and called them intimidation tactics. On the day of the attack, CAIR said the week's bomb threats and threatening emails had targeted more than 100 mosques and schools in dozens of states, and called the shooting "tragically predictable." Whether the threats and the shooting were connected was not clear that day; afterward, an email signed with the name the December threats came under claimed the gunman as one of its emissaries, a group that received it said.
-+Two days before the attack, CAIR said threatening emails had gone to mosques and Islamic schools in at least 14 states, and called them intimidation tactics. On the day of the attack, CAIR said the week's bomb threats and threatening emails had targeted more than 100 mosques and schools in dozens of states, and called the shooting "tragically predictable." Whether the threats and the shooting were connected was not clear that day; AP reported that in December someone calling themselves the Doomsday Tomahawk emailed threats to dozens of mosques and Islamic schools; after the attack, a group that received an email signed with that name said it claimed the gunman as one of its emissaries.
+-Where the video went
++Two days before the attack, CAIR said threatening emails had gone to dozens of mosques and Islamic schools in at least 14 states, and called them intimidation tactics. On the day of the attack, CAIR said the week's bomb threats and threatening emails had targeted more than 100 mosques and schools in dozens of states, and called the shooting "tragically predictable." AP reported that day that it was not clear whether the threats and the shooting were connected. In December, AP reported, someone calling themselves the Doomsday Tomahawk emailed mass-shooting and bomb threats to dozens of mosques and Islamic schools. After the attack, an email signed with that name claimed the gunman as one of its emissaries, according to a group that received it.
++How the attack video spread
+-The day after the attack, the far-right activist Jake Lang came to the mosque to hold an event in support of the gunman. Milwaukee's Fire and Police Commission has ordered a review of how police handled that demonstration; no arrests were made. A week after the attack, Friday prayers moved to a nearby school under armed security.
++The day after the attack, the far-right activist Jake Lang came to the mosque to hold an event in support of the gunman. Milwaukee's Fire and Police Commission has ordered a review of how police handled that demonstration. As the group left, a pickup truck Lang was riding in struck a police officer, and police detained six people, Lang among them. No charges had been announced as of December 14; police said they were still reviewing with the district attorney's office whether any were warranted. A week after the attack, Friday prayers moved to a nearby school under armed security.
++9 Laura Loomer on X, Dec. 11 · published 2026-12-11
++10 Laura Loomer on X, Dec. 11 (reply) · published 2026-12-11
++11 Laura Loomer on X, Dec. 11 (evening) · published 2026-12-11
++12 Laura Loomer on X, Dec. 12 · published 2026-12-12
+-9 Muslim Caucus statement, Dec. 11 · published 2026-12-11
+-10 CAIR, Dec. 11 · published 2026-12-11
+-11 CAIR, Dec. 9 · published 2026-12-09
+-12 CAIR, Dec. 4 · published 2026-12-04
+-13 Sen. Van Wanggaard, Dec. 14 · published 2026-12-14
+-14 Milwaukee County Board, Dec. 17 · published 2026-12-17
+-15 CAIR annual report, April 2026 · published April 2026
++13 Muslim Caucus statement, Dec. 11 · published 2026-12-11
++14 CAIR, Dec. 11 · published 2026-12-11
++15 CAIR, Dec. 9 · published 2026-12-09
++16 CAIR, Dec. 4 · published 2026-12-04
++17 Sen. Van Wanggaard, Dec. 14 · published 2026-12-14
++18 Milwaukee County Board, Dec. 17 · published 2026-12-17
++19 CAIR annual report, April 2026 · published April 2026
+-16 AP, Dec. 11 · published 2026-12-11
+-17 AP, Dec. 12 · published 2026-12-12
+-18 AP, Dec. 18 · published 2026-12-18
+-19 AP, Dec. 12 · published 2026-12-12
+-20 AP, Dec. 15 · published 2026-12-15
+-21 New York Times, Dec. 12 · published 2026-12-12
+-22 New York Times, Dec. 12 · published 2026-12-12
+-23 New York Times, Dec. 11 · published 2026-12-11
+-24 New York Times, Dec. 11 · published 2026-12-11
+-25 Guardian, Dec. 12 · published 2026-12-12
+-26 NBC News, Dec. 12 · published 2026-12-12
+-27 UPI, Dec. 12 · published 2026-12-12
+-28 The Hill, Dec. 15 · published 2026-12-15
+-29 USA Today, Dec. 15 · published 2026-12-15
+-30 Al Jazeera, Dec. 13 · published 2026-12-13
+-31 Al Jazeera, Dec. 13 · published 2026-12-13
+-32 Fox News, Dec. 13 · published 2026-12-13
+-33 CBS 58, Dec. 14 · published 2026-12-14
+-34 NPR, Dec. 17 · published 2026-12-17
+-35 Rolling Stone · published 2026-12-14
+-36 WISN live updates · published 2026-12-15
+-37 WISN, Dec. 17 · published 2026-12-17
+-38 Daily Caller, Dec. 17 · published 2026-12-17
+-39 Milwaukee Journal Sentinel, Dec. 12 · published 2026-12-12
+-40 Reason, Dec. 16 · published 2026-12-16
+-41 We Are Milwaukee, Dec. 17 · published 2026-12-17
+-42 Newsweek, Dec. 11 · published 2026-12-11
+-43 CNN, Dec. 13 · published 2026-12-13
+-44 Guardian, Dec. 14 · published 2026-12-14
+-45 Mario Nawfal on X, Dec. 13 · published 2026-12-13
+-46 ABC News, Dec. 11 · published 2026-12-11
+-47 Guardian, Dec. 13 · published 2026-12-13
+-48 Byline Times, Dec. 12 · published 2026-12-12
+-49 CNN, Dec. 12 · published 2026-12-12
+-50 GPAHE, Dec. 17 · published 2026-12-17
+-51 CT Insider, Dec. 14 · published 2026-12-14
+-52 FOX6, Dec. 14 · published 2026-12-14
+-53 WISN, Dec. 17 · published 2026-12-17
+-54 WISN, Dec. 13 · published 2026-12-13
+-55 WISN, Dec. 18 · published 2026-12-18
+-56 Democracy Now!, Dec. 14 · published 2026-12-14
+-57 Al Jazeera, Dec. 12 · published 2026-12-12
++20 AP, Dec. 11 · published 2026-12-11
++21 AP, Dec. 12 · published 2026-12-12
++22 AP, Dec. 18 · published 2026-12-18
++23 AP, Dec. 12 · published 2026-12-12
++24 AP, Dec. 15 · published 2026-12-15
++25 New York Times, Dec. 12 · published 2026-12-12
++26 New York Times, Dec. 12 · published 2026-12-12
++27 New York Times, Dec. 11 · published 2026-12-11
++28 New York Times, Dec. 11 · published 2026-12-11
++29 Guardian, Dec. 12 · published 2026-12-12
++30 NBC News, Dec. 12 · published 2026-12-12
++31 UPI, Dec. 12 · published 2026-12-12
++32 The Hill, Dec. 15 · published 2026-12-15
++33 USA Today, Dec. 15 · published 2026-12-15
++34 Al Jazeera, Dec. 13 · published 2026-12-13
++35 Al Jazeera, Dec. 13 · published 2026-12-13
++36 Fox News, Dec. 13 · published 2026-12-13
++37 CBS 58, Dec. 14 · published 2026-12-14
++38 NPR, Dec. 17 · published 2026-12-17
++39 Rolling Stone · published 2026-12-14
++40 WISN live updates · published 2026-12-15
++41 WISN, Dec. 17 · published 2026-12-17
++42 Daily Caller, Dec. 17 · published 2026-12-17
++43 Milwaukee Journal Sentinel, Dec. 12 · published 2026-12-12
++44 Reason, Dec. 16 · published 2026-12-16
++45 We Are Milwaukee, Dec. 17 · published 2026-12-17
++46 Newsweek, Dec. 11 · published 2026-12-11
++47 CNN, Dec. 13 · published 2026-12-13
++48 Guardian, Dec. 14 · published 2026-12-14
++49 Mario Nawfal on X, Dec. 13 · published 2026-12-13
++50 ABC News, Dec. 11 · published 2026-12-11
++51 Guardian, Dec. 13 · published 2026-12-13
++52 Byline Times, Dec. 12 · published 2026-12-12
++53 CNN, Dec. 12 · published 2026-12-12
++54 GPAHE, Dec. 17 · published 2026-12-17
++55 CT Insider, Dec. 14 · published 2026-12-14
++56 FOX6, Dec. 14 · published 2026-12-14
++57 WISN, Dec. 17 · published 2026-12-17
++58 WISN, Dec. 13 · published 2026-12-13
++59 WISN, Dec. 18 · published 2026-12-18
++60 Democracy Now!, Dec. 14 · published 2026-12-14
++61 Al Jazeera, Dec. 12 · published 2026-12-12
++62 Raw Story, Dec. 12 · published 2026-12-12
++63 TPM, Dec. 15 · published 2026-12-15
++64 TheWrap, Dec. 11 · published 2026-12-11
++65 HuffPost, Dec. 14 · published 2026-12-14
++66 TMJ4, Dec. 12 · published 2026-12-12
++67 NewsNation, Dec. 13 · published 2026-12-13
++68 WPR, Dec. 14 · published 2026-12-14
 ```
