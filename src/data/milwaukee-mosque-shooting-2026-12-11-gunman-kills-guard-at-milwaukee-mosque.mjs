@@ -21,7 +21,7 @@ export const n = {
 
 export const event = {
   slug: "milwaukee-mosque-shooting/2026-12-11-gunman-kills-guard-at-milwaukee-mosque",
-  title: "Gunman in swastika armor kills a Milwaukee mosque guard; a second guard stops him",
+  title: "Milwaukee mosque guard killed; second guard stops gunman",
   dek: "The 19-year-old streamed the attack live during Friday prayers and was shot before he could get inside the mosque.",
   name: "The attack on Milwaukee's Islamic Da'wa Center",
   date: "2026-12-11",

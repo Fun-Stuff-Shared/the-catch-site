@@ -1,0 +1,28 @@
+# Bind check
+
+3 changed blocks read.
+
+## Pre-bind lint
+
+Likely to fail bind (advisory, not errors):
+
+3 blocks checked; 0 likely to fail bind; 0.001s. Advisory only; no blocks recorded as bound.
+
+## Must be fixed
+
+- "Alston grew up at the mosque and was the stepson of an imam, said Salah Sarsour of the Islamic Society of Milwaukee. Wil" (beyond, claim alston-took-spot): The page adds that guards carry their own guns and that the post rotates among them, but the strict claim ties only the Friday rotation and Alston taking the post to Perry; "guards are all volunteers who carry their own guns" is from a separate claim, so it is acceptable, but the text says Alston "volunteered and took it that day" without the claim's limit that this is the former director's account of that Friday only. (again; flagged in r11: The page states as Perry's account that guards are all volunteers who carry their own guns and that who stands guard changes each Friday, but the strict claim says only that security rotates among volunteers each Friday, and the all-volunteers/own-guns part comes from a separate claim; the text merges them under Perry without changing the attribution materially, though 'that Friday' is not tied to a specific date.)
+- "Alston was the first to confront the gunman, said Sarsour, the society's president. Al Jazeera and CAIR's Edward Ahmed M" (actor, claim alston-returned-fire): The text says Al Jazeera and Mitchell say Alston confronted and returned fire, but this juxtaposition with Sarsour's "first to confront" lets a reader believe the sources agree Alston was first, which the claims do not establish. (again; flagged in r11: The page says 'a CAIR official' without naming Edward Ahmed Mitchell, and it presents Al Jazeera as saying Alston returned fire, which matches, but the claim says Alston both confronted the gunman and returned fire, so a reader may believe the two sources agreed on the confrontation being first.)
+- "Police said on December 12 that they had yet to verify a document attributed to Fitterer. That document says the attack " (status, claim accelerationism): The text says the document says the attack was done in the name of accelerationism without saying this is CNN's report of an unverified document, so a reader may take it as established. (again; flagged in r11: The page states 'According to the document, he planned for months, quit his job and gathered weapons', omitting that this description comes from AP and Newsweek, and it attributes the content to the document as if verified, though it is hedged by 'according to the document'.; The page says 'The document says the attack was done in the name of accelerationism' and defines accelerationism, but the claim marks this as alleged by the document as reported by CNN, and the page does not say it is the document's own claim about itself being unverified beyond the earlier sentence.)
+- "Police said on December 12 that they had yet to verify a document attributed to Fitterer. That document says the attack " (status, claim document-says): The text states what the document says (planned for months, quit his job, gathered weapons) without showing it comes from AP and Newsweek's description of an unverified document, and omits that the document is alleged rather than confirmed to be his. (again; flagged in r11: The page states 'According to the document, he planned for months, quit his job and gathered weapons', omitting that this description comes from AP and Newsweek, and it attributes the content to the document as if verified, though it is hedged by 'according to the document'.; The page says 'The document says the attack was done in the name of accelerationism' and defines accelerationism, but the claim marks this as alleged by the document as reported by CNN, and the page does not say it is the document's own claim about itself being unverified beyond the earlier sentence.)
+
+## For the author to judge
+
+- none
+
+## Previously flagged
+
+- "Alston grew up at the mosque and was the stepson of an imam, said Salah Sarsour of the Islamic Society of Milwaukee. Wil": flagged in r11: The page states as Perry's account that guards are all volunteers who carry their own guns and that who stands guard changes each Friday, but the strict claim says only that security rotates among volunteers each Friday, and the all-volunteers/own-guns part comes from a separate claim; the text merges them under Perry without changing the attribution materially, though 'that Friday' is not tied to a specific date.; still flagged
+- "Alston was the first to confront the gunman, said Sarsour, the society's president. Al Jazeera and CAIR's Edward Ahmed M": flagged in r11: The page says 'a CAIR official' without naming Edward Ahmed Mitchell, and it presents Al Jazeera as saying Alston returned fire, which matches, but the claim says Alston both confronted the gunman and returned fire, so a reader may believe the two sources agreed on the confrontation being first.; still flagged
+- "Police said on December 12 that they had yet to verify a document attributed to Fitterer. That document says the attack ": flagged in r11: The page states 'According to the document, he planned for months, quit his job and gathered weapons', omitting that this description comes from AP and Newsweek, and it attributes the content to the document as if verified, though it is hedged by 'according to the document'.; The page says 'The document says the attack was done in the name of accelerationism' and defines accelerationism, but the claim marks this as alleged by the document as reported by CNN, and the page does not say it is the document's own claim about itself being unverified beyond the earlier sentence.; still flagged
+
+NOT BOUND
