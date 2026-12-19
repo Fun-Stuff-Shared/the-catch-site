@@ -2,7 +2,7 @@
 
 - must fix: 12
 - page: sha256:87397219e7abe70f0c4698750c6d135899226aef926ec576012e3b7075aa3562
-- closed: sha256:1be8d24d53385990c3ec72a0e02b7c5c0a2149543775e80fbeb67ea62d9c7062
+- closed: sha256:cfd1eb9af0a86763fb463e7a7c8421cf3724202cf8415c8cd08125644e5de5b2
 - read: 2026-12-19T03:49:52+00:00
 - model: opus
 - story type: other
@@ -305,7 +305,9 @@ What the story view says now that it did not when it was read (- before, + now).
 +Deaths from the storms, the cold and collapsing buildings, as of December 17. The office counts 4 more, killed earlier in a sand-cliff collapse in Deir al-Balah, separately.
 +The UN and aid groups blame Israeli policies that, they say, keep critical items out and keep people off most of Gaza's land, including ground that floods less. Israel blames Hamas, which its military calls the obstacle to Gaza's rehabilitation.
 +Deaths from storms and cold
+-The cold has killed more people than the water: Gaza's health ministry counted 13 weather-related deaths in the month to December 8: 10 from extreme cold and the illnesses it brings, seven of them older people and one a child, and one each from drowning, fumes from a charcoal heater and a falling wall. On December 10 an 11-day-old baby died of cold at Nasser Medical Complex, and at least four people, two of them children, were reportedly killed when buildings and walls collapsed in Gaza City, where the top two floors of a war-damaged building in Tel al-Hawa caved in under rainwater. On December 18 a 33-day-old girl, Raja Abu Hatab, died of cold, the third child this winter by the ministry's count.
 -The ministry and the media office keep separate tallies with different categories: on December 8 the office reported 9 deaths from the storms' direct effects, while the ministry counted 13 direct and indirect. UN agencies repeat the ministry's figures as reported; UNICEF counts at least six children dead from flooding, hypothermia and shelter-related tragedies since November.
++Gaza's health ministry, as reported by the UN, counted 13 weather-related deaths in the month to December 8, most of them from cold. Ten were from extreme cold and the illnesses it brings, seven of them older people and one a child, and there was one each from drowning, fumes from a charcoal heater and a falling wall. On December 10, the ministry reported, an 11-day-old baby died of cold at Nasser Medical Complex, and at least four people, two of them children, were reportedly killed when buildings and walls collapsed in Gaza City, where the top two floors of a war-damaged building in Tel al-Hawa caved in under rainwater. The ministry said a 33-day-old girl, Raja Abu Hatab, died of cold on December 18, the third child to die of cold this winter by its count.
 +UNICEF said on December 12 that at least six children had reportedly died from flooding, hypothermia and shelter-related tragedies since November.
 -In a UN check of displacement sites in September and October, 67 per cent of site contacts reported no visible drainage channels, and in a survey of about half the sites, 688 were flooding in September, before the first big rain. The UN assessment named low ground, poor drainage, damaged infrastructure and nearness to the shore or lagoons among the main causes.
 -Gaza's population of more than 2 million is confined to about a third of the territory while Israeli forces hold the rest, and much of it is coastal sand; in 2023 Israel's military told residents to move to the open ground of al-Mawasi. Under the city, more than 70 per cent of sewage pumping is out of service, according to the UN.
