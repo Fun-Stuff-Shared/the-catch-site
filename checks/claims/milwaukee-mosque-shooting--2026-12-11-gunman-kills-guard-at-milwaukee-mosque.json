@@ -80,19 +80,19 @@
   },
   {
    "id": "swastika-armor",
-   "says": "Police recovered rifles, magazines and ballistic armor with a swastika on it.",
+   "says": "Police recovered rifles, magazines and ballistic armor with a swastika emblem, all belonging to the gunman.",
    "status": "fact",
    "load": [
     "spine"
    ],
    "evidence": [
     {
-     "record": "ap-milwaukee-attack-2026-12-11",
-     "passage": "wearing ballistic armor with a swastika on it"
+     "record": "mpd-release-2026-12-11",
+     "passage": "Multiple firearms including rifles, magazines, and ballistic"
     },
     {
-     "record": "jsonline-identified-2026-12-12",
-     "passage": "investigators discovered rifles, magazines and ballistic armor with a swastika on it belonging to the gunman"
+     "record": "mpd-release-2026-12-11",
+     "passage": "armor with a swastika emblem belonging to the suspect were recovered on scene"
     }
    ]
   },
@@ -105,6 +105,10 @@
    ],
    "evidence": [
     {
+     "record": "mpd-release-2026-12-11",
+     "passage": "Based upon our preliminary investigation, we believe this was a targeted attack to the"
+    },
+    {
      "record": "jsonline-identified-2026-12-12",
      "passage": "\"We believe this was a targeted attack on the Muslim community,\" Norman said."
     }
@@ -113,7 +117,7 @@
   },
   {
    "id": "hate-crime-homicide",
-   "says": "Police are investigating it as a hate crime and a homicide; as of Dec. 17, neither police nor the FBI had called it terrorism.",
+   "says": "Police are investigating it as a hate crime and a homicide; neither police nor the FBI had called it terrorism, as reported through Dec. 15.",
    "status": "fact",
    "load": [],
    "evidence": [
@@ -126,7 +130,7 @@
      "passage": "Police and the FBI have not said whether they consider the Dec. 11 shooting at the Milwaukee Islamic Da'Wa Center an act of terrorism"
     }
    ],
-   "scope": "as of Dec. 17"
+   "scope": "as reported through Dec. 15"
   },
   {
    "id": "leaders-terrorism",
@@ -268,8 +272,8 @@
    "load": [],
    "evidence": [
     {
-     "record": "mpd-release-via-reason-2026-12-16",
-     "passage": "An armed individual who observed the shooting, engaged the suspect, and shot him, stopping the threat."
+     "record": "mpd-release-2026-12-11",
+     "passage": "An armed individual who observed the shooting, engaged the suspect, and shot him,"
     }
    ]
   },
@@ -329,18 +333,26 @@
   },
   {
    "id": "grants-3-8",
-   "says": "Muslim groups received 3.8 percent of $850 million in federal safety grants from January 2017 to May 2026, CAIR's letter says.",
+   "says": "Of $850 million in federal nonprofit security grants awarded since 2017, out of $1.7 billion allocated, 3.8 percent went to Muslim groups, the Muslim Public Affairs Council found from award data.",
    "status": "said",
    "load": [
     "figure"
    ],
    "evidence": [
     {
+     "record": "mpac-nsgp-2026",
+     "passage": "Since January 2017, Congress has allocated $1.7 billion dollars to the Nonprofit Security Grant Program run"
+    },
+    {
+     "record": "mpac-nsgp-2026",
+     "passage": "Of that funding, $850 million was awarded, only 3.8% of"
+    },
+    {
      "record": "ap-mosque-security-grants-2026-12-18",
      "passage": "The letter points out that Muslim groups got 3.8% of the $850 million in safety grants from January 2017 to May 2026."
     }
    ],
-   "by": "CAIR"
+   "by": "the Muslim Public Affairs Council"
   },
   {
    "id": "guard-not-cleared",
@@ -369,6 +381,10 @@
     "person"
    ],
    "evidence": [
+    {
+     "record": "mpd-release-2026-12-12",
+     "passage": "The deceased suspect has been identified as 19-year-old Kaiden S. Fitterer."
+    },
     {
      "record": "jsonline-identified-2026-12-12",
      "passage": "Sgt. Jamar Lucky, Milwaukee police's public information officer, confirmed the shooter's identity to the Milwaukee Journal Sentinel on Dec. 12."
@@ -625,7 +641,7 @@
   },
   {
    "id": "threats-no-link",
-   "says": "Nothing in the record ties the threat emails to the gunman; AP reported it was not clear whether they were related.",
+   "says": "No investigator has tied the threat emails to the gunman; the only link is the sender's own email after the attack calling him one of its emissaries.",
    "status": "fact",
    "load": [
     "spine"
@@ -634,6 +650,10 @@
     {
      "record": "ap-milwaukee-attack-2026-12-11",
      "passage": "It was not immediately clear whether Friday’s shooting was related."
+    },
+    {
+     "record": "ctinsider-doomsday-2026-12-15",
+     "passage": "Greetings from the Doomsday Tomahawk"
     }
    ]
   },
@@ -843,6 +863,267 @@
     }
    ],
    "by": "Rep. Ilhan Omar"
+  },
+  {
+   "id": "cair-70-types",
+   "says": "Of CAIR's 70 incidents through Dec. 3, 16 were damage, destruction or vandalism, 12 harassment, 24 intimidation and 18 zoning disputes.",
+   "status": "said",
+   "by": "CAIR",
+   "load": [
+    "figure"
+   ],
+   "short": "CAIR's 70: 16 damage, 12 harassment, 24 intimidation, 18 zoning",
+   "evidence": [
+    {
+     "record": "cair-70-incidents-2026-12-04",
+     "passage": "Damage, destruction, or vandalism (DDV) 16; Harassment 12; Intimidation 24"
+    },
+    {
+     "record": "cair-70-incidents-2026-12-04",
+     "passage": "Zoning 18; Total 70."
+    }
+   ]
+  },
+  {
+   "id": "chief-affiliated",
+   "says": "On the day of the attack, the police chief said in an ABC interview that the man who shot the gunman is affiliated with the mosque.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "abc-norman-affiliated-2026-12-12",
+     "passage": "The chief later said in an ABC News Live interview the hero shooter is affiliated with the mosque"
+    }
+   ]
+  },
+  {
+   "id": "alston-first",
+   "says": "Alston was the first to confront the gunman, the Islamic Society of Milwaukee's president said.",
+   "status": "said",
+   "by": "Salah Sarsour",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "guardian-details-2026-12-12",
+     "passage": "the first to confront the gunman, David Alston, 21, known by his Muslim name Dawud, was killed"
+    }
+   ]
+  },
+  {
+   "id": "lowe-trigger",
+   "says": "The document says its writer decided to attack after reading a UK grooming-gang inquiry report produced by the British MP Rupert Lowe.",
+   "status": "alleged",
+   "by": "the document, as reported by the Guardian and Byline Times",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "guardian-lowe-2026-12-13",
+     "passage": "I decided I was going to commit an attack soon after reading the UK rape gang inquiry report."
+    },
+    {
+     "record": "guardian-lowe-2026-12-13",
+     "passage": "It included a link to the report, which Lowe produced"
+    }
+   ]
+  },
+  {
+   "id": "lowe-reply",
+   "says": "Lowe said he would not be bullied into silence and that anyone using the attack to shut down debate should be ashamed; critics say his report is full of inaccuracies.",
+   "status": "said",
+   "by": "Rupert Lowe; the Guardian",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "guardian-lowe-2026-12-13",
+     "passage": "We will not be bullied into silence"
+    },
+    {
+     "record": "guardian-lowe-2026-12-13",
+     "passage": "Commentators, however, have said it is full of inaccuracies"
+    }
+   ]
+  },
+  {
+   "id": "accelerationism",
+   "says": "The document says the attack was in the name of accelerationism, which seeks society's collapse to build a white ethnostate, and that he planned to attack another mosque if he survived.",
+   "status": "alleged",
+   "by": "the document, as reported by CNN",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "cnn-document-2026-12-12",
+     "passage": "a strategy that seeks the collapse of modern society as it exists today in order to build a new white ethnostate"
+    },
+    {
+     "record": "cnn-document-2026-12-12",
+     "passage": "He stated that he planned to attack another mosque if he survived the initial shooting."
+    }
+   ]
+  },
+  {
+   "id": "document-provenance",
+   "says": "Who wrote the document, and whether it was posted before the shooting, is unconfirmed; the earliest copy Byline Times could date was last modified about two hours after police responded.",
+   "status": "fact",
+   "scope": "as of Dec. 12",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "byline-lowe-2026-12-12",
+     "passage": "Who wrote the document, and whether it was posted before the shooting, remain unconfirmed."
+    },
+    {
+     "record": "byline-lowe-2026-12-12",
+     "passage": "The file host recorded its copy as last modified at 3.20 pm Milwaukee time, around two hours after police responded."
+    }
+   ]
+  },
+  {
+   "id": "aast-claim",
+   "says": "A neo-Nazi group, AAST, claimed the attack on Telegram on Dec. 12; researchers say it is unclear whether he was a member or the group had any role.",
+   "status": "fact",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "gpahe-aast-2026-12-17",
+     "passage": "On December 12, AAST claimed responsibility for the attack in a statement published on its Telegram channel"
+    },
+    {
+     "record": "gpahe-aast-2026-12-17",
+     "passage": "It remains unclear whether Fitterer was a member of AAST or just a supporter of their ideology and whether the group had any direct involvement in the attack."
+    }
+   ]
+  },
+  {
+   "id": "doomsday-email",
+   "says": "After the attack, the sender of the earlier threat emails wrote to Muslim groups claiming the gunman as one of its emissaries; the group that received it told the FBI.",
+   "status": "fact",
+   "evidence": [
+    {
+     "record": "ctinsider-doomsday-2026-12-15",
+     "passage": "Greetings from the Doomsday Tomahawk"
+    },
+    {
+     "record": "ctinsider-doomsday-2026-12-15",
+     "passage": "We have informed the FBI"
+    }
+   ]
+  },
+  {
+   "id": "no-warning",
+   "says": "Wisconsin's attorney general said the state had no specific threat before the shooting.",
+   "status": "said",
+   "by": "Wisconsin Attorney General Josh Kaul",
+   "evidence": [
+    {
+     "record": "fox6-kaul-2026-12-17",
+     "passage": "Attorney General Josh Kaul told FOX6 News it did not have a specific threat ahead of last Friday's shooting"
+    }
+   ]
+  },
+  {
+   "id": "wanggaard",
+   "says": "Wisconsin state Sen. Van Wanggaard, a Republican, called the attack unconscionable and praised Alston.",
+   "status": "said",
+   "by": "Sen. Van Wanggaard",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "wanggaard-2026-12-14",
+     "passage": "The attack on the Milwaukee mosque is unconscionable."
+    }
+   ]
+  },
+  {
+   "id": "mayor-terrorism",
+   "says": "Milwaukee's mayor said the attack seems like domestic terrorism and would have been a massacre had the gunman got inside.",
+   "status": "said",
+   "by": "Mayor Cavalier Johnson",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "wisn-mayor-2026-12-13",
+     "passage": "seems like domestic terrorism"
+    },
+    {
+     "record": "wisn-mayor-2026-12-13",
+     "passage": "had he gotten inside of that center, it would have been a massacre"
+    }
+   ]
+  },
+  {
+   "id": "prayers-moved",
+   "says": "A week later, Friday prayers were moved to a nearby school under armed security.",
+   "status": "fact",
+   "evidence": [
+    {
+     "record": "wisn-security-week-2026-12-18",
+     "passage": "the Friday prayer was moved to a nearby school under armed security"
+    }
+   ]
+  },
+  {
+   "id": "fpc-review",
+   "says": "The Fire and Police Commission ordered a review of how police handled the Dec. 12 demonstration by Jake Lang, who came to hold an event in support of the gunman; no arrests were made.",
+   "status": "fact",
+   "evidence": [
+    {
+     "record": "wisn-fpc-2026-12-17",
+     "passage": "Lang attempted to hold an event in support of the gunman"
+    },
+    {
+     "record": "mpd-statement-2026-12-14",
+     "passage": "No arrests were made in connection with the December 12 protest activity."
+    }
+   ]
+  },
+  {
+   "id": "csoh-posts",
+   "says": "In three days, researchers found 14,091 posts and replies on X, out of 44,873 sampled, that called for violence, praised the attacker or claimed mosques store weapons, viewed 26.3 million times.",
+   "status": "said",
+   "by": "the Center for the Study of Organized Hate",
+   "load": [
+    "figure"
+   ],
+   "evidence": [
+    {
+     "record": "csoh-x-incitement-2026-12-16",
+     "passage": "we collected 44,873 posts and replies about the attack, Muslims, and mosques"
+    },
+    {
+     "record": "csoh-x-incitement-2026-12-16",
+     "passage": "These posts and replies were viewed 26.3 million times."
+    }
+   ]
+  },
+  {
+   "id": "black-muslim",
+   "says": "The county board called it an attack on a Black Muslim institution, at the intersection of anti-Muslim bigotry and anti-Black racism.",
+   "status": "said",
+   "by": "Milwaukee County Board",
+   "evidence": [
+    {
+     "record": "county-resolution-2026-12-17",
+     "passage": "This was an attack on a Black Muslim institution at the intersection of anti-Muslim bigotry and anti-Black racism."
+    }
+   ]
   }
  ]
 }
