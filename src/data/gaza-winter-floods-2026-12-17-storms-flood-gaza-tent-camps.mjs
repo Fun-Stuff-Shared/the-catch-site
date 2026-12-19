@@ -47,7 +47,7 @@ export const subjectFigure = { label: "Tents flooded or damaged since early Nove
 // The numbers in circulation, and what each one counts.
 export const numbers = [
   { figure: `${n.sites} sites`, who: "Gaza's Winter Emergency Committee", counts: "Sites hit by flooding and sewage overnight and into the morning of December 17. Emergency crews reached about half.", c: ["dec17-committee-response"] },
-  { figure: "7,291 families", who: "Gaza's social development ministry", counts: "Families affected by the December 17 storm, at 63 damaged sites, as of that evening, with assessments continuing.", c: ["dec17-msd-families"] },
+  { figure: "7,291 families", who: "Palestinian Ministry of Social Development", counts: "Families affected by the December 17 storm, at 63 damaged sites, as of that evening, with assessments continuing.", c: ["dec17-msd-families"] },
   { figure: "36,422 tents", who: "Gaza's Winter Emergency Committee", counts: "The storm of December 2 to 10, not December 17.", c: ["dec2-10-storm-count"] },
   { figure: `${n.tents}+ tents`, who: "Gaza's Government Media Office", counts: "Tents flooded or damaged in all the storms since early November, as of December 17.", c: ["gmo-160k-tents"] },
   { figure: `${n.threeStorms} tents`, who: "Gaza's Government Media Office", counts: `Three storms, not one week: ${n.wave1} on November 7, ${n.wave2} from December 2 and ${n.wave3} more, as of December 5. As of December 8 the office had not said whether a tent damaged twice counts twice.`, c: ["gmo-103k-own-breakdown", "count-repeats-unknown"] },

@@ -2,7 +2,7 @@
 
 - must fix: 12
 - page: sha256:87397219e7abe70f0c4698750c6d135899226aef926ec576012e3b7075aa3562
-- closed: sha256:d8f37811f13c6f361f5ab3f667df8d1716e5acfdc18733c17cdc336ed4ba176b
+- closed: sha256:a3fb5e258457576eb7c6edec6d05bed413c7bc8e579763823ad1ab4c8fffd66c
 - read: 2026-12-19T03:49:52+00:00
 - model: opus
 - story type: other
@@ -290,7 +290,7 @@ What the story view says now that it did not when it was read (- before, + now).
 +Gaza's Winter Emergency Committee
 +Sites hit by flooding and sewage overnight and into the morning of December 17. Emergency crews reached about half.
 +7,291 families
-+Gaza's social development ministry
++Palestinian Ministry of Social Development
 +Families affected by the December 17 storm, at 63 damaged sites, as of that evening, with assessments continuing.
 +36,422 tents
 +Gaza's Winter Emergency Committee
