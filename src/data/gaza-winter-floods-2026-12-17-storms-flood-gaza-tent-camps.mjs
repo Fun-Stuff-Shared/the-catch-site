@@ -34,7 +34,7 @@ export const n = {
 
 export const event = {
   slug: "gaza-winter-floods/2026-12-17-storms-flood-gaza-tent-camps",
-  title: "Rain floods Gaza's tent camps, where most sites reported no visible drainage this fall",
+  title: "Rain floods Gaza's tent camps again; the tent totals cover storms since November, not a week",
   dek: `Gaza's authorities count more than ${n.tents} tents flooded or damaged and more than ${n.deaths} people dead since storms began in early November.`,
   name: "Winter storms flood Gaza's tent camps",
   date: "2026-12-17",
