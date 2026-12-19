@@ -7,8 +7,59 @@
   "v2_subjects": [
     "development-gaza-winter-storm"
   ],
-  "story_title": "Winter storms flood Gaza's tent camps and a field hospital",
-  "sub_events": [],
+  "story_title": "Rain floods Gaza's tent camps, where most sites reported no visible drainage this fall",
+  "sub_events": [
+    {
+      "id": "first-storm-2026-11-07",
+      "date": "2026-11-07",
+      "label": "First storm floods about 70,000 tents, by the media office's count",
+      "section_anchor": "coverage",
+      "records": [
+        "gmo-telegram-2026-12-05"
+      ]
+    },
+    {
+      "id": "boy-drowns-2026-12-02",
+      "date": "2026-12-02",
+      "label": "Samir al-Najjar, five, drowns in a rain-filled pond",
+      "section_anchor": "the-dead",
+      "records": [
+        "unicef-update-2026-12-05",
+        "bbc-2026-12-03"
+      ]
+    },
+    {
+      "id": "cogat-recording-2026-12-03",
+      "date": "2026-12-03",
+      "label": "COGAT releases a recording alleging Hamas blocks drains",
+      "section_anchor": "the-catch",
+      "records": [
+        "cogat-post-2026-12-03",
+        "jpost-2026-12-03"
+      ]
+    },
+    {
+      "id": "collapses-2026-12-10",
+      "date": "2026-12-10",
+      "label": "An infant dies of cold; buildings collapse in Gaza City",
+      "section_anchor": "the-dead",
+      "records": [
+        "ocha-sitrep-2026-12-17",
+        "aj-2026-12-10-storms"
+      ]
+    },
+    {
+      "id": "storm-2026-12-17",
+      "date": "2026-12-17",
+      "label": "Rain floods 206 sites and field hospitals",
+      "section_anchor": "what-happened",
+      "records": [
+        "xinhua-2026-12-17",
+        "wafa-2026-12-17",
+        "un-briefing-2026-12-17"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "ocha-sitrep-2026-11-08",
@@ -235,7 +286,7 @@
       "text_sha256": "sha256:fe12a8f2b5357f0b79b9aa7d8f0d758fe43dca3a618f2e99612e4796b8721dc0",
       "quote": "In the recording, a Gaza resident describes how Hamas operatives deliberately block drainage openings to stage flooding in the streets, only to reopen them once the footage has been captured.",
       "quote_span_check": "byte_exact",
-      "about": "COGAT's staging allegation",
+      "about": "COGAT's charge that Hamas fakes floods",
       "capture_status": "X post read with bird --plain read; X pages are not fetchable by capture"
     },
     {
@@ -1228,6 +1279,23 @@
       "capture_run": "capture-oneoff-20261219T023756Z",
       "capture_raw_sha256": "sha256:53cdb1402d45bbc6ceedeaf796d0e44c8e254d8ff9e2291043d393fd2c60f3ef",
       "captured_at": "2026-12-19T02:38:21.346031Z"
+    },
+    {
+      "id": "palinfo-2026-12-17-storm",
+      "title": "Winter storms threaten 4,700 buildings with collapse in Gaza",
+      "publisher": "Palestinian Information Center",
+      "date": "2026-12-17",
+      "url": "https://english.palinfo.com/news/2026/12/17/375644/",
+      "pinned_path": "data/sources/coverage/palinfo-2026-12-17-storm.html",
+      "text_path": "data/sources/coverage/palinfo-2026-12-17-storm.txt",
+      "pinned_sha256": "sha256:6d0617ed927b1a6a1829dff680ab3911b0119728ff72d8209bc22c8146209b6f",
+      "text_sha256": "sha256:d139b141a30a7705e30e689f2508d05235a3e2d37dee8ae01aceec12f29c5fb3",
+      "quote": "The committee said emergency crews had been able to respond at only around half of the affected sites due to limited resources and operational capacity.",
+      "quote_span_check": "byte_exact",
+      "about": "the December 17 storm's own counts, from the committee and the social development ministry",
+      "capture_run": "capture-oneoff-20261219T035058Z",
+      "capture_raw_sha256": "sha256:6d0617ed927b1a6a1829dff680ab3911b0119728ff72d8209bc22c8146209b6f",
+      "captured_at": "2026-12-19T03:51:04.134894Z"
     }
   ],
   "story_sources": [
@@ -1327,7 +1395,7 @@
       "group": "official",
       "label": "COGAT on X",
       "meta": " · 3 December 2026",
-      "usage": "the staging claim, in COGAT's words"
+      "usage": "the charge that Hamas fakes floods, in COGAT's words"
     },
     {
       "id": "cogat-post-2026-12-04",
@@ -1741,7 +1809,84 @@
       "label": "Gaza Government Media Office (Telegram)",
       "meta": " · 10 December 2026",
       "usage": "Gaza's denial that the engineer was threatened"
+    },
+    {
+      "id": "palinfo-2026-12-17-storm",
+      "group": "coverage",
+      "label": "Palestinian Information Center",
+      "meta": " · 17 December 2026",
+      "usage": "the December 17 storm's own counts"
     }
   ],
-  "story_type": "other"
+  "story_type": "other",
+  "completed_by": "claude (gaza-floods author session, worktree 2026-12-17-storms-flood-gaza-tent-camps)",
+  "date_completed": "2026-12-18",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "74 records pinned under data/sources/gaza-winter-floods and data/sources/coverage with text and hash; X posts were admitted from bird reads, the Board of Peace statement image and Resolution 2803 from Mistral OCR, and Gaza's Arabic Telegram statements from capture of the channel's web view."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes nothing; every figure is printed in a record, and the 103,630 split (70,000, 22,500, 11,130) is the media office's own, not a sum the page makes."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "Reuters, the Guardian and Al Jazeera's one-week framing and the Palestinian Information Center's early-December placing were checked against the media office's December 5 statement; the field-hospital reports against WAFA, Anadolu, Xinhua and the UN spokesperson's December 17 briefing; COGAT's recording against the UN site surveys."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live element; every count is dated to its source's cutoff (the media office's December 17 statement, OCHA's December 15 rainfall figure, the ministry's December 8 tally)."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "New subject: src/data/subjects/gaza-winter-floods.mjs with three dated figures and a listing, and src/pages/events/gaza-winter-floods/index.astro; the story's data module exports event for discovery."
+    }
+  },
+  "figures": [
+    {
+      "figure": "tents_flooded",
+      "label": "Tents flooded or damaged since early November, by Gaza's media office count",
+      "value": "160000",
+      "unit": "tents",
+      "kind": "sourced",
+      "source": {
+        "source_id": "memo-2026-12-17",
+        "quote_span": "It reported that over 160,000 tents, along with 1,600 shelters and displacement sites, had been flooded or damaged."
+      }
+    },
+    {
+      "figure": "deaths",
+      "label": "Deaths since early November, by Gaza's media office count",
+      "value": "18",
+      "unit": "people",
+      "kind": "sourced",
+      "source": {
+        "source_id": "memo-2026-12-17",
+        "quote_span": "The office attributed at least 18 deaths to the storms and the collapse of buildings previously damaged by Israeli bombardment."
+      }
+    },
+    {
+      "figure": "people_in_tents",
+      "label": "People living in tents or makeshift shelters",
+      "value": "1.4",
+      "unit": "people millions",
+      "kind": "sourced",
+      "source": {
+        "source_id": "ocha-sitrep-2026-12-17",
+        "quote_span": "Nearly 1.4 million people, representing 65 per cent of Gaza’s population, continue to live in tents and makeshift shelters"
+      }
+    },
+    {
+      "figure": "sites_dec17",
+      "label": "Displacement sites hit by floodwater and sewage on December 17",
+      "value": "206",
+      "unit": "sites",
+      "kind": "sourced",
+      "source": {
+        "source_id": "xinhua-2026-12-17",
+        "quote_span": "The Gaza Winter Emergency Committee said that 206 locations across the Gaza Strip had been affected by flooding and overflowing sewage networks."
+      }
+    }
+  ]
 }

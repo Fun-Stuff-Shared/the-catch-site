@@ -1,0 +1,145 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import KpiStrip from "../../../components/story/KpiStrip.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import OutletCheck from "../../../components/story/OutletCheck.astro";
+import OutletCheckFold from "../../../components/story/OutletCheckFold.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { event, n, numbers, goods } from "../../../data/gaza-winter-floods-2026-12-17-storms-flood-gaza-tent-camps.mjs";
+const story = "gaza-winter-floods--2026-12-17-storms-flood-gaza-tent-camps";
+const short = (id) => claim(story, id).short;
+const kpis = [
+  { value: `${n.tents}+`, label: "tents flooded or damaged since early November, by Gaza's media office count", cites: [{ c: "gmo-160k-tents" }] },
+  { value: `${n.deaths}+`, label: "deaths since early November, by the same office's count", cites: [{ c: "gmo-18-deaths" }] },
+  { value: n.inTents, label: "people living in tents or makeshift shelters", cites: [{ c: "tents-1-4m" }] },
+  { value: String(n.sites), label: "displacement sites hit by floodwater and sewage on December 17", cites: [{ c: "dec17-sites-flooded" }] },
+];
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="Gaza winter floods" href="/events/gaza-winter-floods/" published="2026-12-17" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="dec17-camps-where no-drains-67">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="gmo-160k-tents" /><Cite c="gmo-18-deaths" /></p>
+      <ReadingModes />
+      <KpiStrip kpis={kpis} />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#the-dead">Who has died</a></li>
+          <li><a href="#why">Why the camps flood</a></li>
+          <li><a href="#getting-in">What is getting in, and what is not</a></li>
+          <li><a href="#the-sides">What each side says</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#coverage">What the coverage got right and wrong</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <p data-layer="narrative" data-answer="1">Heavy rain on December 17 sent floodwater and sewage through {n.sites} of Gaza's displacement sites, from al-Mawasi on the southern coast to the port of Gaza City, according to the Winter Emergency Committee of Gaza's Hamas-run government.<Cite c="dec17-sites-flooded" /><Cite c="dec17-camps-where" /><Cite c="gaza-bodies-hamas-run" /> The committee said emergency crews could reach only about half of those sites, and Civil Defense crews answered 802 distress calls.<Cite c="dec17-committee-response" /> That evening the social development ministry, its assessment still under way, put the damage lower: 63 shelters and displacement sites damaged and 7,291 families affected, 5,680 of them in Khan Younis.<Cite c="dec17-msd-families" /> The rain flooded field hospitals too. Water entered the Palestine Red Crescent's hospital in al-Mawasi, which stopped work until the water was pumped out, and flash floods disrupted the Doctors Without Borders hospital in al-Zawaida, in central Gaza.<Cite c="dec17-prcs-hospital" /><Cite c="prcs-reopened" /><Cite c="dec17-msf-hospital" /></p>
+        <p data-layer="narrative" data-answer="2">The war began with the Hamas-led attack on southern Israel in October 2023, and a ceasefire in October 2025 halted major fighting but left Israeli forces holding most of Gaza.<Cite c="war-ceasefire" /><Cite c="confined-third" /> About {n.inTents} people, 65 per cent of the population, now live in tents or makeshift shelters, and the December 17 rain was the latest in a run of storms since early November.<Cite c="tents-1-4m" /> By December 17 the same government's media office counted more than {n.tents} tents flooded or damaged in that time, and more than {n.deaths} people dead from the storms, the cold and collapsing buildings.<Cite c="gmo-160k-tents" /><Cite c="gmo-18-deaths" /><Cite c="gaza-bodies-hamas-run" /> As of December 8, when its count stood at {n.threeStorms} tents, no independent check of the office's tally was available.<Cite c="count-repeats-unknown" /></p>
+        <p data-layer="narrative" data-answer="3">Two other numbers travel with this story. The "{n.firstDay} tents" is the office's count for the storm of December 2 alone, which UNICEF repeated pending UN verification.<Cite c="twenty-thousand-gmo" /> And the million is not people flooded: about {n.atRisk} displaced people live in areas the UN rates at risk of flooding.<Cite c="un-950k-at-risk" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>The numbers in circulation, and what each one counts</strong></figcaption>
+          <table class="data-table figures-table">
+            <thead><tr><th>Figure</th><th>Whose count</th><th>What it counts</th></tr></thead>
+            <tbody>{numbers.map((r) => <tr><td class="fig">{r.figure}</td><td>{r.who}</td><td>{r.counts}{r.c.map((id) => <Cite c={id} />)}</td></tr>)}</tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative" data-answer="4">The UN and aid groups blame Israeli policies that, they say, keep critical items out and keep people off most of Gaza's land, including ground that floods less.<Cite c="hct-israel-obstructs" /> Israel blames Hamas.<Cite c="israel-dual-use-reason" /> Israel's military aid office has also put out a recording of a Gaza resident who says Hamas blocks drains so streets flood for cameras, and called it Hamas propaganda.<Cite c="cogat-staging" /><Cite c="cogat-propaganda" /> In a UN check of the displacement sites in September and October, though, {n.noDrainsPct} per cent of site contacts reported no visible drainage channels within their sites.<Cite c="no-drains-67" /></p>
+      </section>
+
+      <section id="the-dead">
+        <h2 data-layer="fact">Who has died</h2>
+        <p data-layer="narrative">On December 2, five-year-old Samir al-Najjar drowned in a farm pond near Khan Younis that the storm had filled. His mother said it had been empty before the rain.<Cite c="samir-drowned" /></p>
+        <p data-layer="narrative">The cold has killed more people than the water: Gaza's health ministry counted {n.mohDeaths} weather-related deaths in the month to December 8: {n.mohCold} from extreme cold and the illnesses it brings, seven of them older people and one a child, and one each from drowning, fumes from a charcoal heater and a falling wall.<Cite c="moh-13-breakdown" /> On December 10 an 11-day-old baby died of cold at Nasser Medical Complex, and at least four people, two of them children, were reportedly killed when buildings and walls collapsed in Gaza City, where the top two floors of a war-damaged building in Tel al-Hawa caved in under rainwater.<Cite c="dec10-baby-and-collapses" /><Cite c="tel-al-hawa-collapse" /> On December 18 a 33-day-old girl, Raja Abu Hatab, died of cold, the third child this winter by the ministry's count.<Cite c="third-infant-dec18" /></p>
+        <p data-layer="narrative">The two counts measure different things: on December 8 the media office reported 9 deaths registered by the ministry from the storms' direct effects since the season began, while the ministry's own statement counted {n.mohDeaths} direct and indirect deaths over a month.<Cite c="gmo-9-vs-13" /> UNICEF said on December 12 that at least six children had reportedly died from flooding, hypothermia and shelter-related tragedies since November.<Cite c="unicef-six-children" /></p>
+      </section>
+
+      <section id="why">
+        <h2 data-layer="fact">Why the camps flood</h2>
+        <p data-layer="narrative">In a UN check of displacement sites in September and October, {n.noDrainsPct} per cent of site contacts reported no visible drainage channels, and in a survey of about half the sites, {n.earlyFloodSites} reported flooding as early as September, before the first major rain.<Cite c="no-drains-67" /><Cite c="flooding-before-rain" /> The UN assessment named low ground, poor drainage, damaged infrastructure and nearness to the shore or lagoons among the main causes.<Cite c="flood-causes" /></p>
+        <p data-layer="narrative">Gaza's population of more than 2 million is confined to about a third of the territory while Israeli forces hold the rest; in 2023 Israel's military told residents to move to the open ground of al-Mawasi.<Cite c="confined-third" /><Cite c="mawasi-2023" /> More than 70 per cent of Gaza's sewage pumping is out of service, according to the UN.<Cite c="sewage-pumping-out" /></p>
+        <p data-layer="narrative">Most of the season's rain so far fell in December. By December 15 Gaza had received {n.seasonPct} per cent of an average season's rainfall, {n.decemberPct} per cent of it this month, and it came faster than the lagoons that collect stormwater could pump it out.<Cite c="rainfall-84" /><Cite c="pumping-exceeded" /></p>
+      </section>
+
+      <section id="getting-in">
+        <h2 data-layer="fact">What is getting in, and what is not</h2>
+        <p data-layer="narrative">Tents are getting in, along with a few pumps; the sturdier shelter and machinery that would last a winter mostly are not.<Cite c="israel-120k-tents" /><Cite c="eleven-pumps" /><Cite c="no-caravans" /><Cite c="no-heavy-machinery" /> Israel lists tents among the goods it calls dual use, meaning it says Hamas could turn them to military ends, so they come in through narrower channels: in late November the Kerem Shalom crossing coordinated them only on Wednesdays.<Cite c="israel-dual-use-reason" /><Cite c="dual-use-wednesdays" /> The ceasefire plan the UN Security Council endorsed said full aid would go in immediately, including repairs to water and sewage systems and equipment to clear rubble.<Cite c="res-2803-full-aid" /></p>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>Item by item</strong></figcaption>
+          <table class="data-table">
+            <thead><tr><th>Item</th><th>Where it stands</th></tr></thead>
+            <tbody>{goods.map((g) => <tr><td>{g.item}</td><td>{g.c.map((id, i) => <>{i ? "; " : ""}{short(id)}<Cite c={id} /></>)}</td></tr>)}</tbody>
+          </table>
+        </figure>
+        <p data-layer="narrative">The tent numbers measure different things. Israel's {n.israelTents} is what it says has entered, as of mid-December; as of November 29, most of the tents the UN counted outside Gaza were coming through bilateral channels rather than the aid groups of its shelter cluster; Israel's {n.approvedWaiting} is tents it said on December 4 it had approved and aid groups had yet to bring in.<Cite c="israel-120k-tents" /><Cite c="ocha-tent-pipeline" /><Cite c="israel-60k-waiting" /></p>
+      </section>
+
+      <section id="the-sides">
+        <h2 data-layer="fact">What each side says</h2>
+        <p data-layer="narrative"><strong>The UN and aid groups.</strong> The Humanitarian Country Team, a forum of UN agencies and aid groups, called the damage from the November storm preventable, caused "not by the storm alone, but by policy decisions."<Cite c="hct-preventable" /> Israeli policies, it said, block critical items and keep people off most of Gaza's land, including ground away from the shore that floods less.<Cite c="hct-israel-obstructs" /> Shelter aid is also ${n.fundingGap} million short of the ${n.fundingNeed} million it needs.<Cite c="shelter-funding-gap" /></p>
+        <p data-layer="narrative"><strong>Israel.</strong> Israel says it has let in more than {n.israelTents} tents and that Hamas is the obstacle to rebuilding.<Cite c="israel-120k-tents" /><Cite c="idf-hamas-obstacle" /> Its government says that while Hamas holds power it will use every dual-use item to entrench its rule and expand its arsenal, and Israel's representative told the Security Council that Hamas lines tunnels with tent poles and makes rockets from water pipes.<Cite c="israel-dual-use-reason" /><Cite c="israel-poles-pipes" /> The military says moving approved goods to the crossing is the responsibility of the international partners who ask for them.<Cite c="idf-partners-responsible" /></p>
+        <p data-layer="narrative"><strong>The Board of Peace</strong> has blamed both. In November the Board, the Trump-led body overseeing Gaza's ceasefire plan, called Israel's response insufficient; in December it said Hamas had interfered with aid and made the flooding's toll worse, without giving an example.<Cite c="bop-nov-insufficient" /><Cite c="bop-dec9-hamas" /></p>
+        <p data-layer="narrative"><strong>Gaza's government.</strong> Its media office says Israel has given no approval for caravans or mobile homes to enter, and that the Board of Peace has not secured a single pump to drain rainwater.<Cite c="no-caravans" /><Cite c="gmo-no-pump-claim" /></p>
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3>The recording that says Hamas stages the floods</h3>
+              <p data-layer="narrative">On December 3, COGAT, the Israeli military office that controls aid into Gaza, released a recording of an unnamed Gaza resident who says Hamas operatives block drains so the streets flood for cameras, then open them again.<Cite c="cogat-staging" /> COGAT called it Hamas's "propaganda campaign," and the Board of Peace said the allegations, if true, were unacceptable.<Cite c="cogat-propaganda" /><Cite c="bop-dec4-iftrue" /></p>
+              <QuoteCard speaker="The unnamed resident in COGAT's recording" when="December 3, 2026" where="Recording released by COGAT, as quoted by the Jerusalem Post">
+                <p>"Because in most of the Gaza Strip, there are drains to let the water out."<Cite c="recording-premise" /></p>
+              </QuoteCard>
+              <p data-layer="narrative">The camps are another matter. In the UN's check in September and October, {n.noDrainsPct} per cent of site contacts reported no visible drainage channels within their sites, and in a separate survey of about half the sites, {n.earlyFloodSites} reported flooding as early as September, before the first major rain.<Cite c="no-drains-67" /><Cite c="flooding-before-rain" /> The resident himself says areas by the sea and near al-Mawasi were affected.<Cite c="recording-concedes" /> In the storm of early December the flooding was worst in low-lying and coastal areas, and on December 17 the rain flooded camps in al-Mawasi.<Cite c="worst-low-coastal" /><Cite c="dec17-camps-where" /></p>
+              <p data-layer="narrative">Whether anyone ever blocked a particular street drain for a camera, the records cannot say. The UN reports more than 70 per cent of Gaza's sewage pumping out of service.<Cite c="sewage-pumping-out" /> As of December 3, none of the five outlets that had reported the recording had identified the speaker or verified what he said, and two days later Fox News said the allegations had not been independently verified.<Cite c="recording-unverified" /> Even HonestReporting, a watchdog that questions how Gaza's flood pictures were made, says the flooding was real.<Cite c="flooding-was-real" /></p>
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="coverage">
+        <h2 data-layer="fact">What the coverage got right and wrong</h2>
+        <div data-layer="fact">
+        <OutletCheck outlet="Reuters" claim="reported on December 7 that more than 100,000 tents had been flooded or damaged “in the past week.”" verdict="That total covers three storms since November 7. The media office's own statement splits it into 70,000 tents in the first storm, 22,500 from December 2 and 11,130 more." chip="wrong period" status="warn" cites={[{ c: "reuters-past-week" }, { c: "gmo-103k-own-breakdown" }]} />
+        <OutletCheck outlet="The Guardian and Al Jazeera" date="December 7 and December 10, 2026" claim="put the same total in “recent days” and “over the past week.”" verdict="Same error, same three storms." chip="wrong period" status="warn" cites={[{ c: "others-past-week" }, { c: "gmo-103k-three-storms" }]} />
+        <OutletCheck outlet="Palestinian Information Center" claim="placed the 103,630 tents in the storms at the beginning of December." verdict="The office's count reaches back to November 7." chip="wrong period" status="warn" cites={[{ c: "palinfo-103k-december" }, { c: "gmo-103k-three-storms" }]} />
+        <OutletCheckFold count={3} method="the field hospitals against WAFA, Anadolu, Xinhua and the UN spokesperson's December 17 briefing.">
+          <OutletCheck folded outlet="WAFA" claim="reported floods at the Red Crescent and Doctors Without Borders field hospitals on December 17." chip="checks out" status="ok" cites={[{ c: "dec17-prcs-hospital" }, { c: "dec17-msf-hospital" }]} />
+          <OutletCheck folded outlet="Xinhua" claim="reported that the committee counted 206 sites hit by flooding and overflowing sewage." chip="checks out" status="ok" cites={[{ c: "dec17-sites-flooded" }]} />
+          <OutletCheck folded outlet="Al Jazeera" claim="reported that rain flooded a field hospital and submerged patients' beds." chip="checks out" status="ok" cites={[{ c: "aj-field-hospital-beds" }]} />
+        </OutletCheckFold>
+        </div>
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">Gaza's municipalities want {n.mobileHomesAsked} mobile homes, and {n.houseMembers} House Democrats asked Secretary of State Marco Rubio on December 17 to press Israel to let in caravans, timber, pumps and heavy machinery.<Cite c="gaza-demands-100k" /><Cite c="house-letter" /> Officials from six UN and aid groups told Reuters on December 18 that Israel's change of government had not yet eased restrictions on aid.<Cite c="no-change-new-govt" /></p>
+        <p data-layer="narrative">In Israeli-held Rafah, Israel has reportedly agreed to let in Egyptian workers to begin building caravan-style homes for {n.pilotPeople} people, a project expected to take four to 12 months.<Cite c="emirati-pilot" /></p>
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .figures-table td.fig { white-space: nowrap; overflow-wrap: normal; }
+  .figures-table td:nth-child(2) { overflow-wrap: normal; }
+</style>
