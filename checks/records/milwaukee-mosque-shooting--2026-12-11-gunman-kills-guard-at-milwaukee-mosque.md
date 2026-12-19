@@ -96,7 +96,7 @@ How it came to this (sentence 3): opens on whether the attack came out of nowher
 The sides (sentence 4): opens on what is and is not in dispute.
 1. Not in dispute: a white-supremacist attack on Muslims (Q1 result).
 2. The rhetoric camp, in its words: Mamdani's "permission structure"; the Muslim Caucus [congress-muslim-caucus-2026-12-11: "they contribute to a climate in which hatred and violence can flourish"].
-3. The Republican answer: the RNC condemns violence and turns on Democrats without addressing the charge [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms"]; a Wisconsin Republican senator condemns the attack [wanggaard-2026-12-14: "The attack on the Milwaukee mosque is unconscionable."].
+3. The Republican answer: the RNC condemns violence and turns on Democrats without addressing the charge [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms"]; state Sen. Van Wanggaard condemns the attack [wanggaard-2026-12-14: "The attack on the Milwaukee mosque is unconscionable."].
 4. What the document says, as reported: its trigger was a British MP's grooming-gang report; it attacks Trump's MAGA supporters and names Mamdani and Khan [guardian-lowe-2026-12-13: "I decided I was going to commit an attack soon after reading the UK rape gang inquiry report."].
 5. Lowe and Morgan reject responsibility [guardian-lowe-2026-12-13: "We will not be bullied into silence"].
 
@@ -152,9 +152,9 @@ On Friday, Dec. 11, 2026, at about 1:18 p.m., a 19-year-old drove to the Milwauk
 ## The sides
 
 - Rhetoric fed it: Mamdani [mtp-mamdani-2026-12-13: "creates a permission structure for this kind of violence"]; the Muslim Caucus [congress-muslim-caucus-2026-12-11: "When elected officials demonize Muslims, question our belonging, and portray our faith as a threat, they contribute to a climate in which hatred and violence can flourish."]; El-Sayed [ap-year-of-trauma-2026-12-12: "It appears that the terrorist had been radicalized by online extremism and anti-Muslim hate speech"]; Sarsour [guardian-details-2026-12-12: "because of the amount of hate language that politicians have been using against Muslims and other minorities"].
-- The Republican Party: [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms, unlike Democrats who allow hardened criminals to terrorize New York City"]. The reply condemns violence and turns on Democrats; it does not address the charge that rhetoric fed the attack. Wisconsin state Sen. Van Wanggaard, a Republican, condemned the attack [wanggaard-2026-12-14: "The attack on the Milwaukee mosque is unconscionable."].
+- The Republican Party: [fox-mamdani-rnc-2026-12-13: "Republicans condemn violence and hatred in all its forms, unlike Democrats who allow hardened criminals to terrorize New York City"]. The reply condemns violence and turns on Democrats; it does not address the charge that rhetoric fed the attack. Wisconsin state Sen. Van Wanggaard condemned the attack (his statement does not name his party; review r1 called him a Republican, not verified) [wanggaard-2026-12-14: "The attack on the Milwaukee mosque is unconscionable."].
 - Lowe, whose report the document names: [guardian-lowe-2026-12-13: "We will not be bullied into silence"]; critics say the report is "full of inaccuracies" [guardian-lowe-2026-12-13: "Commentators, however, have said it is full of inaccuracies"].
-- The county board: an attack on a Black Muslim institution [county-resolution-2026-12-17: "This was an attack on a Black Muslim institution at the intersection of anti-Muslim bigotry and anti-Black racism."].
+- The county board's resolution sponsor, Supervisor Eckblad: an attack on a Black Muslim institution [county-resolution-2026-12-17: "This was an attack on a Black Muslim institution at the intersection of anti-Muslim bigotry and anti-Black racism."].
 - Morgan: the dedication was likely a taunt, though rhetoric "played a part" [hill-piers-morgan-2026-12-15: "vitriol on social media and divisive political rhetoric both played a part"].
 - Both sides agree it was a hateful act; the RNC "condemns" it. What they fight about is responsibility for the climate.
 
@@ -204,7 +204,7 @@ On Friday, Dec. 11, 2026, at about 1:18 p.m., a 19-year-old drove to the Milwauk
 - The DA's ruling on the guard: searched WISN, Daily Caller, the grok sweep; no DA release found.
 - Whether he had help, where he got the guns: WISN Dec. 17, above.
 - Whether police have authenticated the document: last word Dec. 12, not verified (Journal Sentinel).
-- A Wisconsin Republican Party statement: none found; state Sen. Wanggaard's is admitted.
+- A Wisconsin Republican Party statement: none found; state Sen. Wanggaard's is admitted, but his party is not in the record.
 - Whether the threat-email sender had any tie to the gunman: only the sender's own claim [ctinsider-doomsday-2026-12-15: "The same sender also sent other threatening emails to 54 other mosques across the nation, the organization said."]; no investigator statement.
 - Whether AAST had any role: unestablished (GPAHE, above).
 - Whether the threat emails reached the Da'wa Center: CAIR's Dec. 9 state list does not include Wisconsin [cair-threat-probe-2026-12-09: "Arizona, Florida, Illinois, Indiana, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Pennsylvania, Texas, Oklahoma, Kentucky, Georgia and, California"].
