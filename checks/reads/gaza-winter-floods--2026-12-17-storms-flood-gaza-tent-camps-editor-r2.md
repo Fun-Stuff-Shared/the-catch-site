@@ -2,7 +2,7 @@
 
 - must fix: 12
 - page: sha256:87397219e7abe70f0c4698750c6d135899226aef926ec576012e3b7075aa3562
-- closed: sha256:a7fef3fc77f4e552a07822d084189e91426aa17ac6b7947121d3757401fcd00a
+- closed: sha256:34e0832ef7c312b07ef9008e911f12c90ab7149871e5bec9eddc8cd6d66d9e5e
 - read: 2026-12-19T03:49:52+00:00
 - model: opus
 - story type: other
@@ -282,8 +282,10 @@ What the story view says now that it did not when it was read (- before, + now).
 -displacement sites hit by floodwater and sewage on December 17
 -Heavy rain on December 17 sent floodwater and sewage through 206 of Gaza's displacement sites, from al-Mawasi on the southern coast to the port of Gaza City, according to the Winter Emergency Committee of Gaza's Hamas-run government. It flooded field hospitals too. Water entered the Palestine Red Crescent's hospital in al-Mawasi, which stopped work until the water was pumped out, and flash floods disrupted the Doctors Without Borders hospital in al-Zawaida, in central Gaza.
 -It was the latest in a run of storms since early November over a territory where about 1.4 million people, 65 per cent of the population, live in tents or makeshift shelters. By December 17 the same government's media office counted more than 160,000 tents flooded or damaged in that time, and more than 18 people dead from the storms, the cold and collapsing buildings. No one outside Gaza's authorities has checked those totals.
+-Two other numbers travel with this story. The "20,000 tents" is the office's count for the storm of December 2 alone, which UNICEF repeated pending UN verification. And the million is not people flooded: about 950,000 displaced people live in areas the UN rates at risk of flooding.
 +Heavy rain on December 17 sent floodwater and sewage through 206 of Gaza's displacement sites, from al-Mawasi on the southern coast to the port of Gaza City, according to the Winter Emergency Committee of Gaza's Hamas-run government. The committee said emergency crews could reach only about half of those sites, and Civil Defense crews answered 802 distress calls. That evening the social development ministry, its assessment still under way, put the damage lower: 63 shelters and displacement sites damaged and 7,291 families affected, 5,680 of them in Khan Younis. The rain flooded field hospitals too. Water entered the Palestine Red Crescent's hospital in al-Mawasi, which stopped work until the water was pumped out, and flash floods disrupted the Doctors Without Borders hospital in al-Zawaida, in central Gaza.
 +The war began with the Hamas-led attack on southern Israel in October 2023, and a ceasefire in October 2025 halted major fighting but left Israeli forces holding most of Gaza, with its more than 2 million people confined to about a third of the territory. About 1.4 million people, 65 per cent of the population, now live in tents or makeshift shelters, and the December 17 rain was the latest in a run of storms since early November. By December 17 the same government's media office counted more than 160,000 tents flooded or damaged in that time, and more than 18 people dead from the storms, the cold and collapsing buildings. As of December 8, when its count stood at 103,630 tents, no independent check of the office's tally was available.
++Three other numbers travel with this story. On December 7 Reuters reported that more than 100,000 tents had been flooded or damaged "in the past week." The media office's total at the time, 103,630 tents, covers three storms, from November 7 to December 5. The "20,000 tents" is the office's count for the storm of December 2 alone, which UNICEF repeated pending UN verification. And the million is not people flooded: as of December 12, about 950,000 displaced people lived in areas the UN rates at risk of flooding.
 +206 sites
 +Gaza's Winter Emergency Committee
 +Sites hit by flooding and sewage overnight and into the morning of December 17. Emergency crews reached about half.
