@@ -2,7 +2,7 @@
 
 - must fix: 12
 - page: sha256:87397219e7abe70f0c4698750c6d135899226aef926ec576012e3b7075aa3562
-- closed: sha256:34e0832ef7c312b07ef9008e911f12c90ab7149871e5bec9eddc8cd6d66d9e5e
+- closed: sha256:1be8d24d53385990c3ec72a0e02b7c5c0a2149543775e80fbeb67ea62d9c7062
 - read: 2026-12-19T03:49:52+00:00
 - model: opus
 - story type: other
@@ -271,7 +271,7 @@ What the story view says now that it did not when it was read (- before, + now).
 
 ```
 -Winter storms flood Gaza's tent camps and a field hospital
-+Rain floods Gaza's tent camps again; the tent totals cover storms since November, not a week
++Gaza's tent damage count covers storms since November, not just this week
 -160,000+
 -tents flooded or damaged since early November, by Gaza's media office count
 -18+
@@ -301,28 +301,40 @@ What the story view says now that it did not when it was read (- before, + now).
 +Three storms, not one week: 70,000 on November 7, 22,500 from December 2 and 11,130 more, as of December 5. As of December 8 the office had not said whether a tent damaged twice counts twice.
 -Deaths from the storms, the cold and collapsing buildings since early November, plus 4 people killed earlier in a sand-cliff collapse.
 -The war began with the Hamas-led attack on southern Israel in October 2023, and a ceasefire in October 2025 halted major fighting but left Israeli forces holding most of Gaza. The UN and aid groups blame Israel, which decides what enters Gaza, for holding back the mobile homes, heavy equipment and repair parts that would get families out of the water. Israel blames Hamas. Israel's military aid office has also accused Hamas of faking floods for cameras, a charge the camps' own lack of drains does not support.
+-Who has died
 +Deaths from the storms, the cold and collapsing buildings, as of December 17. The office counts 4 more, killed earlier in a sand-cliff collapse in Deir al-Balah, separately.
-+The UN and aid groups blame Israeli policies that, they say, keep critical items out and keep people off most of Gaza's land, including ground that floods less. Israel blames Hamas. Israel's military aid office has also put out a recording of a Gaza resident who says Hamas blocks drains so streets flood for cameras, and called it Hamas propaganda.
++The UN and aid groups blame Israeli policies that, they say, keep critical items out and keep people off most of Gaza's land, including ground that floods less. Israel blames Hamas, which its military calls the obstacle to Gaza's rehabilitation.
++Deaths from storms and cold
 -The ministry and the media office keep separate tallies with different categories: on December 8 the office reported 9 deaths from the storms' direct effects, while the ministry counted 13 direct and indirect. UN agencies repeat the ministry's figures as reported; UNICEF counts at least six children dead from flooding, hypothermia and shelter-related tragedies since November.
 +UNICEF said on December 12 that at least six children had reportedly died from flooding, hypothermia and shelter-related tragedies since November.
 -In a UN check of displacement sites in September and October, 67 per cent of site contacts reported no visible drainage channels, and in a survey of about half the sites, 688 were flooding in September, before the first big rain. The UN assessment named low ground, poor drainage, damaged infrastructure and nearness to the shore or lagoons among the main causes.
 -Gaza's population of more than 2 million is confined to about a third of the territory while Israeli forces hold the rest, and much of it is coastal sand; in 2023 Israel's military told residents to move to the open ground of al-Mawasi. Under the city, more than 70 per cent of sewage pumping is out of service, according to the UN.
 -December then brought the rain. By December 15 Gaza had received 84 per cent of an average season's rainfall, 80 per cent of it this month, and it came faster than the lagoons that collect stormwater could pump it out.
-+In a UN check of displacement sites in September and October, 67 per cent of site contacts reported no visible drainage channels, and in a survey of about half the sites, 688 reported flooding as early as September, before the first major rain. The UN assessment named low ground, poor drainage, damaged infrastructure and nearness to the shore or lagoons among the main causes.
+-What is getting in, and what is not
+-Tents are getting in, along with a few pumps; the sturdier shelter and machinery that would last a winter mostly are not. Israel lists tents among the goods it calls dual use, meaning it says Hamas could turn them to military ends, so they come in through narrower channels: in late November the Kerem Shalom crossing coordinated them only on Wednesdays. The ceasefire plan the UN Security Council endorsed said full aid would go in immediately, including repairs to water and sewage systems and equipment to clear rubble.
++The UN's assessment of the displacement sites this fall named low ground, poor drainage, damaged infrastructure and nearness to the shore or lagoons among the main causes.
 +In 2023 Israel's military told residents to move to the open ground of al-Mawasi, on the coast west of Khan Younis.
-+Most of the season's rain so far fell in December. By December 15 Gaza had received 84 per cent of an average season's rainfall, 80 per cent of it this month, and it came faster than the lagoons that collect stormwater could pump it out.
++Most of the season's rain so far fell in December. By December 15 Gaza had received 84 per cent of an average season's rainfall, 80 per cent of it this month, and it fell faster than several stormwater lagoons could pump it out.
++What aid is getting in
++Tents and a few pumps are getting in, but sturdier shelters and heavy machinery mostly aren't. Israel lists tents among the goods it calls dual use, so they come in through narrower channels: in late November the Kerem Shalom crossing coordinated them only on Wednesdays. The ceasefire plan the UN Security Council endorsed said full aid would go in immediately, including repairs to water and sewage systems and equipment to clear rubble.
 -120,000+ tents entered (Israel); 60,000+ approved tents waiting (Israel); 167,300 in the pipeline outside, two thirds bilateral
 +120,000+ tents entered (Israel); 60,000+ approved tents waiting (Israel); About 48,900 entered Oct. 1 to Nov. 29 (UN); about 167,300 more in the pipeline outside, 68 per cent through bilateral channels
 -The tent numbers measure different things. Israel's 120,000 is what has entered since winter preparations began; the UN's count outside Gaza is mostly government-to-government stock; Israel's 60,000 is tents it approved that aid groups have not brought in.
+-What each side says
 -The UN and aid groups. The Humanitarian Country Team, a forum of UN agencies and aid groups, called the damage from the November storm preventable, caused "not by the storm alone, but by policy decisions." Israeli policies, it said, block critical items and keep people off most of Gaza's land, including ground away from the shore that floods less. Shelter aid is also $143.7 million short of the $283.2 million it needs.
-+The UN and aid groups. The Humanitarian Country Team, a forum of UN agencies and aid groups, called the damage from the November storm preventable, caused "not by the storm alone, but by policy decisions."
+-Israel. Israel says it has let in more than 120,000 tents and that Hamas is the obstacle to rebuilding. Its government says that while Hamas holds power it will use every dual-use item to entrench its rule and expand its arsenal, and Israel's representative told the Security Council that Hamas lines tunnels with tent poles and makes rockets from water pipes. The military says moving approved goods to the crossing is the responsibility of the international partners who ask for them.
 -Hamas and Gaza's government say Israel's blockade and its bar on mobile homes, pumps and machinery are to blame; the media office says the Board of Peace, the Trump-led body overseeing the ceasefire plan, has not secured a single pump to drain rainwater.
 -The Board of Peace has blamed both. In November it called Israel's response insufficient; in December it said Hamas had interfered with aid and made the flooding's toll worse, without giving an example.
++Competing accounts of aid and blame
++The UN and aid groups. The Humanitarian Country Team, a forum of UN agencies and aid groups, called the damage from the November storm preventable, caused "not by the storm alone, but by policy decisions."
++Israel. Israel's government says that while Hamas holds power it will use every dual-use item to entrench its rule and expand its arsenal, and Israel's representative told the Security Council that Hamas lines tunnels with tent poles and makes rockets from water pipes. The military says moving approved goods to the crossing is the responsibility of the international partners who ask for them.
 +The Board of Peace has blamed both. In November the Board, the Trump-led body overseeing Gaza's ceasefire plan, called Israel's response insufficient; in December it said Hamas had interfered with aid and made the flooding's toll worse, without giving an example.
 +Gaza's government. Its media office says Israel has given no approval for caravans or mobile homes to enter, and that the Board of Peace has not secured a single pump to drain rainwater.
+-The recording that says Hamas stages the floods
++An unverified recording claims Hamas floods streets for cameras
 -The camps do not fit that account. Most of them have no drains to block: 67 per cent of site contacts report no visible drainage channels, and hundreds of sites were flooding in September, before any heavy rain. The resident himself says the areas by the sea and near al-Mawasi were hit, which is where the camps are.
 -Whether anyone ever blocked a particular street drain for a camera, the records cannot say. No outlet that carried the recording had identified the speaker or verified what he said. Even HonestReporting, a watchdog that questions how Gaza's flood pictures were made, says the flooding was real.
-+The camps are another matter. In the UN's checks this fall, most site contacts reported no visible drainage channels, and hundreds of sites were flooding before the first major rain. The resident himself says areas by the sea and near al-Mawasi were affected. In the storm of early December the flooding was worst in low-lying and coastal areas, and on December 17 the rain flooded camps in al-Mawasi.
++The camps are another matter. In a UN check of displacement sites in September and October, 67 per cent of site contacts reported no visible drainage channels within their sites, and in a survey of about half the sites, 688 reported flooding as early as September, before the first major rain. The resident himself says areas by the sea and near al-Mawasi were affected. In the storm of early December the flooding was worst in low-lying and coastal areas.
 +Whether anyone ever blocked a particular street drain for a camera, the records cannot say. The UN reports more than 70 per cent of Gaza's sewage pumping out of service. As of December 3, none of the five outlets that had reported the recording had identified the speaker or verified what he said, and two days later Fox News said the allegations had not been independently verified. Even HonestReporting, a watchdog that questions how Gaza's flood pictures were made, says the flooding was real.
 -reported on December 7 that more than 100,000 tents had been flooded or damaged “in the past week.”
 +reported that more than 100,000 tents had been flooded or damaged “in the past week.”
