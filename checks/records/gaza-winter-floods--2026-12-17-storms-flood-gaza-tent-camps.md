@@ -74,7 +74,11 @@ Survives: B. Ruled out: A and C. The office's own 5 December statement settles i
 
 ## The story
 
-Heavy rain on December 17 flooded more than 200 displacement sites across Gaza and swamped field hospitals run by the Palestine Red Crescent and Doctors Without Borders. It is the latest of a run of storms since early November that Gaza's authorities say have flooded or damaged more than 160,000 tents and killed more than 18 people, displaced and other residents, from cold, collapsing buildings and drowning; about 1.4 million people live in tents. The camps flood because the war wrecked Gaza's drains and pumps and left people on low ground where two thirds of sites have no drainage at all, and December has brought most of a season's rain in a few weeks. The UN and aid groups blame Israel for holding back mobile homes, heavy machinery and repair equipment that the ceasefire plan says should flow at once, while Israel blames Hamas and accused it of staging the floods by blocking drains, an account the camps' own lack of drains contradicts. Winter has months to run, and aid groups, Gaza's authorities and 83 members of Congress are pressing Israel's new government, which aid groups say has changed nothing yet, for sturdier shelter; the one caravan project reportedly cleared, a UAE-funded site in Israeli-held Rafah, is months from housing anyone.
+Heavy rain on December 17 hit more than 200 of Gaza's displacement sites with floodwater and sewage and flooded field hospitals run by the Palestine Red Crescent and Doctors Without Borders.
+It fell on the 1.4 million people living in tents or makeshift shelters, where Gaza's authorities count more than 160,000 tents flooded or damaged and more than 18 deaths, from cold, collapsing buildings and drowning, since early November.
+The camps flood because the war wrecked Gaza's drains and pumps and left people on low ground where two thirds of sites report no visible drainage channels, and December has brought most of an average season's rain.
+The UN and aid groups blame Israel for holding back mobile homes, heavy equipment and repair parts that the ceasefire plan says should flow at once; Israel blames Hamas, and its charge that Hamas stages the floods by blocking drains does not fit camps that have none.
+More rain is coming, aid groups say Israel's new government has not yet changed what gets in, and the one caravan-style housing project reportedly moving, in Israeli-held Rafah, is months from housing anyone.
 
 ## The plan
 
