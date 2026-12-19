@@ -7,8 +7,63 @@
   "v2_subjects": [
     "development-milwaukee-islamic-center-shooting"
   ],
-  "story_title": "Gunman livestreams attack on Milwaukee mosque, killing a volunteer guard",
-  "sub_events": [],
+  "story_title": "Gunman in swastika armor kills a Milwaukee mosque guard; a second guard stops him",
+  "sub_events": [
+    {
+      "id": "threat-emails-2026-12-09",
+      "date": "2026-12-09",
+      "label": "Threatening emails reach mosques and Islamic schools in at least 14 states",
+      "section_anchor": "threats",
+      "records": [
+        "cair-threat-probe-2026-12-09"
+      ]
+    },
+    {
+      "id": "attack-2026-12-11",
+      "date": "2026-12-11",
+      "label": "Gunman kills volunteer guard David Alston outside the Islamic Da'wa Center",
+      "section_anchor": "what-happened",
+      "records": [
+        "mpd-release-2026-12-11"
+      ]
+    },
+    {
+      "id": "named-2026-12-12",
+      "date": "2026-12-12",
+      "label": "Police name the gunman as Kaiden Fitterer, 19",
+      "section_anchor": "people",
+      "records": [
+        "mpd-release-2026-12-12"
+      ]
+    },
+    {
+      "id": "aast-claim-2026-12-12",
+      "date": "2026-12-12",
+      "label": "A neo-Nazi group, AAST, claims the attack; its role is unestablished",
+      "section_anchor": "why",
+      "records": [
+        "gpahe-aast-2026-12-17"
+      ]
+    },
+    {
+      "id": "fpc-review-2026-12-17",
+      "date": "2026-12-17",
+      "label": "Fire and Police Commission orders a review of the Jake Lang protest policing",
+      "section_anchor": "next",
+      "records": [
+        "wisn-fpc-2026-12-17"
+      ]
+    },
+    {
+      "id": "prayers-moved-2026-12-18",
+      "date": "2026-12-18",
+      "label": "Friday prayers move to a nearby school under armed security",
+      "section_anchor": "threats",
+      "records": [
+        "wisn-security-week-2026-12-18"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "ap-milwaukee-attack-2026-12-11",
@@ -1100,7 +1155,7 @@
     {
       "id": "cbs58-kick-2026-12",
       "group": "coverage",
-      "label": "CBS 58",
+      "label": "CBS 58, Dec. 14",
       "meta": " · published 2026-12-14",
       "usage": "Kick's account of the stream"
     },
@@ -1128,7 +1183,7 @@
     {
       "id": "wisn-latest-2026-12-18",
       "group": "coverage",
-      "label": "WISN",
+      "label": "WISN live updates",
       "meta": " · published 2026-12-15",
       "usage": "the unverified 'cleared' line"
     },
@@ -1282,14 +1337,14 @@
     {
       "id": "ctinsider-doomsday-2026-12-15",
       "group": "coverage",
-      "label": "CT Insider",
+      "label": "CT Insider, Dec. 14",
       "meta": " · published 2026-12-14",
       "usage": "the threat-sender's after-the-fact claim"
     },
     {
       "id": "fox6-kaul-2026-12-17",
       "group": "coverage",
-      "label": "FOX6, Dec. 17",
+      "label": "FOX6, Dec. 14",
       "meta": " · published 2026-12-14",
       "usage": "no advance warning"
     },
@@ -1378,5 +1433,75 @@
       "usage": "the 2025 baseline by type"
     }
   ],
-  "story_type": "other"
+  "story_type": "other",
+  "figures": [
+    {
+      "figure": "cair_2026_incidents",
+      "label": "Incidents targeting Islamic places of worship in 2026 through Dec. 3 (CAIR)",
+      "value": "70",
+      "unit": "incidents",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cair-70-incidents-2026-12-04",
+        "quote_span": "The Council on American-Islamic Relations (CAIR), the nation’s largest Muslim civil rights and advocacy group, today said it has documented 70 incidents targeting Islamic places of worship nationwide in 2026 to date."
+      }
+    },
+    {
+      "figure": "cair_2025_incidents",
+      "label": "Incidents targeting Islamic places of worship in 2025 (CAIR)",
+      "value": "33",
+      "unit": "incidents",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cair-threat-probe-2026-12-09",
+        "quote_span": "This represents a 112 percent increase over the 33 incidents the organization documented in 2025."
+      }
+    },
+    {
+      "figure": "x_views_five_hours",
+      "label": "Views of 20 posts of the attack video on X in the first five hours (ISD)",
+      "value": "18800000",
+      "unit": "views",
+      "kind": "sourced",
+      "source": {
+        "source_id": "isd-virality-2026-12-12",
+        "quote_span": "Analysts identified 20 posts of the livestreamed attack video, which collectively received 18.8 million views in the first five hours."
+      }
+    },
+    {
+      "figure": "threat_states_dec_9",
+      "label": "States where mosques and Islamic schools received threatening emails on Dec. 9 (CAIR, at least)",
+      "value": "14",
+      "unit": "states",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cair-threat-probe-2026-12-09",
+        "quote_span": "The Council on American-Islamic Relations (CAIR), the nation’s largest Muslim civil rights and advocacy organization, today called on federal law enforcement to investigate threatening emails sent to dozens of mosques and Islamic private schools in at least 14 different states earlier today."
+      }
+    }
+  ],
+  "completed_by": "claude (milwaukee-mosque author session @milwaukee-mosque, worktree 2026-12-11-gunman-kills-guard-at-milwaukee-mosque)",
+  "date_completed": "2026-12-18",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "57 records pinned under data/sources/milwaukee-mosque-shooting and data/sources/coverage, led by the Milwaukee Police Department's Dec. 11, 12 and 14 releases, CAIR's releases and its 2026 report, the Congressional Muslim Caucus statement, the Institute for Strategic Dialogue and GIFCT reports, the Meet the Press transcript and Kick's statement, with AP, NYT, CNN, Guardian, Journal Sentinel and WISN coverage."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The data module totals CAIR's four categories for 2025 (33) and 2026 through Dec. 3 (70), refuses to build if either total differs from the records, and computes the rise of 37 and the 30 of it in intimidation and zoning."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "The 'armed bystander' wording in The Hill, USA Today and the Journal Sentinel, and Trump's 'happened to be standing there', are checked against the police release, the chief's ABC remark, the mosque's former director and a law-enforcement official quoted by CNN; NYT's '70 attacks or threats' is checked against CAIR's category table."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data; what is pending (the district attorney's ruling on the guard, the investigation into whether he had help, the Fire and Police Commission review) is stated as pending with the date of the latest record."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new Milwaukee mosque shooting series page and subject module carry CAIR's 70 incidents through Dec. 3 and ISD's 18.8 million views of the video on X."
+    }
+  }
 }
