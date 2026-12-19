@@ -61,7 +61,7 @@ Question 4 (platform, record): what happened to the stream? Kick says the accoun
 
 1. On Dec. 11, a 19-year-old in swastika-marked armor, livestreaming on Kick, opened fire outside Milwaukee's Islamic Da'wa Center during Friday prayers, killing a volunteer guard who confronted him and wounding another man before a second volunteer guard shot him.
 2. The man killed was David "Dawud" Alston, 21, who had taken a security shift at the mosque he grew up in; the gunman was Kaiden Fitterer of Edgerton, Wisconsin.
-3. It came in a year CAIR says brought twice the anti-Muslim incidents at mosques of 2025, and two days after emailed bomb threats to mosques in at least 14 states that no investigator has tied to him.
+3. It came in a year in which CAIR counted twice as many anti-Muslim incidents targeting places of worship as in 2025, and two days after emailed bomb threats to mosques and schools in at least 14 states; whether those were related was not clear.
 4. Police call it a targeted attack on Muslims and his armor and writing are white supremacist; what is disputed is whether anti-Muslim political rhetoric fed it, as Muslim leaders and Democrats say; the Republican Party's answer condemns the violence and attacks Democrats.
 5. Police and the FBI are still investigating whether he had help, the district attorney must rule on the guard who shot him, and with the gunman dead he will never stand trial.
 
@@ -71,7 +71,7 @@ Headline: set last, once the page exists. Working: "Gunman livestreams attack on
 
 What a stranger needs first:
 - The Da'wa Center is one of Milwaukee's oldest mosques, about half its congregants Black: where the mosque is first named [ap-milwaukee-attack-2026-12-11: "about half of its congregants are African American"].
-- Mosques like this one guard themselves with armed volunteers, on a rota: where the guards first appear [ap-mosque-leaders-2026-12-12: "All of our security individuals are all volunteers."].
+- Mosques like this one guard themselves with armed volunteers, whoever shows up each Friday: where the guards first appear [ap-mosque-leaders-2026-12-12: "All of our security individuals are all volunteers."].
 - The year: San Diego in May, Texas mosque fires investigated as arson, CAIR's count and what it counts: in How it came to this [nyt-mosque-attacks-2026-12-11: "In May, two teenagers shot and killed three people at the Islamic Center of San Diego"].
 - The livestream-and-manifesto pattern began at Christchurch in 2019: a clause where the livestream is first named [isd-virality-2026-12-12: "the man who killed 51 Muslim worshippers in New Zealand in 2019"].
 - The midterms: Trump called El-Sayed a "jihadist"; a record eight Muslims were elected: in The sides [ap-year-of-trauma-2026-12-12: "calling him a “jihadist” who was “on the side of the terrorists.”"].
@@ -86,12 +86,12 @@ The people (sentence 2): opens on who David Alston was.
 2. Why was he on guard? The mosque's volunteers rotate each Friday; he took the post that day; he confronted the gunman first [ap-mosque-leaders-2026-12-12: "He said Alston volunteered and took his spot during the prayer service."].
 3. The wounded man: Antonio McGee, 40 [ap-mosque-leaders-2026-12-12: "When we locked eyes, instantly, he opened fire"].
 4. The guard who stopped him: unnamed, a longtime member, has a lawyer, not yet formally cleared [dailycaller-guard-lawyer-2026-12-17: "had not yet been cleared by authorities"].
-5. The gunman: Fitterer, 2025 Milton High graduate, no adult arrests, legally able to buy the rifle and armor [jsonline-identified-2026-12-12: "it appears he would have been legally permitted to purchase and possess a rifle and body armor"].
+5. The gunman: Fitterer, 2025 Milton High graduate, no adult arrests, legally able to buy a rifle and body armor [jsonline-identified-2026-12-12: "it appears he would have been legally permitted to purchase and possess a rifle and body armor"].
 
 How it came to this (sentence 3): opens on whether the attack came out of nowhere.
 1. CAIR's count: 70 incidents at places of worship by Dec. 3, 16 of them damage, vandalism or injury, the rest harassment, intimidation and zoning fights; most of the rise over 2025 is intimidation and zoning; 89 at Islamic institutions by Dec. 17 [cair-70-incidents-2026-12-04: "Damage, destruction, or vandalism (DDV) 16; Harassment 12; Intimidation 24"].
 2. The threat emails, Dec. 9, at least 14 states; CAIR then called them intimidation [cair-threat-probe-2026-12-09: "Although we believe these threats are nothing more than intimidation tactics"].
-3. Is there a link? Only the sender's own claim afterward; no investigator has made one [ctinsider-doomsday-2026-12-15: "Greetings from the Doomsday Tomahawk"].
+3. Is there a link? Not clear on the day; afterward an email signed with the sender's name claimed him [ctinsider-doomsday-2026-12-15: "Greetings from the Doomsday Tomahawk"].
 
 The sides (sentence 4): opens on what is and is not in dispute.
 1. Not in dispute: a white-supremacist attack on Muslims (Q1 result).
