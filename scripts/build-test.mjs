@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { detectTime, parseTimeOutput, runBuild, stages } from "./build.mjs";
 
 test("GNU and BSD time output parsing and detection", () => {
@@ -108,5 +108,31 @@ test("a missing command fails without running later stages", () => {
     assert.equal(report.total.exitCode, exitCode);
     assert.equal(report.stages.length, 1);
     assert.equal(existsSync(marker), false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("two full builds on one machine run one after the other, and a build's exit code comes through", async (t) => {
+  if (!existsSync("/usr/bin/lockf")) return t.skip("no lockf on this machine");
+  const dir = mkdtempSync(join(tmpdir(), "build-lock-"));
+  try {
+    const log = join(dir, "log");
+    const script = join(dir, "build.mjs");
+    writeFileSync(script, `import { appendFileSync } from "node:fs";
+appendFileSync(${JSON.stringify(log)}, "start ");
+await new Promise((done) => setTimeout(done, 400));
+appendFileSync(${JSON.stringify(log)}, "end ");
+process.exitCode = 3;`);
+    const code = `import { lockedBuild } from ${JSON.stringify(new URL("./build.mjs", import.meta.url).href)}; process.exitCode = lockedBuild({ lock: ${JSON.stringify(join(dir, "lock"))}, script: ${JSON.stringify(script)} });`;
+    const { CATCH_BUILD_LOCKED, ...env } = process.env;
+    const run = () => new Promise((done) => {
+      let out = "";
+      const child = spawn(process.execPath, ["--input-type=module", "-e", code], { env });
+      child.stdout.on("data", (d) => { out += d; });
+      child.on("close", (status) => done({ status, out }));
+    });
+    const results = await Promise.all([run(), run()]);
+    assert.equal(readFileSync(log, "utf8"), "start end start end ");
+    assert.deepEqual(results.map((r) => r.status), [3, 3]);
+    assert.equal(results.filter((r) => /Another full build is running/.test(r.out)).length, 1);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

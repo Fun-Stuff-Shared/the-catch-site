@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -11,7 +12,7 @@ const page = 'src/pages/events/example/a-story.astro';
 const built = 'dist/events/example/a-story/index.html';
 const report = `checks/reads/${story}-r1-bind.md`;
 
-function fixture(t, extension = 'astro') {
+function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'catch-bind-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (file, content, time = 1000) => {
@@ -20,7 +21,8 @@ function fixture(t, extension = 'astro') {
     writeFileSync(path, content);
     utimesSync(path, time, time);
   };
-  put(page.replace('.astro', `.${extension}`), 'edited story');
+  put(page, 'edited story');
+  put(`.story-build/${story}.inputs.json`, JSON.stringify({ [page]: createHash('sha256').update('edited story').digest('hex') }));
   put(`checks/claims/${story}.json`, JSON.stringify({ claims: [] }));
   mkdirSync(join(root, 'checks/reads'), { recursive: true });
   put(built, '<main></main>', 2000);
@@ -32,29 +34,33 @@ function fixture(t, extension = 'astro') {
   return { root, put, run };
 }
 
-for (const source of [page, 'src/data/example-a-story.mjs', 'data/sources/example/input.csv',
-  'data/state/events.json', 'data/v2/CURRENT', 'src/components/ReadingModes.astro', 'src/lib/state.mjs']) {
-  test(`bind refuses a built page older than ${source}`, (t) => {
-    const { root, put, run } = fixture(t);
-    put(source, 'newer input', 3000);
-    const result = run();
-    assert.notEqual(result.status, 0, result.stdout);
-    assert.match(result.stderr, /bind: refusing stale built page dist\/events\/example\/a-story\/index.html/);
-    assert.ok(result.stderr.includes(source), result.stderr);
-    assert.match(result.stderr, /Run npm run build:story -- example--a-story \(or npm run build\), then rerun bind\. Nothing was recorded as bound\./);
-    assert.equal(existsSync(join(root, report)), false);
-    assert.equal(existsSync(join(root, `checks/reads/${story}-bound.json`)), false);
-  });
-}
-
-test('bind ignores newer files in the pinned v2 snapshot', (t) => {
+test('bind refuses a page whose source changed since the story build, naming the file', (t) => {
   const { root, put, run } = fixture(t);
-  put('data/v2/CURRENT', 'snapshot-hash');
-  put('data/v2/snapshots/snapshot-hash/records/example.json', '{}', 3000);
+  put(page, 'a new sentence');
+  const result = run();
+  assert.notEqual(result.status, 0, result.stdout);
+  assert.match(result.stderr, /bind: stale built page dist\/events\/example\/a-story\/index.html/);
+  assert.ok(result.stderr.includes(page), result.stderr);
+  assert.match(result.stderr, /Run npm run build:story -- example--a-story, then try again\. Nothing was recorded as bound\./);
+  assert.equal(existsSync(join(root, report)), false);
+  assert.equal(existsSync(join(root, `checks/reads/${story}-bound.json`)), false);
+});
+
+test('bind refuses a page that no story build made here, and one whose input is gone', (t) => {
+  const { root, run } = fixture(t);
+  rmSync(join(root, page));
+  assert.match(run().stderr, /stale built page[\s\S]*a-story\.astro/);
+  rmSync(join(root, `.story-build/${story}.inputs.json`));
+  assert.match(run().stderr, /no story build of example--a-story in this worktree/);
+});
+
+test('a file outside the page, or a newer time on the same bytes, does not void the build', (t) => {
+  const { put, run } = fixture(t);
+  put(page, 'edited story', 3000);
+  for (const file of ['src/data/news-records.json', 'data/state/events.json', 'data/v2/CURRENT', 'src/lib/state.mjs']) put(file, 'another build', 3000);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /nothing changed; BOUND/);
-  assert.match(readFileSync(join(root, report), 'utf8'), /BOUND/);
 });
 
 test('bind carries edited failures, reports repeats, and clears resolved findings without priming unrelated blocks', (t) => {
@@ -158,15 +164,13 @@ assert match_previous(list(reversed(blocks)), previous, {"a", "b"}) == matched
   assert.equal(result.status, 0, result.stderr);
 });
 
-for (const extension of ['astro', 'mdx']) {
-  test(`bind accepts a fresh ${extension} story with no changed blocks`, (t) => {
-    const { root, run } = fixture(t, extension);
-    const result = run();
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /nothing changed; BOUND/);
-    assert.match(readFileSync(join(root, report), 'utf8'), /BOUND/);
-  });
-}
+test('bind accepts a current page with no changed blocks', (t) => {
+  const { root, run } = fixture(t);
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /nothing changed; BOUND/);
+  assert.match(readFileSync(join(root, report), 'utf8'), /BOUND/);
+});
 
 test('bind refuses a missing built page with a rebuild instruction', (t) => {
   const { root, run } = fixture(t);

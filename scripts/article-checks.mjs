@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { join, posix } from 'node:path';
 import { sourceContext } from '../src/lib/evidence-context.mjs';
 import { readerCopy } from './check-state-pages.mjs';
+import { locate } from '../src/lib/quotes.mjs';
 import { citedPassages } from './story-copy-rules.mjs';
 
 export const REQUIRED_STEPS = [
@@ -42,7 +43,7 @@ export function recordManifestFindings(root, mPath, manifest, sourcePrefix = 'da
     const text = readFileSync(textPath, "utf8");
     const contains = record.quote_span_check === "byte_exact"
       ? text.includes(record.quote)
-      : text.replace(/\s+/g, " ").includes(record.quote.replace(/\s+/g, " "));
+      : Boolean(locate(text, record.quote));
     if (!contains) fail.push(`${mPath}: ${record.id} quote is absent from its text pin`);
   }
   for (const subEvent of manifest.sub_events) {

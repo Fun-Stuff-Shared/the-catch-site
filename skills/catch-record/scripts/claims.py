@@ -57,6 +57,9 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quotes
+
 STATUSES = {"fact", "said", "plans", "may", "expected", "alleged", "finding"}
 LOADS = {"spine", "catch", "figure", "person"}
 ATTRIBUTED = {"said", "alleged"}
@@ -141,10 +144,6 @@ def bind_claim_hash(claim):
     return hashlib.sha256(body.encode()).hexdigest()[:16]
 
 
-def loose(passage):
-    return re.compile(r"\s+".join(map(re.escape, passage.split())))
-
-
 def pull_saved(records):
     """Saved sources live in object storage; every file with a .sha256 pointer is checked against it, and fetched when missing or stale."""
     pointed = sorted({p for r in records for p in (r.get("pinned_path"), r.get("text_path"))
@@ -199,7 +198,7 @@ def problems(story):
             rid, passage = e.get("record"), e.get("passage") or ""
             if rid not in texts:
                 found.append(f"{where}: {rid} is not an admitted record")
-            elif not passage.strip() or not loose(passage).search(texts[rid]):
+            elif not quotes.locate(texts[rid], passage):
                 found.append(f'{where}: "{passage}" not in {rid}')
     return found, ledger
 
@@ -645,23 +644,6 @@ def lint(story):
     return True
 
 
-QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "‚": "'", "\u00a0": " "})
-
-
-def folded(text):
-    """The text case- and quote-folded with whitespace runs as one space, and each character's offset in the original."""
-    out, where = [], []
-    for i, ch in enumerate(text):
-        if ch.isspace():
-            if out and out[-1] == " ":
-                continue
-            ch = " "
-        for c in ch.translate(QUOTES).lower():
-            out.append(c)
-            where.append(i)
-    return "".join(out), where
-
-
 ABBREVIATIONS = {"jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "mr", "mrs", "ms", "dr", "st", "sen", "rep", "gov", "gen", "lt", "sgt", "no", "vs", "inc", "co", "jr", "mont"}
 
 
@@ -680,24 +662,18 @@ def find(story, text, only=None):
     whitespace), else the record sentences sharing most of its words. Each passage is the saved text's own bytes."""
     _, texts = record_texts(story)
     texts = {rid: t for rid, t in texts.items() if not only or rid == only}
-    needle = " ".join(text.translate(QUOTES).lower().split())
-    exact = []
-    for rid, t in texts.items():
-        hay, where = folded(t)
-        start = hay.find(needle) if needle else -1
-        while start >= 0:
-            exact.append({"record": rid, "passage": t[where[start]:where[start + len(needle) - 1] + 1],
-                          "at": where[start], "match": "exact"})
-            start = hay.find(needle, start + 1)
+    exact = [{"record": rid, "passage": m[0], "at": m.start(), "match": "exact"}
+             for rid, t in texts.items() if quotes.fold(text) for m in quotes.pattern(text, re.IGNORECASE).finditer(t)]
     if exact:
         return exact
+    needle = quotes.fold(text).lower()
     want = {w for w in re.findall(r"\w+", needle) if len(w) > 2}
     near = []
     for rid, t in texts.items():
         start = 0
         for end in [*sentence_ends(t), len(t)]:
             s = t[start:end]
-            got = {w for w in re.findall(r"\w+", s.translate(QUOTES).lower())}
+            got = {w for w in re.findall(r"\w+", quotes.fold(s).lower())}
             score = len(want & got) / len(want) if want else 0
             if score >= 0.5 and s.strip():
                 lead = len(s) - len(s.lstrip())

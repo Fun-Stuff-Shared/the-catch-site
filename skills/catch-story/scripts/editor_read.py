@@ -21,6 +21,10 @@ import tempfile
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "catch-record", "scripts"))
+from fresh import stale
+from quotes import fold as norm
+
 MAX_ROUNDS = 2
 MAX_MUST = 12
 MODEL = os.environ.get("CATCH_EDITOR_MODEL", "opus")
@@ -78,11 +82,6 @@ def paths(story):
 
 def read(path):
     return Path(path).read_text(encoding="utf-8")
-
-
-def norm(s):
-    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return " ".join(s.split())
 
 
 def story_text(html_path):
@@ -222,8 +221,8 @@ def run(story, rnd):
         sys.exit(f"the editor read runs at most {MAX_ROUNDS} rounds; after round {MAX_ROUNDS}, fix what changes what a reader takes away, then `editor_read.py close {story}`")
     if rnd > 1 and not os.path.exists(f"checks/reads/{story}-editor-r{rnd - 1}.md"):
         sys.exit(f"round {rnd - 1} first")
-    if not os.path.exists(p["html"]) or os.path.getmtime(p["html"]) < os.path.getmtime(p["page"]):
-        sys.exit(f"build first: {p['html']} is older than {p['page']}")
+    if reason := stale(story, p["html"]):
+        sys.exit(reason)
     manifest = json.loads(read(p["manifest"]))
     qs = questions_for(manifest)
     page = story_text(p["html"])
@@ -319,8 +318,8 @@ def close(story):
     rnd = latest(story)
     if not rnd:
         sys.exit("no editor read to close")
-    if not os.path.exists(p["html"]) or os.path.getmtime(p["html"]) < os.path.getmtime(p["page"]):
-        sys.exit(f"build first: {p['html']} is older than {p['page']}")
+    if reason := stale(story, p["html"]):
+        sys.exit(reason)
     path = f"checks/reads/{story}-editor-r{rnd}.md"
     md = read(path)
     page = story_text(p["html"])

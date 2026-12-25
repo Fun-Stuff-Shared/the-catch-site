@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, utimesSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -23,8 +23,8 @@ function site(body) {
 function build(root, body) {
   const html = join(root, "dist/events/guns/2026-12-02-court-hears-case/index.html");
   writeFileSync(html, `<html><body><main><h2>What happened</h2>${body}</main></body></html>`);
-  const later = new Date(Date.now() + 5000);
-  utimesSync(html, later, later);
+  mkdirSync(join(root, ".story-build"), { recursive: true });
+  writeFileSync(join(root, `.story-build/${story}.inputs.json`), "{}");
 }
 function read(root, findings) {
   const out = py(root, `p = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html"); print(e.digest(p)); open("checks/reads/${story}-editor-r1.txt", "w").write(p)`);

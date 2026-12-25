@@ -17,6 +17,7 @@ function fixture(t, text, says = 'It cost $1,200.50 million on October 7, 2026 i
     utimesSync(file, time, time);
   }
   put('src/pages/events/example/story.astro', 'source');
+  put(`.story-build/${story}.inputs.json`, '{}');
   put(`checks/claims/${story}.json`, JSON.stringify({ claims: [{ id: 'c', says, status, by, evidence: [{ record: 'record', passage }] }] }));
   put(`checks/manifests/${story}.json`, JSON.stringify({ records: [{ id: 'record', text_path: 'record.txt' }] }));
   put('record.txt', 'A payment of $999 million went to London.');

@@ -6,25 +6,26 @@ on a strict claim, or a fact no claim holds (cited or not), blocks; one on a bac
 listed for the author. The lead can rule that a block stands (claims.py rule <story> <block hash>
 "<reason>"). Passing blocks are recorded in checks/reads/<story>-bound.json; an answer
 that is not well-formed records nothing.
-Refuses stale builds; rebuild with npm run build:story -- <story> (or npm run build) before retrying.
+Refuses a page whose source changed since npm run build:story -- <story>.
 Usage: bind.py <subject>--<slug> <round> [--strict] [--lint all]   (from the worktree root, after npm run build:story -- <story>)
 Quotes only by default; --lint all adds token and attribution checks.
 --strict stops before model review on pre-bind lint findings."""
 
-import json
 import argparse
+import json
 import os
 import shutil
 import subprocess
 import sys
-from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parents[1] / "catch-record/scripts"))
 import claims as ledger
 import prebind
+from fresh import stale
 
 KINDS = {"beyond", "status", "scope", "actor"}
 CLAUDE = shutil.which("claude") or shutil.which("claude", path=os.path.expanduser("~/.local/bin")) or "claude"
@@ -88,32 +89,9 @@ def describe(n, block, previous=None):
     return "\n".join(lines)
 
 
-def require_fresh_page(story):
-    built = ledger.page_path(story)
-    rebuild = f"Run npm run build:story -- {story} (or npm run build), then rerun bind. Nothing was recorded as bound."
-    if not built.is_file():
-        sys.exit(f"bind: missing built page {built}. {rebuild}")
-    subject, slug = story.split("--", 1)
-    base = Path("src/pages/events") / subject / slug
-    pages = [base.with_suffix(ext) for ext in (".astro", ".mdx", ".md")]
-    sources = {p for p in pages if p.is_file()}
-    if not sources:
-        sys.exit(f"bind: cannot find story source {base}.astro/.mdx/.md; refusing to bind.")
-    # Conservative: shared modules can read data dynamically, beyond static imports.
-    for directory in ("src/data", "src/components", "src/layouts", "src/lib",
-                      "src/styles", "src/scripts", "data"):
-        for root, dirs, files in os.walk(directory):
-            if Path(root) == Path("data/v2") and "snapshots" in dirs:
-                dirs.remove("snapshots")
-            sources.update(Path(root) / name for name in files if (Path(root) / name).is_file())
-    newer = sorted(str(p) for p in sources if p.stat().st_mtime_ns > built.stat().st_mtime_ns)
-    if newer:
-        sys.exit(f"bind: refusing stale built page {built}; newer source/data files:\n"
-                 + "\n".join(f"  {p}" for p in newer) + f"\n{rebuild}")
-
-
 def main(story, round_, strict=False, lint_mode='quotes'):
-    require_fresh_page(story)
+    if reason := stale(story, ledger.page_path(story)):
+        sys.exit(f"bind: {reason} Nothing was recorded as bound.")
     ledger.migrate_bound(story)
     page = ledger.blocks(story)
     bound = set(ledger.read_json(ledger.bound_path(story), []))

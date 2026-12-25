@@ -26,6 +26,13 @@ test("a section with prose that Just the facts shows only as a figure fails", ()
   assert.equal(renderFindings(page(listed), "/r/").length, 0);
 });
 
+test("a section whose claims are all listed earlier may show only its figure in Just the facts", () => {
+  const section = (claims) => `<h2 data-layer="fact">Numbers</h2><p data-layer="narrative">The count rose.<sup><a data-claim="${claims}">1</a></sup></p><figure data-layer="fact"><figcaption>Count</figcaption></figure>`;
+  const earlier = `<ul data-layer="claims"><li>The count rose by half.<sup><a data-claim="rose">1</a></sup></li></ul>`;
+  assert.deepEqual(renderFindings(page(earlier + section("rose")), "/r/"), []);
+  assert.match(renderFindings(page(earlier + section("rose fell")), "/r/").join(), /"Numbers" shows only figures/);
+});
+
 function dist(css) {
   const root = mkdtempSync(join(tmpdir(), "render-"));
   mkdirSync(join(root, "_astro"));

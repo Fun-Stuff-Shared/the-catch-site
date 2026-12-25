@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { closeSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const stages = [
   ["pull-state", "node", ["scripts/pull-state.mjs"]],
@@ -89,4 +89,22 @@ export function runBuild({ steps = stages, reportPath = ".build-report.json", en
   return exitCode;
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) process.exitCode = runBuild();
+const LOCKF = "/usr/bin/lockf";
+const LOCK_BUSY = 75;
+
+// One full build at a time on this machine: each uses every core and rereads the whole snapshot, so
+// builds that overlap all slow down. The system releases the lock when the build ends, however it
+// ends. A machine without lockf (the deploy runner) builds one checkout and takes no lock.
+export function lockedBuild({ lock = process.env.CATCH_BUILD_LOCK ?? "/tmp/catch-full-build.lock", script = fileURLToPath(import.meta.url), lockf = LOCKF } = {}) {
+  if (process.env.CATCH_BUILD_LOCKED || !existsSync(lockf)) return runBuild();
+  const run = (...flags) => spawnSync(lockf, ["-k", ...flags, lock, process.execPath, script], { stdio: "inherit", env: { ...process.env, CATCH_BUILD_LOCKED: "1" } });
+  let result = run("-s", "-t", "0");
+  if (result.status === LOCK_BUSY) {
+    console.log("Another full build is running on this machine; this one starts when it ends.");
+    result = run();
+  }
+  if (result.error) console.error(result.error.message);
+  return result.status ?? 1;
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) process.exitCode = lockedBuild();

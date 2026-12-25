@@ -4,6 +4,7 @@
 // Usage: node skills/catch-story/scripts/quote_lint.mjs src/pages/events/<subject>/<story>.astro
 import fs from "node:fs";
 import path from "node:path";
+import { fold } from "../../../src/lib/quotes.mjs";
 import { readCites, citeTag } from "./cite_attrs.mjs";
 
 const root = process.cwd();
@@ -23,10 +24,8 @@ if (pointed.length) {
   await pull([...new Set(pointed)], { base: root });
 }
 
-const norm = (s) => s
-  .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
-  .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
-  .replace(/­/g, "").replace(/\s+/g, " ").trim();
+const norm = (s) => fold(s
+  .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " "));
 
 const records = new Map();
 for (const r of manifest.records) {

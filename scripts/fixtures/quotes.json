@@ -1,0 +1,15 @@
+[
+  { "name": "the same words", "text": "The rate was 4.1 percent.", "quote": "was 4.1 percent", "match": "was 4.1 percent" },
+  { "name": "curly marks in the text, straight in the quote", "text": "He said “we’re ready” today.", "quote": "said \"we're ready\" today", "match": "said “we’re ready” today" },
+  { "name": "straight marks in the text, curly in the quote", "text": "He said \"we're ready\" today.", "quote": "said “we’re ready” today", "match": "said \"we're ready\" today" },
+  { "name": "a passage wrapped across lines", "text": "the total was\n   12 people\u00a0dead", "quote": "total was 12 people dead", "match": "total was\n   12 people\u00a0dead" },
+  { "name": "a word broken across lines", "text": "the addressee infor-\nmation was kept", "quote": "addressee information was", "match": "addressee infor-\nmation was" },
+  { "name": "a hyphenated word broken at its hyphen", "text": "all fifty-\nfive members", "quote": "fifty-five members", "match": "fifty-\nfive members" },
+  { "name": "a soft hyphen in the text", "text": "the informa\u00adtion was kept", "quote": "information was", "match": "informa\u00adtion was" },
+  { "name": "only the start of the quote is there", "text": "He said \"we will leave\" on Monday.", "quote": "He said \"we will leave tomorrow\"", "match": null },
+  { "name": "different words", "text": "The rate was 4.1 percent.", "quote": "The rate was 4.2 percent.", "match": null },
+  { "name": "different case", "text": "the House voted", "quote": "the house voted", "match": null },
+  { "name": "a hyphen that is not at a line end", "text": "they re-signed it", "quote": "they resigned it", "match": null },
+  { "name": "punctuation is matched literally", "text": "Price: $3x50", "quote": "$3.50", "match": null },
+  { "name": "an empty quote", "text": "anything", "quote": "  ", "match": null }
+]

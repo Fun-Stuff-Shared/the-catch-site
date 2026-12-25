@@ -51,8 +51,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "catch-record/scripts"))
 import claims as ledger
+from quotes import fold as normalize
 
-QUOTES = str.maketrans({'“': '"', '”': '"', '‘': "'", '’': "'"})
 STOP = set('the a an this that these those it its he she they we i in on at by for from to of and or but as what why how when where who which after before just according alleged verdict said all partly supported industry'.split())
 MONTHS = 'January February March April May June July August September October November December'.split()
 MONTH = '(?:' + '|'.join(m + '|' + m[:3] + r'\.?' for m in MONTHS) + r'|Sept\.?)'
@@ -75,10 +75,6 @@ REPORTING = re.compile(r'\b(?:blames?|acknowledges?|calls?|reports?|estimates?|c
 DEMONYMS = {'chinese': 'china', 'iranian': 'iran', 'american': 'unitedstates', 'republicans': 'republican', 'democrats': 'democrat', 'democratic': 'democrat'}
 ORDINALS = dict(zip('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(), range(1, 21)))
 ORDINAL = re.compile(r'\b(?:' + '|'.join(ORDINALS) + r')\b', re.I)
-
-
-def normalize(text):
-    return ' '.join(text.translate(QUOTES).split())
 
 
 def number_words(match):
