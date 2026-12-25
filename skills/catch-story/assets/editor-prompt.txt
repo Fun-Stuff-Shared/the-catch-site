@@ -12,8 +12,11 @@ Stories the site has already published (title, route):
 
 Newest source the story rests on: {NEWEST}. Today is {TODAY}.
 
-First, without looking back at the page, retell it to a friend in five sentences, and say in
-one sentence what it is really about.
+You first read only its headline, the line under it and its first section, and said this:
+{TOP}
+
+Now, without looking back at the page, retell all of it to a friend in three sentences: what
+happened, why, and where it stands. Then say in one sentence what it is really about.
 
 Then answer every question below. The rule for each answer:
 - Quote the page. "quotes" holds the exact words from the page that your answer rests on,
@@ -43,7 +46,7 @@ Questions:
 
 Answer with one JSON object and nothing else:
 {
-  "retell": ["five sentences"],
+  "retell": ["what happened", "why", "where it stands"],
   "about": "one sentence",
   "answers": [
     {"q": 1, "answer": "what you found, in plain words",

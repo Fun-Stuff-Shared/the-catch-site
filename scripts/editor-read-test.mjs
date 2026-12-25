@@ -31,7 +31,7 @@ function read(root, findings) {
   const hash = out.stdout.trim();
   const blocks = findings.map(([kind, quote, disp], i) => `### E${i + 1} (question 2, ${kind}, impact 4)\n\nA problem.\n\n> ${quote}\n\nDisposition: ${disp}\n`).join("\n");
   writeFileSync(join(root, `checks/reads/${story}-editor-r1.json`), JSON.stringify(findings.map(([kind, quote], i) => ({ id: `E${i + 1}`, kind, quote }))));
-  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- must fix: ${findings.length}\n- page: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
+  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- must fix: ${findings.length}\n- page: ${hash}\n- lead: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
 }
 
 test("publish check: no read, open findings, unchanged fixed sentence and bare declines all fail", () => {
@@ -66,7 +66,34 @@ test("a page changed after the read fails until it is closed, and close records 
   const md = readFileSync(join(root, `checks/reads/${story}-editor-r1.md`), "utf8");
   assert.match(md, /^- closed: sha256:/m);
   assert.match(md, /\+The court heard the case on Tuesday morning, and three justices pressed the state\./);
+  assert.match(run(root, "check", story).stderr, /the lead has not read the page as it reads now/);
+  assert.equal(run(root, "lead", story, ...retell).status, 0);
   assert.equal(run(root, "check", story).status, 0);
+});
+
+const retell = ["The justices took up the gun case this week.", "A state wants its ban to stand.", "No ruling has come out so far."];
+
+test("the lead's read is three sentences of its own, only on a closed page, and is replaced by the next one", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p>");
+  const path = join(root, `checks/reads/${story}-editor-r1.md`);
+  read(root, [["gap", "heard the case", "declined: the next section covers it"]]);
+  assert.match(run(root, "lead", story, "read it").stderr, /three sentences/);
+  assert.match(run(root, "lead", story, "The court heard the case on Tuesday morning.", ...retell.slice(1)).stderr, /copied from the page/);
+  assert.equal(run(root, "lead", story, ...retell).status, 0);
+  assert.equal(run(root, "lead", story, "The justices heard the gun case on Tuesday.", ...retell.slice(1)).status, 0);
+  const md = readFileSync(path, "utf8");
+  assert.equal((md.match(/^- lead: /gm) ?? []).length, 1);
+  assert.equal((md.match(/^## Lead's retell$/gm) ?? []).length, 1);
+  assert.match(md, /1\. The justices heard the gun case on Tuesday\.\n/);
+  assert.equal(run(root, "check", story).status, 0);
+  build(root, "<p>The court heard the case on Tuesday morning, briefly.</p>");
+  assert.match(run(root, "lead", story, ...retell).stderr, /editor_read\.py close/);
+});
+
+test("the top is the headline, the dek and the first section, and nothing after it", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p><h2>The Catch</h2><p>The ban is older.</p>");
+  const out = py(root, `print(e.top_text("dist/events/guns/2026-12-02-court-hears-case/index.html"))`);
+  assert.equal(out.stdout.trim(), "What happened\nThe court heard the case on Tuesday morning.");
 });
 
 test("close refuses while a finding is open; a third round is refused", () => {

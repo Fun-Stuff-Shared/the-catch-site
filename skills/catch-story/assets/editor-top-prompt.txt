@@ -1,0 +1,13 @@
+You are a stranger who follows a link to a news story. You know nothing about it beyond the text
+below, which is all of the page you have read so far: its headline, the line under it, and its
+first section. Citation numbers are left out.
+
+Without looking anything up, say what you now believe:
+- "event": what happened, in one sentence, from the headline alone, as if the rest were missing.
+- "retell": what happened, why, and where it stands now, in three plain sentences, one for each.
+  Where the text does not tell you, say that it does not.
+- "stuck": every name, number, term or step you could not follow, with the exact words that lost
+  you and what you would need to be told. Leave it empty if nothing did.
+
+Answer with one JSON object and nothing else:
+{"event": "one sentence", "retell": ["what happened", "why", "where it stands"], "stuck": [{"quote": "exact words", "need": "what you would need to be told"}]}

@@ -1,12 +1,17 @@
-"""The editor read: a fresh model that did not write the page reads the built story view top to bottom
-and answers the editor's questions for the story's type, quoting the page for every answer. Each
+"""The editor read: a fresh model that did not write the page reads its headline, dek and first section
+and retells them before it sees the rest, then reads the built story view top to bottom and answers
+the editor's questions for the story's type, quoting the page for every answer. Each
 problem it names is a finding the author checks against the page and the record, then marks
-fixed or declined with a reason. publish.sh refuses a story whose latest read does not cover the
-page as it reads now or has a finding still open.
+fixed or declined with a reason. The lead then reads the page too, and records its own retell of the
+top. publish.sh refuses a story whose latest read, or lead's read, does not cover the page as it
+reads now, or that has a finding still open.
 
 Usage:
   editor_read.py run <story> <round>   read the built page (round 1 or 2) -> checks/reads/<story>-editor-r<round>.md
   editor_read.py close <story>         after marking every finding and rebuilding: record what changed since the read
+  editor_read.py lead <story> "<what happened>" "<why>" "<where it stands>"
+                                       the lead, after closing: its own retell of the top, written from the page
+                                       before checking any fact; any later change to the page asks for it again
   editor_read.py check <story>         what publish.sh runs; exits 1 with the reason when the read does not cover the page"""
 import datetime
 import difflib
@@ -35,7 +40,7 @@ CORE = [
     "The stranger's reading. Which sentences would a stranger misread, or read as implying something false? Quote each and say what a reader would wrongly conclude.",
     "What a stranger needs to know first. For this event to make sense, what does a stranger need to know before it: the earlier attempts, the history of the fight, why the actors are doing this, what shifted and when, and for a position that changed hands, who held power each time? Quote where the page says each. Each one missing, or arriving after the point where the reader needed it, is a gap.",
     "What the reader walks away with. After What happened, can a reader say what changed and why it matters to them? Does each section end on what it adds up to rather than on facts set side by side? Quote the sentence that lands each section's point, or name the section that has none.",
-    "The plain top. Does the first sentence state the news? Is What happened about three paragraphs that argue no side and rebut no misreading?",
+    "The plain top. Your retell of the top alone is above. Now that you have read the rest, what did the top leave you wrong about, guessing at, or unable to follow? Does its first sentence state the news? Is What happened about three paragraphs that argue no side and rebut no misreading?",
     "Every name identified. Is every person, institution, pledge, charge, case or number the top leans on identified where it first appears? When a government position changed, does the page say which administration took which side?",
     "Model prose. Which sentences only announce, restate, hedge, sum up or narrate the record (\"The Court has not ruled.\", \"X said\" on a fact nobody disputes, \"It is worth noting\")?",
     "Primary over outlet. Which facts are attributed to an outlet when the story is about what a primary record says? Which claims rest only on the word of the party they serve?",
@@ -43,7 +48,7 @@ CORE = [
     "Said once. Which points are made twice: dek and top, prose and a table beside it, a section opener and What happened? Quote both places.",
     "Shape means a visual. Which section's answer has a shape (dates in order, two sides, parts of a whole, a number against a baseline) but is told only in prose? Which visual only repeats its paragraph?",
     "Transitions. Where does a paragraph arrive without the paragraph before it asking for it, so the reader cannot tell why it comes now?",
-    "Headline. Would a stranger know what happened from the headline alone, with no reference that only the body explains?",
+    "Headline. Is what you took the headline to mean, before reading anything else, what happened? Does it state the event, with no reference that only the body explains?",
     "Broken text. Anything that reads broken: stray numbers or marks, a heading with nothing under it, a table cell that says nothing, text cut off.",
     "Past stories. Which events the site already covered (see the list) does the page name without linking them?",
     "Freshness. Search the web for what has happened in this story since the newest source date: the docket, the agency, the officials. Name anything the page should carry, with its URL, in \"quotes\" (URLs are allowed here instead of page words). Report a development as a gap finding.",
@@ -85,7 +90,17 @@ def read(path):
 
 
 def story_text(html_path):
+    return page_text(read(html_path))
+
+
+def top_text(html_path):
+    """The headline, the dek and the first section: what a reader has when they decide to go on."""
     html = read(html_path)
+    sections = [m.start() for m in re.finditer(r"<h2\b", html)]
+    return page_text(html[:sections[1]] if len(sections) > 1 else html)
+
+
+def page_text(html):
     html = html.replace('<span class="kpi-label"', '<br><span class="kpi-label"')
     html = re.sub(r'<a\b[^>]*href="(/events/[^"#]+)"[^>]*>(.*?)</a>', lambda m: f"{m.group(2)} [link: {m.group(1)}]", html, flags=re.DOTALL)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
@@ -148,6 +163,21 @@ def ask(prompt):
         return None
 
 
+def ask_top(top):
+    prompt = read(os.path.join(HERE, "..", "assets", "editor-top-prompt.txt")) + "\n---\n\n" + top
+    for _ in range(2):
+        reply = ask(prompt)
+        if isinstance(reply, dict) and str(reply.get("event") or "").strip() and len(reply.get("retell") or []) == 3:
+            return reply
+    sys.exit("the reader gave no retell of the top; nothing was recorded")
+
+
+def top_lines(first):
+    stuck = [f"- \"{s.get('quote', '')}\": {s.get('need', '')}" for s in first.get("stuck") or [] if isinstance(s, dict)]
+    return [f"From the headline alone: {first['event']}", "", *(f"{i}. {s}" for i, s in enumerate(first["retell"], 1)),
+            "", "Could not follow:", *(stuck or ["- nothing"])]
+
+
 def problems(reply, page, count):
     if not isinstance(reply, dict):
         return ["the reply was not one JSON object"]
@@ -176,11 +206,14 @@ def problems(reply, page, count):
     return errs
 
 
-def render(story, rnd, reply, qs, page, manifest):
+def render(story, rnd, reply, qs, page, manifest, first=None):
     out = [f"# Editor read, round {rnd}: {story}", "",
            f"- page: {digest(page)}", f"- read: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
            f"- model: {MODEL}", f"- story type: {manifest.get('story_type')}" + (f", recipe {manifest['recipe']}" + (f" ({manifest['recipe_stage']})" if manifest.get("recipe_stage") else "") if manifest.get("recipe") else ""),
-           "", "## Retell", ""]
+           ""]
+    if first:
+        out += ["## Retell of the top alone", "", *top_lines(first), ""]
+    out += ["## Retell", ""]
     out += [f"{i}. {s}" for i, s in enumerate(reply.get("retell", []), 1)]
     out += ["", f"About: {reply.get('about', '')}", "", "## Answers", ""]
     answers = {a["q"]: a for a in reply["answers"]}
@@ -226,9 +259,10 @@ def run(story, rnd):
     manifest = json.loads(read(p["manifest"]))
     qs = questions_for(manifest)
     page = story_text(p["html"])
+    first = ask_top(top_text(p["html"]))
     prompt = (read(os.path.join(HERE, "..", "assets", "editor-prompt.txt"))
               .replace("{TYPE}", manifest["story_type"]).replace("{RECIPE}", recipe_text(manifest))
-              .replace("{COVERED}", covered(p["route"])).replace("{NEWEST}", newest(manifest))
+              .replace("{TOP}", "\n".join(top_lines(first))).replace("{COVERED}", covered(p["route"])).replace("{NEWEST}", newest(manifest))
               .replace("{TODAY}", datetime.datetime.now(datetime.timezone.utc).date().isoformat())
               .replace("{QUESTIONS}", "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1))))
     prompt += "\n---\n\n" + page
@@ -240,7 +274,7 @@ def run(story, rnd):
         errs = problems(reply, page, len(qs))
     if errs:
         sys.exit("the editor read gave answers without evidence:\n" + "\n".join(f"  - {e}" for e in errs))
-    md, (must, notes), sidecar = render(story, rnd, reply, qs, page, manifest)
+    md, (must, notes), sidecar = render(story, rnd, reply, qs, page, manifest, first)
     os.makedirs("checks/reads", exist_ok=True)
     Path(f"checks/reads/{story}-editor-r{rnd}.md").write_text(md)
     Path(f"checks/reads/{story}-editor-r{rnd}.txt").write_text(page)
@@ -305,12 +339,38 @@ def check(story):
     errs = []
     if now not in covered_hashes:
         errs.append(f"{story}: the page changed after editor read r{rnd}; mark its findings, rebuild and run `editor_read.py close {story}` (or round {rnd + 1} if one is left)")
+    if f"- lead: {now}" not in md.splitlines():
+        errs.append(f"{story}: the lead has not read the page as it reads now; read it from the top, then `editor_read.py lead {story} \"<what happened>\" \"<why>\" \"<where it stands>\"`")
     findings = must_findings(story, rnd)
     if findings is None:
         return [*errs, f"{story}: checks/reads/{story}-editor-r{rnd}.json is missing; it lists the must-fix findings the read wrote"], []
     errs += [f"{story}: {e}" for e in disposition_errors(md, findings, page)]
     declined = [(f["id"], d) for f, d in zip(findings, dispositions(md) or []) if d.startswith("declined:")]
     return errs, declined
+
+
+def lead(story, retell):
+    p = paths(story)
+    rnd = latest(story)
+    if not rnd:
+        sys.exit("no editor read yet; the lead reads after the author has closed it")
+    if reason := stale(story, p["html"]):
+        sys.exit(reason)
+    path = f"checks/reads/{story}-editor-r{rnd}.md"
+    md = read(path)
+    page = story_text(p["html"])
+    if digest(page) not in re.findall(r"^- (?:page|closed): (sha256:\w+)", md, re.MULTILINE):
+        sys.exit(f"the page changed after editor read r{rnd}; run `editor_read.py close {story}` first, and read what it lists as changed")
+    if len(retell) != 3 or any(len(s.split()) < 5 for s in retell):
+        sys.exit('give three sentences in your own words: "<what happened>" "<why>" "<where it stands>"')
+    copied = [s for s in retell if norm(s) in norm(page) or norm(s) in norm(md.split("\n## Lead's retell\n", 1)[0])]
+    if copied:
+        sys.exit("a retell is in your own words; this one is copied from the page or the read:\n" + "\n".join(f"  {s}" for s in copied))
+    md = re.sub(r"\n## Lead's retell\n.*?(?=\n## )", "", re.sub(r"^- lead: .*\n", "", md, flags=re.MULTILINE), flags=re.DOTALL)
+    md = md.replace("\n- read: ", f"\n- lead: {digest(page)}\n- read: ", 1)
+    md = md.replace("\n## Answers\n", "\n## Lead's retell\n\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(retell, 1)) + "\n\n## Answers\n", 1)
+    Path(path).write_text(md)
+    print(f"lead's read of {story} recorded in {path}")
 
 
 def close(story):
@@ -339,13 +399,15 @@ def close(story):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("run", "close", "check"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("run", "close", "lead", "check"):
         sys.exit(__doc__)
     cmd, story = sys.argv[1], sys.argv[2]
     if cmd == "run":
         run(story, int(sys.argv[3]))
     elif cmd == "close":
         close(story)
+    elif cmd == "lead":
+        lead(story, sys.argv[3:])
     else:
         errs, declined = check(story)
         for fid, disp in declined:
