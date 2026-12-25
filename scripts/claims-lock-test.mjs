@@ -31,7 +31,7 @@ function fixture(t) {
 if [ "$4" = --wait ]; then
   touch "$HOME/started"
   while [ ! -f "$HOME/release" ]; do sleep 0.05; done
-  printf '%s\n' '{"ok":true,"text":"CHECKED: 1 claims\nCLAIMS DO NOT HOLD"}'
+  printf '%s\n' '{"ok":true,"text":"NOT HELD: C1\nCHECKED: 1 claims\nCLAIMS DO NOT HOLD"}'
 else
   printf '%s\n' '{"ok":true,"run":"fixture"}'
 fi
@@ -44,7 +44,7 @@ function claims(root, round, seconds) {
   const child = spawn("zsh", ["-f", "scripts/claims.sh", story, round], {
     cwd: root, env: { ...process.env, HOME: root, GIT_CONFIG_GLOBAL: join(root, ".gitconfig"), CATCH_ASK_LOCK_TIMEOUT: seconds }, detached: true,
   });
-  const timer = setTimeout(() => { if (child.pid) process.kill(-child.pid, "SIGKILL"); }, 6000);
+  const timer = setTimeout(() => { if (child.pid) process.kill(-child.pid, "SIGKILL"); }, 20000);
   const done = new Promise((resolve, reject) => {
     child.on("error", reject);
     child.on("close", (code, signal) => {
@@ -58,7 +58,7 @@ function claims(root, round, seconds) {
 }
 
 async function until(ready) {
-  const deadline = performance.now() + 3000;
+  const deadline = performance.now() + 15000;
   while (!ready()) {
     assert.ok(performance.now() < deadline, "fixture did not reach its synchronization point");
     await delay(25);

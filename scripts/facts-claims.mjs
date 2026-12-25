@@ -46,12 +46,14 @@ function openTags(html) {
 
 // On a page that cites a claim ledger, Just the facts lists the claims themselves, in the
 // ledger's words with their status and scope, each with the citations the paragraph gave it.
+// A finding is a conclusion, not a fact: says answers null for it, and the claims it rests on are
+// listed in its place, since its citations name them.
 export function ledgerClaims(inner, says, seen = new Set()) {
   const byClaim = new Map();
   for (const [sup] of inner.matchAll(/<sup class="src-ref[^"]*">[\s\S]*?<\/sup>/g)) {
     const ids = ((sup.match(/data-claim="([^"]*)"/) || [])[1] ?? "").split(" ").filter(Boolean);
     const plain = sup.replace('class="src-ref src-ref-more"', 'class="src-ref"');
-    for (const id of ids) if (!seen.has(id)) byClaim.set(id, [...(byClaim.get(id) ?? []), plain]);
+    for (const id of new Set(ids)) if (says(id) !== null && !seen.has(id)) byClaim.set(id, [...(byClaim.get(id) ?? []), plain]);
   }
   for (const id of byClaim.keys()) seen.add(id);
   const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -60,21 +62,28 @@ export function ledgerClaims(inner, says, seen = new Set()) {
 }
 
 export function factsClaims(html, says = null) {
-  if (html.includes('data-layer="claims"')) return html;
+  if (/data-layer="claims"(?! data-facts)/.test(html)) return html;
   const doc = parse(html, { sourceCodeLocationInfo: true });
   const main = [...walk(doc)].find((n) => n.tagName === "main" && attr(n, "id") === "story-root");
   if (!main) return html;
   const inserts = [];
-  // A claim is listed once per section, where it is first cited. Each explanation's evidence
-  // and verdict lists stand on their own, so they start afresh.
-  let seen = new Set();
+  // A claim is listed once per page: in a facts-only list when the author put it in one, otherwise
+  // where it is first cited. Each explanation's evidence and verdict lists stand on their own.
+  const listed = new Set();
+  for (const node of walk(main)) {
+    if (attr(node, "data-facts") === undefined) continue;
+    for (const a of walk(node)) for (const id of (attr(a, "data-claim") ?? "").split(" ")) if (id) listed.add(id);
+  }
+  let seen = listed;
   for (const node of walk(main)) {
     const cls = (attr(node, "class") ?? "").split(" ");
-    if (node.tagName === "h2" || cls.includes("xl-item") || cls.includes("xl-label")) seen = new Set();
+    if (node.tagName === "h2") seen = listed;
+    if (cls.includes("xl-item") || cls.includes("xl-label")) seen = new Set();
     if (!["p", "li"].includes(node.tagName) || attr(node, "data-layer") !== "narrative") continue;
     const loc = node.sourceCodeLocation;
     const inner = html.slice(loc.startTag.endOffset, loc.endTag.startOffset).replace(/<div class="work-evidence"[\s\S]*$/, "");
     const found = says ? ledgerClaims(inner, says, seen) : claims(inner);
+    for (const id of seen) listed.add(id);
     if (!found.length) continue;
     const items = found.map((s) => `<li>${s}</li>`).join("");
     inserts.push({

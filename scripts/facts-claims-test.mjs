@@ -59,16 +59,37 @@ test("a citation merged across claims lists each of its claims", () => {
   assert.match(list, /^<li>The suit was filed\.<sup[^]*<li>It names the state\.<sup/);
 });
 
-test("a claim cited again later in the same section is listed once; a new section or explanation list starts afresh", () => {
+test("a claim cited again later is listed once per page; an explanation list keeps its own", () => {
   const sup = (c) => cite(1).replace(' data-passage', ` data-claim="${c}" data-passage`);
   const says = { a: "The rule took effect.", b: "Comments close in January." };
   const p = (body) => `<p data-layer="narrative">${body}</p>`;
   const page = `<main id="story-root"><h2>One</h2>${p(`It began.${sup("a")}`)}${p(`It began, again.${sup("a")} Comments.${sup("b")}`)}`
     + `<h2>Two</h2>${p(`It began.${sup("a")}`)}<details class="xl-item supported"><p class="xl-label">For</p>${p(`Began.${sup("a")}`)}<p class="xl-label">Verdict</p>${p(`Began.${sup("a")}`)}</details></main>`;
   const out = factsClaims(page, (id) => says[id]);
-  assert.equal((out.match(/<li>The rule took effect\./g) || []).length, 4);
+  assert.equal((out.match(/<li>The rule took effect\./g) || []).length, 3);
   assert.equal((out.split("<h2>Two</h2>")[0].match(/<li>The rule took effect\./g) || []).length, 1);
   assert.equal((out.match(/<li>Comments close in January\./g) || []).length, 1);
+});
+
+test("a facts-only list is kept, and its claims are not listed again under the story", () => {
+  const sup = (c) => cite(1).replace(' data-passage', ` data-claim="${c}" data-passage`);
+  const says = { a: "The rule took effect.", b: "Comments close in January." };
+  const page = `<main id="story-root"><h2>One</h2><p data-layer="narrative">Began.${sup("a")} Comments.${sup("b")}</p>`
+    + `<h2>Two</h2><ul class="claim-list" data-layer="claims" data-facts><li>${says.b}${sup("b")}</li></ul></main>`;
+  const out = factsClaims(page, (id) => says[id]);
+  assert.equal((out.match(/<li>The rule took effect\./g) || []).length, 1);
+  assert.equal((out.match(/<li>Comments close in January\./g) || []).length, 1);
+  assert.ok(out.indexOf("Comments close in January.") > out.indexOf("<h2>Two</h2>"));
+  assert.equal(factsClaims(out, (id) => says[id]), out);
+});
+
+test("a finding gives way to the claims it rests on, each with its own citations", () => {
+  const sup = (n, c) => cite(n).replace(' data-passage', ` data-claim="${c}" data-passage`);
+  const says = { f: null, a: "It rained 40 mm.", b: "The dam opened at 4 a.m." };
+  const page = `<main id="story-root"><p data-layer="narrative">The rain does not explain the flood.${sup(1, "f a")}${sup(2, "f b")}</p></main>`;
+  const list = factsClaims(page, (id) => says[id]).split('data-layer="claims">')[1];
+  assert.equal((list.match(/<li>/g) || []).length, 2);
+  assert.match(list, /^<li>It rained 40 mm\.<sup class="src-ref"><a href="#src-1"[^]*<li>The dam opened at 4 a\.m\.<sup class="src-ref"><a href="#src-2"/);
 });
 
 test("citations listed together in Just the facts show each source once", () => {

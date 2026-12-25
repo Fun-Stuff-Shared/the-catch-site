@@ -1,0 +1,14 @@
+---
+/**
+ * Claims that show only in Just the facts, in the ledger's own words: the detail a section keeps out of the story.
+ *   c: claim ids, space-separated: <Facts c="rain-40mm dam-opened-0400" />
+ */
+import Cite from "./Cite.astro";
+import { claim, storyId } from "../lib/claims.mjs";
+const { c } = Astro.props;
+const story = storyId((Astro.url.pathname.match(/^\/events\/(.+?)\/?$/) || [])[1]);
+const claims = c.split(/\s+/).filter(Boolean).map((id) => claim(story, id));
+const finding = claims.find((x) => x.status === "finding");
+if (finding) throw new Error(`facts_lists_a_finding:${story}:${finding.id}`);
+---
+<ul class="claim-list" data-layer="claims" data-facts>{claims.map((x) => <li>{x.says}<Cite c={x.id} /></li>)}</ul>

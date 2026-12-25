@@ -17,8 +17,25 @@ export function ledger(story) {
   return ledgers.get(story);
 }
 
-export function claim(story, id) {
-  const found = ledger(story)?.claims.find((c) => c.id === id);
-  if (!found) throw new Error(`claim_unknown:${story}:${id}`);
+// A finding cites no record: its evidence is that of the claims it rests on, each passage naming them.
+export function claimEvidence(claims, claim) {
+  if (claim.status !== "finding") return (claim.evidence ?? []).map((e) => ({ ...e, claims: [claim.id] }));
+  const found = [];
+  for (const id of claim.rests_on) {
+    const base = claims.find((c) => c.id === id);
+    if (!base) throw new Error(`claim_unknown:${claim.id}:${id}`);
+    for (const e of base.evidence ?? []) {
+      const same = found.find((f) => f.record === e.record && f.passage === e.passage);
+      if (same) same.claims.push(id);
+      else found.push({ ...e, claims: [claim.id, id] });
+    }
+  }
   return found;
+}
+
+export function claim(story, id) {
+  const claims = ledger(story)?.claims;
+  const found = claims?.find((c) => c.id === id);
+  if (!found) throw new Error(`claim_unknown:${story}:${id}`);
+  return { ...found, evidence: claimEvidence(claims, found) };
 }

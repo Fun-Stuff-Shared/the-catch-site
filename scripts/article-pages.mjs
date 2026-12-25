@@ -69,6 +69,6 @@ export function claimText(claims, route) {
   return id => {
     const found = claims.find(claim => claim.id === id);
     if (!found) throw new Error(`claim_unknown:${route}:${id}`);
-    return found.says;
+    return found.status === 'finding' ? null : found.says;
   };
 }
