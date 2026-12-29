@@ -4,7 +4,7 @@
 // scripts/fixtures/quotes.json holds the cases both must pass.
 const DOUBLE = '"“”„‟';
 const SINGLE = "'‘’‚‛";
-const BREAK = "(?:\\u00ad|-[ \\t]*\\r?\\n\\s*)?";
+const BREAK = "(?:\\u00ad(?:[ \\t]*\\r?\\n\\s*)?|-[ \\t]*\\r?\\n\\s*)?";
 const WORD = /[\p{L}\p{N}]/u;
 
 export function fold(text) {
@@ -15,7 +15,7 @@ function pattern(quote, breaks) {
   let out = "", previous = "";
   for (const ch of fold(quote)) {
     if (breaks && WORD.test(ch) && WORD.test(previous)) out += BREAK;
-    out += ch === " " ? "\\s+" : ch === '"' ? `[${DOUBLE}]` : ch === "'" ? `[${SINGLE}]`
+    out += ch === " " ? "\\u00ad?\\s+" : ch === '"' ? `[${DOUBLE}]` : ch === "'" ? `[${SINGLE}]`
       : ch === "-" ? "-(?:[ \\t]*\\r?\\n\\s*)?" : ch.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
     previous = ch;
   }

@@ -6,6 +6,8 @@
   { "name": "a word broken across lines", "text": "the addressee infor-\nmation was kept", "quote": "addressee information was", "match": "addressee infor-\nmation was" },
   { "name": "a hyphenated word broken at its hyphen", "text": "all fifty-\nfive members", "quote": "fifty-five members", "match": "fifty-\nfive members" },
   { "name": "a soft hyphen in the text", "text": "the informa\u00adtion was kept", "quote": "information was", "match": "informa\u00adtion was" },
+  { "name": "a soft hyphen before a line break, saved as two words", "text": "a foreign\u00ad\nlanguage document", "quote": "a foreign\u00ad language document", "match": "a foreign\u00ad\nlanguage document" },
+  { "name": "a word broken across lines at a soft hyphen", "text": "the informa\u00ad\ntion was", "quote": "information was", "match": "informa\u00ad\ntion was" },
   { "name": "only the start of the quote is there", "text": "He said \"we will leave\" on Monday.", "quote": "He said \"we will leave tomorrow\"", "match": null },
   { "name": "different words", "text": "The rate was 4.1 percent.", "quote": "The rate was 4.2 percent.", "match": null },
   { "name": "different case", "text": "the House voted", "quote": "the house voted", "match": null },

@@ -3,6 +3,7 @@
 set -euo pipefail
 story=$1 event=$2
 here=${0:A:h}
+path+=(~/.local/bin)
 out=checks/records/$story-grok.md
 mkdir -p checks/records
 prompt=$(EVENT=$event DATE=$(date +%F) python3 -c '

@@ -1,5 +1,8 @@
-#!/usr/bin/env python3
-# usage: page_shots.py <page url> <out dir>
+#!/usr/bin/env -S uv run --script
+# /// script
+# dependencies = ["playwright"]
+# ///
+# usage: uv run --script page_shots.py <page url> <out dir>
 import sys
 from pathlib import Path
 

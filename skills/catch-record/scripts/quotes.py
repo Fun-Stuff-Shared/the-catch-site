@@ -6,7 +6,7 @@ import re
 
 DOUBLE, SINGLE = "\"“”„‟", "'‘’‚‛"
 MARKS = str.maketrans({**dict.fromkeys(DOUBLE, '"'), **dict.fromkeys(SINGLE, "'"), "\u00ad": None})
-BREAK = r"(?:\u00ad|-[ \t]*\r?\n\s*)?"
+BREAK = r"(?:\u00ad(?:[ \t]*\r?\n\s*)?|-[ \t]*\r?\n\s*)?"
 
 
 def fold(text):
@@ -18,7 +18,7 @@ def pattern(quote, flags=0):
     for ch in fold(quote):
         if ch.isalnum() and previous.isalnum():
             out.append(BREAK)
-        out.append(r"\s+" if ch == " " else f"[{DOUBLE}]" if ch == '"' else f"[{SINGLE}]" if ch == "'"
+        out.append(r"\u00ad?\s+" if ch == " " else f"[{DOUBLE}]" if ch == '"' else f"[{SINGLE}]" if ch == "'"
                    else r"-(?:[ \t]*\r?\n\s*)?" if ch == "-" else re.escape(ch))
         previous = ch
     return re.compile("".join(out), flags)
