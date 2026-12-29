@@ -18,6 +18,7 @@ function fixture(t) {
     writeFileSync(join(root, "scripts", name), readFileSync(new URL(`scripts/${name}`, source), "utf8").replaceAll("/Volumes/4", root));
   copyFileSync(new URL("scripts/claims.py", source), join(root, "scripts/claims.py"));
   copyFileSync(new URL("scripts/arith.py", source), join(root, "scripts/arith.py"));
+  copyFileSync(new URL("scripts/quotes.py", source), join(root, "scripts/quotes.py"));
   copyFileSync(new URL("assets/claims-prompt.txt", source), join(root, "assets/claims-prompt.txt"));
   writeFileSync(join(root, `checks/claims/${story}.json`), JSON.stringify({ story, claims: [{
     id: "vote", says: "1 and 2, a total of 4.", status: "fact", evidence: [{ record: "minutes", passage: "1 and 2, a total of 4." }],

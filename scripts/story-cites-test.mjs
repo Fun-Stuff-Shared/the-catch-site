@@ -64,7 +64,7 @@ export async function GET({ request }) {
   server.stdout.on("data", (data) => { logs += data; });
   server.stderr.on("data", (data) => { logs += data; });
   try {
-    for (let i = 0; !logs.includes(`localhost:${port}`) && server.exitCode === null && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+    for (let i = 0; !logs.includes(`localhost:${port}`) && server.exitCode === null && i < 600; i++) await new Promise((resolve) => setTimeout(resolve, 100));
     assert.ok(logs.includes(`localhost:${port}`), logs);
     for (const variant of ["", "folded&", "kpi&"]) {
       await t.test(variant || "card", async () => {
