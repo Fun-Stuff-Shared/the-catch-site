@@ -14,6 +14,8 @@ SIZES = {
     "desktop": {"viewport": {"width": 1280, "height": 900}},
     "phone": {"viewport": {"width": 390, "height": 844}, "is_mobile": True, "has_touch": True, "device_scale_factor": 2},
 }
+# Chrome repeats the top of the page in an image taller than 16384 device pixels.
+SLICE = 3000
 
 url, out = sys.argv[1].split("?")[0], Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
@@ -26,11 +28,15 @@ with sync_playwright() as p:
         for mode in MODES:
             page.goto(f"{url}?mode={mode}", wait_until="networkidle", timeout=60000)
             wide, inner, height = page.evaluate("[document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight]")
-            shot = out / f"{mode}-{size}.png"
-            page.screenshot(path=str(shot), full_page=True)
+            for old in out.glob(f"{mode}-{size}-*.png"):
+                old.unlink()
+            tops = range(0, height, SLICE)
+            for n, top in enumerate(tops, 1):
+                page.screenshot(path=str(out / f"{mode}-{size}-{n:02}.png"), full_page=True,
+                                clip={"x": 0, "y": top, "width": inner, "height": min(SLICE, height - top)})
             fits = wide <= inner
             overflow |= not fits
-            print(f"{shot}  height {height}px  {'fits' if fits else f'RUNS WIDER THAN THE SCREEN ({wide} > {inner})'}")
+            print(f"{out / f'{mode}-{size}'}-01 to {len(tops):02}.png  height {height}px  {'fits' if fits else f'RUNS WIDER THAN THE SCREEN ({wide} > {inner})'}")
         context.close()
     browser.close()
 sys.exit(1 if overflow else 0)

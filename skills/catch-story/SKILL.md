@@ -254,8 +254,8 @@ Then look at the page the way a reader will, in each mode at desktop and phone w
 uv run --script skills/catch-story/scripts/page_shots.py <served page url> /Volumes/4/tmp/<story>/shots
 ```
 
-It writes a full-page screenshot per mode and width, emulating a real phone, and exits
-non-zero when anything runs wider than the screen. Read the shots. Look for a stretch of prose with
+It writes the whole page per mode and width, emulating a real phone, as numbered slices from the
+top, and exits non-zero when anything runs wider than the screen. Read the shots. Look for a stretch of prose with
 nothing to look at where the answer has a shape, a visual that is hidden or cramped, and
 anything that renders wrong (stray marks, broken numbers, an empty section). Each is a
 defect, fixed before the reads.
