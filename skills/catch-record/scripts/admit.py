@@ -20,6 +20,9 @@ Run from the worktree root. A spec is one record:
    "usage": "what the story uses it for",
    "dehyphenate": true}                        optional: rejoin words broken across PDF lines
 
+The saved text of a captured page is its article text, then the page's tables one row a line,
+"| Yes | 51 |".
+
 A source capture cannot fetch (a post read with bird, an image OCR'd with Mistral) is
 admitted from local files instead of "run" and "url":
 
@@ -100,6 +103,18 @@ def receipt(run, url):
     raise LookupError(f"{url} matches {len(hits)} articles in {run}; give the full url:\n  " + "\n  ".join(list(hits)[:10]))
 
 
+def with_tables(text, markdown):
+    """The text plus each table of the page's markdown copy with a row the text lacks: capture's text leaves
+    tables out."""
+    words = re.sub(r"\W+", " ", text)
+    kept = []
+    for block in re.findall(r"(?:^\|.*\n?)+", markdown, re.MULTILINE):
+        rows = [row for row in block.splitlines() if re.search(r"\w", row)]
+        if any(re.sub(r"\W+", " ", row).strip() not in words for row in rows):
+            kept.append("\n".join(rows))
+    return "\n\n".join([text.rstrip("\n"), *kept]) + "\n" if kept else text
+
+
 def prepare(s, subject):
     i = s.get("id", "?")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", i):
@@ -132,6 +147,8 @@ def prepare(s, subject):
             return None, f"{i}: {e}"
         raw = (RUNS / s["run"] / rc["raw_path"]).read_bytes()
         text = (RUNS / s["run"] / rc["text_path"]).read_text()
+        if rc.get("md_path") and (RUNS / s["run"] / rc["md_path"]).is_file():
+            text = with_tables(text, (RUNS / s["run"] / rc["md_path"]).read_text())
         pinned = dest / f"{i}.{'pdf' if raw[:5] == b'%PDF-' else 'html'}"
         cap = {"capture_run": s["run"], "capture_raw_sha256": rc.get("raw_sha256") or sha(raw),
                "captured_at": rc.get("completed_at")}

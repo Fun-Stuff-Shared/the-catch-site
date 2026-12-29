@@ -18,7 +18,7 @@ Survives: {the answers with no I standing}. Ruled out: {each answer, and the row
 
 ## The story
 
-Exactly five sentences a stranger could repeat, one each: what happened, to whom, why it is happening now, what is in dispute, what comes next. No caveats; qualifications go in the plan. Written after the evidence below is assembled, rewritten whenever a finding changes it.
+Three plain sentences a stranger could repeat, one each: what happened, why, and where it stands. The event, not the catch. No caveats; qualifications go in the plan. Written after the evidence below is assembled, rewritten whenever a finding changes it.
 
 ## The plan
 
@@ -26,18 +26,18 @@ Each layer, the sentence it tells, and its chain: the question the heading answe
 each question the reader has next, answered in the fewest words that hold, with its source.
 A section starts where the top left off; it does not retell it.
 
-Headline: {headline}
+Working label: {what happened, in a few plain words; the headline is written after the draft}
 
 What a stranger needs first (each: what, where on the page it goes):
 - {the earlier attempt, the history, the motive, the shift, who held power}: {where} [record-id: "words"]
 
 Recipe sections for this stage (when the manifest names a recipe): {id: the layer that carries it}
 
-What happened (sentence 1; the event in plain words, what it means, where it stands):
-1. {the question the headline raises}: {answer} [record-id: "words"]
+What happened (all three sentences, briefly: the event in plain words, what it means, where it stands):
+1. {the first question a stranger has}: {answer} [record-id: "words"]
 2. ...
 
-{Layer} (sentence {n}): opens on {the question its heading answers}
+{Layer}: opens on {the question its heading answers}
 1. ...
 
 Background held: verified material the record keeps but the page does not use. This list
@@ -60,7 +60,7 @@ The dated chain from the earliest act both sides argue from to the event. Each s
 
 ## Why: the stated reasons
 
-Each actor's own stated reason for what it did, in its own words, attributed. The context the actors themselves invoke (a law, a crime, a campaign promise, a budget). No reason the record does not state.
+Each actor's own stated reason for what it did, in its own words, attributed. The context the actors themselves invoke (a law, a crime, a campaign promise, a budget). A cause no actor states goes in only as the answer the matrix left standing, marked as a finding with the facts it rests on.
 
 ## The sides
 
@@ -77,7 +77,7 @@ Each line: the outlet's sentence (quoted, admitted), the record passage that con
 
 ## What is next
 
-Scheduled and pending: dates, filings, votes, deadlines, related cases. What the event will and will not settle.
+Scheduled and pending: dates, filings, votes, deadlines, related cases. What the event will and will not settle. What followed from it, and what is being argued about it now.
 
 ## Reactions
 

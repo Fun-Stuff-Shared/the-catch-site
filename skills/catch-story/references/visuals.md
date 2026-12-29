@@ -34,6 +34,7 @@ passage: "<exact passage>" }` instead. Existing source slots still work.
 | How big, against what? | The key figures in a row | `KpiStrip` (`kpis: [{value, unit?, label, cites?}]`) | `fed-rate/2026-09-16…astro:53` |
 | How has it moved? | A chart of the series | `StepChart` (rates and other step series), `BarChart` (`bars: [{label, value}]`, `signed?`), or a page chart like `DieselChart` | `fed-rate/2026-09-16…astro:72`; `canada-tariffs/2026-09-08…astro:166`; `fuel-reserves/2026-10-02…astro` |
 | How do the two sides, two documents, two places compare? | A side-by-side table | `DataTable` with one column per side and one row per point | `fuel-reserves/2026-10-02…astro` "The March pledge and what is left of it" |
+| What else could explain it? | The explanations, each tested | `ExplanationList` (`entries: [{id, name, holders, verdict, summary, claim, evidenceFor, evidenceAgainst, conclusion}]`; `verdict` is `supported`, `partly`, `not` or `untestable`) | `midterms-2026/2026-11-03…astro` |
 | What did each outlet get right or wrong? | Outlet cards | `OutletCheck` (`cites?`, including when `folded`), `OutletCheckFold` (the section menu says when) | `mail-voting/2026-09-14…astro:189` |
 
 Import each from `src/components/story/<Name>.astro`; every prop above is read from the

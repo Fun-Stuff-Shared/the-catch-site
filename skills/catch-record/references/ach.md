@@ -22,7 +22,7 @@ gathers what fits it. Heuer's description of it (p. 95):
 | 4. Refine: reword hypotheses, drop evidence with no diagnostic value. | Step 8: rows that fit every answer move to "Background held". |
 | 5. Tentative conclusions, by trying to disprove hypotheses. | Step 8: read down each column; what survives is what has no I standing. |
 | 6. Test how sensitive the conclusion is to a few critical items. | Step 8: recheck the deciding rows at the primary record; say what would change the result. |
-| 7. Report the relative likelihood of all hypotheses, not just the most likely. | The five sentences and plan: the survivor is the spine, the ruled-out answer is The Catch, two survivors are the dispute. |
+| 7. Report the relative likelihood of all hypotheses, not just the most likely. | The three sentences and plan: the survivor is the spine and can be stated as a finding, the ruled-out answer is The Catch, two survivors are the dispute. |
 | 8. Identify milestones that would show events taking a different course. | What happens next. |
 
 ## What each step asks of you
