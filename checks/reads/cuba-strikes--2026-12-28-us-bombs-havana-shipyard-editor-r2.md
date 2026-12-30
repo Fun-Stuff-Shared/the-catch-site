@@ -3,7 +3,7 @@
 - must fix: 11
 - page: sha256:0d87809a5d56fa051beea35f6c036fdf1300d3a7c2929d39521ff707dd28b4f1
 - closed: sha256:7985b0c1d6356e0de633671dcf19b8d979cccb471a856e73e810b6562d24d650
-- lead: sha256:116fed3a0d81065f62d6d9acbbd03591590b02e2f61c37b2abb014cc8e56a6b7
+- lead: sha256:7985b0c1d6356e0de633671dcf19b8d979cccb471a856e73e810b6562d24d650
 - read: 2026-12-30T20:34:28+00:00
 - model: opus
 - story type: other
@@ -33,7 +33,7 @@ About: It is about whether Cuba's drones were the reason for the bombing or the 
 ## Lead's retell
 
 1. American warplanes struck a navy yard in Cuba's capital before dawn on December 28, and one worker there was injured.
-2. Trump blames attack drones being made at the yard, but the attack also came after a year of US pressure and stalled talks, when the White House wanted to scare Cuba's leaders.
+2. Trump blames attack drones being made at the yard, but the attack also followed a year of US pressure and stalled talks, when the White House wanted to shake Cuba's leaders.
 3. Cuba is cutting ties with Washington, Trump has left more strikes open, and the House may vote on limiting them around January 5.
 
 ## Answers
