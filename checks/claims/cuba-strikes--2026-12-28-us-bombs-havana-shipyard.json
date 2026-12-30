@@ -547,14 +547,18 @@
       "id": "july-report-drones",
       "says": "A State Department report in July said intelligence reports \"suggest that Cuba has acquired attack drones from Iran\" and that Cuban officers had consulted Iranian advisers on drone warfare \"for a potential conflict with the United States.\"",
       "status": "said",
-      "by": "the State Department, as quoted by Reuters",
+      "by": "the State Department",
       "load": [
         "catch"
       ],
       "evidence": [
         {
-          "record": "reuters-israel-intel-2026-12-29",
-          "passage": "intelligence reports suggest that Cuba has acquired attack drones from Iran and that Cuban military officials have consulted with Iranian advisers on asymmetrical drone warfare for a potential conflict with the United States"
+          "record": "state-cuba-report-2026-07-20",
+          "passage": "more recently, intelligence reports suggest"
+        },
+        {
+          "record": "state-cuba-report-2026-07-20",
+          "passage": "that Cuba has acquired attack drones from Iran, and that Cuban military officials have consulted with Iranian advisors on asymmetrical drone warfare for a potential conflict with the United States."
         }
       ]
     },
@@ -610,8 +614,108 @@
       ]
     },
     {
+      "id": "israel-briefing-2025",
+      "says": "Trump’s national security team told Trump in the summer of 2025 of Israeli intelligence that Iran had delivered drones to Cuba, according to people with direct knowledge.",
+      "status": "said",
+      "by": "people with direct knowledge, to Reuters",
+      "load": [
+        "catch",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "informed him of the Israeli intelligence over the summer of 2025"
+        },
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "received information last year from Israeli intelligence that indicated Iran had delivered drones to Cuba"
+        }
+      ]
+    },
+    {
+      "id": "israel-first-talks",
+      "says": "The Israeli intelligence set off some of the first known conversations inside the administration about whether the US could justify a military operation in Cuba, according to two people.",
+      "status": "said",
+      "by": "two people with direct knowledge, to Reuters",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "The Israeli intelligence kicked off some of the first-known conversations inside the administration about whether the US could justify a military operation in Cuba, said two of the people"
+        }
+      ]
+    },
+    {
+      "id": "israel-not-corroborated",
+      "says": "US intelligence reporting over the following year did not back up the Israeli report, according to two people familiar with it.",
+      "status": "said",
+      "by": "two people familiar with the intelligence, to Reuters",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "US intelligence reporting over the last year has not corroborated the original Israeli report"
+        }
+      ]
+    },
+    {
+      "id": "israel-role-unknown",
+      "says": "Reuters could not determine what role, if any, the Israeli intelligence played in Trump’s decision.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "Reuters could not determine what role, if any, the Israeli intelligence played in Trump's decision"
+        }
+      ]
+    },
+    {
+      "id": "netanyahu-denies",
+      "says": "Benjamin Netanyahu’s office said that Netanyahu never spoke to Trump about any threat from Cuba.",
+      "status": "said",
+      "by": "Netanyahu’s office",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-israel-intel-2026-12-29",
+          "passage": "never spoke to President Trump about any threat from Cuba"
+        }
+      ]
+    },
+    {
+      "id": "axios-may-drones",
+      "says": "In May, Axios reported, citing US intelligence, that Cuba had more than 300 military drones and had begun discussing plans to use them on US targets, and that US officials did not see Cuba as an imminent threat.",
+      "status": "said",
+      "by": "Axios",
+      "load": [
+        "catch",
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "axios-drones-2026-05-17",
+          "passage": "Cuba has acquired more than 300 military drones and recently began discussing plans to use them to attack the U.S. base at Guantanamo Bay, U.S. military vessels and possibly Key West"
+        },
+        {
+          "record": "axios-drones-2026-05-17",
+          "passage": "U.S. officials don't believe Cuba is an imminent threat, or actively planning to attack American interests. But U.S intelligence indicates the island's military officials have been discussing drone warfare plans in case hostilities erupt"
+        }
+      ]
+    },
+    {
       "id": "drones-became-the-case",
-      "says": "The evidence points to a crude drone program, and it does not explain the strike by itself: the campaign against Cuba’s government came first, and the drones became the case for using force.",
+      "says": "The evidence points to a crude drone program, and it does not explain the strike by itself. Trump had heard since 2025 that Iran was arming Cuba with drones, and US intelligence had not backed that report up. When officials wanted a case for using force, the drones became it.",
       "status": "finding",
       "load": [
         "spine",
@@ -619,15 +723,158 @@
       ],
       "rests_on": [
         "intel-drones-rudimentary",
+        "israel-briefing-2025",
+        "israel-not-corroborated",
         "former-official-resurface",
         "wsj-sought-justify",
         "wsj-memos",
-        "plans-spring",
         "wsj-options-political",
-        "wsj-rattle",
-        "papers-no-drones-order",
-        "papers-no-drones-ata",
-        "papers-no-drones-april"
+        "wsj-rattle"
+      ]
+    },
+    {
+      "id": "waltz-photo-inside",
+      "says": "Waltz told the UN Security Council that a photo of an underwater drone was taken inside a building the strike destroyed.",
+      "status": "said",
+      "by": "Mike Waltz",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "usun-waltz-2026-12-29",
+          "passage": "This was taken inside the building that was destroyed"
+        },
+        {
+          "record": "usun-waltz-2026-12-29",
+          "passage": "sophisticated subsurface drones"
+        }
+      ]
+    },
+    {
+      "id": "photos-reuters-experts",
+      "says": "Experts told Reuters that the photos do not show, on their own, that Cuba could strike the US mainland from long range, and that even simple drones can pose serious threats.",
+      "status": "said",
+      "by": "experts, to Reuters",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-weapons-2026-12-30",
+          "passage": "the systems pictured do not, on their own, demonstrate a credible ability to strike the US mainland from long range, the experts said"
+        },
+        {
+          "record": "reuters-weapons-2026-12-30",
+          "passage": "Even relatively simple drones can pose serious threats in certain circumstances"
+        }
+      ]
+    },
+    {
+      "id": "warner-himes",
+      "says": "Sen. Mark Warner and Rep. Jim Himes, the incoming intelligence committee chairs, said nothing they had reviewed or heard suggested \"an imminent threat to the United States that justified these military strikes.\"",
+      "status": "said",
+      "by": "Mark Warner and Jim Himes",
+      "load": [
+        "catch",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "warner-himes-2026-12-28",
+          "passage": "Nothing in the intelligence we have reviewed, nor anything we heard in today’s briefing, suggests that there was an imminent threat to the United States that justified these military strikes."
+        },
+        {
+          "record": "warner-himes-2026-12-28",
+          "passage": "incoming Chairman"
+        }
+      ]
+    },
+    {
+      "id": "cuba-in-talks",
+      "says": "Cuba released some political prisoners and passed economic reforms during the talks, but publicly refused to negotiate changes to its political system, according to the Congressional Research Service.",
+      "status": "said",
+      "by": "the Congressional Research Service",
+      "load": [
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "crs-cuba-r49526",
+          "passage": "Cuban officials have expressed a willingness to discuss bilateral issues but have criticized concurrent U.S. pressure tactics and have publicly refused to negotiate on changes to Cuba's political system."
+        },
+        {
+          "record": "crs-cuba-r49526",
+          "passage": "Since the reported talks began, the Cuban government has released some political prisoners, and in June 2026, Cuba's legislature approved a package of wide-ranging economic reforms; Cuban officials have framed these actions as sovereign decisions unrelated to U.S. talks or pressure."
+        }
+      ]
+    },
+    {
+      "id": "senate-april-block",
+      "says": "In April, the Senate blocked a resolution to end hostilities against Cuba that Congress had not authorized, on a 51 to 47 procedural vote.",
+      "status": "fact",
+      "load": [
+        "figure"
+      ],
+      "evidence": [
+        {
+          "record": "senate-vote-108-2026-04-28",
+          "passage": "Vote Result: Point of Order Well Taken"
+        },
+        {
+          "record": "senate-vote-108-2026-04-28",
+          "passage": "YEAs51 NAYs 47"
+        },
+        {
+          "record": "senate-vote-108-2026-04-28",
+          "passage": "A joint resolution to direct the removal of United States Armed Forces from hostilities within or against the Republic of Cuba that have not been authorized by Congress."
+        }
+      ]
+    },
+    {
+      "id": "detentions",
+      "says": "At least seven activists and religious figures had been detained in Cuba by the night of December 29, the rights group Justicia 11J said.",
+      "status": "said",
+      "by": "Justicia 11J",
+      "load": [
+        "figure",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "ap-crackdown-2026-12-30",
+          "passage": "Justicia 11J documented at least seven activists and religious figures who were detained by Tuesday night following the U.S. strike."
+        }
+      ]
+    },
+    {
+      "id": "diaz-canel-kneel",
+      "says": "Díaz-Canel said on December 30 that Cuba would not \"surrender and kneel before the empire.\"",
+      "status": "said",
+      "by": "Miguel Díaz-Canel",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "afp-kneel-2026-12-30",
+          "passage": "We are not prepared to be branded cowards, much less to surrender and kneel before the empire"
+        }
+      ]
+    },
+    {
+      "id": "un-experts",
+      "says": "UN human rights experts said a strike to destroy another state’s weapons, \"which pose no real threat, has no basis.\"",
+      "status": "said",
+      "by": "UN experts",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "reuters-un-experts-2026-12-30",
+          "passage": "A unilateral strike to destroy another State's weapons, which pose no real threat, has no basis"
+        }
       ]
     },
     {
