@@ -20,14 +20,14 @@ The Senate agreed to the motion on Tuesday.
 | Kaine | VA | Yea |
 `;
 
-function admit(t, receipt, spec) {
+function admit(t, receipt, spec, page = { text, markdown }) {
   const dir = mkdtempSync(join(tmpdir(), "admit-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const d of ["runs/r1", "scripts", "checks/manifests"]) mkdirSync(join(dir, d), { recursive: true });
   writeFileSync(join(dir, "scripts/sources-r2.mjs"), "");
   writeFileSync(join(dir, "runs/r1/a.html"), "<html></html>");
-  writeFileSync(join(dir, "runs/r1/a.txt"), text);
-  writeFileSync(join(dir, "runs/r1/a.md"), markdown);
+  writeFileSync(join(dir, "runs/r1/a.txt"), page.text);
+  writeFileSync(join(dir, "runs/r1/a.md"), page.markdown);
   writeFileSync(join(dir, "runs/r1/article_receipts.jsonl"), JSON.stringify({ item_url: "https://senate.example/vote", raw_path: "a.html", text_path: "a.txt", ...receipt }) + "\n");
   writeFileSync(join(dir, "specs.json"), JSON.stringify([{
     id: "roll-call", run: "r1", url: "https://senate.example/vote", title: "Roll call", publisher: "Senate", date: "2026-11-03",
@@ -47,4 +47,14 @@ test("a page with no markdown copy keeps its article text as captured", (t) => {
   const r = admit(t, { md_path: null }, {});
   assert.equal(r.status, 0, r.out);
   assert.equal(r.saved(), text);
+});
+
+test("a table row counts as saved only when its numbers read the same, sign, decimals and percent included", (t) => {
+  const body = "The Senate agreed to the motion on Tuesday. Change 51. Rate 4.1 percent. Loss (51). Share 7%. Range 10-51.";
+  for (const [row, kept] of [["| Change | -51 |", true], ["| Change | −51 |", true], ["| Rate | 41 percent |", true], ["| Share | 7 |", true],
+    ["| Loss | 51 |", true], ["| Change | $51 |", true], ["| Change | 51 |", false], ["| **Rate** | 4.1 percent. |", false], ["| Share | 7% |", false], ["| Loss | (51) |", false]]) {
+    const r = admit(t, { md_path: "a.md" }, {}, { text: `${body}\n`, markdown: `# Page\n\n${row}\n` });
+    assert.equal(r.status, 0, r.out);
+    assert.equal(r.saved(), kept ? `${body}\n\n${row}\n` : `${body}\n`, row);
+  }
 });

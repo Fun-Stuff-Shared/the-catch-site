@@ -182,7 +182,7 @@ zsh skills/catch-orchestrate/scripts/close-story.sh .worktrees/<slug> <story-id>
   [--social "<the catch-led line for marketing>"] [--corrected "<a line changed since it was first published>"]...
 ```
 
-Run it yourself as soon as the story is live; nobody has to ask. It refuses a story that is not published or an author still mid-turn, archives the author's session, stops the preview, sends the story's records, figures and claims to the core (`scripts/send-story-to-v2.py`, which holds them on `subject-event-<series>-<moment>`), copies uncommitted files that are not build output to `.worktrees/.closed/`, removes the worktree (the branch stays), and sends marketing the title, the link, the social headline and any corrected lines. Close scratch worktrees without a story id.
+Run it yourself as soon as the story is live; nobody has to ask. It refuses a story that is not published, one written in another worktree, or an author still mid-turn, archives the author's session, stops the preview, sends the story's records, figures and claims to the core (`scripts/send-story-to-v2.py`, which holds them on `subject-event-<series>-<moment>`), saves every uncommitted change to `.worktrees/.closed/` (new files as they are, changed ones as a diff), removes the worktree (the branch stays), and sends marketing the title, the link, the social headline and any corrected lines. Close scratch worktrees without a story id.
 
 ## Relaying
 

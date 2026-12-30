@@ -5,12 +5,14 @@ for the site build, and scripts/fixtures/quotes.json holds the cases both must p
 import re
 
 DOUBLE, SINGLE = "\"“”„‟", "'‘’‚‛"
+SPACE = r"[\t-\r\x1c- \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]"
 MARKS = str.maketrans({**dict.fromkeys(DOUBLE, '"'), **dict.fromkeys(SINGLE, "'"), "\u00ad": None})
-BREAK = r"(?:\u00ad(?:[ \t]*\r?\n\s*)?|-[ \t]*\r?\n\s*)?"
+WRAP = rf"[ \t]*\r?\n{SPACE}*"
+BREAK = rf"(?:\u00ad(?:{WRAP})?|-{WRAP})?"
 
 
 def fold(text):
-    return " ".join(text.translate(MARKS).split())
+    return re.sub(f"{SPACE}+", " ", text.translate(MARKS)).strip(" ")
 
 
 def pattern(quote, flags=0):
@@ -18,12 +20,12 @@ def pattern(quote, flags=0):
     for ch in fold(quote):
         if ch.isalnum() and previous.isalnum():
             out.append(BREAK)
-        out.append(r"\u00ad?\s+" if ch == " " else f"[{DOUBLE}]" if ch == '"' else f"[{SINGLE}]" if ch == "'"
-                   else r"-(?:[ \t]*\r?\n\s*)?" if ch == "-" else re.escape(ch))
+        out.append(rf"\u00ad?{SPACE}+" if ch == " " else f"[{DOUBLE}]" if ch == '"' else f"[{SINGLE}]" if ch == "'"
+                   else rf"-(?:{WRAP})?" if ch == "-" else re.escape(ch))
         previous = ch
     return re.compile("".join(out), flags)
 
 
-def locate(text, quote, flags=0):
-    """The match for the quote in the text, holding the text's own characters, or None."""
-    return pattern(quote, flags).search(text) if quote and fold(quote) else None
+def locate(text, quote, flags=0, start=0):
+    """The first match for the quote in the text, holding the text's own characters, or None."""
+    return pattern(quote, flags).search(text, start) if quote and fold(quote) else None

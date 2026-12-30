@@ -51,7 +51,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "catch-record/scripts"))
 import claims as ledger
-from quotes import fold as normalize
+from quotes import fold as normalize, locate
 
 STOP = set('the a an this that these those it its he she they we i in on at by for from to of and or but as what why how when where who which after before just according alleged verdict said all partly supported industry'.split())
 MONTHS = 'January February March April May June July August September October November December'.split()
@@ -225,10 +225,10 @@ def quote_matches(quote, sources):
     for source in sources:
         pos = 0
         for segment in segments:
-            hit = source.find(segment, pos)
-            if hit < 0:
+            hit = locate(source, segment, start=pos)
+            if not hit:
                 break
-            pos = hit + len(segment)
+            pos = hit.end()
         else:
             return True
     return False
@@ -267,10 +267,10 @@ def check_all(block, page_support=(), story_year=None):
         distinctive = [w for w in re.findall(r'\w+', by) if w not in STOP and len(w) > 2]
         named = bool(by) and (contains(canonical(text), by) or any(contains(canonical(text), w) for w in distinctive))
         colon = any(re.search(r'(?<!\w)' + re.escape(w) + r'\s*:', canonical(text)) for w in [by, *distinctive] if w)
-        labeled_quote = named and bool(quoted(text)) and bool(quote_matches(quoted(text)[0], [normalize(e['passage']) for e in c.get('evidence', [])] + quoted(c['says'])))
+        labeled_quote = named and bool(quoted(text)) and bool(quote_matches(quoted(text)[0], [e['passage'] for e in c.get('evidence', [])] + quoted(c['says'])))
         if not named or not (VERB.search(canonical(text)) or ATTRIBUTION.search(text) or REPORTING.search(text) or colon or labeled_quote):
             issues.append({'lint': 'attribution', 'claim': c['id'], 'missing': [f"name {c.get('by', '')!r} and an attribution verb"]})
-    sources = [normalize(p) for p in passages] + [q for c in claims for q in quoted(c['says'])]
+    sources = passages + [q for c in claims for q in quoted(c['says'])]
     bad_quotes = [q for q in quoted(text) if not quote_matches(q, sources)]
     if bad_quotes:
         issues.append({'lint': 'quotes', 'missing': bad_quotes})
@@ -281,7 +281,7 @@ def check_block(block, page_support=(), story_year=None, mode='quotes'):
     if mode == 'all':
         return check_all(block, page_support, story_year)
     claims = block['claims']
-    sources = [normalize(e['passage']) for c in claims for e in c.get('evidence', [])]
+    sources = [e['passage'] for c in claims for e in c.get('evidence', [])]
     sources += [q for c in claims for q in quoted(c['says'])]
     missing = [q for q in quoted(block['text']) if not quote_matches(q, sources)]
     return [{'lint': 'quotes', 'missing': missing}] if missing else []

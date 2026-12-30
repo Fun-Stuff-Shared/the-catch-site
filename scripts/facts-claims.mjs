@@ -66,13 +66,20 @@ export function factsClaims(html, says = null) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
   const main = [...walk(doc)].find((n) => n.tagName === "main" && attr(n, "id") === "story-root");
   if (!main) return html;
-  const inserts = [];
-  // A claim is listed once per page: in a facts-only list when the author put it in one, otherwise
+  const edits = [];
+  // A claim is listed once per page: in the first facts-only list the author put it in, otherwise
   // where it is first cited. Each explanation's evidence and verdict lists stand on their own.
   const listed = new Set();
   for (const node of walk(main)) {
     if (attr(node, "data-facts") === undefined) continue;
-    for (const a of walk(node)) for (const id of (attr(a, "data-claim") ?? "").split(" ")) if (id) listed.add(id);
+    const rows = [...walk(node)].filter((n) => n.tagName === "li");
+    const repeats = rows.filter((row) => {
+      const ids = [...walk(row)].flatMap((a) => (attr(a, "data-claim") ?? "").split(" ")).filter(Boolean);
+      const repeat = ids.length > 0 && ids.every((id) => listed.has(id));
+      for (const id of ids) listed.add(id);
+      return repeat;
+    });
+    for (const { sourceCodeLocation: at } of repeats.length === rows.length ? [node] : repeats) edits.push({ at: at.startOffset, to: at.endOffset, text: "" });
   }
   let seen = listed;
   for (const node of walk(main)) {
@@ -86,17 +93,18 @@ export function factsClaims(html, says = null) {
     for (const id of seen) listed.add(id);
     if (!found.length) continue;
     const items = found.map((s) => `<li>${s}</li>`).join("");
-    inserts.push({
+    edits.push({
       at: loc.endOffset,
+      to: loc.endOffset,
       text: node.tagName === "p"
         ? `<ul class="claim-list" data-layer="claims">${items}</ul>`
         : found.map((s) => `<li class="claim" data-layer="claims">${s}</li>`).join(""),
     });
   }
   let out = html;
-  for (const { at, text } of inserts.sort((a, b) => b.at - a.at)) out = out.slice(0, at) + text + out.slice(at);
+  for (const { at, to, text } of edits.sort((a, b) => b.at - a.at || b.to - a.to)) out = out.slice(0, at) + text + out.slice(to);
   // Claims listed together can share a record; their citations merge as the story's do.
-  return inserts.length ? mergeCites(out) : out;
+  return edits.length ? mergeCites(out) : out;
 }
 
 

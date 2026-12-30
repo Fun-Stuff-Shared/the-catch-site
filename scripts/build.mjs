@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const stages = [
@@ -91,16 +91,33 @@ export function runBuild({ steps = stages, reportPath = ".build-report.json", en
 
 const LOCKF = "/usr/bin/lockf";
 const LOCK_BUSY = 75;
+const checkoutLock = () => fileURLToPath(new URL("../.story-build/lock", import.meta.url));
 
 // One full build at a time on this machine: each uses every core and rereads the whole snapshot, so
 // builds that overlap all slow down. The system releases the lock when the build ends, however it
 // ends. A machine without lockf (the deploy runner) builds one checkout and takes no lock.
-export function lockedBuild({ lock = process.env.CATCH_BUILD_LOCK ?? "/tmp/catch-full-build.lock", script = fileURLToPath(import.meta.url), lockf = LOCKF } = {}) {
+// The build then takes the checkout's own lock, which story builds take too: both write its dist.
+export function lockedBuild({ lock = process.env.CATCH_BUILD_LOCK ?? "/tmp/catch-full-build.lock", script = fileURLToPath(import.meta.url), checkout = checkoutLock(), lockf = LOCKF } = {}) {
   if (process.env.CATCH_BUILD_LOCKED || !existsSync(lockf)) return runBuild();
-  const run = (...flags) => spawnSync(lockf, ["-k", ...flags, lock, process.execPath, script], { stdio: "inherit", env: { ...process.env, CATCH_BUILD_LOCKED: "1" } });
+  mkdirSync(dirname(checkout), { recursive: true });
+  const run = (...flags) => spawnSync(lockf, ["-k", ...flags, lock, lockf, "-k", checkout, process.execPath, script], { stdio: "inherit", env: { ...process.env, CATCH_BUILD_LOCKED: "1" } });
   let result = run("-s", "-t", "0");
   if (result.status === LOCK_BUSY) {
     console.log("Another full build is running on this machine; this one starts when it ends.");
+    result = run();
+  }
+  if (result.error) console.error(result.error.message);
+  return result.status ?? 1;
+}
+
+// Runs a script while no other build writes this checkout's dist, or returns null when the caller already holds the lock.
+export function inCheckout(script, args, { checkout = checkoutLock(), lockf = LOCKF } = {}) {
+  if (process.env.CATCH_CHECKOUT_LOCKED || !existsSync(lockf)) return null;
+  mkdirSync(dirname(checkout), { recursive: true });
+  const run = (...flags) => spawnSync(lockf, ["-k", ...flags, checkout, process.execPath, script, ...args], { stdio: "inherit", env: { ...process.env, CATCH_CHECKOUT_LOCKED: "1" } });
+  let result = run("-s", "-t", "0");
+  if (result.status === LOCK_BUSY) {
+    console.log("Another build is running in this worktree; this one starts when it ends.");
     result = run();
   }
   if (result.error) console.error(result.error.message);

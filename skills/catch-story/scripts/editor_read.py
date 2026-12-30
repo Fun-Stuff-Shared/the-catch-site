@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -152,8 +153,8 @@ def newest(manifest):
     return max(dates) if dates else "unknown"
 
 
-def ask(prompt):
-    done = subprocess.run([CLAUDE, "-p", "--model", MODEL, "--allowedTools", "WebSearch,WebFetch"],
+def ask(prompt, *session):
+    done = subprocess.run([CLAUDE, "-p", "--model", MODEL, *session],
                           input=prompt, capture_output=True, text=True, check=False)
     out = done.stdout
     try:
@@ -164,11 +165,13 @@ def ask(prompt):
 
 
 def ask_top(top):
+    """The reader's retell of the top, and the session it was made in. It has no tools, so the top is all it can see."""
     prompt = read(os.path.join(HERE, "..", "assets", "editor-top-prompt.txt")) + "\n---\n\n" + top
     for _ in range(2):
-        reply = ask(prompt)
+        reader = str(uuid.uuid4())
+        reply = ask(prompt, "--session-id", reader, "--tools", "")
         if isinstance(reply, dict) and str(reply.get("event") or "").strip() and len(reply.get("retell") or []) == 3:
-            return reply
+            return reply, reader
     sys.exit("the reader gave no retell of the top; nothing was recorded")
 
 
@@ -259,18 +262,18 @@ def run(story, rnd):
     manifest = json.loads(read(p["manifest"]))
     qs = questions_for(manifest)
     page = story_text(p["html"])
-    first = ask_top(top_text(p["html"]))
+    first, reader = ask_top(top_text(p["html"]))
+    same = ("--resume", reader, "--allowedTools", "WebSearch,WebFetch")
     prompt = (read(os.path.join(HERE, "..", "assets", "editor-prompt.txt"))
               .replace("{TYPE}", manifest["story_type"]).replace("{RECIPE}", recipe_text(manifest))
-              .replace("{TOP}", "\n".join(top_lines(first))).replace("{COVERED}", covered(p["route"])).replace("{NEWEST}", newest(manifest))
+              .replace("{COVERED}", covered(p["route"])).replace("{NEWEST}", newest(manifest))
               .replace("{TODAY}", datetime.datetime.now(datetime.timezone.utc).date().isoformat())
               .replace("{QUESTIONS}", "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1))))
     prompt += "\n---\n\n" + page
-    reply = ask(prompt)
+    reply = ask(prompt, *same)
     errs = problems(reply, page, len(qs))
     if errs:
-        retry = prompt + "\n\n---\n\nYour previous answer:\n" + json.dumps(reply) + "\n\nIt was rejected for:\n" + "\n".join(f"- {e}" for e in errs) + "\n\nAnswer again, the whole JSON object, fixing those."
-        reply = ask(retry)
+        reply = ask("That answer was rejected for:\n" + "\n".join(f"- {e}" for e in errs) + "\n\nAnswer again, the whole JSON object, fixing those.", *same)
         errs = problems(reply, page, len(qs))
     if errs:
         sys.exit("the editor read gave answers without evidence:\n" + "\n".join(f"  - {e}" for e in errs))

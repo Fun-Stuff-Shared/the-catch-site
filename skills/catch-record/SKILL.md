@@ -337,14 +337,14 @@ GPT-6 Sol (high) reads each claim that has not held as it reads now, with its pa
 full text of its records attached, and checks its words, status and scope: strictly for a claim
 with a load, for what a reader takes away for the rest. For a finding it asks whether the claims
 it rests on support the conclusion with nothing added, and whether any record contradicts it. It
-names each claim that does not hold on a `NOT HELD:` line; every other claim it read is recorded
-as held, and the next round reads only what changed or failed.
+ends by listing every claim as held or not held; an answer that leaves one out is asked again.
+The held ones are recorded, and the next round reads only what changed or failed.
 
 Judge each finding against the record's words, as with the review. One that is right is fixed in
 the ledger to say what the record says, or the claim is dropped. One that is wrong is declined:
 send the lead the claim, the finding and the passage that answers it, and the lead rules on it
-(`claims.py rule`). A claim gets two rounds. One that failed both waits for the lead's ruling,
-and the check does not read it again until its words change. This is the only check of the
+(`claims.py rule`). A claim gets two rounds. One that failed both waits: reword it to what the
+record says and it is checked again, drop it, or get the lead's ruling on the words as they are. This is the only check of the
 page's facts against the records: stage two checks the page against the claims. A claim added or
 changed later, in either stage, is checked the same way before the page that cites it publishes;
 only that claim is sent.

@@ -13,5 +13,17 @@
   { "name": "different case", "text": "the House voted", "quote": "the house voted", "match": null },
   { "name": "a hyphen that is not at a line end", "text": "they re-signed it", "quote": "they resigned it", "match": null },
   { "name": "punctuation is matched literally", "text": "Price: $3x50", "quote": "$3.50", "match": null },
-  { "name": "an empty quote", "text": "anything", "quote": "  ", "match": null }
+  { "name": "an empty quote", "text": "anything", "quote": "  ", "match": null },
+  { "name": "a next-line character counts as a space", "text": "the total\u0085was 12", "quote": "total was 12", "match": "total\u0085was 12" },
+  { "name": "a zero-width no-break space counts as a space", "text": "the total\ufeff was 12", "quote": "total was 12", "match": "total\ufeff was 12" },
+  { "name": "a separator control counts as a space", "text": "the total\u001fwas 12", "quote": "total was 12", "match": "total\u001fwas 12" },
+  { "name": "thin and ideographic spaces", "text": "10\u2009000\u3000people", "quote": "10 000 people", "match": "10\u2009000\u3000people" },
+  { "name": "the first match wins, wrapped or not", "text": "a-\nb and ab", "quote": "ab", "match": "a-\nb" },
+  { "name": "case is ignored when asked", "text": "the House\nvoted", "quote": "the house voted", "ignoreCase": true, "match": "the House\nvoted" },
+  { "name": "letters outside ASCII broken across lines", "text": "the Pre\u00adsi-\ndenté spoke", "quote": "Presidenté spoke", "match": "Pre\u00adsi-\ndenté spoke" },
+  {"name": "a hyphen before a line break and a space", "text": "ten -\n and more", "quote": "ten - and", "match": "ten -\n and"},
+  {"name": "a long quote that starts more than once, wrapped near its end", "text": "It ran. {120}It ran. {120}it en-\nded", "quote": "It ran. {120}it ended", "match": "It ran. {120}it en-\nded"},
+  {"name": "a very long quote", "text": "start {4000}\u201cthe end\u201d", "quote": "start {4000}\"the end\"", "match": "start {4000}\u201cthe end\u201d"},
+  {"name": "a very long quote whose last word differs", "text": "start {4000}the end", "quote": "start {4000}the edge", "match": null},
+  { "name": "a quote that starts with an emoji and first fails late", "text": "\ud83d\udea8 {120}no \ud83d\udea8 {120}yes", "quote": "\ud83d\udea8 {120}yes", "match": "\ud83d\udea8 {120}yes" }
 ]

@@ -98,3 +98,27 @@ test("citations listed together in Just the facts show each source once", () => 
   const list = out.slice(out.indexOf('data-layer="claims"'));
   assert.equal((list.match(/href="#src-31"/g) ?? []).length, 1);
 });
+
+test("a claim in two facts-only lists shows once, an emptied list goes, and an explanation keeps its own", () => {
+  const sup = (c) => cite(1).replace(' data-passage', ` data-claim="${c}" data-passage`);
+  const says = { a: "The rule took effect.", b: "Comments close in January." };
+  const facts = (...ids) => `<ul class="claim-list" data-layer="claims" data-facts>${ids.map((id) => `<li>${says[id]}${sup(id)}</li>`).join("")}</ul>`;
+  const page = `<main id="story-root"><h2>One</h2>${facts("a")}<p data-layer="narrative">Comments.${sup("b")}</p>${facts("a")}`
+    + `<h2>Two</h2>${facts("a", "b")}<details class="xl-item supported"><p class="xl-label">For</p><p data-layer="narrative">Began.${sup("a")}</p></details></main>`;
+  const out = factsClaims(page, (id) => says[id]);
+  const [story, explanation] = out.split("<details");
+  assert.equal((story.match(/<li>The rule took effect\./g) || []).length, 1);
+  assert.equal((story.match(/<li>Comments close in January\./g) || []).length, 1);
+  assert.equal((explanation.match(/<li>The rule took effect\./g) || []).length, 1);
+  assert.doesNotMatch(out, /data-facts><\/ul>/);
+  assert.match(out, /Comments\.<sup[^]*?<\/p>/);
+});
+
+test("a list added where a repeated facts-only list stood is kept", () => {
+  const sup = (c) => cite(1).replace(' data-passage', ` data-claim="${c}" data-passage`);
+  const says = { a: "The rule took effect.", b: "Comments close in January." };
+  const facts = `<ul class="claim-list" data-layer="claims" data-facts><li>${says.a}${sup("a")}</li></ul>`;
+  const out = factsClaims(`<main id="story-root">${facts}<p data-layer="narrative">Comments.${sup("b")}</p>${facts}</main>`, (id) => says[id]);
+  assert.equal((out.match(/<li>The rule took effect\./g) || []).length, 1);
+  assert.equal((out.match(/<li>Comments close in January\./g) || []).length, 1);
+});

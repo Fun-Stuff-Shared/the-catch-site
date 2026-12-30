@@ -122,7 +122,7 @@ appendFileSync(${JSON.stringify(log)}, "start ");
 await new Promise((done) => setTimeout(done, 400));
 appendFileSync(${JSON.stringify(log)}, "end ");
 process.exitCode = 3;`);
-    const code = `import { lockedBuild } from ${JSON.stringify(new URL("./build.mjs", import.meta.url).href)}; process.exitCode = lockedBuild({ lock: ${JSON.stringify(join(dir, "lock"))}, script: ${JSON.stringify(script)} });`;
+    const code = `import { lockedBuild } from ${JSON.stringify(new URL("./build.mjs", import.meta.url).href)}; process.exitCode = lockedBuild({ lock: ${JSON.stringify(join(dir, "lock"))}, checkout: ${JSON.stringify(join(dir, "checkout"))}, script: ${JSON.stringify(script)} });`;
     const { CATCH_BUILD_LOCKED, ...env } = process.env;
     const run = () => new Promise((done) => {
       let out = "";

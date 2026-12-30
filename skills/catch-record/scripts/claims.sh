@@ -1,8 +1,8 @@
 #!/usr/bin/env zsh
 # usage: claims.sh <subject>--<slug> <round>
-# GPT-6 Sol checks every claim in the ledger that has not held as it reads now. Each claim it does not
-# list as NOT HELD is recorded as held, whatever the verdict. A claim gets two rounds; after that the
-# lead rules on it (claims.py rule). Effort is high for a claim's first check and medium when every claim sent is a recheck.
+# GPT-6 Sol checks every claim in the ledger that has not held as it reads now, and its answer lists each
+# as HELD or NOT HELD; the held ones are recorded, whatever the verdict. A claim that has failed two
+# rounds is sent again only when its words change; otherwise the lead rules on it (claims.py rule). Effort is high for a claim's first check and medium when every claim sent is a recheck.
 set -euo pipefail
 story=$1 round=$2
 here=${0:A:h}
@@ -24,7 +24,7 @@ for attempt in 1 2 3; do
     exit 0
   fi
   (( code == 2 )) || exit $code
-  print "claims r$round attempt $attempt ended without an audited verdict: $(tail -3 $work/answer.md | tr '\n' ' ')" >&2
+  print "claims r$round attempt $attempt did not account for every claim: $(tail -3 $work/answer.md | tr '\n' ' ')" >&2
 done
 print "claims r$round failed three times; answers in $work" >&2
 exit 1

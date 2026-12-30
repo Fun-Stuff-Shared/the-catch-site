@@ -32,7 +32,7 @@ function fixture(t) {
 if [ "$4" = --wait ]; then
   touch "$HOME/started"
   while [ ! -f "$HOME/release" ]; do sleep 0.05; done
-  printf '%s\n' '{"ok":true,"text":"NOT HELD: C1\nCHECKED: 1 claims\nCLAIMS DO NOT HOLD"}'
+  printf '%s\n' '{"ok":true,"text":"HELD: none\nNOT HELD: C1\nCLAIMS DO NOT HOLD"}'
 else
   printf '%s\n' '{"ok":true,"run":"fixture"}'
 fi

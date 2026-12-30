@@ -14,10 +14,15 @@ while (( $# )); do
     *) stories+=$1; shift ;;
   esac
 done
-[[ -d $wt ]] || { print "no worktree at $wt" >&2; exit 2 }
+worktrees=(${(f)"$(command git -C $site worktree list --porcelain | sed -n 's/^worktree //p')"})
+[[ $wt != ${site:A} ]] && (( ${worktrees[(Ie)$wt]} )) || { print "no worktree of $site at $wt" >&2; exit 2 }
+branch=$(command git -C $wt branch --show-current) head=$(command git -C $wt rev-parse --short HEAD)
+[[ -n $(command git -C $site for-each-ref --contains $head --count=1) ]] || { print "$wt has commits on no branch ($head); put them on one first" >&2; exit 1 }
+started=$(command git -C $wt reflog show --format=%H ${branch:-HEAD} -- | tail -1)
 for s in $stories; do
   m=checks/manifests/$s.json
   command git -C $site cat-file -e ${base}:$m 2>/dev/null || { print "$m is not on $base; publish it first" >&2; exit 1 }
+  [[ -n $started && -n $(command git -C $wt log -1 --first-parent --no-merges --format=%H $started..HEAD -- $m) ]] || { print "$s was not written in $wt: ${branch:-its detached HEAD} has no commit to $m" >&2; exit 1 }
 done
 sessions=$(agenthail list --all --json | python3 -I -c '
 import json, sys
@@ -36,31 +41,24 @@ for _ in {1..10}; do [[ -n $users && -n $sessions ]] || break; sleep 1; users=$(
 for s in $stories; do (cd $wt && python3 -I scripts/send-story-to-v2.py $s); done
 left=$site/.worktrees/.closed/${wt:t}-$(date +%Y%m%d-%H%M%S)
 mkdir -p $left
-python3 - $wt $left <<'EOF'
-import re, shutil, subprocess, sys
+python3 -I - $wt $left <<'EOF'
+import shutil, subprocess, sys
 from pathlib import Path
 wt, left = Path(sys.argv[1]), Path(sys.argv[2])
-generated = re.compile(r"^(data/state/|data/sources/news-state/|src/data/news-records\.json$|dist/|node_modules|\.astro/)")
-out = subprocess.run(["git", "-C", str(wt), "status", "--porcelain=v1", "-z", "--untracked-files=all"],
-                     check=True, capture_output=True).stdout.decode()
-fields = out.split("\0")
-copied, i = 0, 0
-while i < len(fields) and fields[i]:
-    status, path = fields[i][:2], fields[i][3:]
-    i += 2 if status[0] in "RC" else 1
-    src = wt / path
-    if generated.match(path) or not src.exists() or src.is_symlink():
-        continue
-    dest = left / path
+def git(*args):
+    return subprocess.run(["git", "-C", str(wt), *args], check=True, capture_output=True).stdout
+new = [path for path in git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0") if path]
+for path in new:
+    src, dest = wt / path, left / path
     dest.parent.mkdir(parents=True, exist_ok=True)
-    (shutil.copytree if src.is_dir() else shutil.copy2)(src, dest)
-    copied += 1
-diff = subprocess.run(["git", "-C", str(wt), "diff", "HEAD", "--", ".", ":!data/state", ":!data/sources/news-state",
-                       ":!src/data/news-records.json"], check=True, capture_output=True).stdout
-(left / "uncommitted.diff").write_bytes(diff)
-print(f"copied {copied} uncommitted paths and the diff to {left}")
+    if src.is_dir() and not src.is_symlink():
+        shutil.copytree(src, dest, symlinks=True)
+    else:
+        shutil.copy2(src, dest, follow_symlinks=False)
+for name, against in (("uncommitted.diff", "HEAD"), ("staged.diff", "--cached")):
+    (left / name).write_bytes(git("diff", "--binary", "--no-ext-diff", "--no-textconv", against))
+print(f"copied {len(new)} new files and the diff of every changed one to {left}")
 EOF
-branch=$(command git -C $wt branch --show-current) head=$(command git -C $wt rev-parse --short HEAD)
 command git -C $site worktree remove --force $wt
 print "closed $wt (branch ${branch:-detached} at $head kept)"
 for s in $stories; do

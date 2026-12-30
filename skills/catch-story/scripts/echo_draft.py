@@ -66,12 +66,16 @@ def main():
     body = json.dumps({"model": "echo", "temperature": 0.3, "max_tokens": 8000,
                        "messages": messages(Path.cwd(), story, Path(args[1]).read_text() if len(args) == 2 else "")}, ensure_ascii=False)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "request.json").write_text(body)
     if "--dry-run" in sys.argv:
+        (out / "request.json").write_text(body)
         print(f"{out / 'request.json'}: {len(body)} characters, not sent")
         return
     key = subprocess.run([str(Path.home() / ".local/bin/setec"), "-s", "https://secrets.tailb77c8a.ts.net", "get", SECRET], capture_output=True, text=True, check=True).stdout.strip()
-    (out / "request-sent").touch()
+    try:
+        (out / "request-sent").touch(exist_ok=False)
+    except FileExistsError:
+        sys.exit(f"Echo already has this story: see {out}")
+    (out / "request.json").write_text(body)
     request = urllib.request.Request(URL, data=body.encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     with urllib.request.urlopen(request, timeout=900) as response:
         raw = response.read()

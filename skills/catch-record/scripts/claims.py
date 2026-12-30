@@ -3,10 +3,10 @@ USAGE = """A story's claim ledger: checks/claims/<subject>--<slug>.json. Run fro
 
 check:   claims.py check <story>                         the ledger's shape, and every passage in its record
 arith:   claims.py arith <story> [--strict]              report deterministic arithmetic mismatches
-pack:    claims.py pack <story> <pack.md> <records.md>   the claims not yet held, for the claim check; a claim
-                                                         that failed two rounds waits for the lead instead
-hold:    claims.py hold <story> <pack.md> <answer.md>    record every packed claim the answer does not list as NOT HELD;
-                                                         exits 2 when the answer has no audited verdict
+pack:    claims.py pack <story> <pack.md> <records.md>   the claims not yet held, for the claim check; a claim that
+                                                         failed two rounds waits for the lead until its words change
+hold:    claims.py hold <story> <pack.md> <answer.md>    record every packed claim the answer lists as HELD; exits 2
+                                                         when the answer does not account for every packed claim
 rule:    claims.py rule <story> <claim id | block hash> "<reason>"
                                                          the lead's ruling that a claim, or a page block, stands against
                                                          the check's finding; verify prints it
@@ -80,7 +80,7 @@ def bound_path(story):
 
 
 def failed_path(story):
-    """Rounds each claim has failed since it last held."""
+    """For each claim, the rounds it has failed since it last held and the hash of the words that failed last."""
     return Path("checks/reads") / f"{story}-claims-failed.json"
 
 
@@ -237,8 +237,8 @@ def to_check(story, claims):
     """The claims to send, and the ones that wait: (claim, why)."""
     held, failed = read_json(held_path(story), {}), read_json(failed_path(story), {})
     unheld = [c for c in claims if held.get(c["id"]) != claim_hash(c)]
-    waiting = [(c, f"failed {failed[c['id']]} rounds; the lead reads it against its passages and rules, or it is dropped")
-               for c in unheld if failed.get(c["id"], 0) >= ROUNDS]
+    waiting = [(c, f"failed {failed[c['id']]['rounds']} rounds, the last as it reads now; the lead rules on it, or it is reworded or dropped")
+               for c in unheld if c["id"] in failed and failed[c["id"]]["rounds"] >= ROUNDS and failed[c["id"]]["hash"] == claim_hash(c)]
     stuck = {c["id"] for c, _ in waiting}
     for c in unheld:
         if is_finding(c) and c["id"] not in stuck and (on := stuck & set(c["rests_on"])):
@@ -284,17 +284,19 @@ def status_line(claim):
 
 
 def not_held(answer, n):
-    """The numbers of the claims an answer refuses, or None when it does not end in an audited verdict on all n.
-    A claim an answer writes a finding on counts as refused even when its NOT HELD line leaves it out."""
+    """The numbers of the claims an answer refuses, or None unless its HELD and NOT HELD lines name each of the n
+    claims once and its verdict agrees. A claim it writes a finding on counts as refused even when HELD names it."""
     lines = [line.strip().strip("`*").strip() for line in answer.splitlines() if line.strip()]
-    if len(lines) < 3 or lines[-2] != f"CHECKED: {n} claims":
+    if len(lines) < 3:
         return None
-    listed = re.fullmatch(r"NOT HELD: (none|C\d+(?:, ?C\d+)*)", lines[-3])
-    if not listed or lines[-1] != ("CLAIMS HOLD" if listed.group(1) == "none" else "CLAIMS DO NOT HOLD"):
+    listed = [re.fullmatch(rf"{label}: (none|C\d+(?:, ?C\d+)*)", line) for label, line in (("HELD", lines[-3]), ("NOT HELD", lines[-2]))]
+    if not all(listed):
         return None
-    refused = {int(x) for x in re.findall(r"\d+", listed.group(1))}
-    refused |= {int(m.group(1)) for line in lines[:-3] if (m := re.match(r"\W*C(\d+)\b", line))}
-    return refused if all(1 <= x <= n for x in refused) else None
+    kept, refused = ([int(x) for x in re.findall(r"\d+", m.group(1))] for m in listed)
+    if sorted(kept + refused) != list(range(1, n + 1)) or lines[-1] != ("CLAIMS DO NOT HOLD" if refused else "CLAIMS HOLD"):
+        return None
+    written = {int(m.group(1)) for line in lines[:-3] if (m := re.match(r"\W*C(\d+)\b", line))}
+    return set(refused) | (written & set(kept))
 
 
 def hold(story, packed, answer):
@@ -315,12 +317,12 @@ def hold(story, packed, answer):
     for cid in passed:
         failed.pop(cid, None)
     for cid in lost:
-        failed[cid] = failed.get(cid, 0) + 1
+        failed[cid] = {"rounds": failed.get(cid, {}).get("rounds", 0) + 1, "hash": sent[cid]}
     write_json(held_path(story), dict(sorted(held.items())))
     write_json(failed_path(story), dict(sorted(failed.items())))
     print(f"{len(passed) - len(waits)} of {len(sent)} claims held")
     for cid in (c for c in names if c in lost):
-        print(f"  not held: {cid}" + ("; it has failed twice, so the lead rules on it" if failed[cid] >= ROUNDS else ""))
+        print(f"  not held: {cid}" + ("; it has failed twice, so the lead rules on it unless its words change" if failed[cid]["rounds"] >= ROUNDS else ""))
     for cid, under in waits.items():
         print(f"  not held: {cid}; it rests on {', '.join(under)}")
     return True
@@ -335,11 +337,13 @@ def rule(story, target, reason):
         claim = next((c for c in (read_ledger(story) or {"claims": []})["claims"] if c["id"] == target), None)
         if claim is None:
             sys.exit(f"claim {target} is not in the ledger")
+        if failed[target]["hash"] != claim_hash(claim):
+            sys.exit(f"claim {target} has changed since the claim check refused it; check it again before ruling")
         held = read_json(held_path(story), {})
         if is_finding(claim) and any(held.get(b) != h for b, h in claim["bases"].items()):
             sys.exit(f"claim {target} rests on a claim that has not held")
         write_json(held_path(story), dict(sorted({**held, target: claim_hash(claim)}.items())))
-        write_json(failed_path(story), {cid: n for cid, n in failed.items() if cid != target})
+        write_json(failed_path(story), {cid: f for cid, f in failed.items() if cid != target})
         entry = {"check": "claims", "id": target, "hash": claim_hash(claim), "says": claim["says"], "reason": reason}
     elif target in findings:
         bound = set(read_json(bound_path(story), []))

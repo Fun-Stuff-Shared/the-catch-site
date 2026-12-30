@@ -4,26 +4,44 @@
 // scripts/fixtures/quotes.json holds the cases both must pass.
 const DOUBLE = '"“”„‟';
 const SINGLE = "'‘’‚‛";
-const BREAK = "(?:\\u00ad(?:[ \\t]*\\r?\\n\\s*)?|-[ \\t]*\\r?\\n\\s*)?";
+const SPACE = "[\\t-\\r\\x1c- \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]";
+const SPACES = new RegExp(`${SPACE}+`, "g");
+const WRAP = `[ \\t]*\\r?\\n${SPACE}*`;
+const BREAK = `(?:\\u00ad(?:${WRAP})?|-${WRAP})?`;
 const WORD = /[\p{L}\p{N}]/u;
 
 export function fold(text) {
-  return text.replace(/[“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'").replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+  return text.replace(/[“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'").replace(/\u00ad/g, "").replace(SPACES, " ").replace(/^ | $/g, "");
 }
 
-function pattern(quote, breaks) {
-  let out = "", previous = "";
-  for (const ch of fold(quote)) {
-    if (breaks && WORD.test(ch) && WORD.test(previous)) out += BREAK;
-    out += ch === " " ? "\\u00ad?\\s+" : ch === '"' ? `[${DOUBLE}]` : ch === "'" ? `[${SINGLE}]`
-      : ch === "-" ? "-(?:[ \\t]*\\r?\\n\\s*)?" : ch.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-    previous = ch;
+// V8 refuses a pattern as long as a long quote's, so the quote is matched a chunk at a time. Every
+// token matches in only one way, so where the chunks are cut never changes the result.
+const CHUNK = 100;
+
+function patterns(quote, flags) {
+  const chars = [...fold(quote)];
+  const tokens = chars.map((ch, i) => (i && WORD.test(ch) && WORD.test(chars[i - 1]) ? BREAK : "")
+    + (ch === " " ? `\\u00ad?${SPACE}+` : ch === '"' ? `[${DOUBLE}]` : ch === "'" ? `[${SINGLE}]`
+      : ch === "-" ? (chars[i + 1] === " " ? "-" : `-(?:${WRAP})?`) : ch.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")));
+  const chunks = [];
+  for (let i = 0; i < tokens.length; i += CHUNK) {
+    chunks.push(new RegExp(tokens.slice(i, i + CHUNK).join(""), `u${i ? "y" : "g"}${flags}`));
   }
-  return new RegExp(out, "u");
+  return chunks;
 }
 
-// The match for the quote in the text, holding the text's own characters, or null.
-export function locate(text, quote) {
+// The first match for the quote in the text, holding the text's own characters, or null.
+export function locate(text, quote, flags = "") {
   if (!text || !quote || !fold(quote)) return null;
-  return pattern(quote, false).exec(text) ?? pattern(quote, true).exec(text);
+  const [first, ...rest] = patterns(quote, flags);
+  for (let match; (match = first.exec(text)); first.lastIndex = match.index + (text.codePointAt(match.index) > 0xffff ? 2 : 1)) {
+    let end = first.lastIndex;
+    if (rest.every((chunk) => {
+      chunk.lastIndex = end;
+      const found = chunk.test(text);
+      end = chunk.lastIndex;
+      return found;
+    })) return Object.assign([text.slice(match.index, end)], { index: match.index });
+  }
+  return null;
 }

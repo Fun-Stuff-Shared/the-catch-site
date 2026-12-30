@@ -11,10 +11,12 @@ stop() {
   [[ -f $home/server ]] || return 0
   local port pid
   read -r port pid < $home/server
-  $tailscale serve --https=$port off >/dev/null 2>&1 || true
-  if [[ $(ps -o command= -p $pid 2>/dev/null) == *"http.server $port "*"$home/"* ]]; then
-    kill $pid
+  local ours=0
+  [[ $(ps -o command= -p $pid 2>/dev/null) != *"http.server "*"$home/"* ]] || ours=1
+  if (( ours )) || ! nc -z 127.0.0.1 $port 2>/dev/null; then
+    $tailscale serve --https=$port off >/dev/null 2>&1 || true
   fi
+  (( ! ours )) || kill $pid
   rm -rf $home
 }
 
@@ -27,9 +29,15 @@ dist=${1:A}/dist page=events/${story%%--*}/${story#*--}
 stop
 mkdir -p $home
 cp -cR $dist $home/site 2>/dev/null || { rm -rf $home/site; cp -R $dist $home/site }
-port=$(python3 -I -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
-nohup python3 -m http.server $port --bind 127.0.0.1 -d $home/site >$home/log 2>&1 </dev/null &!
-print "$port $!" > $home/server
+nohup python3 -u -m http.server 0 --bind 127.0.0.1 -d $home/site >$home/log 2>&1 </dev/null &!
+pid=$! port=""
+for _ in {1..100}; do
+  port=$(sed -nE 's/^Serving HTTP on .* port ([0-9]+) .*/\1/p' $home/log)
+  [[ -z $port ]] || break
+  sleep 0.1
+done
+[[ -n $port ]] || { kill $pid 2>/dev/null || true; print "the preview server did not start: $(<$home/log)" >&2; rm -rf $home; exit 1 }
+print "$port $pid" > $home/server
 $tailscale serve --bg --https=$port http://127.0.0.1:$port >/dev/null
 host=$($tailscale status --json --peers=false | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
 url=https://$host:$port/$page/

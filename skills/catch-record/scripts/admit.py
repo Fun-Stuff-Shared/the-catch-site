@@ -103,14 +103,22 @@ def receipt(run, url):
     raise LookupError(f"{url} matches {len(hits)} articles in {run}; give the full url:\n  " + "\n  ".join(list(hits)[:10]))
 
 
+# A number keeps its sign, currency, bracket, decimals and percent: "-51", "(51)", "5.1" and "51%" are not "51".
+TABLE_WORD = re.compile(r"(?<!\w)[-−–+($€£<>≤≥~]+\d+(?:[.,]\d+)*%?|\d+(?:[.,]\d+)*%?|[^\W\d]+")
+
+
+def table_words(text):
+    return f" {' '.join(w.replace('−', '-').replace('–', '-') for w in TABLE_WORD.findall(text))} "
+
+
 def with_tables(text, markdown):
     """The text plus each table of the page's markdown copy with a row the text lacks: capture's text leaves
     tables out."""
-    words = re.sub(r"\W+", " ", text)
+    words = table_words(text)
     kept = []
     for block in re.findall(r"(?:^\|.*\n?)+", markdown, re.MULTILINE):
         rows = [row for row in block.splitlines() if re.search(r"\w", row)]
-        if any(re.sub(r"\W+", " ", row).strip() not in words for row in rows):
+        if any(table_words(row) not in words for row in rows):
             kept.append("\n".join(rows))
     return "\n\n".join([text.rstrip("\n"), *kept]) + "\n" if kept else text
 
@@ -120,7 +128,7 @@ def prepare(s, subject):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", i):
         return None, f"{i}: id is not a lowercase slug"
     try:
-        if datetime.date.fromisoformat(s["date"]) > datetime.datetime.now(datetime.UTC).date():
+        if datetime.date.fromisoformat(s["date"]) > datetime.datetime.now(datetime.timezone.utc).date():
             return None, f"{i}: date {s['date']} is in the future"
     except (KeyError, ValueError):
         return None, f"{i}: date must be YYYY-MM-DD"

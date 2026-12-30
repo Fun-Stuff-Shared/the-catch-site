@@ -5,7 +5,7 @@ Opus reads again each block that cites a strict claim; a finding from either cou
 on a strict claim, or a fact no claim holds (cited or not), blocks; one on a background claim is
 listed for the author. The lead can rule that a block stands (claims.py rule <story> <block hash>
 "<reason>"). Passing blocks are recorded in checks/reads/<story>-bound.json; an answer
-that is not well-formed records nothing.
+that does not name every block it was sent records nothing.
 Refuses a page whose source changed since npm run build:story -- <story>.
 Usage: bind.py <subject>--<slug> <round> [--strict] [--lint all]   (from the worktree root, after npm run build:story -- <story>)
 Quotes only by default; --lint all adds token and attribution checks.
@@ -64,16 +64,26 @@ def well_formed(f, by_n):
     return f["claim"] in {c["id"] for c in by_n[f["b"]]["claims"]}
 
 
+def findings_in(answer, by_n):
+    """The findings in an answer that names every block, as clear or in a finding; otherwise None."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("clear"), list) or not isinstance(answer.get("findings"), list):
+        return None
+    found = answer["findings"]
+    if not all(well_formed(f, by_n) for f in found) or not all(type(n) is int for n in answer["clear"]):
+        return None
+    return found if set(answer["clear"]) | {f["b"] for f in found} == set(by_n) else None
+
+
 def ask(model, prompt, by_n):
     for _ in range(3):
         out = subprocess.run([CLAUDE, "-p", "--model", model], input=prompt, capture_output=True, text=True, check=False).stdout
         try:
-            found = json.loads(out[out.index("["): out.rindex("]") + 1])
+            found = findings_in(json.loads(out[out.index("{"): out.rindex("}") + 1]), by_n)
         except ValueError:
             continue
-        if isinstance(found, list) and all(well_formed(f, by_n) for f in found):
+        if found is not None:
             return found
-    sys.exit(f"bind: {model} gave no well-formed answer; nothing was recorded as bound")
+    sys.exit(f"bind: {model} gave no answer that accounts for every block; nothing was recorded as bound")
 
 
 def describe(n, block, previous=None):

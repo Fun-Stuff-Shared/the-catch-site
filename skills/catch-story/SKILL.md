@@ -71,7 +71,7 @@ A true detail the story does not need, but a reader checking it might, goes in J
 and not in the story: put `<Facts c="<claim id> <claim id>" />` in the section it belongs to. It
 shows there in the ledger's words and nowhere in the story view. When you cut a sentence for
 length, move its claims there. Each claim shows once in Just the facts, under the first section
-that cites it.
+that cites it, and a finding shows as the claims it rests on.
 
 The page reads top to bottom as the inverted pyramid: the top tells what happened, and
 each layer below goes deeper into one part of it, true enough to stop after. These are the
@@ -240,7 +240,7 @@ node skills/catch-story/scripts/quote_lint.mjs src/pages/events/<subject>/<slug>
 `build:story` renders the story, its series page, the series and home indexes and the record
 pages of the records it cites, runs the event gate's rules for this story on them, and copies
 them into `dist`, so the lints, the shots and bind read the fresh page. It is the only build you
-run. Publishing runs the full `npm run build`, which checks what spans every page (other
+run, and it waits for any other build in the worktree to end. Publishing runs the full `npm run build`, which checks what spans every page (other
 stories, record archives, the officials pages, the v1 state views). Never run `astro build`
 alone.
 

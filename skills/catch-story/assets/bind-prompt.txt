@@ -14,8 +14,11 @@ A block with no claims is a heading, a caption or a sentence that should state n
 
 Do not report wording, style, punctuation, or a faithful paraphrase. Do not suggest wording.
 
-Answer with only a JSON array, one object per finding, [] when there are none:
-[{"b": <block number>, "claim": "<claim id, or null>", "kind": "beyond" | "status" | "scope" | "actor", "problem": "<what a reader would wrongly believe, in one sentence>"}]
+Answer with only a JSON object:
+{"clear": [<the number of each block you checked and have nothing to report on>],
+ "findings": [{"b": <block number>, "claim": "<claim id, or null>", "kind": "beyond" | "status" | "scope" | "actor", "problem": "<what a reader would wrongly believe, in one sentence>"}]}
+
+Every block below is in "clear" or has a finding; an answer that leaves one out is rejected.
 
 "b" is the block's number as an integer. A status, scope or actor finding names the claim it changes, one the block cites; only a beyond finding may have a null claim.
 

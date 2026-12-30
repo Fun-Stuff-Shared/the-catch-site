@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,9 +23,10 @@ function site(body) {
 }
 function build(root, body) {
   const html = join(root, "dist/events/guns/2026-12-02-court-hears-case/index.html");
-  writeFileSync(html, `<html><body><main><h2>What happened</h2>${body}</main></body></html>`);
+  const main = `<main><h2>What happened</h2>${body}`;
+  writeFileSync(html, `<html><body>${main}</main></body></html>`);
   mkdirSync(join(root, ".story-build"), { recursive: true });
-  writeFileSync(join(root, `.story-build/${story}.inputs.json`), "{}");
+  writeFileSync(join(root, `.story-build/${story}.inputs.json`), JSON.stringify({ inputs: {}, page: createHash("sha256").update(main).digest("hex") }));
 }
 function read(root, findings) {
   const out = py(root, `p = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html"); print(e.digest(p)); open("checks/reads/${story}-editor-r1.txt", "w").write(p)`);
@@ -172,4 +174,37 @@ print(json.dumps(md))`);
   assert.deepEqual(flags, [true, true, true]);
   assert.match(md, /- N1 \(question 1, impact 2\): early note\n- N2 \(question 1, impact 2, over the must-fix limit\): must 12/);
   assert.match(md, /^- must fix: 12$/m);
+});
+
+test("the top and the whole page are read in one session, the top first and without tools, and a retry stays in it", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p><h2>The Catch</h2><p>The ban is older than the case.</p>");
+  writeFileSync(join(root, `checks/manifests/${story}.json`), JSON.stringify({ story_type: "other", records: [] }));
+  const out = py(root, `import json, types
+calls = []
+def run(cmd, input=None, **kw):
+    if e.CLAUDE != cmd[0]:
+        return real(cmd, input=input, **kw)
+    calls.append({"args": cmd[1:], "prompt": input})
+    if "--session-id" in cmd:
+        reply = {} if len(calls) == 1 else {"event": "A hearing.", "retell": ["a", "b", "c"], "stuck": []}
+    else:
+        quotes = [] if len(calls) == 3 else ["court heard the case on Tuesday"]
+        reply = {"retell": [], "about": "", "answers": [{"q": n, "answer": "a", "quotes": quotes} for n in range(1, 60)]}
+    return types.SimpleNamespace(stdout=json.dumps(reply), stderr="", returncode=0)
+real, e.subprocess.run = e.subprocess.run, run
+e.run("${story}", 1)
+print(json.dumps(calls))`);
+  assert.equal(out.status, 0, out.stderr);
+  const calls = JSON.parse(out.stdout.trim().split("\n").at(-1));
+  const after = (call, flag) => call.args[call.args.indexOf(flag) + 1];
+  assert.equal(calls.length, 4);
+  const [failed, top, full, retry] = calls;
+  for (const call of [failed, top]) {
+    assert.doesNotMatch(call.prompt, /The ban is older/);
+    assert.equal(after(call, "--tools"), "");
+  }
+  assert.notEqual(after(failed, "--session-id"), after(top, "--session-id"));
+  for (const call of [full, retry]) assert.equal(after(call, "--resume"), after(top, "--session-id"));
+  assert.match(full.prompt, /The ban is older/);
+  assert.match(retry.prompt, /That answer was rejected for:/);
 });

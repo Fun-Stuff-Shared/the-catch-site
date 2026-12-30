@@ -30,9 +30,9 @@ function site(t, claims) {
     answer: (text) => { writeFileSync(join(dir, "answer.md"), text); return s.run("hold", story, "pack.md", "answer.md"); },
     round: (...refused) => {
       s.pack();
-      const n = (s.packed().match(/^C\d+\./gm) || []).length;
-      const ids = [...s.packed().matchAll(/^C(\d+)\. \[([^\]]+)\]/gm)].filter((m) => refused.includes(m[2])).map((m) => `C${m[1]}`);
-      return s.answer(`NOT HELD: ${ids.join(", ") || "none"}\nCHECKED: ${n} claims\nCLAIMS ${ids.length ? "DO NOT HOLD" : "HOLD"}\n`);
+      const sent = [...s.packed().matchAll(/^(C\d+)\. \[([^\]]+)\]/gm)];
+      const [kept, lost] = [false, true].map((no) => sent.filter((m) => refused.includes(m[2]) === no).map((m) => m[1]).join(", ") || "none");
+      return s.answer(`HELD: ${kept}\nNOT HELD: ${lost}\nCLAIMS ${lost === "none" ? "HOLD" : "DO NOT HOLD"}\n`);
     },
     page: (body) => writeFileSync(join(dir, built), `<main id="story-root">${body}</main>`),
   };
@@ -51,25 +51,28 @@ test("claims the answer does not refuse are held on either verdict, and only the
   assert.match(s.pack().out, /2 claims; .*effort high/, "a claim never checked before is read at high effort");
 });
 
-test("an answer without an audited verdict records nothing", (t) => {
-  const s = site(t, [rain, dam]);
+test("an answer that does not account for every claim records nothing", (t) => {
+  const s = site(t, [rain, dam, tents]);
   s.pack();
   for (const text of [
-    "CHECKED: 2 claims\nCLAIMS HOLD",
-    "NOT HELD: none\nCHECKED: 1 claims\nCLAIMS HOLD",
-    "NOT HELD: C1\nCHECKED: 2 claims\nCLAIMS HOLD",
-    "NOT HELD: none\nCHECKED: 2 claims\nCLAIMS DO NOT HOLD",
-    "NOT HELD: C3\nCHECKED: 2 claims\nCLAIMS DO NOT HOLD",
-    "NOT HELD: the dam claim\nCHECKED: 2 claims\nCLAIMS DO NOT HOLD",
+    "HELD: C1, C2\nNOT HELD: none\nCLAIMS HOLD",
+    "CHECKED: 3 claims\nHELD: C1, C3\nNOT HELD: none\nCLAIMS HOLD",
+    "NOT HELD: none\nCHECKED: 3 claims\nCLAIMS HOLD",
+    "HELD: C1, C2\nNOT HELD: C3\nCLAIMS HOLD",
+    "HELD: C1, C2, C3\nNOT HELD: none\nCLAIMS DO NOT HOLD",
+    "HELD: C1, C2, C3\nNOT HELD: C3\nCLAIMS DO NOT HOLD",
+    "HELD: C1, C2, C3\nNOT HELD: C4\nCLAIMS DO NOT HOLD",
+    "HELD: C1-C3\nNOT HELD: none\nCLAIMS HOLD",
+    "HELD: C1, C2\nNOT HELD: the tents claim\nCLAIMS DO NOT HOLD",
     "",
   ]) assert.equal(s.answer(text).status, 2, text);
   assert.equal(s.reads("claims-held"), null);
 });
 
-test("a claim with a finding written on it is not held when the NOT HELD line leaves it out", (t) => {
+test("a claim with a finding written on it is not held even when the HELD line names it", (t) => {
   const s = site(t, [rain, dam, tents]);
   s.pack();
-  s.answer("**C1 — [rain]**\n\n- The record gives 40 mm for one gauge.\n\n- **C2 —** \"4 a.m.\" is wrong\n\n**NOT HELD: C1**\n`CHECKED: 3 claims`  \n**CLAIMS DO NOT HOLD**\n");
+  s.answer("**C1 — [rain]**\n\n- The record gives 40 mm for one gauge.\n\n- **C2 —** \"4 a.m.\" is wrong\n\n**HELD: C2, C3**\n`NOT HELD: C1`  \n**CLAIMS DO NOT HOLD**\n");
   assert.deepEqual(Object.keys(s.reads("claims-held")), ["tents"]);
 });
 
@@ -77,7 +80,6 @@ test("a claim that failed twice waits for the lead, whose ruling holds it and is
   const s = site(t, [rain, dam]);
   s.round("dam");
   assert.match(s.round("dam").out, /dam; it has failed twice, so the lead rules on it/);
-  s.ledger([rain, { ...dam, says: "The dam opened before dawn." }]);
   const third = s.pack();
   assert.match(third.out, /0 claims/);
   assert.match(third.out, /claim dam not sent: failed 2 rounds/);
@@ -87,7 +89,7 @@ test("a claim that failed twice waits for the lead, whose ruling holds it and is
   assert.notEqual(s.run("rule", story, "rain", "the record says so plainly").status, 0, "a claim with no finding needs no ruling");
   assert.equal(s.run("rule", story, "dam", "Four in the morning is before dawn in December.").status, 0);
   const out = s.run("verify", story).out;
-  assert.match(out, /ruled by the lead \(claims\): "The dam opened before dawn\."/);
+  assert.match(out, /ruled by the lead \(claims\): "The dam opened at 4 a\.m\."/);
   assert.doesNotMatch(out, /FAIL claim dam/);
   s.ledger([rain, { ...dam, says: "The dam opened at 4 a.m. without warning." }]);
   assert.doesNotMatch(s.run("verify", story).out, /ruled by the lead/, "a ruling covers the claim as it read");
@@ -151,4 +153,20 @@ test("a finding's citations are its claims' passages, each naming the finding an
     { ...dam.evidence[0], claims: [finding.id, "dam"] },
   ]);
   assert.throws(() => claimEvidence([rain], finding), /claim_unknown:rain-does-not-fit:dam/);
+});
+
+test("a claim that failed twice is checked again once its words change, and only the words that failed can be ruled on", (t) => {
+  const s = site(t, [rain, dam]);
+  s.round("dam");
+  s.round("dam");
+  const early = { ...dam, says: "The dam opened before dawn." };
+  s.ledger([rain, early]);
+  const changed = s.run("rule", story, "dam", "Four in the morning is before dawn in December.");
+  assert.notEqual(changed.status, 0);
+  assert.match(changed.out, /dam has changed since the claim check refused it/);
+  assert.match(s.pack().out, /1 claims/);
+  assert.match(s.packed(), /The dam opened before dawn\./);
+  assert.match(s.round("dam").out, /it has failed twice/);
+  assert.match(s.pack().out, /claim dam not sent: failed 3 rounds/);
+  assert.equal(s.run("rule", story, "dam", "Four in the morning is before dawn in December.").status, 0);
 });

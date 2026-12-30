@@ -4,7 +4,8 @@
 // Usage: node skills/catch-story/scripts/quote_lint.mjs src/pages/events/<subject>/<story>.astro
 import fs from "node:fs";
 import path from "node:path";
-import { fold } from "../../../src/lib/quotes.mjs";
+import { fold, locate } from "../../../src/lib/quotes.mjs";
+import { claimEvidence } from "../../../src/lib/claims.mjs";
 import { readCites, citeTag } from "./cite_attrs.mjs";
 
 const root = process.cwd();
@@ -24,8 +25,9 @@ if (pointed.length) {
   await pull([...new Set(pointed)], { base: root });
 }
 
-const norm = (s) => fold(s
-  .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " "));
+const decode = (s) => s
+  .replace(/&ldquo;|&rdquo;|&quot;/g, '"').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+const norm = (s) => fold(decode(s));
 
 const records = new Map();
 for (const r of manifest.records) {
@@ -33,16 +35,15 @@ for (const r of manifest.records) {
   let text = "";
   try { text = fs.readFileSync(tp, "utf8"); } catch { text = ""; }
   if (/\.html?$/i.test(tp)) text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
-  // PDF extraction breaks words at line ends ("addressee-infor-\nmation"); keep a joined variant too.
-  const joined = text.replace(/(\p{L})-(?:\r?\n)+(\p{Ll})/gu, "$1$2");
-  records.set(r.id, { ...r, text: norm(text), textJoined: norm(joined), rawHas: text.length > 0 });
+  records.set(r.id, { ...r, text: decode(text), rawHas: text.length > 0 });
 }
 
 const stripTags = (s) => s.replace(citeTag, "").replace(/<[^>]+>/g, " ");
 // A <Cite c="claim"> stands for the records its ledger claim cites.
 const ledgerPath = manifestPath.replace("checks/manifests", "checks/claims");
-const ledger = fs.existsSync(ledgerPath) ? new Map(JSON.parse(fs.readFileSync(ledgerPath, "utf8")).claims.map((claim) => [claim.id, claim])) : new Map();
-const claimCites = (s) => [...s.matchAll(/<Cite\b[^>]*\bc="([^"]+)"[^>]*>/g)].flatMap((match) => (ledger.get(match[1])?.evidence ?? []).map((evidence) => ({ s: evidence.record, passage: evidence.passage, readable: true })));
+const claims = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, "utf8")).claims : [];
+const ledger = new Map(claims.map((claim) => [claim.id, claimEvidence(claims, claim)]));
+const claimCites = (s) => [...s.matchAll(/<Cite\b[^>]*\bc="([^"]+)"[^>]*>/g)].flatMap((match) => (ledger.get(match[1]) ?? []).map((evidence) => ({ s: evidence.record, passage: evidence.passage, readable: true })));
 const citesOf = (s) => [...readCites(s).filter((c) => c.readable), ...claimCites(s)];
 const spansOf = (s) => {
   const out = [];
@@ -58,7 +59,7 @@ const outletMatches = (outlet, publisher) => {
   return a && b && (a.includes(b) || b.includes(a) || (a === "ap" && b.startsWith("associated")) || (a.startsWith("associated") && b === "ap"));
 };
 
-const has = (rec, span) => !!rec && [rec.text, rec.textJoined].some((t) => t.includes(span) || t.toLowerCase().includes(span.toLowerCase()));
+const has = (rec, span) => !!rec && locate(rec.text, span, "i") !== null;
 const findings = [];
 const lineOf = (idx) => page.slice(0, idx).split("\n").length;
 

@@ -1,36 +1,55 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 
 const source = readFileSync(new URL('../skills/catch-orchestrate/scripts/close-story.sh', import.meta.url), 'utf8');
 const story = 'storms--2026-12-01-flood';
+const generated = ['data/state/view.json', 'data/sources/news-state/a.json', 'src/data/news-records.json'];
 
 function fixture(t, sessions) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'catch-close-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const site = join(root, 'site'), bin = join(root, 'bin'), log = join(root, 'log');
   const put = (path, text, mode) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text, { mode }); };
-  const git = (...args) => assert.equal(spawnSync('git', ['-C', site, '-c', 'core.hooksPath=/dev/null', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args]).status, 0);
-  put(join(site, `checks/manifests/${story}.json`), JSON.stringify({ story_title: 'Storm floods the camp' }));
+  const gitIn = (dir, ...args) => {
+    const r = spawnSync('git', ['-C', dir, '-c', 'core.hooksPath=/dev/null', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    return r.stdout.trim();
+  };
+  const git = (...args) => gitIn(site, ...args);
+  for (const file of generated) put(join(site, file), 'committed\n');
   put(join(site, 'scripts/send-story-to-v2.py'), '');
   put(join(site, '.gitignore'), '.worktrees/\n');
   git('init', '-qb', 'main');
   git('add', '.');
   git('commit', '-qm', 'base');
   const wt = join(site, '.worktrees/flood');
-  git('worktree', 'add', '-q', wt, '-b', 'author/flood');
+  const write = (slug, id) => {
+    const dir = join(site, '.worktrees', slug);
+    git('worktree', 'add', '-q', dir, '-b', `author/${slug}`);
+    put(join(dir, `checks/manifests/${id}.json`), JSON.stringify({ story_title: 'Storm floods the camp' }));
+    gitIn(dir, 'add', '.');
+    gitIn(dir, 'commit', '-qm', id);
+    git('merge', '-q', '--no-ff', '-m', `publish ${id}`, `author/${slug}`);
+    return dir;
+  };
+  write('flood', story);
+  const other = write('fire', 'fires--2026-12-03-fire');
   put(join(wt, 'notes.txt'), 'kept');
   const listed = sessions.map((s) => ({ listed: true, status: 'idle', cwd: wt, ...s }));
   put(join(bin, 'agenthail'), `#!/bin/sh\nif [ "$1" = list ]; then cat <<'JSON'\n${JSON.stringify({ sessions: listed })}\nJSON\nelse printf '%s\\n' "$*" >> '${log}'; fi\n`, 0o755);
   put(join(root, 'preview.sh'), `print "preview $*" >> '${log}'\n`);
   put(join(root, 'close-story.sh'), source.replace('site=/Volumes/4/GitHub/the-catch-site', `site=${site}`));
-  const run = (...args) => spawnSync('zsh', ['-f', join(root, 'close-story.sh'), wt, ...args], {
+  const run = (...args) => close(wt, ...args);
+  const close = (dir, ...args) => spawnSync('zsh', ['-f', join(root, 'close-story.sh'), dir, ...args], {
     cwd: root, encoding: 'utf8', env: { ...process.env, CATCH_BASE: 'main', PATH: [bin, process.env.PATH].join(delimiter) },
   });
-  return { wt, site, run, log: () => (existsSync(log) ? readFileSync(log, 'utf8') : '') };
+  return { wt, other, site, run, close, git: gitIn, put, log: () => (existsSync(log) ? readFileSync(log, 'utf8') : '') };
 }
 
 test('closing a published story archives its author, stops its preview, removes the worktree and tells marketing', (t) => {
@@ -60,4 +79,101 @@ test('an unpublished story is not closed', (t) => {
   assert.notEqual(r.status, 0);
   assert.equal(f.log(), '');
   assert.ok(existsSync(f.wt));
+});
+
+test('a worktree is closed only with a story written in it, and only when it is a worktree of the site', (t) => {
+  const f = fixture(t, [{ id: 'author' }]);
+  for (const [args, message] of [
+    [[f.other, story], /storms--2026-12-01-flood was not written in .*fire: author\/fire has no commit to/],
+    [[f.wt, story, 'fires--2026-12-03-fire'], /fires--2026-12-03-fire was not written in .*flood/],
+    [[f.site], /no worktree of .* at /],
+    [[join(f.site, 'checks')], /no worktree of .* at /],
+  ]) {
+    const r = f.close(...args);
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, message);
+  }
+  assert.equal(f.log(), '');
+  assert.ok(existsSync(f.wt) && existsSync(f.other));
+});
+
+test('a worktree whose commits are on no branch is left alone', (t) => {
+  const f = fixture(t, [{ id: 'author' }]);
+  f.git(f.wt, 'checkout', '-q', '--detach');
+  f.git(f.wt, 'commit', '-q', '--allow-empty', '-m', 'loose');
+  const r = f.run();
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /commits on no branch/);
+  assert.equal(f.log(), '');
+  assert.ok(existsSync(f.wt));
+});
+
+test('every uncommitted change can be put back from what closing saves', (t) => {
+  const f = fixture(t, []);
+  for (const file of generated) f.put(join(f.wt, file), `edited ${file}\n`);
+  f.put(join(f.wt, 'data/state/new.json'), 'new view');
+  const bytes = Buffer.from([0, 255, 10, 13, 0, 7]);
+  f.put(join(f.wt, 'shot.png'), bytes);
+  symlinkSync('nowhere/at-all', join(f.wt, 'dangling'));
+  symlinkSync('.', join(f.wt, 'loop'));
+  f.put(join(f.wt, 'scripts/send-story-to-v2.py'), '# staged\n');
+  f.git(f.wt, 'add', 'scripts/send-story-to-v2.py');
+  f.put(join(f.wt, 'scripts/send-story-to-v2.py'), '# then edited\n');
+  const r = f.run();
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(!existsSync(f.wt));
+  const [name] = readdirSync(join(f.site, '.worktrees/.closed'));
+  const left = join(f.site, '.worktrees/.closed', name);
+  assert.equal(readFileSync(join(left, 'data/state/new.json'), 'utf8'), 'new view');
+  assert.deepEqual(readFileSync(join(left, 'shot.png')), bytes);
+  assert.ok(lstatSync(join(left, 'dangling')).isSymbolicLink());
+  assert.equal(readlinkSync(join(left, 'loop')), '.');
+  const back = join(f.site, '.worktrees/back');
+  f.git(f.site, 'worktree', 'add', '-q', back, 'author/flood');
+  f.git(back, 'apply', join(left, 'staged.diff'));
+  assert.equal(readFileSync(join(back, 'scripts/send-story-to-v2.py'), 'utf8'), '# staged\n');
+  f.git(back, 'checkout', '-q', '--', '.');
+  f.git(back, 'apply', join(left, 'uncommitted.diff'));
+  assert.equal(readFileSync(join(back, 'scripts/send-story-to-v2.py'), 'utf8'), '# then edited\n');
+  for (const file of generated) assert.equal(readFileSync(join(back, file), 'utf8'), `edited ${file}\n`);
+});
+
+const previewSh = new URL('../skills/catch-orchestrate/scripts/preview.sh', import.meta.url).pathname;
+function preview(t) {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'catch-preview-')));
+  const calls = join(root, 'calls'), home = join(root, 'previews', story);
+  mkdirSync(join(root, 'bin'), { recursive: true });
+  mkdirSync(join(root, 'wt/dist/events/storms/2026-12-01-flood'), { recursive: true });
+  writeFileSync(join(root, 'wt/dist/events/storms/2026-12-01-flood/index.html'), 'the page');
+  writeFileSync(join(root, 'bin/tailscale'), `#!/bin/sh\nif [ "$1" = status ]; then echo '{"Self":{"DNSName":"fixture.invalid."}}'; else echo "$*" >> '${calls}'; fi\n`, { mode: 0o755 });
+  writeFileSync(join(root, 'bin/curl'), `#!/bin/sh\nfor url; do :; done\nexec /usr/bin/curl -fsS -o /dev/null --retry 10 --retry-all-errors "http://127.0.0.1:$(printf %s "$url" | sed 's/.*invalid://')"\n`, { mode: 0o755 });
+  const run = (...args) => spawnSync('zsh', ['-f', previewSh, ...args], { encoding: 'utf8', env: { ...process.env, CATCH_PREVIEWS: join(root, 'previews'), CATCH_TAILSCALE: join(root, 'bin/tailscale'), PATH: [join(root, 'bin'), process.env.PATH].join(delimiter) } });
+  t.after(() => { run('stop', story); rmSync(root, { recursive: true, force: true }); });
+  return { root, home, run, calls: () => (existsSync(calls) ? readFileSync(calls, 'utf8') : ''), server: () => readFileSync(join(home, 'server'), 'utf8').trim().split(' ').map(Number) };
+}
+
+test('a preview serves its copy and stopping it ends the server and its address', (t) => {
+  const p = preview(t);
+  const r = p.run(join(p.root, 'wt'), story);
+  assert.equal(r.status, 0, r.stderr);
+  const [port, pid] = p.server();
+  assert.equal(r.stdout.trim(), `https://fixture.invalid:${port}/events/storms/2026-12-01-flood/`);
+  assert.equal(p.run('stop', story).status, 0);
+  assert.match(p.calls(), new RegExp(`^serve --https=${port} off$`, 'm'));
+  assert.notEqual(spawnSync('ps', ['-p', String(pid), '-o', 'stat=']).stdout.toString().trim().replace(/^Z.*/, ''), 'S');
+  assert.ok(!existsSync(p.home));
+});
+
+test("stopping a preview whose port another service has taken leaves that service's address alone", async (t) => {
+  const p = preview(t);
+  const taken = createServer().listen(0, '127.0.0.1');
+  await once(taken, 'listening');
+  t.after(() => taken.close());
+  const { port } = taken.address();
+  mkdirSync(p.home, { recursive: true });
+  writeFileSync(join(p.home, 'server'), `${port} ${process.pid}\n`);
+  assert.equal(p.run('stop', story).status, 0);
+  assert.equal(p.calls(), '');
+  assert.ok(taken.listening);
+  assert.ok(!existsSync(p.home));
 });
