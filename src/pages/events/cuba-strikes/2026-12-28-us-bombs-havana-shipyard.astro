@@ -1,0 +1,106 @@
+---
+import StoryKicker from "../../../components/story/StoryKicker.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/story.css";
+import ReadingModes from "../../../components/ReadingModes.astro";
+import Cite from "../../../components/Cite.astro";
+import Facts from "../../../components/Facts.astro";
+import QuoteCard from "../../../components/story/QuoteCard.astro";
+import DecisionTimeline from "../../../components/story/DecisionTimeline.astro";
+import StorySources from "../../../components/StorySources.astro";
+import { claim } from "../../../lib/claims.mjs";
+import { event, n, drones } from "../../../data/cuba-strikes-2026-12-28-us-bombs-havana-shipyard.mjs";
+const story = "cuba-strikes--2026-12-28-us-bombs-havana-shipyard";
+const droneRows = drones.map((e) => ({ date: e.date, title: claim(story, e.c).short, current: e.current, cites: [{ c: e.c }] }));
+---
+<BaseLayout title={`${event.title} | The Catch`} current="Events">
+  <div slot="locator" class="locator"><a href="/events/">Series</a><a href="/events/cuba-strikes/">US strikes on Cuba</a><span>December 28, 2026</span></div>
+  <div class="content">
+    <main class="story" id="story-root">
+      <StoryKicker series="US strikes on Cuba" href="/events/cuba-strikes/" published="2026-12-30" updated={event.updated} />
+      <h1 data-layer="fact" data-claims="strike-0157 year-of-pressure wsj-concessions">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="trump-says-site" /><Cite c="cuba-cuts-ties" /></p>
+      <ReadingModes />
+      <nav class="story-toc" aria-label="In this story" data-layer="fact">
+        <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
+        <ol>
+          <li><a href="#what-happened">What happened</a></li>
+          <li><a href="#the-year">The year that ended in bombs</a></li>
+          <li><a href="#the-catch">The Catch</a></li>
+          <li><a href="#sides">What was at the yard, and who says so</a></li>
+          <li><a href="#next">What happens next</a></li>
+          <li><a href="#records">The records</a></li>
+        </ol>
+        </details>
+      </nav>
+
+      <section id="what-happened">
+        <h2 data-layer="fact">What happened</h2>
+        <p data-layer="narrative">Early on December 28, four American jets bombed a naval shipyard in Havana.<Cite c="strike-0157" /> President Trump says Cuba was building drones there that could attack the US.<Cite c="trump-says-site" /> Nothing the US military has done to Cuba has been as significant since the Bay of Pigs invasion failed in 1961.<Cite c="biggest-since-1961" /></p>
+        <p data-layer="narrative">Trump had spent a year pressing Cuba's communist leaders to give in.<Cite c="year-of-pressure" /> When the talks stalled, people involved in the decision say, he wanted a show of force to rattle them.<Cite c="trump-impatient" /><Cite c="wsj-rattle" /> Officials say he also feared what Cuba's drones could do to shipping.<Cite c="sea-drone-fear" /></p>
+        <p data-layer="narrative">One man, a worker at the yard, was hurt.<Cite c="one-injured" /> Cuba says it is cutting diplomatic ties, and Trump says the US may go further.<Cite c="cuba-cuts-ties" /><Cite c="trump-all-the-way" /> House Democrats plan a vote next week to stop it, days after their party takes control of Congress.<Cite c="house-vote-jan5" /><Cite c="dems-take-congress" /></p>
+      </section>
+
+      <section id="the-year">
+        <h2 data-layer="fact">The year that ended in bombs</h2>
+        <p data-layer="narrative">Armando Iznaga Pérez was at work at the yard and didn't understand what was happening. Then he noticed the blood gushing from his leg. He limped to a friend's house, he said, and was taken to a naval hospital by motorcycle.<Cite c="iznaga-night" /> He had been to war once already: in 1975, at 18, he was among the Cuban forces sent to fight in Angola. He said he told himself: "Boy, I've been attacked all over again right here."<Cite c="iznaga-angola" /></p>
+        <p data-layer="narrative">What hit him had been building since January, when US forces <a href="/events/venezuela-oil/2026-08-31-100-year-oil-rights-claim/">captured Venezuela's leader, Nicolás Maduro</a>.<Cite c="maduro-captured" /> Cuba was next on the list for senior Trump officials, who believed they could force change there without firing a shot.<Cite c="cuba-next" /> "Cuba looks like it's ready to fall," Trump said the day after the raid.<Cite c="trump-ready-to-fall" /></p>
+        <p data-layer="narrative">It didn't. A US oil blockade drove the island into its worst crisis in decades.<Cite c="oil-blockade" /> Washington wanted Cuba's economy opened to American business and Russian and Chinese intelligence operatives pushed out.<Cite c="demands" /> Cuba gave some ground, freeing some political prisoners and passing economic reforms, but it publicly refused to bargain over its political system.<Cite c="cuba-in-talks" /> Pressed to take exile in Turkey, its top leaders didn't want to leave, people with knowledge of the effort say.<Cite c="exile" /></p>
+        <p data-layer="narrative">Trump had had enough of talking.<Cite c="trump-impatient" /> "They talked too much," he would say of Cuba's leaders after the strike. "They talked far too much."<Cite c="trump-talked-too-much" /> Plans to hit Cuba's drone sites had been ready since the spring, drawn up as part of a push for regime change, three people familiar with the discussions say.<Cite c="plans-spring" /> Days before the strike he wanted fresh options, and his officials' proposals ran from killing or capturing senior Cubans to destroying some of the country's weapons.<Cite c="wsj-options-political" /> Some of them, Secretary of State Marco Rubio included, cautioned that a big intervention could trap the US in a long conflict and leave it responsible for a ruined island.<Cite c="rubio-cautioned" /> Trump settled on a limited strike, passing over riskier plans such as sending special forces to seize Raúl Castro.<Cite c="trump-settled-limited" /> It was meant in part to scare Cuba's leaders into the concessions they had resisted for much of the year.<Cite c="wsj-concessions" /></p>
+        <p data-layer="narrative">On his last evening before the strike he sat among the holiday crowd at his golf club in West Palm Beach, looking distracted, by one onlooker's account.<Cite c="golf-dinner" /> At 1:25 a.m., from a makeshift situation room at his Florida estate, he gave the order.<Cite c="order-0125" /><Cite c="order-room" /> Half an hour later, at 2:57 in the Havana morning, the jets struck.<Cite c="strike-0157" /> They dropped 32 bombs, US officials say.<Cite c="bombs-32" /></p>
+        <p data-layer="narrative">Around the corner from the yard is Casablanca, a former fishing village of some {n.casablanca} people below the city's great statue of Christ.<Cite c="casablanca-village" /> At the second blast Caridad Montes de Oca, a 68-year-old retiree, crawled under her bed. At the third she ran outside. The next day she left for her daughter's house.<Cite c="montes-de-oca" /> "Every time I hear a noise, I jump out of bed, thinking it's happening again," she said.<Cite c="montes-noise" /> Yuliet Valdés Pérez, 44, who has three children, lives right beside the wrecked storage buildings.<Cite c="valdes-perez" /></p>
+        <QuoteCard speaker="Yuliet Valdés Pérez" when="December 29, 2026" where="Casablanca, Havana">"You know how it begins, but you never know how it will end."<Cite c="valdes-war" /></QuoteCard>
+        <p data-layer="narrative">In Miami, crowds filled the streets to celebrate.<Cite c="miami-crowds" /></p>
+        <Facts c="talks-collapsed casablanca eight-buildings" />
+      </section>
+
+      <section id="the-catch">
+        <aside class="the-catch" data-layer="fact">
+          <h2 class="tt-label">The Catch</h2>
+          <ol>
+            <li>
+              <h3 data-claims="drones-became-the-case">How a crude drone program became the case for bombing Cuba</h3>
+              <p data-layer="narrative">A few hours after the strike, standing beside Trump, Rubio put the reason for the strike as a duty. "The president doesn't just have the power," he said. "He has the obligation to protect this country from any threats that it faces."<Cite c="rubio-obligation" /> The threat was drones, and the story of how they became the reason starts more than a year earlier.</p>
+              <p data-layer="narrative">In the summer of 2025, Trump's national security team told him about an Israeli intelligence report: Iran had delivered drones to Cuba.<Cite c="israel-briefing-2025" /> It set off some of the first known conversations in his administration about whether the US could justify attacking the island.<Cite c="israel-first-talks" /> US intelligence reporting has not backed the Israeli report up since.<Cite c="israel-not-corroborated" /></p>
+              <p data-layer="narrative">When the government set out its case against Cuba early this year, drones weren't in it. Trump's January order declaring Cuba a threat to national security doesn't mention them.<Cite c="papers-no-drones-order" /> Nor does the White House's April statement of its concerns.<Cite c="papers-no-drones-april" /> In May a report citing US intelligence said Cuba had more than {n.axiosDrones} military drones and had begun discussing how it might use them on US targets if fighting broke out, though US officials didn't see it as an imminent threat.<Cite c="axios-may-drones" /> Asked about the drones then, Rubio declined to call them a threat to the US.<Cite c="rubio-may-declined" /></p>
+              <p data-layer="narrative">Then the talks stalled, and senior officials went looking for ways to justify using force.<Cite c="wsj-sought-justify" /> A former US official says the White House's discussions of the drone threat didn't resurface until it began, in recent months, to talk seriously about a military operation.<Cite c="former-official-resurface" /> In the weeks before the strike, aides put the answer in White House memos: Cuba's small drone fleet was the simplest way to justify acting without asking Congress.<Cite c="wsj-memos" /></p>
+              <p data-layer="narrative">Trump didn't sound convinced. "We have to find out whether or not they have weapons, and nobody's sure about that yet," he said six days before the strike.<Cite c="trump-dec22-nobody-sure" /> On Christmas Eve, between talking to children tracking Santa Claus and hosting a holiday dinner, he was still questioning in public whether Cuba was making them.<Cite c="christmas-eve-santa" /> Hours after the bombs fell, he said the US had had proof for "probably two months."<Cite c="trump-proof-two-months" /> Those accounts conflict, and the record doesn't show which one was wrong.<Cite c="trump-accounts-differ" /> His doubt may have been honest, though the report of more than {n.axiosDrones} drones had been public since May.<Cite c="axios-may-drones" /></p>
+              <figure class="story-figure" data-layer="fact">
+                <figcaption><strong>What was said about Cuba's drones, and when</strong></figcaption>
+                <DecisionTimeline entries={droneRows} heading="What was said or done" />
+              </figure>
+              <p data-layer="narrative">The drones did worry people. Two US officials say Trump feared Cuba's sea drones could disrupt commercial shipping, and that this was part of why he struck.<Cite c="sea-drone-fear" /> Some of his officials pointed him to Yemen's Houthis, who threatened passing ships without much of an arsenal.<Cite c="houthi-comparison" /> A senior White House official says the administration had been warning Cuba since the spring and had briefed Trump over several months.<Cite c="warned-since-spring" /></p>
+              <p data-layer="narrative">An attack about to happen is another matter. House Speaker Mike Johnson said Trump had explained the bombing as "a one-time strike to eliminate the imminent threat of an attack drone manufacturing facility in Cuba."<Cite c="johnson-imminent" /> The administration's own account doesn't support "imminent."<Cite c="not-imminent" /> Its officials told congressional leaders that Cuba was not planning an imminent attack.<Cite c="officials-not-imminent" /> Trump, asked what evidence there was of a planned one, said the US had not found a statement that Cuba would attack.<Cite c="trump-no-statement" /></p>
+              <p data-layer="narrative">The evidence points to a crude drone program, and it doesn't explain the bombs by itself. Trump had been told in 2025 of Israeli intelligence that Iran had sent Cuba drones, and US intelligence had not confirmed it. When the talks stalled and officials looked for a way to justify force, the drones became their case.<Cite c="drones-became-the-case" /></p>
+              <p data-layer="narrative">How much the drones weighed with Trump isn't known. One of his advisers put it this way: "The president wants to see action in Cuba. This was the best target of opportunity."<Cite c="adviser-target" /> The evening after the strike, hosting Latin American and Caribbean leaders in Florida, Trump gave the mission a larger purpose: to "drive communism out of our hemisphere."<Cite c="trump-drive-communism" /></p>
+              <Facts c="israel-role-unknown netanyahu-denies papers-no-drones-ata may-growing-threat july-report-drones wsj-memos-legal trump-dec22-not-fact trump-dec22-nothing-specific trump-dec22-no-immediate trump-dec24-not-known trump-dec27-they-have official-further-along mostly-components trump-something-happened warner-himes waltz-no-letter congress-date-denied" />
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="sides">
+        <h2 data-layer="fact">What was at the yard, and who says so</h2>
+        <p data-layer="narrative"><strong>The US</strong> says weapons this close to Florida were reason enough to strike first.<Cite c="officials-presence-enough" /> Mike Waltz, the ambassador to the United Nations, says senior officials warned Cuba in person again and again, and that it kept expanding its drone program anyway.<Cite c="warned-program" /> Jay Clayton, the director of national intelligence, says US intelligence had seen activity on the island fed by "procurement from around the globe," and that with drones growing more powerful everywhere it was "a change in the threat landscape."<Cite c="clayton-landscape" /></p>
+        <p data-layer="narrative"><strong>Cuba</strong> says it has neither acquired nor developed offensive weapons to attack the US.<Cite c="cuba-denies" /> President Miguel Díaz-Canel says the bombs hit a place that made kitchen appliances and "pots and pans."<Cite c="diaz-canel-kitchen" /> That leaves something out. In April the yard's own director said its purpose was to keep Cuba's armed forces ready for combat, and that it made kitchenware as well.<Cite c="yard-military-role" /></p>
+        <p data-layer="narrative">The yard did both.<Cite c="more-than-kitchenware" /> A photo Trump posted, of what look like dozens of empty hulls for small remote-controlled boats, was matched to a warehouse at the yard.<Cite c="hulls-at-site" /> On the upper floor of another bombed building were kitchen appliances.<Cite c="appliances-at-site" /></p>
+        <p data-layer="narrative"><strong>Could the drones have hit the US?</strong> People familiar with US intelligence call them rudimentary, and say Cuba had no intention of striking.<Cite c="intel-drones-rudimentary" /><Cite c="intel-no-intention" /> Weapons experts who studied the photos say the systems were unlikely to pose an immediate risk to the mainland.<Cite c="photos-experts" /> Palmer Luckey, who co-founded the weapons maker Anduril, says they could easily reach it.<Cite c="luckey-disagrees" /></p>
+        <p data-layer="narrative"><strong>Was it legal?</strong> UN Secretary-General António Guterres condemned the strike as a violation of international law.<Cite c="guterres-illegal" /> Britain said it had seen no evidence that would justify it and could not support it.<Cite c="uk-no-evidence" /></p>
+        <Facts c="trump-says-direct-threat ratcliffe-warned worker-home-goods waltz-photo-inside photos-from-insiders photos-undated photos-reuters-experts velicovich-reach un-experts" />
+      </section>
+
+      <section id="next">
+        <h2 data-layer="fact">What happens next</h2>
+        <p data-layer="narrative">Trump has pointed both ways on more bombs. Early that morning, asked whether other strikes were coming, he said "we are not looking for that," but that this could change if Cuba tried to retaliate.<Cite c="trump-not-looking" /> He has also said the US "may go all the way."<Cite c="trump-all-the-way" /> Of Cuba's leaders he said, "the bottom line is they'll do as we say."<Cite c="trump-do-as-we-say" /></p>
+        <p data-layer="narrative">So far they haven't. Díaz-Canel said on December 30 that Cuba would not "surrender and kneel before the empire."<Cite c="diaz-canel-kneel" /> Trump says Rubio is talking to the Cubans on "an hourly basis."<Cite c="trump-talks-hourly" /> People familiar with the contacts describe one brief call, with Raúl Castro's grandson, the night after the strike.<Cite c="one-call" /> The bombing may have made harder the very bargain it was meant to force, people close to the talks say.<Cite c="talks-harder" /> US intelligence sees no sign that Cuba's government is about to collapse.<Cite c="intel-entrenched" /></p>
+        <p data-layer="narrative">Inside Cuba, at least seven activists and religious figures had been detained by the night of December 29, a rights group said.<Cite c="detentions" /> Hours after the bombs fell, a family video shows, four military officials led away Manuel Cuesta Morúa, who has pushed for a nonviolent move to democracy. Friends say he hasn't been seen since.<Cite c="cuesta-morua" /></p>
+        <p data-layer="narrative">In Washington, the House vote could come on January 5. It would bar further hostilities against Cuba without Congress's approval, and Rep. Gregory Meeks expects Trump to veto it.<Cite c="house-vote-jan5" /> In April the Senate blocked a similar measure, 51 to 47.<Cite c="senate-april-block" /> The evidence itself goes before senators behind closed doors next week, when the heads of the CIA and national intelligence are due to answer the Intelligence Committee.<Cite c="senate-closed-session" /> The public may see less: Trump says there are more pictures of the weapons, and that reporters will "never have" them.<Cite c="trump-secret-photos" /></p>
+        <Facts c="panama-host embassies-open migrant-flights cuba-combat-ready funding-threat rubio-hearing-jan27 wh-told-before-order rubio-dialed-after-order trump-calls-before-during johnson-told-before warner-text-153 staff-230" />
+      </section>
+
+      <section id="records">
+      <StorySources event={event.slug} />
+      </section>
+    </main>
+  </div>
+</BaseLayout>

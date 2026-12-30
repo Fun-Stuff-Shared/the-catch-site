@@ -7,9 +7,46 @@
   "v2_subjects": [
     "development-us-strike-on-cuba"
   ],
-  "story_title": "The US bombs a Havana shipyard it says held Cuban attack drones",
+  "story_title": "US bombs Havana shipyard after a year of pressuring Cuba to give in",
   "story_type": "other",
-  "sub_events": [],
+  "sub_events": [
+    {
+      "id": "doubt-2026-12-22",
+      "date": "2026-12-22",
+      "label": "Trump says \"nobody’s sure\" whether Cuba has weapons",
+      "section_anchor": "the-catch",
+      "records": [
+        "politico-cuba-2026-12-22"
+      ]
+    },
+    {
+      "id": "strike-2026-12-28",
+      "date": "2026-12-28",
+      "label": "Four US F-35A jets bomb a naval shipyard in Havana",
+      "section_anchor": "what-happened",
+      "records": [
+        "rev-trump-presser-2026-12-28"
+      ]
+    },
+    {
+      "id": "ties-2026-12-29",
+      "date": "2026-12-29",
+      "label": "Cuba says it is breaking diplomatic relations with the US",
+      "section_anchor": "what-happened",
+      "records": [
+        "x-minrex-break-2026-12-29"
+      ]
+    },
+    {
+      "id": "hemisphere-2026-12-29",
+      "date": "2026-12-29",
+      "label": "Trump says the mission is to \"drive communism out of our hemisphere\"",
+      "section_anchor": "the-catch",
+      "records": [
+        "reuters-questions-2026-12-29"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "rev-trump-presser-2026-12-28",
@@ -1831,5 +1868,64 @@
       "meta": " · published 2026-11-01",
       "usage": "why Havana was an hour ahead of US Eastern time on December 28"
     }
-  ]
+  ],
+  "figures": [
+    {
+      "figure": "bombs_dropped",
+      "label": "Bombs dropped on the shipyard, according to US officials",
+      "value": "32",
+      "unit": "bombs",
+      "kind": "sourced",
+      "source": {
+        "source_id": "nyt-injured-2026-12-29",
+        "quote_span": "U.S. officials said that four F-35 fighters dropped 32 precision-guided bombs on the Cuban naval facility."
+      }
+    },
+    {
+      "figure": "buildings_hit",
+      "label": "Buildings damaged or destroyed, at least",
+      "value": "8",
+      "unit": "buildings",
+      "kind": "sourced",
+      "source": {
+        "source_id": "nyt-satellite-2026-12-28",
+        "quote_span": "An analysis of multiple images captured Monday and earlier in December shows that the attack damaged or destroyed at least eight buildings."
+      }
+    },
+    {
+      "figure": "drones_reported_may",
+      "label": "Military drones Cuba had, more than (Axios, citing US intelligence, May)",
+      "value": "300",
+      "unit": "drones",
+      "kind": "sourced",
+      "source": {
+        "source_id": "axios-drones-2026-05-17",
+        "quote_span": "Cuba has acquired more than 300 military drones and recently began discussing plans to use them to attack the U.S. base at Guantanamo Bay, U.S. military vessels and possibly Key West, Fla., 90 miles north of Havana, according to classified intelligence shared with Axios."
+      }
+    }
+  ],
+  "completed_by": "claude (author session @2026-12-28-us-bombs-havana-shipyard)",
+  "date_completed": "2026-12-30",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "76 records pinned under data/sources, led by the December 28 press conference transcript, the Security Council transcript, Cuba's declarations, the January order, the March threat assessment and the July State Department report, with Wall Street Journal, Axios, Reuters, New York Times, AP, CNN and NBC reporting."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page computes no figures. Its numbers (32 bombs, more than 300 drones, about 6,000 residents, 51 to 47) are printed on their records."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "No outlet is graded. Reporting that rests on unnamed people is attributed to them on the page, and Trump's December 22 and 28 accounts are quoted from the interview and the transcript."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data. The House vote, the Senate session, the talks and Cuba's break in relations are stated as pending or as of the date of the latest record."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new US strikes on Cuba subject page and listing, with bombs dropped and buildings hit."
+    }
+  }
 }
