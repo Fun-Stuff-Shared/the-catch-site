@@ -77,16 +77,12 @@
       ],
       "evidence": [
         {
-          "record": "fp-politico-2026-12-23",
-          "passage": "If they have weapons of any kind, we’d probably do something, but we’ll have to see that. We don’t know that for a fact yet."
+          "record": "politico-cuba-2026-12-22",
+          "passage": "Some people are saying they do, some people are saying they don't. If they have weapons of any kind, we'd probably do something, but we'll have to see that. We don't know that for a fact yet."
         },
         {
-          "record": "fp-politico-2026-12-23",
-          "passage": "Trump suggested on Tuesday"
-        },
-        {
-          "record": "fp-politico-2026-12-23",
-          "passage": "Trump told Politico"
+          "record": "politico-cuba-2026-12-22",
+          "passage": "President Donald Trump said in an interview Tuesday"
         }
       ]
     },
@@ -100,8 +96,8 @@
       ],
       "evidence": [
         {
-          "record": "fp-politico-2026-12-23",
-          "passage": "Trump added that there was no “immediate situation” necessitating a military response in Cuba"
+          "record": "politico-cuba-2026-12-22",
+          "passage": "there is no \"immediate situation\" that will require military action in Cuba"
         }
       ]
     },
@@ -124,14 +120,104 @@
       ]
     },
     {
+      "id": "trump-dec24-not-known",
+      "says": "On December 24, Trump told NBC News of Cuba, \"We don’t know if they are making weapons or anything, but we’ll figure it out.\"",
+      "short": "Trump: \"We don’t know if they are making weapons\"",
+      "status": "fact",
+      "load": [
+        "catch",
+        "spine",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "wlrn-nbc-2026-12-24",
+          "passage": "We don’t know if they are making weapons or anything, but we’ll figure it out."
+        },
+        {
+          "record": "wlrn-nbc-2026-12-24",
+          "passage": "In an interview with NBC News, President Donald Trump said Thursday"
+        }
+      ]
+    },
+    {
+      "id": "trump-dec27-they-have",
+      "says": "On December 27, the day before the strike, Trump told Fox News that Cuba had drones and missiles and was building more.",
+      "short": "Trump: \"They have drones, they have missiles\"",
+      "status": "said",
+      "by": "Donald Trump",
+      "load": [
+        "catch",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "fox-yingst-2026-12-27",
+          "passage": "They have drones, they have missiles. And they're building missiles and drones. They have them all over their country"
+        },
+        {
+          "record": "fox-yingst-2026-12-27",
+          "passage": "Trump made the comments to Fox News' chief foreign correspondent Trey Yingst on Sunday."
+        }
+      ]
+    },
+    {
+      "id": "official-further-along",
+      "says": "A senior administration official said that \"at some point recently it was discovered\" that Cuba’s drone program was further along than first thought, without saying when.",
+      "status": "said",
+      "by": "a senior administration official, to Axios",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "axios-inside-2026-12-29",
+          "passage": "The program continued to advance and at some point recently it was discovered they were further along than we had initially anticipated,\" a senior administration official said."
+        }
+      ]
+    },
+    {
+      "id": "plans-spring",
+      "says": "The plans to attack Cuba’s drone sites were finalized in the spring, as part of a push for regime change, according to three sources familiar with the administration’s discussions.",
+      "status": "said",
+      "by": "three sources, to Axios",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "axios-inside-2026-12-29",
+          "passage": "The plans to attack Cuba's drone facilities were finalized in the spring as part of a multi-layered program to find dealmakers on the communist island and bring about regime change, according to three sources familiar with the administration's discussions."
+        }
+      ]
+    },
+    {
+      "id": "sea-drone-fear",
+      "says": "Trump’s concern that Cuba’s sea drones could disrupt commercial shipping was part of the reason for the strike, according to two US officials.",
+      "status": "said",
+      "by": "two US officials, to NBC News",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "nbc-sea-drones-2026-12-29",
+          "passage": "President Donald Trump’s decision to strike Cuba was in part fueled by his growing concern that the island nation could potentially disrupt commercial shipping traffic in nearby international waterways using small sea drones packed with explosives, according to two U.S. officials."
+        }
+      ]
+    },
+    {
       "id": "trump-accounts-differ",
-      "says": "Trump’s two accounts do not fit together: six days before the strike, he said it was not known for a fact that Cuba had weapons, and after it he said the US had proof about two months earlier.",
+      "says": "Trump’s accounts conflict: six days and four days before the strike, Trump said the US did not know whether Cuba had weapons or was making them, and after it Trump said the US had proof about two months earlier.",
       "status": "finding",
       "load": [
         "catch"
       ],
       "rests_on": [
         "trump-dec22-not-fact",
+        "trump-dec24-not-known",
         "trump-proof-two-months",
         "strike-0157"
       ]
@@ -258,8 +344,7 @@
       "status": "said",
       "by": "people familiar with the matter, to The New York Times",
       "load": [
-        "spine",
-        "catch"
+        "spine"
       ],
       "evidence": [
         {
@@ -321,13 +406,14 @@
     },
     {
       "id": "threat-not-whole-reason",
-      "says": "A newly discovered threat does not explain the strike by itself: destroying weapons was one of several options drawn up to force political change in Cuba.",
+      "says": "A newly discovered threat does not explain the strike by itself: the plans to hit the drone sites were made months earlier, as part of a push to change Cuba’s government.",
       "status": "finding",
       "load": [
         "spine",
         "catch"
       ],
       "rests_on": [
+        "plans-spring",
         "trump-proof-two-months",
         "wsj-options-political",
         "wsj-rattle",
@@ -733,7 +819,7 @@
     },
     {
       "id": "warner-text-153",
-      "says": "Sen. Mark Warner says Rubio texted him at about 1:53 a.m. and called at 2:05 a.m.",
+      "says": "Sen. Mark Warner says Rubio texted at, Warner thinks, 1:53 a.m., minutes before the bombs fell, and called at 2:05 a.m.",
       "short": "Rubio texts Warner, by Warner’s account",
       "status": "said",
       "by": "Mark Warner",

@@ -4,7 +4,7 @@ Every fact line ends with its source: the record id and the record's words in sq
 
 ## The explanations
 
-The story turns on four questions: whether an attack on the US was coming, what was at the shipyard, why Trump struck when he did, and whether Congress was told first. Whether the strike was lawful is a fifth dispute, held by the sides and not scored.
+The story turns on five questions: whether an attack on the US was coming, what was at the shipyard, why Trump struck and why then, whether Congress was told first, and why Trump said days earlier that the US did not know if Cuba had weapons. Whether the strike was lawful is a fifth dispute, held by the sides and not scored.
 
 Question 1: Was Cuba about to attack the United States?
 - A. Yes, the threat was imminent (Speaker Johnson). If true: the officials who ordered the strike say so when asked. If true, we should not find: those officials telling Congress it was not.
@@ -39,7 +39,7 @@ Question 2: What was at the shipyard?
 | Kitchen appliances stood in one struck building [nyt-satellite-2026-12-28: "There were kitchen appliances on the upper floor of the building."] | | C | C | |
 | Trump says better pictures exist that the public will never have [rev-trump-presser-2026-12-28: "a lot of pictures that you'll never have"] | | | | C |
 
-Survives: A (unproven), B and D (unproven). Ruled out: C in its strong form, that the site held only kitchenware. Cuba's narrower claim, that it has no offensive weapons meant for attacking US territory, is about purpose and range, and nothing public settles it. The result turns on the placement of the photos, which are undated [bbc-reasons-2026-12-30: "provided no details about the photographs nor when they had been taken"]. It would change if the photos proved to be old or from elsewhere.
+Survives: A (unproven), B and D (unproven). Ruled out: C in its strong form, that the site held only kitchenware. The hull photo shows boat hulls that could be made into remote-controlled craft, inside a warehouse there; it does not show explosives, guidance or a finished weapon. The appliances show that one struck building held kitchen goods, as Díaz-Canel said; they say nothing about what the other buildings held. Neither settles whether finished weapons were there on December 28. Cuba's narrower claim, that it has no offensive weapons meant for attacking US territory, is about purpose and range, and nothing public settles it. The result turns on the placement of the photos, which are undated [bbc-reasons-2026-12-30: "provided no details about the photographs nor when they had been taken"]. It would change if the photos proved to be old or from elsewhere.
 
 Question 3: Why did Trump strike, and why now?
 - A. The threat had just become clear, and that alone is why (the administration). If true: new proof arrived shortly before. If true, we should not find: the proof dated months back, or force chosen for another purpose.
@@ -50,15 +50,18 @@ Question 3: Why did Trump strike, and why now?
 
 | Evidence | A | B | C | D | E |
 |---|---|---|---|---|---|
-| December 22: Trump tells Politico it is not known for a fact that Cuba has weapons, and sees no immediate situation [fp-politico-2026-12-23: "We don’t know that for a fact yet."] | contested: leaves six days for proof to arrive | | | | |
-| December 28: Trump says the proof came about two months earlier [rev-trump-presser-2026-12-28: "we got proof probably two months ago"] | I: not newly clear, and at odds with December 22 | | | | |
+| Trump's concern that Cuba's sea drones could hit commercial shipping was part of the reason, two US officials say [nbc-sea-drones-2026-12-29: "in part fueled by his growing concern that the island nation could potentially disrupt commercial shipping traffic"] | C, as part of the reason: the officials say "in part" | | | | |
+| A senior official: the program was recently found to be further along than thought [axios-inside-2026-12-29: "at some point recently it was discovered they were further along than we had initially anticipated"] | C, but unnamed, undated and with no evidence given | | | | |
+| Plans to hit the drone sites were finalized in the spring, inside a program to bring about regime change [axios-inside-2026-12-29: "were finalized in the spring as part of a multi-layered program to find dealmakers on the communist island and bring about regime change"] | I: the target and the political aim came months before | C | | | |
+| A Trump adviser: Trump wanted action, and this was the best target [axios-inside-2026-12-29: "The president wants to see action in Cuba. This was the best target of opportunity"] | I: the wish to act came first | C | | | |
+| December 28: Trump says the proof came about two months earlier [rev-trump-presser-2026-12-28: "we got proof probably two months ago"] | I: not newly clear (see question 5) | | | | |
 | December 24: options drawn up to force political change, destroying weapons among them [wsj-weighing-2026-12-24: "President Trump is seeking fresh options to force political change in Cuba"] | I: the aim came first and the target second | C | | | |
 | December 29: Trump's mind made up for days, on a show of force to rattle leaders who had resisted pressure [wsj-warning-shot-2026-12-29: "a dramatic show of force aimed at rattling Cuban leaders, who had resisted months of U.S. pressure"] | I: names another purpose | C | | | |
 | Trump's own statement: the dictatorship should not stand [x-whitehouse-statement-2026-12-28: "a brutal dictatorship that should not be allowed to stand"]; afterward, "they'll do as we say" [rev-trump-presser-2026-12-28: "the bottom line is they'll do as we say"] | | C | | | |
 | Trump denies the change in Congress mattered [rev-trump-presser-2026-12-28: "No, it had no impact on us."] | | | contested: the actor's denial | | |
 | Caine: a dark weekend night in bad weather, to limit civilian risk [rev-trump-presser-2026-12-28: "executed during the darkest hours of night on a weekend in bad weather to minimize risk to civilians"] | | | | | C |
 
-Survives: B, and E for the hour. Ruled out: A as the whole reason. The drones were the target and a stated reason; they were not the only one. Unproven: C and D; a private motive would leave no public record, and no insider account found names either. The result turns on two Journal reports sourced to people involved in the discussions, of which only the opening paragraphs are held, and on Trump's own words. It would change if records showed the decision followed new intelligence in the last week.
+Survives: B, and E for the hour. Ruled out: A as the whole reason. The drones were the target and a stated reason; they were not the only one. Unproven: C and D; a private motive would leave no public record, and no insider account found names either. The result turns on two Journal reports sourced to people involved in the discussions, of which only the opening paragraphs are held, on Axios's three sources for the spring plans, and on Trump's own words. It would change if records showed the decision followed new intelligence in the last week.
 
 Question 4: Was Congress told before the bombs fell?
 - A. Yes, everyone was called (Trump; a White House official on the Gang of Eight).
@@ -68,17 +71,35 @@ Question 4: Was Congress told before the bombs fell?
 | Evidence | A | B | C |
 |---|---|---|---|
 | Johnson: informed shortly before it began [beast-warner-2026-12-28: "I was informed about the strike by Secretary of State Rubio shortly before it began early this morning."] | C | I: one leader was | C |
-| Warner: a text at about 1:53 a.m., a missed call at 2:05 [beast-warner-2026-12-28: "There was also a text, I think at 1:53."] | C | I: four minutes before impact | C |
+| Warner: a text at about 1:53 a.m., from memory ("I think"), and a missed call at 2:05 [beast-warner-2026-12-28: "There was also a text, I think at 1:53."] | C | I: a text came, though only minutes before impact | C |
 | The order was given at 1:25 and the bombs hit at 1:57 [rev-trump-presser-2026-12-28: "At 01:25 this morning Eastern Time the president directed General Donovan"] | | | C |
 | Coons: a text shortly before 2 a.m. that the strikes were underway [ap-drones-2026-12-28: "after receiving a text from him shortly before 2 a.m. that the airstrikes in Cuba were underway"] | I: told during, not before | | C |
 | Top Gang of Eight staff notified around 2:30 a.m. [cnn-briefing-2026-12-28: "top Gang of Eight staffers were notified around 2:30 a.m. ET"] | I: after | C | C |
 
-Survives: C. Ruled out: A and B as stated. No account has Congress asked to approve the strike. The result turns on Johnson's and Warner's own statements.
+Survives: C. Ruled out: A and B as stated. No account has Congress asked to approve the strike. The minute of Warner's text is approximate; what holds is that the earliest notices anyone describes came after the order and minutes before the bombs. The result turns on Johnson's and Warner's own statements.
+
+Question 5: Why did Trump say on December 22 and 24 that the US did not know whether Cuba had weapons, then say on December 28 that the proof was two months old?
+- A. Something firm arrived between December 24 and 27 (a senior official to Axios comes closest). If true: someone names or dates it. If true, we should not find: Trump dating the proof earlier.
+- B. Trump was keeping a planned strike quiet (no official has said so; commentators suggest it). If true: the decision was already made on December 22 to 24. If true, we should not find: Trump making the charge in public the day before the strike.
+- C. The statements are about different things, such as having weapons and making them. If true: the earlier doubt is only about production.
+- D. The December 28 date was loose: Trump said "probably." If true: a later, firmer date turns up elsewhere.
+
+| Evidence | A | B | C | D |
+|---|---|---|---|---|
+| December 22, to Politico: whether Cuba has weapons at all is not known [politico-cuba-2026-12-22: "we have to find out whether or not they have weapons, and nobody's sure about that yet"] [politico-cuba-2026-12-22: "We don't know that for a fact yet."] | C | C | I: the doubt is about having weapons, not only making them | C |
+| December 24, to NBC: the same doubt [wlrn-nbc-2026-12-24: "We don’t know if they are making weapons or anything, but we’ll figure it out."] | C | C | | C |
+| December 27, to Fox: no doubt left [fox-yingst-2026-12-27: "They have drones, they have missiles. And they're building missiles and drones."] | C | contested: the charge went public, while Trump declined to discuss an operation | | C |
+| December 28, asked "when did you learn about this, sir?" [rev-trump-presser-2026-12-28: "I've been hearing about it for months, and then we got proof probably two months ago"] | I: the proof came before both doubts | C | I: the question was about these weapons | contested: "probably," but a gap of weeks, not days |
+| Trump was briefed on Cuba's drones in the weeks before the strike [nbc-sea-drones-2026-12-29: "In the weeks prior to yesterday's strikes on a Havana shipyard, Trump was briefed on intelligence about the drones that Cuba possesses"] | contested: the days are not given | C | | |
+| A senior official: recently found to be further along [axios-inside-2026-12-29: "at some point recently it was discovered they were further along than we had initially anticipated"] | contested: no date, and about how far along the program was, not whether it existed | | | |
+| Trump's mind had been made up for days by the strike [wsj-warning-shot-2026-12-29: "President Trump’s mind had been made up for days."] | | contested: how many days is not said | | |
+
+Survives: A, B and D, all unproven. Ruled out: C. None of the three makes the statements agree: A needs Trump's own date to be wrong, B needs the December 22 and 24 answers not to be what Trump knew, and D needs the date to be off by about two months. No explanation from Trump was found, and Axios reports that Trump gave none for the timing [axios-inside-2026-12-29: "Trump didn't explain why he ordered the strikes now"]. The White House fact sheet gives no date for its evidence. The record shows that the accounts conflict. It does not show which one was wrong, or that Trump lied. It would change if an official named what arrived and when.
 
 ## The story
 
-Early on December 28, American jets bombed a naval shipyard in Havana that President Trump says was building attack drones and missiles.
-Trump had spent a year pressing Cuba's communist leaders to give in, and people involved in the decision say Trump wanted to rattle them.
+Early on December 28, American jets bombed a naval shipyard in Havana that President Trump says was building attack drones, four days after Trump said the US didn't know if Cuba was making weapons.
+Trump had spent a year pressing Cuba's communist leaders to give in; officials say Trump feared the drones, and people involved in the decision say Trump also wanted to rattle those leaders.
 One man was hurt, Cuba says it is cutting ties, Trump says the US may go further, and House Democrats plan a vote on January 5 to stop it.
 
 ## The plan
@@ -100,15 +121,17 @@ What happened:
 The story: opens on how a year of pressure ended in bombs
 1. What did the US want? An open economy, Russian and Chinese spies out, and leaders gone [nyt-rubio-castro-2026-12-29: "wants Cuba to liberalize its economy, open up to American businesses, buy oil from the United States and push out Russian and Chinese intelligence operatives"]
 2. What did Cuba do? It refused [nyt-exile-2026-12-11: "Cuban leaders have not wanted to leave"]
-3. How did that become a strike? Trump asked for options, and settled on a warning shot [wsj-warning-shot-2026-12-29: "In the end, Trump settled for a warning shot."]
+3. How did that become a strike? Plans were ready by spring; in December Trump asked for options, and settled on a warning shot [wsj-warning-shot-2026-12-29: "In the end, Trump settled for a warning shot."]
 4. What happened that night? The order at 1:25, the bombs 32 minutes later, and the guard walking out on a bleeding leg [nyt-injured-2026-12-29: "He suffered an injury to his right leg"]
 5. What is it like beside the yard? [ap-havana-2026-12-29: "The residents of Casablanca are panicked that their roofs might collapse"]
 
-The Catch: opens on what Trump knew
-1. What did Trump say before? On December 22, that it was not known for a fact that Cuba had weapons [fp-politico-2026-12-23: "We don’t know that for a fact yet."]
-2. And after? That the proof came about two months ago [rev-trump-presser-2026-12-28: "we got proof probably two months ago"]
-3. Was an attack coming? The Speaker called the threat imminent; the administration told Congress it was not [cnn-briefing-2026-12-28: "administration officials explicitly argued that while there was no imminent threat against the United States"]
-4. The finding: the threat does not explain the strike by itself.
+The Catch: opens on what Trump knew, and when
+1. What did Trump say before? On December 22 and again on December 24, that the US did not know [politico-cuba-2026-12-22: "We don't know that for a fact yet."] [wlrn-nbc-2026-12-24: "We don’t know if they are making weapons or anything, but we’ll figure it out."]
+2. What changed? On December 27 the doubt was gone [fox-yingst-2026-12-27: "They have drones, they have missiles."]; the bombs fell the next morning
+3. When did the proof come? Asked that on December 28, Trump said about two months ago [rev-trump-presser-2026-12-28: "we got proof probably two months ago"]
+4. Has anyone explained it? A senior official says the program was recently found to be further along, with no date or evidence [axios-inside-2026-12-29: "at some point recently it was discovered they were further along than we had initially anticipated"]. Trump may have been keeping a strike quiet; nobody in the government has said so. The accounts conflict, and the record does not show which was wrong
+5. Was an attack coming? The Speaker called the threat imminent; the administration told Congress it was not [cnn-briefing-2026-12-28: "administration officials explicitly argued that while there was no imminent threat against the United States"]
+6. The finding: the drones were a target and a stated fear, and the threat does not explain the strike by itself. The plans date from the spring and were part of a push for regime change [axios-inside-2026-12-29: "were finalized in the spring"]
 
 The sides: opens on what was in those warehouses
 1. The US case [usun-waltz-2026-12-29: "a growing offensive military threat just 90 miles off of my home state of Florida"]
@@ -140,14 +163,17 @@ Armando Iznaga Pérez, a security guard at the yard, was hurt in the right leg a
 | 2026 | The US imposes an oil blockade on Cuba | [usatoday-strike-2026-12-28: "included an oil blockade that pushed Cuba into its worst economic and humanitarian crisis in decades"] |
 | By May | In secret talks the US tells Cuba to give up swaths of its economy; the talks later fail | [usatoday-talks-2026-12-15: "Cuba would first have to surrender swaths of its economy"] [usatoday-strike-2026-12-28: "The discussions collapsed when Cuba refused to yield to their demands."] |
 | December 11 | The Times reports pressure on Cuban leaders to take exile in Turkey | [nyt-exile-2026-12-11: "pressuring the country’s top leaders to take exile in Turkey"] |
-| December 22 | The Times reports strike planning, with drones a possible target; Trump tells Politico the weapons are not a known fact | [nyt-strike-planning-2026-12-22: "potentially including attacks on Cuba’s fleet of drones"] [fp-politico-2026-12-23: "Trump told Politico"] |
+| Spring | Plans to strike the drone sites are finalized, three sources tell Axios | [axios-inside-2026-12-29: "The plans to attack Cuba's drone facilities were finalized in the spring"] |
+| December 22 | The Times reports strike planning, with drones a possible target; Trump tells Politico the weapons are not a known fact | [nyt-strike-planning-2026-12-22: "potentially including attacks on Cuba’s fleet of drones"] [politico-cuba-2026-12-22: "We don't know that for a fact yet."] |
+| December 24 | Trump tells NBC the US does not know if Cuba is making weapons | [wlrn-nbc-2026-12-24: "We don’t know if they are making weapons or anything, but we’ll figure it out."] |
+| December 27 | Trump tells Fox that Cuba has drones and missiles and is building more | [fox-yingst-2026-12-27: "They have drones, they have missiles."] |
 | December 28 | The strike | [x-whitehouse-statement-2026-12-28: "We have destroyed the Military Facility and Naval Shipyard in the Port of Havana"] |
 
 ## Why: the stated reasons
 
 Trump and the administration: a direct threat to national security [rev-trump-presser-2026-12-28: "that is a direct threat to the national security of the United States"]. They gave several other reasons as well [ap-justification-2026-12-29: "have offered a range of justifications for the administration’s strike"]. People involved in the discussions: to rattle Cuba's leaders and win concessions [wsj-harder-2026-12-30: "was intended in part to scare the island’s communist leaders into making concessions they had resisted for much of the year"].
 
-Finding: a newly discovered threat does not explain the strike by itself. It rests on Trump dating the proof to two months earlier, on the options being drawn up to force political change, and on the account of people involved.
+Finding: a newly discovered threat does not explain the strike by itself. It rests on the plans being finalized in the spring as part of a push for regime change, on the December options being drawn up to force political change, on the account of people involved, and on Trump dating the proof to two months earlier. Officials also name a real fear, that sea drones could hit shipping; it is part of the reason, by their own account.
 
 ## The sides
 
@@ -188,7 +214,7 @@ A House vote expected January 5 on a joint resolution [hill-warpowers-2026-12-29
 - When the released photos were taken.
 - Whether all the weapons were destroyed. Trump was "never confident" there were no more elsewhere [rev-trump-presser-2026-12-28: "Never confident about that. Do they have some drones in another building?"].
 - Whether Havana was warned of this strike, as opposed to the program. Coons says Rubio described warnings of military action over the program [lawcommentary-coons-2026-12-29: "U.S. officials had warned Havana that it risked military action if it failed to shut down the program"]. CBS reported advance warning from unnamed officials; no record gives its date or words.
-- Politico's own page for the December 22 call: searched the captured index and the web; found only outlets quoting it (Foreign Policy, Report.az), whose wording agrees.
+- What, if anything, the US learned between December 24 and 27. Searched the captured index and the web for an official's explanation; only the unnamed official in Axios comes close.
 - The full text of Rubio's messages to lawmakers: none published that the searches found.
 
 ## Leads not admitted
@@ -198,3 +224,6 @@ A House vote expected January 5 on a joint resolution [hill-warpowers-2026-12-29
 - [lead: https://thehill.com/policy/defense/6300698-pentagon-deliberates-cuba-military-options/] Says the War Powers Resolution requires notice 48 hours before action; the law's report is due within 48 hours after.
 - Grok's claim that the 1:57 and 2:57 times conflict: wrong. Havana was an hour ahead of Eastern time that night, as Caine's own words say.
 - Caine's "02:48 Eastern" release time cannot fit a 1:57 impact; not used.
+- [lead: https://www.politico.com/news/2026/12/22/trump-downplays-immediate-cuba-operation-01225535] Politico's own page, captured, holds only the opening paragraphs. The full interview is cited through Yahoo's copy of it.
+- [lead: https://www.nbcnews.com/politics/donald-trump/trump-decide-military-action-cuba-weapons-rcna616313] NBC's own report of the December 24 call, captured, holds only its first paragraph; the weapons quote is cited through WLRN, and NBC's strike story of December 28 carries the same words.
+- [lead: https://news.futunn.com/en/post/1008441468/inside-the-white-house-s-decision-making-process-revealed-after] Seems to retell the Journal's account of the decision; the captured page is empty.
