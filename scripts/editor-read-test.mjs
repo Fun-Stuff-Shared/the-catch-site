@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, utimesSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -22,16 +23,17 @@ function site(body) {
 }
 function build(root, body) {
   const html = join(root, "dist/events/guns/2026-12-02-court-hears-case/index.html");
-  writeFileSync(html, `<html><body><main><h2>What happened</h2>${body}</main></body></html>`);
-  const later = new Date(Date.now() + 5000);
-  utimesSync(html, later, later);
+  const main = `<main><h2>What happened</h2>${body}`;
+  writeFileSync(html, `<html><body>${main}</main></body></html>`);
+  mkdirSync(join(root, ".story-build"), { recursive: true });
+  writeFileSync(join(root, `.story-build/${story}.inputs.json`), JSON.stringify({ inputs: {}, page: createHash("sha256").update(main).digest("hex") }));
 }
 function read(root, findings) {
   const out = py(root, `p = e.story_text("dist/events/guns/2026-12-02-court-hears-case/index.html"); print(e.digest(p)); open("checks/reads/${story}-editor-r1.txt", "w").write(p)`);
   const hash = out.stdout.trim();
   const blocks = findings.map(([kind, quote, disp], i) => `### E${i + 1} (question 2, ${kind}, impact 4)\n\nA problem.\n\n> ${quote}\n\nDisposition: ${disp}\n`).join("\n");
   writeFileSync(join(root, `checks/reads/${story}-editor-r1.json`), JSON.stringify(findings.map(([kind, quote], i) => ({ id: `E${i + 1}`, kind, quote }))));
-  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- must fix: ${findings.length}\n- page: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
+  writeFileSync(join(root, `checks/reads/${story}-editor-r1.md`), `# Editor read, round 1: ${story}\n\n- must fix: ${findings.length}\n- page: ${hash}\n- lead: ${hash}\n- read: now\n\n## Answers\n\n## Must fix\n\nIntro.\n\n${blocks}\n## Notes\n\n- N1 (question 1, impact 2): a side detail ("The court heard the case")\n`);
 }
 
 test("publish check: no read, open findings, unchanged fixed sentence and bare declines all fail", () => {
@@ -66,7 +68,34 @@ test("a page changed after the read fails until it is closed, and close records 
   const md = readFileSync(join(root, `checks/reads/${story}-editor-r1.md`), "utf8");
   assert.match(md, /^- closed: sha256:/m);
   assert.match(md, /\+The court heard the case on Tuesday morning, and three justices pressed the state\./);
+  assert.match(run(root, "check", story).stderr, /the lead has not read the page as it reads now/);
+  assert.equal(run(root, "lead", story, ...retell).status, 0);
   assert.equal(run(root, "check", story).status, 0);
+});
+
+const retell = ["The justices took up the gun case this week.", "A state wants its ban to stand.", "No ruling has come out so far."];
+
+test("the lead's read is three sentences of its own, only on a closed page, and is replaced by the next one", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p>");
+  const path = join(root, `checks/reads/${story}-editor-r1.md`);
+  read(root, [["gap", "heard the case", "declined: the next section covers it"]]);
+  assert.match(run(root, "lead", story, "read it").stderr, /three sentences/);
+  assert.match(run(root, "lead", story, "The court heard the case on Tuesday morning.", ...retell.slice(1)).stderr, /copied from the page/);
+  assert.equal(run(root, "lead", story, ...retell).status, 0);
+  assert.equal(run(root, "lead", story, "The justices heard the gun case on Tuesday.", ...retell.slice(1)).status, 0);
+  const md = readFileSync(path, "utf8");
+  assert.equal((md.match(/^- lead: /gm) ?? []).length, 1);
+  assert.equal((md.match(/^## Lead's retell$/gm) ?? []).length, 1);
+  assert.match(md, /1\. The justices heard the gun case on Tuesday\.\n/);
+  assert.equal(run(root, "check", story).status, 0);
+  build(root, "<p>The court heard the case on Tuesday morning, briefly.</p>");
+  assert.match(run(root, "lead", story, ...retell).stderr, /editor_read\.py close/);
+});
+
+test("the top is the headline, the dek and the first section, and nothing after it", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p><h2>The Catch</h2><p>The ban is older.</p>");
+  const out = py(root, `print(e.top_text("dist/events/guns/2026-12-02-court-hears-case/index.html"))`);
+  assert.equal(out.stdout.trim(), "What happened\nThe court heard the case on Tuesday morning.");
 });
 
 test("close refuses while a finding is open; a third round is refused", () => {
@@ -145,4 +174,37 @@ print(json.dumps(md))`);
   assert.deepEqual(flags, [true, true, true]);
   assert.match(md, /- N1 \(question 1, impact 2\): early note\n- N2 \(question 1, impact 2, over the must-fix limit\): must 12/);
   assert.match(md, /^- must fix: 12$/m);
+});
+
+test("the top and the whole page are read in one session, the top first and without tools, and a retry stays in it", () => {
+  const root = site("<p>The court heard the case on Tuesday morning.</p><h2>The Catch</h2><p>The ban is older than the case.</p>");
+  writeFileSync(join(root, `checks/manifests/${story}.json`), JSON.stringify({ story_type: "other", records: [] }));
+  const out = py(root, `import json, types
+calls = []
+def run(cmd, input=None, **kw):
+    if e.CLAUDE != cmd[0]:
+        return real(cmd, input=input, **kw)
+    calls.append({"args": cmd[1:], "prompt": input})
+    if "--session-id" in cmd:
+        reply = {} if len(calls) == 1 else {"event": "A hearing.", "retell": ["a", "b", "c"], "stuck": []}
+    else:
+        quotes = [] if len(calls) == 3 else ["court heard the case on Tuesday"]
+        reply = {"retell": [], "about": "", "answers": [{"q": n, "answer": "a", "quotes": quotes} for n in range(1, 60)]}
+    return types.SimpleNamespace(stdout=json.dumps(reply), stderr="", returncode=0)
+real, e.subprocess.run = e.subprocess.run, run
+e.run("${story}", 1)
+print(json.dumps(calls))`);
+  assert.equal(out.status, 0, out.stderr);
+  const calls = JSON.parse(out.stdout.trim().split("\n").at(-1));
+  const after = (call, flag) => call.args[call.args.indexOf(flag) + 1];
+  assert.equal(calls.length, 4);
+  const [failed, top, full, retry] = calls;
+  for (const call of [failed, top]) {
+    assert.doesNotMatch(call.prompt, /The ban is older/);
+    assert.equal(after(call, "--tools"), "");
+  }
+  assert.notEqual(after(failed, "--session-id"), after(top, "--session-id"));
+  for (const call of [full, retry]) assert.equal(after(call, "--resume"), after(top, "--session-id"));
+  assert.match(full.prompt, /The ban is older/);
+  assert.match(retry.prompt, /That answer was rejected for:/);
 });

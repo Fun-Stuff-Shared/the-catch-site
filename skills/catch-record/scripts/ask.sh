@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
-# usage: ask.sh <prompt-file> <answer-file> [--inline FILE | -f FILE]...
-# Sends the prompt, with each --inline file pasted after it and each -f file attached, at high effort to the model ChatGPT Web has selected
+# usage: ask.sh <prompt-file> <answer-file> [--effort medium|high] [--inline FILE | -f FILE]...
+# Sends the prompt, with each --inline file pasted after it and each -f file attached, at the given effort (high by default) to the model ChatGPT Web has selected
 # through the running Codex Web GPT launcher (the chatgpt-web-ask skill), and writes the answer.
 # One ask at a time across all sessions: the launcher holds five ChatGPT tabs, shared with
 # Codex bridge tasks. A failure reports whether ChatGPT got the message (submitted). Exit 3
@@ -9,7 +9,11 @@
 set -euo pipefail
 path=($HOME/.bun/bin $path)
 prompt=${1:A} answer=${2:A}; shift 2
-files=(); while (( $# )); do files+=($1 ${2:A}); shift 2; done
+files=() effort=high
+while (( $# )); do
+  if [[ $1 == --effort ]]; then effort=$2; else files+=($1 ${2:A}); fi
+  shift 2
+done
 checkout=/Volumes/4/GitHub/codex-chatgpt-web
 lock=/Volumes/4/tmp/chatgpt-web-ask.lock
 lock_timeout=${CATCH_ASK_LOCK_TIMEOUT:-1800}
@@ -42,7 +46,7 @@ print -r -- "pid=$$ host=$(hostname) user=$(id -un) command=${0:t}" > $lock/hold
 cd $checkout
 [[ $(git branch --show-current) == feat/ask ]] || { print "ask: $checkout is not on feat/ask" >&2; exit 2 }
 code=0
-bun run src/cli.ts ask --effort high --detach --json \
+bun run src/cli.ts ask --effort $effort --detach --json \
   --prompt-file $prompt $files > $answer.sent 2> $answer.log || code=$?
 [[ -s $answer.sent ]] || { print "ask: the launcher wrote nothing, so nothing reached ChatGPT (exit $code): $(<$answer.log)" >&2; exit 1 }
 run=$(python3 - $answer.sent <<'PY'

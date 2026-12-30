@@ -48,7 +48,7 @@ export function workEvidence(html) {
   for (const a of walk(main)) {
     if (a.tagName !== "a" || a.parentNode?.tagName !== "sup" || !/^#src-\d+$/.test(attr(a, "href") ?? "")) continue;
     let skip = false;
-    for (let n = a.parentNode; n && n !== main; n = n.parentNode) if (attr(n, "data-layer") === "proof" || attr(n, "id") === "records") skip = true;
+    for (let n = a.parentNode; n && n !== main; n = n.parentNode) if (["proof", "claims"].includes(attr(n, "data-layer")) || attr(n, "id") === "records") skip = true;
     if (skip) continue;
     const anchor = anchorFor(a, main);
     if (!anchor) continue;

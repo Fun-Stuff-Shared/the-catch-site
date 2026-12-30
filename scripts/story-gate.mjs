@@ -130,7 +130,7 @@ export function outletLinkFindings(html, rel, outletByUrl) {
 export function storyPageFindings(html, route, citationRecords, root) {
   const fail = [...layerFindings(html, route)];
   if (html.includes("mode-switcher")) {
-    for (const heading of emptyFactsSections(html)) fail.push(`${route}: "${heading}" is empty in Just the facts; cite its fact sentences one by one`);
+    for (const heading of emptyFactsSections(html)) fail.push(`${route}: "${heading}" is empty in Just the facts; cite its fact sentences one by one, or, when the page already lists every claim it cites, give its heading data-layer="narrative"`);
   }
   fail.push(...storyFindings(html, route));
   fail.push(...citationFindings(html, route, citationRecords, root));

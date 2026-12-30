@@ -33,9 +33,11 @@ export function renderFindings(html, route) {
 }
 
 // A section whose story view has prose but whose Just the facts view has only a figure, table or
-// strip: the facts reader gets numbers with none of the section's statements.
+// strip: the facts reader gets numbers with none of the section's statements. A claim is listed
+// once per page, so a section whose cited claims are all listed elsewhere is not one of these.
 export function visualOnlyFactsSections(main) {
   const flat = [];
+  const listed = new Set();
   (function visit(node, layers, visual) {
     if (attr(node, "id") === "records" || ["script", "style"].includes(node.tagName)) return;
     const layer = attr(node, "data-layer");
@@ -44,20 +46,26 @@ export function visualOnlyFactsSections(main) {
     const story = !inherited.some((l) => l === "proof" || l === "claims");
     const facts = !inherited.some((l) => l === "narrative" || l === "proof");
     if (/^h[23]$/.test(node.tagName ?? "")) { flat.push({ heading: normalize(text(node)), level: Number(node.tagName[1]), facts }); return; }
+    const cited = (attr(node, "data-claim") ?? "").split(" ").filter(Boolean);
+    if (inherited.includes("claims")) for (const id of cited) listed.add(id);
+    else if (cited.length && story && !facts) flat.push({ cited });
     if (node.nodeName === "#text" && normalize(node.value)) flat.push({ words: true, story, facts, visual: inVisual });
     for (const child of node.childNodes ?? []) visit(child, inherited, inVisual);
   })(main, [], false);
   const found = [];
   flat.forEach((item, i) => {
     if (!item.heading || !item.facts) return;
+    const cited = [];
     let prose = false, factsVisual = false, factsText = false;
     for (const next of flat.slice(i + 1)) {
       if (next.heading && next.level <= item.level) break;
+      if (next.cited) cited.push(...next.cited);
       if (!next.words) continue;
       prose ||= next.story && !next.visual && !next.facts;
       if (next.facts) { if (next.visual) factsVisual = true; else factsText = true; }
     }
-    if (prose && factsVisual && !factsText) found.push(item.heading);
+    const repeats = cited.length > 0 && cited.every((id) => listed.has(id));
+    if (prose && factsVisual && !factsText && !repeats) found.push(item.heading);
   });
   return found;
 }

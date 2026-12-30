@@ -24,12 +24,14 @@ test("story components render and validate citations without restructuring block
   });
   const fixture = join(project, "src/pages/cites-test.ts");
   const claim = {id: "reported-count", says: "Reported count.", evidence: [{record: "test-record", passage: "Exact passage"}, {record: "second-record", passage: "More evidence"}]};
-  const ledger = {story: "test--story", claims: [claim]};
+  const second = {id: "second-count", says: "Second count.", evidence: [{record: "second-record", passage: "Second passage"}]};
+  const finding = {id: "counts-differ", status: "finding", says: "The counts differ.", rests_on: [claim.id, second.id]};
+  const ledger = {story: "test--story", claims: [claim, second, finding]};
   const record = {id: "test-record", date: "2026-01-07"};
   const expectedDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${record.date}T12:00:00Z`));
   const event = ledger.story.replace("--", "/");
   for (const dir of ["src/pages", "src/components/story", "src/lib", "src/data", "checks/claims", "checks/manifests"]) await mkdir(join(project, dir), {recursive: true});
-  for (const file of ["src/components/story/OutletCheck.astro", "src/components/story/KpiStrip.astro", "src/components/Cite.astro", "src/lib/claims.mjs", "src/lib/record-manifests.mjs"]) await copyFile(join(root, file), join(project, file));
+  for (const file of ["src/components/story/OutletCheck.astro", "src/components/story/KpiStrip.astro", "src/components/Cite.astro", "src/components/Facts.astro", "src/lib/claims.mjs", "src/lib/record-manifests.mjs"]) await copyFile(join(root, file), join(project, file));
   await symlink(join(root, "node_modules"), join(project, "node_modules"), "dir");
   await writeFile(join(project, "package.json"), JSON.stringify({type: "module"}));
   await writeFile(join(project, "src/data/news-records.json"), JSON.stringify({records: []}));
@@ -45,11 +47,13 @@ test("story components render and validate citations without restructuring block
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import OutletCheck from '../components/story/OutletCheck.astro';
 import KpiStrip from '../components/story/KpiStrip.astro';
+import Facts from '../components/Facts.astro';
 export const prerender = false;
 export async function GET({ request }) {
   const q = new URL(request.url).searchParams;
   const cites = q.has('empty') ? [] : q.has('omit') ? undefined : q.has('source') ? [{s: q.has('undated') ? 'undated-record' : ${JSON.stringify(claim.evidence[0].record)}, passage: 'Exact passage'}] : [{c: q.has('invalid') ? 'missing-test-claim' : ${JSON.stringify(claim.id)}}];
   const container = await AstroContainer.create();
+  if (q.has('facts')) return new Response(await container.renderToString(Facts, {props: {c: q.get('facts')}, request: new Request('http://localhost/events/${event}/')}));
   const props = q.has('kpi') ? { kpis: [{value: '0', label: 'Count', cites}] } : {outlet: 'Test outlet', claim: 'Reported claim.', verdict: q.has('claim-only') ? undefined : q.has('record') ? 'The verdict. The record.' : 'The record.', folded: q.has('folded'), cites};
   try {
     const html = await container.renderToString(q.has('kpi') ? KpiStrip : OutletCheck, {props, slots: q.has('slot') ? {default: '<sup class="src-ref"><a href="#src-2" data-record-href="/records/undated-record/">2</a></sup>'} : {}, request: new Request('http://localhost/' + (q.has('source') ? 'fixture' : ${JSON.stringify(`events/${event}/`)}))});
@@ -64,8 +68,15 @@ export async function GET({ request }) {
   server.stdout.on("data", (data) => { logs += data; });
   server.stderr.on("data", (data) => { logs += data; });
   try {
-    for (let i = 0; !logs.includes(`localhost:${port}`) && server.exitCode === null && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+    for (let i = 0; !logs.includes(`localhost:${port}`) && server.exitCode === null && i < 600; i++) await new Promise((resolve) => setTimeout(resolve, 100));
     assert.ok(logs.includes(`localhost:${port}`), logs);
+    await t.test("a finding in Just the facts is listed as the claims under it, once each", async () => {
+      const html = await fetch(`${endpoint}?facts=${finding.id}+${claim.id}`).then((r) => r.text());
+      const rows = elements(parseFragment(html), "li");
+      assert.deepEqual(rows.map((row) => row.childNodes.find((n) => n.nodeName === "#text").value), [claim.says, second.says]);
+      assert.deepEqual(rows.map((row) => elements(row, "a").map((a) => a.attrs.find((x) => x.name === "data-claim").value)), [[claim.id, claim.id], [second.id]]);
+      assert.doesNotMatch(html, /The counts differ/);
+    });
     for (const variant of ["", "folded&", "kpi&"]) {
       await t.test(variant || "card", async () => {
         const response = await fetch(`${endpoint}?${variant}`);

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, utimesSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -11,6 +12,7 @@ function fixture(t, text, says = 'It cost $1,200.50 million on October 7, 2026 i
   const root = mkdtempSync(join(tmpdir(), 'prebind-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   function put(path, content, time = 1000) {
+    if (path.startsWith('dist/')) put(`.story-build/${story}.inputs.json`, JSON.stringify({ inputs: {}, page: createHash('sha256').update(content.replace('</main>', '')).digest('hex') }));
     const file = join(root, path);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, content);
@@ -22,7 +24,7 @@ function fixture(t, text, says = 'It cost $1,200.50 million on October 7, 2026 i
   put('record.txt', 'A payment of $999 million went to London.');
   mkdirSync(join(root, 'checks/reads'), { recursive: true });
   put('dist/events/example/story/index.html', `<main><p>${text}</p></main>`, 2000);
-  put('bin/claude', '#!/usr/bin/env python3\nfrom pathlib import Path\nPath("called").touch()\nprint("[]")\n');
+  put('bin/claude', '#!/usr/bin/env python3\nimport json, re, sys\nfrom pathlib import Path\nPath("called").touch()\nprint(json.dumps({"clear": [int(n) for n in re.findall(r"^B(\\d+)\\.", sys.stdin.read(), re.M)], "findings": []}))\n');
   chmodSync(join(root, 'bin/claude'), 0o755);
   const env = { ...process.env, HOME: root, GIT_CONFIG_GLOBAL: join(root, '.gitconfig'), PATH: `${root}/bin:${process.env.PATH}` };
   const run = (script = 'prebind.py', args = [], mode = 'all') => spawnSync('python3', [dir + script, story, ...args, ...(mode ? ['--lint', mode] : [])], { cwd: root, env, encoding: 'utf8' });
@@ -228,4 +230,13 @@ test('claim scope supports number and date', t => {
   const { run, put } = fixture(t, 'It took 47 hours on November 14, 2026.' + cite, 'It happened.');
   put(`checks/claims/${story}.json`, JSON.stringify({ claims: [{ id: 'c', says: 'It happened.', scope: '47 hours on 2026-11-14', status: 'fact', evidence: [] }] }));
   assert.equal(run('prebind.py', ['--strict']).status, 0);
+});
+
+test('a quote broken across lines in the passage, or cut with an ellipsis, is found by the shared rule; its order matters', (t) => {
+  const passage = 'The court said the addressee infor-\nmation was kept and later destroyed.';
+  for (const [quote, status] of [['the addressee information was kept', 0], ['the addressee information … later destroyed', 0], ['later destroyed … the addressee information', 1]]) {
+    const { run } = fixture(t, `It said "${quote}."${cite}`, 'It was kept.', passage);
+    const result = run('prebind.py', [], 'quotes');
+    assert.equal(/^- quotes: /m.test(result.stdout), status === 1, result.stdout + result.stderr);
+  }
 });

@@ -3,8 +3,13 @@ USAGE = """A story's claim ledger: checks/claims/<subject>--<slug>.json. Run fro
 
 check:   claims.py check <story>                         the ledger's shape, and every passage in its record
 arith:   claims.py arith <story> [--strict]              report deterministic arithmetic mismatches
-pack:    claims.py pack <story> <pack.md> <records.md>   the claims not yet held, for the claim check
-hold:    claims.py hold <story> <pack.md>                record the packed claims as held (CLAIMS HOLD)
+pack:    claims.py pack <story> <pack.md> <records.md>   the claims not yet held, for the claim check; a claim that
+                                                         failed two rounds waits for the lead until its words change
+hold:    claims.py hold <story> <pack.md> <answer.md>    record every packed claim the answer lists as HELD; exits 2
+                                                         when the answer does not account for every packed claim
+rule:    claims.py rule <story> <claim id | block hash> "<reason>"
+                                                         the lead's ruling that a claim, or a page block, stands against
+                                                         the check's finding; verify prints it
 blocks:  claims.py blocks <story>                        the built page's blocks and the claims each cites (JSON lines)
 migrate-bound: claims.py migrate-bound <story>           preserve legacy bind passes with current block hashes
 verify:  claims.py verify <story>                        every claim the page cites is held, every block that cites one is bound
@@ -24,7 +29,7 @@ A ledger is {"story": "<story>", "claims": [claim, ...]}. A claim:
                                          the record's own status and scope in the words
    "short": "France: could add 2 million barrels",
                                          optional: the claim as a table cell or timeline label
-   "status": "may",                      fact | said | plans | may | expected | alleged
+   "status": "may",                      fact | said | plans | may | expected | alleged | finding
    "by": "France's energy ministry",     who says it; required for said and alleged
    "scope": "as of October 7",           optional: what the claim holds for (one meeting, the
                                          referrals made public, as of a date)
@@ -33,6 +38,13 @@ A ledger is {"story": "<story>", "claims": [claim, ...]}. A claim:
                                          or did not do); empty for background
    "evidence": [{"record": "politico-eu-france-germany-2026-10-07",
                  "passage": "France on Wednesday signaled it could release 2 million barrels"}]}
+
+A finding is the Catch's own conclusion. It cites no passage; it names the claims it rests on, and holds only
+when they do:
+
+  {"id": "rain-does-not-fit", "status": "finding", "load": ["spine"],
+   "says": "The rain that fell does not account for the flood.",
+   "rests_on": ["rain-40mm", "dam-opened-0400"]}
 """
 
 import hashlib
@@ -45,10 +57,14 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-STATUSES = {"fact", "said", "plans", "may", "expected", "alleged"}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quotes
+
+STATUSES = {"fact", "said", "plans", "may", "expected", "alleged", "finding"}
 LOADS = {"spine", "catch", "figure", "person"}
 ATTRIBUTED = {"said", "alleged"}
 HASHED = ("says", "short", "status", "by", "scope", "load", "evidence")
+ROUNDS = 2
 
 
 def ledger_path(story):
@@ -63,6 +79,19 @@ def bound_path(story):
     return Path("checks/reads") / f"{story}-bound.json"
 
 
+def failed_path(story):
+    """For each claim, the rounds it has failed since it last held and the hash of the words that failed last."""
+    return Path("checks/reads") / f"{story}-claims-failed.json"
+
+
+def rulings_path(story):
+    return Path("checks/reads") / f"{story}-rulings.json"
+
+
+def findings_path(story):
+    return Path("checks/reads") / f"{story}-findings.json"
+
+
 def page_path(story):
     subject, slug = story.split("--", 1)
     return Path("dist/events") / subject / slug / "index.html"
@@ -72,13 +101,40 @@ def read_json(path, default=None):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+
+
+def is_finding(claim):
+    return claim.get("status") == "finding"
+
+
+def read_ledger(story):
+    """The ledger, with each finding carrying the evidence and hashes of the claims it rests on."""
+    ledger = read_json(ledger_path(story))
+    if ledger is None:
+        return None
+    by_id = {c.get("id"): c for c in ledger.get("claims", [])}
+    for c in by_id.values():
+        if is_finding(c) and not c.get("evidence"):
+            bases = [by_id[b] for b in c.get("rests_on") or [] if b in by_id and not is_finding(by_id[b])]
+            every = [e for b in bases for e in b.get("evidence") or []]
+            c["evidence"] = [e for i, e in enumerate(every) if e not in every[:i]]
+            c["bases"] = {b["id"]: claim_hash(b) for b in bases}
+    return ledger
+
+
 def claim_hash(claim):
-    body = json.dumps({k: claim.get(k) for k in HASHED}, sort_keys=True, ensure_ascii=False)
+    judged = {k: claim.get(k) for k in HASHED}
+    if is_finding(claim):
+        judged["bases"] = claim.get("bases")
+    body = json.dumps(judged, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(body.encode()).hexdigest()[:16]
 
 
 def strict(claim):
-    return bool(claim.get("load"))
+    return bool(claim.get("load")) or is_finding(claim)
 
 
 def bind_claim_hash(claim):
@@ -86,10 +142,6 @@ def bind_claim_hash(claim):
     judged["strict"] = strict(claim)
     body = json.dumps(judged, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(body.encode()).hexdigest()[:16]
-
-
-def loose(passage):
-    return re.compile(r"\s+".join(map(re.escape, passage.split())))
 
 
 def pull_saved(records):
@@ -110,10 +162,11 @@ def record_texts(story):
 
 
 def problems(story):
-    ledger = read_json(ledger_path(story))
-    if ledger is None:
+    raw = read_json(ledger_path(story))
+    if raw is None:
         return [f"no ledger at {ledger_path(story)}"], None
-    found = []
+    found = finding_problems(raw.get("claims", []))
+    ledger = read_ledger(story)
     if ledger.get("story") != story:
         found.append(f'ledger "story" is {ledger.get("story")!r}, not {story!r}')
     _, texts = record_texts(story)
@@ -139,15 +192,36 @@ def problems(story):
         if not set(c.get("load", [])) <= LOADS:
             found.append(f"{where}: load may hold only {', '.join(sorted(LOADS))}")
         evidence = c.get("evidence") or []
-        if not evidence:
+        if not evidence and not is_finding(c):
             found.append(f"{where}: no evidence")
         for e in evidence:
             rid, passage = e.get("record"), e.get("passage") or ""
             if rid not in texts:
                 found.append(f"{where}: {rid} is not an admitted record")
-            elif not passage.strip() or not loose(passage).search(texts[rid]):
+            elif not quotes.locate(texts[rid], passage):
                 found.append(f'{where}: "{passage}" not in {rid}')
     return found, ledger
+
+
+def finding_problems(claims):
+    found = []
+    by_id = {c.get("id"): c for c in claims}
+    for c in claims:
+        where = f"claim {c.get('id') or '(no id)'}"
+        if not is_finding(c):
+            if c.get("rests_on"):
+                found.append(f"{where}: only a finding rests on other claims; a {c.get('status')} claim cites evidence")
+            continue
+        if c.get("evidence") or c.get("by"):
+            found.append(f"{where}: a finding is the Catch's own; it names claims in rests_on, with no evidence or by")
+        if not c.get("rests_on"):
+            found.append(f"{where}: a finding names the claims it rests on in rests_on")
+        for b in c.get("rests_on") or []:
+            if b not in by_id:
+                found.append(f"{where}: rests on {b}, which is not in the ledger")
+            elif is_finding(by_id[b]):
+                found.append(f"{where}: rests on {b}, itself a finding; name the claims under it")
+    return found
 
 
 def check(story):
@@ -159,20 +233,38 @@ def check(story):
     return not found
 
 
+def to_check(story, claims):
+    """The claims to send, and the ones that wait: (claim, why)."""
+    held, failed = read_json(held_path(story), {}), read_json(failed_path(story), {})
+    unheld = [c for c in claims if held.get(c["id"]) != claim_hash(c)]
+    waiting = [(c, f"failed {failed[c['id']]['rounds']} rounds, the last as it reads now; the lead rules on it, or it is reworded or dropped")
+               for c in unheld if c["id"] in failed and failed[c["id"]]["rounds"] >= ROUNDS and failed[c["id"]]["hash"] == claim_hash(c)]
+    stuck = {c["id"] for c, _ in waiting}
+    for c in unheld:
+        if is_finding(c) and c["id"] not in stuck and (on := stuck & set(c["rests_on"])):
+            waiting.append((c, f"rests on {', '.join(sorted(on))}"))
+    stuck = {c["id"] for c, _ in waiting}
+    todo = [c for c in unheld if c["id"] not in stuck]
+    seen = set(held) | set(failed)
+    return todo, waiting, "medium" if todo and all(c["id"] in seen for c in todo) else "high"
+
+
 def pack(story, out, records_out):
     found, ledger = problems(story)
     if found or ledger is None:
         sys.exit(f"the ledger has failures; run claims.py check {story}")
-    held = read_json(held_path(story), {})
-    todo = [c for c in ledger["claims"] if held.get(c["id"]) != claim_hash(c)]
+    todo, waiting, effort = to_check(story, ledger["claims"])
     records, texts = record_texts(story)
+    by_id = {c["id"]: c for c in ledger["claims"]}
+    numbered = {c["id"]: f"C{i}" for i, c in enumerate(todo, 1)}
     lines, used = [], {}
-    for i, c in enumerate(todo, 1):
-        status = c["status"] + (f" (by {c['by']})" if c.get("by") else "")
-        lines += [f"C{i}. [{c['id']}] {c['says']}",
-                  f"    status: {status}; scope: {c.get('scope') or 'as stated'}; checked {'strictly' if strict(c) else 'for a reader’s takeaway'}"]
+    for c in todo:
+        lines += [f"{numbered[c['id']]}. [{c['id']}] {c['says']}",
+                  f"    status: {status_line(c)}; scope: {c.get('scope') or 'as stated'}; checked {'strictly' if strict(c) else 'for a reader’s takeaway'}"]
         if c.get("short"):
             lines.append(f"    short form: {c['short']}")
+        for b in c.get("rests_on") or []:
+            lines.append(f"    rests on {numbered.get(b, 'a claim that already held')}: [{b}] {by_id[b]['says']} (status: {status_line(by_id[b])})")
         for e in c["evidence"]:
             used.setdefault(e["record"], None)
             lines.append(f"    evidence: RECORD {e['record']}: {e['passage']}")
@@ -181,16 +273,87 @@ def pack(story, out, records_out):
     Path(records_out).write_text("".join(
         f"===== RECORD {rid}: {records[rid].get('publisher')}, {records[rid].get('date')}, {records[rid].get('title')} =====\n\n"
         f"{texts[rid].strip()}\n\n===== END RECORD {rid} =====\n\n" for rid in used))
-    print(f"{out}: {len(todo)} claims; {records_out}: {len(used)} records")
+    print(f"{out}: {len(todo)} claims; {records_out}: {len(used)} records; effort {effort}")
+    for c, why in waiting:
+        print(f"claim {c['id']} not sent: {why}", file=sys.stderr)
     return len(todo)
 
 
-def hold(story, packed):
-    held = read_json(held_path(story), {})
-    held.update(json.loads(Path(packed + ".ids.json").read_text()))
-    held_path(story).parent.mkdir(parents=True, exist_ok=True)
-    held_path(story).write_text(json.dumps(dict(sorted(held.items())), indent=2) + "\n")
-    print(f"{held_path(story)}: {len(held)} claims held")
+def status_line(claim):
+    return claim["status"] + (f" (by {claim['by']})" if claim.get("by") else "")
+
+
+def not_held(answer, n):
+    """The numbers of the claims an answer refuses, or None unless its HELD and NOT HELD lines name each of the n
+    claims once and its verdict agrees. A claim it writes a finding on counts as refused even when HELD names it."""
+    lines = [line.strip().strip("`*").strip() for line in answer.splitlines() if line.strip()]
+    if len(lines) < 3:
+        return None
+    listed = [re.fullmatch(rf"{label}: (none|C\d+(?:, ?C\d+)*)", line) for label, line in (("HELD", lines[-3]), ("NOT HELD", lines[-2]))]
+    if not all(listed):
+        return None
+    kept, refused = ([int(x) for x in re.findall(r"\d+", m.group(1))] for m in listed)
+    if sorted(kept + refused) != list(range(1, n + 1)) or lines[-1] != ("CLAIMS DO NOT HOLD" if refused else "CLAIMS HOLD"):
+        return None
+    written = {int(m.group(1)) for line in lines[:-3] if (m := re.match(r"\W*C(\d+)\b", line))}
+    return set(refused) | (written & set(kept))
+
+
+def hold(story, packed, answer):
+    sent = json.loads(Path(packed + ".ids.json").read_text())
+    refused = not_held(Path(answer).read_text(), len(sent))
+    if refused is None:
+        return False
+    names = list(sent)
+    lost = {names[i - 1] for i in refused}
+    held, failed = read_json(held_path(story), {}), read_json(failed_path(story), {})
+    ledger = read_ledger(story) or {"claims": []}
+    by_id = {c["id"]: c for c in ledger["claims"]}
+    passed = {cid: h for cid, h in sent.items() if cid not in lost}
+    held.update({cid: h for cid, h in passed.items() if not is_finding(by_id.get(cid, {}))})
+    waits = {cid: under for cid in passed if is_finding(by_id.get(cid, {}))
+             and (under := [b for b in by_id[cid]["rests_on"] if held.get(b) != claim_hash(by_id[b])])}
+    held.update({cid: h for cid, h in passed.items() if cid not in waits})
+    for cid in passed:
+        failed.pop(cid, None)
+    for cid in lost:
+        failed[cid] = {"rounds": failed.get(cid, {}).get("rounds", 0) + 1, "hash": sent[cid]}
+    write_json(held_path(story), dict(sorted(held.items())))
+    write_json(failed_path(story), dict(sorted(failed.items())))
+    print(f"{len(passed) - len(waits)} of {len(sent)} claims held")
+    for cid in (c for c in names if c in lost):
+        print(f"  not held: {cid}" + ("; it has failed twice, so the lead rules on it unless its words change" if failed[cid]["rounds"] >= ROUNDS else ""))
+    for cid, under in waits.items():
+        print(f"  not held: {cid}; it rests on {', '.join(under)}")
+    return True
+
+
+def rule(story, target, reason):
+    if len(reason.split()) < 4:
+        sys.exit("a ruling gives its reason in a sentence")
+    rulings = read_json(rulings_path(story), [])
+    failed, findings = read_json(failed_path(story), {}), read_json(findings_path(story), {})
+    if target in failed:
+        claim = next((c for c in (read_ledger(story) or {"claims": []})["claims"] if c["id"] == target), None)
+        if claim is None:
+            sys.exit(f"claim {target} is not in the ledger")
+        if failed[target]["hash"] != claim_hash(claim):
+            sys.exit(f"claim {target} has changed since the claim check refused it; check it again before ruling")
+        held = read_json(held_path(story), {})
+        if is_finding(claim) and any(held.get(b) != h for b, h in claim["bases"].items()):
+            sys.exit(f"claim {target} rests on a claim that has not held")
+        write_json(held_path(story), dict(sorted({**held, target: claim_hash(claim)}.items())))
+        write_json(failed_path(story), {cid: f for cid, f in failed.items() if cid != target})
+        entry = {"check": "claims", "id": target, "hash": claim_hash(claim), "says": claim["says"], "reason": reason}
+    elif target in findings:
+        bound = set(read_json(bound_path(story), []))
+        write_json(bound_path(story), sorted(bound | {target}))
+        entry = {"check": "bind", "hash": target, "says": findings[target]["text"],
+                 "found": [f["problem"] for f in findings[target]["findings"]], "reason": reason}
+    else:
+        sys.exit(f"{target} has no open finding: name a claim the claim check refused, or a block hash from the bind report")
+    write_json(rulings_path(story), [*(e for e in rulings if e["hash"] != entry["hash"]), entry])
+    print(f"{rulings_path(story)}: {target} stands: {reason}")
 
 
 BLOCK = {"div", "p", "li", "h1", "h2", "h3", "figcaption", "tr", "dt", "dd", "blockquote"}
@@ -201,7 +364,7 @@ class Blocks(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.main = self.skip = self.done = 0
-        self.stack, self.open, self.blocks = [], [], []
+        self.stack, self.open, self.blocks, self.listed = [], [], [], []
 
     def handle_starttag(self, tag, attrs):
         if tag in {"br", "img", "hr", "input", "meta", "link", "wbr"}:
@@ -218,6 +381,8 @@ class Blocks(HTMLParser):
         if tag == "main":
             self.main += 1
         live = self.main and not self.skip and not self.done
+        if self.main and a.get("data-passage") is not None:
+            self.listed.extend((a.get("data-claim") or "").split())
         if tag == "a" and a.get("data-passage") is not None and live and self.open:
             self.open[-1]["claims"].extend((a.get("data-claim") or "").split())
             if len(self.stack) > 1 and self.stack[-2][0] == "sup":
@@ -248,8 +413,15 @@ class Blocks(HTMLParser):
             self.open[-1]["text"].append(data)
 
 
+def page_claims(story):
+    """Every claim the page cites, in any view: Just the facts can list claims no story sentence cites."""
+    p = Blocks()
+    p.feed(page_path(story).read_text(encoding="utf-8"))
+    return dict.fromkeys(p.listed)
+
+
 def blocks(story):
-    ledger = read_json(ledger_path(story))
+    ledger = read_ledger(story)
     if ledger is None:
         sys.exit(f"no ledger at {ledger_path(story)}")
     by_id = {c["id"]: c for c in ledger["claims"]}
@@ -284,13 +456,19 @@ def verify(story):
     held = read_json(held_path(story), {})
     bound = set(read_json(bound_path(story), []))
     page = blocks(story)
-    cited = {c["id"]: c for b in page for c in b["claims"]}
+    by_id = {c["id"]: c for c in read_ledger(story)["claims"]}
+    cited = {c["id"]: c for b in page for c in b["claims"]} | {cid: by_id[cid] for cid in page_claims(story)}
+    cited |= {b: by_id[b] for c in list(cited.values()) for b in c.get("rests_on") or []}
     unheld = [cid for cid, c in cited.items() if held.get(cid) != claim_hash(c)]
     unbound = [b["text"][:80] for b in page if bindable(b) and b["hash"] not in bound]
     for cid in unheld:
         print(f"FAIL claim {cid} is cited on the page but has not held in the claim check")
     for t in unbound:
         print(f'FAIL block "{t}..." has not passed the bind check as it reads now')
+    now = {claim_hash(c) for c in cited.values()} | {b["hash"] for b in page}
+    for e in read_json(rulings_path(story), []):
+        if e["hash"] in now:
+            print(f"ruled by the lead ({e['check']}): \"{e['says']}\": {e['reason']}")
     print(f"{len(cited)} claims cited, {len(unheld)} not held; {sum(1 for b in page if bindable(b))} blocks to bind, {len(unbound)} not bound")
     return ok and not unheld and not unbound
 
@@ -451,7 +629,7 @@ def lowercase_words(texts):
 
 
 def lint(story):
-    ledger = read_json(ledger_path(story))
+    ledger = read_ledger(story)
     if ledger is None:
         print(f"FAIL no ledger at {ledger_path(story)}")
         return False
@@ -468,23 +646,6 @@ def lint(story):
             print(f"    says:  {c.get('says', '')}")
     print(f"{len(shorts)} short forms, {failed} state more than their claim")
     return True
-
-
-QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "‚": "'", "\u00a0": " "})
-
-
-def folded(text):
-    """The text case- and quote-folded with whitespace runs as one space, and each character's offset in the original."""
-    out, where = [], []
-    for i, ch in enumerate(text):
-        if ch.isspace():
-            if out and out[-1] == " ":
-                continue
-            ch = " "
-        for c in ch.translate(QUOTES).lower():
-            out.append(c)
-            where.append(i)
-    return "".join(out), where
 
 
 ABBREVIATIONS = {"jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "mr", "mrs", "ms", "dr", "st", "sen", "rep", "gov", "gen", "lt", "sgt", "no", "vs", "inc", "co", "jr", "mont"}
@@ -505,24 +666,18 @@ def find(story, text, only=None):
     whitespace), else the record sentences sharing most of its words. Each passage is the saved text's own bytes."""
     _, texts = record_texts(story)
     texts = {rid: t for rid, t in texts.items() if not only or rid == only}
-    needle = " ".join(text.translate(QUOTES).lower().split())
-    exact = []
-    for rid, t in texts.items():
-        hay, where = folded(t)
-        start = hay.find(needle) if needle else -1
-        while start >= 0:
-            exact.append({"record": rid, "passage": t[where[start]:where[start + len(needle) - 1] + 1],
-                          "at": where[start], "match": "exact"})
-            start = hay.find(needle, start + 1)
+    exact = [{"record": rid, "passage": m[0], "at": m.start(), "match": "exact"}
+             for rid, t in texts.items() if quotes.fold(text) for m in quotes.pattern(text, ignore_case=True).finditer(t)]
     if exact:
         return exact
+    needle = quotes.fold(text).lower()
     want = {w for w in re.findall(r"\w+", needle) if len(w) > 2}
     near = []
     for rid, t in texts.items():
         start = 0
         for end in [*sentence_ends(t), len(t)]:
             s = t[start:end]
-            got = {w for w in re.findall(r"\w+", s.translate(QUOTES).lower())}
+            got = {w for w in re.findall(r"\w+", quotes.fold(s).lower())}
             score = len(want & got) / len(want) if want else 0
             if score >= 0.5 and s.strip():
                 lead = len(s) - len(s.lstrip())
@@ -674,7 +829,7 @@ if __name__ == "__main__":
                 raise ImportError("arith.py could not be loaded")
             arith = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(arith)
-            mismatches = arith.report(read_json(ledger_path(a[1])), *record_texts(a[1]))
+            mismatches = arith.report(read_ledger(a[1]), *record_texts(a[1]))
         except Exception as exc:  # noqa: BLE001 - any pre-check failure is reported, not raised
             error = " ".join(str(exc).splitlines())
             print(f"arith pre-check failed: {type(exc).__name__}: {error}", file=sys.stderr)
@@ -684,8 +839,10 @@ if __name__ == "__main__":
         sys.exit(0 if check(a[1]) else 1)
     elif len(a) == 4 and a[0] == "pack":
         pack(*a[1:])
-    elif len(a) == 3 and a[0] == "hold":
-        hold(a[1], a[2])
+    elif len(a) == 4 and a[0] == "hold":
+        sys.exit(0 if hold(*a[1:]) else 2)
+    elif len(a) == 4 and a[0] == "rule":
+        rule(*a[1:])
     elif len(a) == 2 and a[0] == "blocks":
         for b in blocks(a[1]):
             print(json.dumps(b, ensure_ascii=False))

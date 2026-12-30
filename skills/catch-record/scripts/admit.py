@@ -12,13 +12,16 @@ Run from the worktree root. A spec is one record:
                                                matches exactly one article in the run
    "title": "...", "publisher": "...",
    "date": "YYYY-MM-DD",                       the date printed on the source
-   "quote": "...",                             byte-exact in the text
-   "passages": ["...", "..."],                 whitespace-tolerant; every fact the brief uses
+   "quote": "...",                             in the text; saved as the text has it
+   "passages": ["...", "..."],                 every fact the brief uses
    "about": "what the record is, in a phrase",
    "group": "primary" | "official" | "coverage",
    "label": "how the records list names it", "meta": " · published YYYY-MM-DD",
    "usage": "what the story uses it for",
    "dehyphenate": true}                        optional: rejoin words broken across PDF lines
+
+The saved text of a captured page is its article text, then the page's tables one row a line,
+"| Yes | 51 |".
 
 A source capture cannot fetch (a post read with bird, an image OCR'd with Mistral) is
 admitted from local files instead of "run" and "url":
@@ -34,7 +37,8 @@ each, <path>.sha256, and the files themselves are gitignored (scripts/sources-r2
 them back anywhere). check verifies every record (pin exists, hashes recompute, quote present,
 registry route) and every brief citation,
 written [record-id: "passage"] or, when the passage holds straight double quotes,
-[record-id: “passage”], against that record's text. Exit 1 on any failure.
+[record-id: “passage”], against that record's text; a citation it cannot read is a failure.
+Quote-mark style and line wraps do not matter (quotes.py). Exit 1 on any failure.
 """
 
 import datetime
@@ -46,9 +50,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quotes
+
 WT = Path.cwd()
 RUNS = Path(os.environ.get("CAPTURE_RUNS", "/Volumes/4/CF/capture/runs"))
-CITE = re.compile(r'\[([a-z0-9-]+): (?:"([^"]+)"|“([^”]+)”)\]')
+CITE = re.compile(r'\[([a-z0-9-]+): (?:"((?:\\.|[^"\\])+)"|“([^”]+)”)\]')
+OPEN_CITE = re.compile(r'\[([a-z0-9-]+): ["“].{0,60}')
 
 
 def sha(b):
@@ -65,10 +73,6 @@ def sources(command, paths):
 
 def pointed(path):
     return bool(path) and (WT / f"{path}.sha256").exists()
-
-
-def loose(q):
-    return re.compile(r"\s+".join(map(re.escape, q.split())))
 
 
 def paths(story):
@@ -99,12 +103,32 @@ def receipt(run, url):
     raise LookupError(f"{url} matches {len(hits)} articles in {run}; give the full url:\n  " + "\n  ".join(list(hits)[:10]))
 
 
+# A number keeps its sign, currency, bracket, decimals and percent: "-51", "(51)", "5.1" and "51%" are not "51".
+TABLE_WORD = re.compile(r"(?<!\w)[-−–+($€£<>≤≥~]+\d+(?:[.,]\d+)*%?|\d+(?:[.,]\d+)*%?|[^\W\d]+")
+
+
+def table_words(text):
+    return f" {' '.join(w.replace('−', '-').replace('–', '-') for w in TABLE_WORD.findall(text))} "
+
+
+def with_tables(text, markdown):
+    """The text plus each table of the page's markdown copy with a row the text lacks: capture's text leaves
+    tables out."""
+    words = table_words(text)
+    kept = []
+    for block in re.findall(r"(?:^\|.*\n?)+", markdown, re.MULTILINE):
+        rows = [row for row in block.splitlines() if re.search(r"\w", row)]
+        if any(table_words(row) not in words for row in rows):
+            kept.append("\n".join(rows))
+    return "\n\n".join([text.rstrip("\n"), *kept]) + "\n" if kept else text
+
+
 def prepare(s, subject):
     i = s.get("id", "?")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", i):
         return None, f"{i}: id is not a lowercase slug"
     try:
-        if datetime.date.fromisoformat(s["date"]) > datetime.datetime.now(datetime.UTC).date():
+        if datetime.date.fromisoformat(s["date"]) > datetime.datetime.now(datetime.timezone.utc).date():
             return None, f"{i}: date {s['date']} is in the future"
     except (KeyError, ValueError):
         return None, f"{i}: date must be YYYY-MM-DD"
@@ -131,6 +155,8 @@ def prepare(s, subject):
             return None, f"{i}: {e}"
         raw = (RUNS / s["run"] / rc["raw_path"]).read_bytes()
         text = (RUNS / s["run"] / rc["text_path"]).read_text()
+        if rc.get("md_path") and (RUNS / s["run"] / rc["md_path"]).is_file():
+            text = with_tables(text, (RUNS / s["run"] / rc["md_path"]).read_text())
         pinned = dest / f"{i}.{'pdf' if raw[:5] == b'%PDF-' else 'html'}"
         cap = {"capture_run": s["run"], "capture_raw_sha256": rc.get("raw_sha256") or sha(raw),
                "captured_at": rc.get("completed_at")}
@@ -140,14 +166,15 @@ def prepare(s, subject):
     if s.get("dehyphenate"):
         text = re.sub(r"(\w)-\n\s*(\w)", r"\1\2", text)
         status = status or "the text sibling rejoins words broken across lines with a hyphen"
-    if s["quote"] not in text:
-        return None, f"{i}: quote not byte-exact: {s['quote']}"
-    missing = [p for p in s.get("passages", []) if not loose(p).search(text)]
+    quote = quotes.locate(text, s["quote"])
+    if not quote:
+        return None, f"{i}: quote not in the text: {s['quote']}"
+    missing = [p for p in s.get("passages", []) if not quotes.locate(text, p)]
     if missing:
         return None, f"{i}: passages not found: {missing}"
     rec = {"id": i, "title": s["title"], "publisher": s["publisher"], "date": s["date"], "url": url,
            "pinned_path": str(pinned.relative_to(WT)), "text_path": str((dest / f"{i}.txt").relative_to(WT)),
-           "pinned_sha256": sha(raw), "text_sha256": sha(text.encode()), "quote": s["quote"], "quote_span_check": "byte_exact",
+           "pinned_sha256": sha(raw), "text_sha256": sha(text.encode()), "quote": quote[0], "quote_span_check": "byte_exact",
            "about": s["about"], **cap}
     if status:
         rec["capture_status"] = status
@@ -213,12 +240,18 @@ def check(story):
             fails.append(f"{r['id']}: no capture_run and no capture_status")
     cites = 0
     if brief.exists():
-        for rid, straight, curly in CITE.findall(brief.read_text()):
-            passage = straight or curly
+        body = brief.read_text()
+        read = {}
+        for cite in CITE.finditer(body):
+            read[cite.start()] = cite[1], cite[2].replace('\\"', '"') if cite[2] else cite[3]
+        for cite in OPEN_CITE.finditer(body):
+            if cite.start() not in read:
+                fails.append(f'brief: cannot read the citation {cite[0]}…; write [record-id: “passage”], one passage to a bracket')
+        for rid, passage in read.values():
             cites += 1
             if rid not in texts:
                 fails.append(f"brief cites {rid}, which is not an admitted record")
-            elif not loose(passage).search(texts[rid]):
+            elif not quotes.locate(texts[rid], passage):
                 fails.append(f'brief: "{passage}" not in {rid}')
     else:
         fails.append(f"no brief at {brief.relative_to(WT)}")

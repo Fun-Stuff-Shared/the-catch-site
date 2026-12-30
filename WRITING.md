@@ -31,10 +31,10 @@ committee's books, a ballot listing) is not story; it is marked `detail` on its
 `SourcedBlock` and appears in Just the facts and Show the work, where the reader who wants
 the document finds it in the open, never collapsed. Show the work adds the proof.
 
-A page is never finished. Records arrive after publication (a transcript, a roll call, a
-later filing); each one is folded in the same day it is captured, the claim it bears on is
-re-checked, and the What happened next section carries the dated addition. A record not
-yet held is a to-do with an owner and a date, not a state.
+A published story is finished. Records that arrive later (a transcript, a roll call, a
+later filing) make a new story that links to it. A page is updated in place only while
+it is marked developing. A mistake fixed the same day needs no notice; a later change of
+fact carries a dated line saying what changed.
 
 ## One voice per layer
 
@@ -48,10 +48,11 @@ layer keeps its own register and never borrows the others':
   reason: fewer people working or looking" is a fact; the participation
   numbers are the reason). No adjective of size or speed unless computed
   ("largest since March 2020", never "massive").
-- **Narrative layer.** The explainer voice. It teaches mechanisms (two
-  surveys, seasonal adjustment), builds the arc, and says what the numbers
-  mean for the people in them. It may carry judgment only when the fact layer
-  underneath supports it, and it never speaks in the first person or about its own
+- **Narrative layer.** The explainer voice. It teaches mechanisms (two surveys, seasonal
+  adjustment), builds the arc, and says what the numbers mean for the people in them. It
+  has a view: the one the record supports, told the way a reporter who has read
+  everything would tell it, not a dry list of what each party said. Its judgments rest
+  on the fact layer underneath, and it never speaks in the first person or about its own
   method; an absent cause is stated as the record's silence ("the release gives no
   cause"), never as the page's refusal.
 - **Proof layer.** Auditor register, unapologetic. Verbatim quotes, series
@@ -87,12 +88,16 @@ shrank, not because more people found work" contrasts two measured series.
 The rhetorical flip ("this isn't X, it's Y") that sets up a strawman to
 knock down is banned; state the real thing directly.
 
-## Causes are quoted or absent
+## Causes are quoted, found or absent
 
-We never author a cause. A cause appears on the page only as a quote from a
-record (with its author named) or not at all, and the absence is said plainly
-("the release gives no cause for the figure"). When an outlet authors a cause the record does not contain, that gap
-is itself reportable, attributed to the outlet.
+A cause appears on the page in one of three ways. It is somebody's, with their name on
+it ("the ministry blames the rain"). Or it is ours: the record supports it, the other
+serious explanations were tested and ruled out, and the page says it plainly with the
+facts it rests on ("the rain that fell does not account for the flood"). Or nobody can
+say, and the page says that ("the release gives no cause for the figure"). We never
+guess at a cause, and we never hide one the record shows behind "critics say". When an
+outlet authors a cause the record does not contain, that gap is itself reportable,
+attributed to the outlet.
 
 ## No template skeletons
 

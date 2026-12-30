@@ -7,6 +7,7 @@ import { REQUIRED_STEPS, recordManifestFindings, layerFindings, citationFindings
 import { emptyFactsSections, checkAuthoredSections } from './check-state-pages.mjs';
 import { storyFindings } from './story-copy-rules.mjs';
 import { sourceContext } from '../src/lib/evidence-context.mjs';
+import { claimEvidence } from '../src/lib/claims.mjs';
 
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 function* walk(node) { yield node; for (const child of node.childNodes ?? []) yield* walk(child); }
@@ -110,7 +111,7 @@ export function articleHtmlFindings(page, html, root, dist = join(root, 'dist'))
     const claimPassages = [];
     for (const id of claimIds) {
       const claim = claims?.find(c => c.id === id);
-      const evidence = claim?.evidence?.filter(e => e.record === record.id) ?? [];
+      const evidence = claim ? claimEvidence(claims, claim).filter(e => e.record === record.id) : [];
       claimPassages.push(...evidence.map(e => normalize(e.passage)));
       if (!evidence.some(e => passages.some(p => normalize(p) === normalize(e.passage)))) fail.push(`${route}: claim ${id} has no matching passage in cited record ${record.id}`);
     }

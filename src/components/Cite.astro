@@ -16,6 +16,6 @@ const cites = evidence.map((e) => {
 });
 // Attribute values are escaped here, including < and >, which Astro leaves raw: the build's regex passes over the HTML stop at a raw > inside an attribute.
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const html = cites.map((e) => `<sup class="src-ref"><a href="#src-${e.n}" data-record-href="/records/${esc(e.record)}/"${e.passage == null ? "" : ` data-passage="${esc(e.passage)}"`}${c == null ? "" : ` data-claim="${esc(c)}"`} aria-label="Source ${e.n}: read the evidence">${e.n}</a></sup>`).join("");
+const html = cites.map((e) => `<sup class="src-ref"><a href="#src-${e.n}" data-record-href="/records/${esc(e.record)}/"${e.passage == null ? "" : ` data-passage="${esc(e.passage)}"`}${e.claims ? ` data-claim="${esc(e.claims.join(" "))}"` : ""} aria-label="Source ${e.n}: read the evidence">${e.n}</a></sup>`).join("");
 ---
 <Fragment set:html={html} />

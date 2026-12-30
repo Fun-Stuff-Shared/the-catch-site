@@ -9,7 +9,8 @@
 // the gate for publishing: it alone checks what spans every page.
 // Usage: npm run build:story -- <subject>--<slug>
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -36,6 +37,38 @@ export function storyScope(root, story) {
   const recordPages = [join(root, "src/pages/records/[id].astro"), join(root, "src/pages/records/pins/[id].astro")];
   const routes = [...pages.map(([, route]) => route), ...recordIds.flatMap((id) => [`/records/${id}/`, `/records/pins/${id}/`])];
   return { subject, slug, story, manifest, recordIds, keep: new Set(pages.map(([file]) => file)), recordPages: new Set(recordPages), routes };
+}
+
+// The files a story page is rendered from: its source, its manifest, its claim ledger, and every
+// repository file those name in a string (a chart reads the saved text its record names),
+// followed through the code under src. Saved with their hashes beside the
+// build, they tell bind whether the built page still shows what the source says. The records file
+// every build regenerates from the pulled state is left out: it holds no story's words.
+const REGENERATED = "src/data/news-records.json";
+export function storyInputs(root, story) {
+  const { subject, slug } = storyScope(root, story);
+  const found = new Set();
+  const manifest = `checks/manifests/${story}.json`;
+  const queue = [`src/pages/events/${subject}/${slug}.astro`, manifest, `checks/claims/${story}.json`];
+  while (queue.length) {
+    const file = queue.pop();
+    if (found.has(file) || file === REGENERATED || !existsSync(join(root, file)) || !statSync(join(root, file)).isFile()) continue;
+    found.add(file);
+    if (file !== manifest && !/^src\/.*\.(?:astro|[cm]?js|ts)$/.test(file)) continue;
+    for (const [, name] of readFileSync(join(root, file), "utf8").matchAll(/["'`]([\w@./-]+\.[a-z0-9]{2,5})["'`]/g)) {
+      const path = name.startsWith(".") ? relative(root, resolve(root, dirname(file), name)) : name;
+      if (/^(?:src|data|checks)\//.test(path)) queue.push(path);
+    }
+  }
+  return Object.fromEntries([...found].sort().map((file) => [file, sha256(readFileSync(join(root, file)))]));
+}
+
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
+
+// The page's <main>, as fresh.py reads it: the site frame around it names each build.
+export function pageHash(file) {
+  const page = readFileSync(file);
+  return sha256(page.subarray(page.indexOf("<main"), page.lastIndexOf("</main>")));
 }
 
 // Every page outside the scope loads as an empty page with no paths; the record pages keep
@@ -162,7 +195,7 @@ export async function gateStory(root, out, scope) {
 }
 
 // The scoped pages replace their copies in dist, with the assets they load.
-function publish(out, routes, dist) {
+export function publish(out, routes, dist) {
   for (const r of routes) {
     const from = join(out, r, "index.html");
     if (!existsSync(from)) continue;
@@ -170,7 +203,7 @@ function publish(out, routes, dist) {
     mkdirSync(dirname(to), { recursive: true });
     cpSync(from, to);
   }
-  if (existsSync(join(out, "_astro"))) cpSync(join(out, "_astro"), join(dist, "_astro"), { recursive: true });
+  for (const assets of ["_astro", "assets"]) if (existsSync(join(out, assets))) cpSync(join(out, assets), join(dist, assets), { recursive: true });
 }
 
 export async function buildStory(story, { root = ROOT, dist = join(root, "dist") } = {}) {
@@ -189,6 +222,7 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
     }
   }
   const refreshed = performance.now();
+  const inputs = storyInputs(root, story);
   const { build } = await import("astro");
   await build({ root, outDir: out, logLevel: "warn", vite: { plugins: [scopePlugin({ root, ...scope })] } });
   const built = performance.now();
@@ -196,6 +230,7 @@ export async function buildStory(story, { root = ROOT, dist = join(root, "dist")
   const fail = await gateStory(root, out, scope);
   const gated = performance.now();
   publish(out, scope.routes, dist);
+  writeFileSync(join(root, ".story-build", `${story}.inputs.json`), JSON.stringify({ inputs, page: pageHash(join(dist, "events", scope.subject, scope.slug, "index.html")) }, null, 1) + "\n");
   const seconds = (t) => ((t) / 1000).toFixed(1);
   if (fail.length) {
     console.error(`STORY GATE FAILED (${fail.length}):`);
@@ -212,5 +247,6 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     console.error("Usage: npm run build:story -- <subject>--<slug>");
     process.exit(2);
   }
-  process.exitCode = await buildStory(process.argv[2]);
+  const { inCheckout } = await import("./build.mjs");
+  process.exitCode = inCheckout(fileURLToPath(import.meta.url), [process.argv[2]]) ?? await buildStory(process.argv[2]);
 }

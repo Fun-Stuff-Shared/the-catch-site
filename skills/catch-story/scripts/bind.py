@@ -3,33 +3,33 @@ USAGE = """The bind check: every block of the built page against the claims it c
 Only blocks that changed since they last passed are read. Sonnet reads every such block, and
 Opus reads again each block that cites a strict claim; a finding from either counts. A finding
 on a strict claim, or a fact no claim holds (cited or not), blocks; one on a background claim is
-listed for the author. Passing blocks are recorded in checks/reads/<story>-bound.json; an answer
-that is not well-formed records nothing.
-Refuses stale builds; rebuild with npm run build:story -- <story> (or npm run build) before retrying.
+listed for the author. The lead can rule that a block stands (claims.py rule <story> <block hash>
+"<reason>"). Passing blocks are recorded in checks/reads/<story>-bound.json; an answer
+that does not name every block it was sent records nothing.
+Refuses a page whose source changed since npm run build:story -- <story>.
 Usage: bind.py <subject>--<slug> <round> [--strict] [--lint all]   (from the worktree root, after npm run build:story -- <story>)
 Quotes only by default; --lint all adds token and attribution checks.
 --strict stops before model review on pre-bind lint findings."""
 
-import json
 import argparse
+import json
 import os
+import shutil
 import subprocess
 import sys
-from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parents[1] / "catch-record/scripts"))
 import claims as ledger
 import prebind
+from fresh import stale
 
 KINDS = {"beyond", "status", "scope", "actor"}
+CLAUDE = shutil.which("claude") or shutil.which("claude", path=os.path.expanduser("~/.local/bin")) or "claude"
 REPEAT_THRESHOLD = 0.5
-
-
-def findings_path(story):
-    return Path("checks/reads") / f"{story}-findings.json"
 
 
 def match_previous(blocks, previous, current_hashes):
@@ -55,25 +55,35 @@ def match_previous(blocks, previous, current_hashes):
 def well_formed(f, by_n):
     if not isinstance(f, dict) or not {"b", "claim", "kind", "problem"} <= f.keys():
         return False
-    if type(f["b"]) is not int or f["b"] not in by_n or f["kind"] not in KINDS:
+    if type(f["b"]) is not int or f["b"] not in by_n or not isinstance(f["kind"], str) or f["kind"] not in KINDS:
         return False
     if not isinstance(f["problem"], str) or not f["problem"].strip():
         return False
     if f["claim"] is None:
         return f["kind"] == "beyond"
-    return f["claim"] in {c["id"] for c in by_n[f["b"]]["claims"]}
+    return isinstance(f["claim"], str) and f["claim"] in {c["id"] for c in by_n[f["b"]]["claims"]}
+
+
+def findings_in(answer, by_n):
+    """The findings in an answer that names every block, as clear or in a finding; otherwise None."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("clear"), list) or not isinstance(answer.get("findings"), list):
+        return None
+    found = answer["findings"]
+    if not all(well_formed(f, by_n) for f in found) or not all(type(n) is int for n in answer["clear"]):
+        return None
+    return found if set(answer["clear"]) | {f["b"] for f in found} == set(by_n) else None
 
 
 def ask(model, prompt, by_n):
     for _ in range(3):
-        out = subprocess.run(["claude", "-p", "--model", model], input=prompt, capture_output=True, text=True, check=False).stdout
+        out = subprocess.run([CLAUDE, "-p", "--model", model], input=prompt, capture_output=True, text=True, check=False).stdout
         try:
-            found = json.loads(out[out.index("["): out.rindex("]") + 1])
+            found = findings_in(json.loads(out[out.index("{"): out.rindex("}") + 1]), by_n)
         except ValueError:
             continue
-        if isinstance(found, list) and all(well_formed(f, by_n) for f in found):
+        if found is not None:
             return found
-    sys.exit(f"bind: {model} gave no well-formed answer; nothing was recorded as bound")
+    sys.exit(f"bind: {model} gave no answer that accounts for every block; nothing was recorded as bound")
 
 
 def describe(n, block, previous=None):
@@ -89,37 +99,14 @@ def describe(n, block, previous=None):
     return "\n".join(lines)
 
 
-def require_fresh_page(story):
-    built = ledger.page_path(story)
-    rebuild = f"Run npm run build:story -- {story} (or npm run build), then rerun bind. Nothing was recorded as bound."
-    if not built.is_file():
-        sys.exit(f"bind: missing built page {built}. {rebuild}")
-    subject, slug = story.split("--", 1)
-    base = Path("src/pages/events") / subject / slug
-    pages = [base.with_suffix(ext) for ext in (".astro", ".mdx", ".md")]
-    sources = {p for p in pages if p.is_file()}
-    if not sources:
-        sys.exit(f"bind: cannot find story source {base}.astro/.mdx/.md; refusing to bind.")
-    # Conservative: shared modules can read data dynamically, beyond static imports.
-    for directory in ("src/data", "src/components", "src/layouts", "src/lib",
-                      "src/styles", "src/scripts", "data"):
-        for root, dirs, files in os.walk(directory):
-            if Path(root) == Path("data/v2") and "snapshots" in dirs:
-                dirs.remove("snapshots")
-            sources.update(Path(root) / name for name in files if (Path(root) / name).is_file())
-    newer = sorted(str(p) for p in sources if p.stat().st_mtime_ns > built.stat().st_mtime_ns)
-    if newer:
-        sys.exit(f"bind: refusing stale built page {built}; newer source/data files:\n"
-                 + "\n".join(f"  {p}" for p in newer) + f"\n{rebuild}")
-
-
 def main(story, round_, strict=False, lint_mode='quotes'):
-    require_fresh_page(story)
+    if reason := stale(story, ledger.page_path(story)):
+        sys.exit(f"bind: {reason} Nothing was recorded as bound.")
     ledger.migrate_bound(story)
     page = ledger.blocks(story)
     bound = set(ledger.read_json(ledger.bound_path(story), []))
     todo = [b for b in page if b["hash"] not in bound and ledger.bindable(b)]
-    previous = ledger.read_json(findings_path(story), {})
+    previous = ledger.read_json(ledger.findings_path(story), {})
     matches = match_previous(todo, previous, {b["hash"] for b in page})
     prior = {key: previous[value] for key, value in matches.items()}
     report = Path("checks/reads") / f"{story}-r{round_}-bind.md"
@@ -164,7 +151,7 @@ def main(story, round_, strict=False, lint_mode='quotes'):
         if current:
             saved[b["hash"]] = {"text": b["text"], "claims": sorted({c["id"] for c in b["claims"]}),
                                 "round": round_, "findings": current}
-    findings_path(story).write_text(json.dumps(saved, indent=2) + "\n")
+    ledger.findings_path(story).write_text(json.dumps(saved, indent=2) + "\n")
 
     def repeat_note(b):
         old = prior.get(b["hash"])
@@ -173,7 +160,7 @@ def main(story, round_, strict=False, lint_mode='quotes'):
         return f" (again; flagged in r{old['round']}: " + "; ".join(f["problem"] for f in old["findings"]) + ")"
 
     def lines(items):
-        return [f"- \"{b['text'][:120]}\" ({f.get('kind')}{', claim ' + f['claim'] if f.get('claim') else ''}): {f.get('problem')}{repeat_note(b)}"
+        return [f"- [{b['hash']}] \"{b['text'][:120]}\" ({f.get('kind')}{', claim ' + f['claim'] if f.get('claim') else ''}): {f.get('problem')}{repeat_note(b)}"
                 for b, f in items] or ["- none"]
 
     flagged = {b["hash"] for b, _ in blocking + listed}

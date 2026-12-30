@@ -24,8 +24,7 @@ export function mergeCites(html) {
       const rec = records.get(part[1]) || records.set(part[1], { first: part, passages: [], claims: [], count: 0 }).get(part[1]);
       const p = attr(part[2], "data-passage");
       if (p && !rec.passages.includes(p)) rec.passages.push(p);
-      const c = attr(part[2], "data-claim");
-      if (c && !rec.claims.includes(c)) rec.claims.push(c);
+      for (const c of (attr(part[2], "data-claim") ?? "").split(" ")) if (c && !rec.claims.includes(c)) rec.claims.push(c);
       rec.count++;
     }
     out += html.slice(cursor, parts[i].index);

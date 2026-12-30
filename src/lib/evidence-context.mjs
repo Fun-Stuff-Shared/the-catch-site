@@ -1,7 +1,8 @@
+import { locate } from "./quotes.mjs";
+
 export function sourceContext(text, quote, radius = 1000) {
   if (!text || !quote?.trim()) return null;
-  const escaped = quote.trim().split(/\s+/).map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
-  const match = new RegExp(escaped).exec(text);
+  const match = locate(text, quote);
   if (!match) return null;
   const start = Math.max(0, match.index - radius);
   const end = Math.min(text.length, match.index + match[0].length + radius);

@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# usage: open-story.sh <v2-subject-id> <series-slug> <YYYY-MM-DD-what-happened> "<subject in reader words>" "<working headline>" \
+# usage: open-story.sh <v2-subject-id> <series-slug> <YYYY-MM-DD-what-happened> "<subject in reader words>" "<what happened, as a working label>" \
 #          [--follows <previous story id>] [--no-launch]
 # CATCH_BASE names the branch to cut from (main).
 set -euo pipefail
@@ -43,7 +43,7 @@ Path(f"checks/manifests/{story}.json").write_text(json.dumps({
 EOF
 trap - ERR
 
-orchestrator=${CATCH_ORCHESTRATOR:-the session that ran open-story.sh}
+orchestrator=${CATCH_ORCHESTRATOR:-the-catch-site-lead}
 kick=$wt/../.kickoff-$slug.md
 LABEL=$label STORY=$story CANDIDATE=$candidate WORKTREE=$wt BRANCH=$branch \
 FOLLOWS=${follows:+"It follows $follows in the $subject series: read that story's page first, and its brief in checks/records if it has one."} \
@@ -58,6 +58,5 @@ print(t)' $here/../assets/kickoff.md > $kick
 
 print "opened $story on $candidate, worktree $wt ($branch), kickoff $kick"
 if (( launch )); then
-  CMUX_QUIET=1 cmux workspace create --name "$slug" --description "Catch story $story" --cwd $wt \
-    --command "claude \"\$(cat $kick)\"" --focus false
+  agenthail thread create claude "$(<$kick)" --cwd $wt --alias $slug --name "Catch story: $label"
 fi
