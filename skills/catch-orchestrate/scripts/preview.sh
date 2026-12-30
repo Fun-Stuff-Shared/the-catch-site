@@ -43,23 +43,19 @@ stop
 mkdir -p $home
 cp -cR $dist $home/site 2>/dev/null || { rm -rf $home/site; cp -R $dist $home/site }
 addresses=$(ports_and_targets)
-port=$(python3 -I -c '
-import socket, sys
-taken = {line.split()[0] for line in sys.argv[1].splitlines()}
-held = []
-while True:
-    held.append(socket.socket())
-    held[-1].bind(("127.0.0.1", 0))
-    port = str(held[-1].getsockname()[1])
-    if port not in taken:
-        sys.exit(print(port))' "$addresses")
-nohup python3 -u -m http.server $port --bind 127.0.0.1 -d $home/site >$home/log 2>&1 </dev/null &!
-pid=$!
-for _ in {1..100}; do
-  ! grep -q '^Serving HTTP on ' $home/log || break
-  sleep 0.1
+taken=(${${(f)addresses}%% *})
+while :; do
+  nohup python3 -u -m http.server 0 --bind 127.0.0.1 -d $home/site >$home/log 2>&1 </dev/null &!
+  pid=$! port=""
+  for _ in {1..200}; do
+    port=$(sed -nE 's/^Serving HTTP on .* port ([0-9]+) .*/\1/p' $home/log)
+    [[ -z $port ]] || break
+    sleep 0.05
+  done
+  [[ -n $port ]] || { kill $pid 2>/dev/null || true; print "the preview server did not start: $(<$home/log)" >&2; rm -rf $home; exit 1 }
+  (( ${taken[(Ie)$port]} )) || break
+  kill $pid
 done
-grep -q '^Serving HTTP on ' $home/log || { kill $pid 2>/dev/null || true; print "the preview server did not start: $(<$home/log)" >&2; rm -rf $home; exit 1 }
 print "$port $pid" > $home/server
 $tailscale serve --bg --https=$port http://127.0.0.1:$port >/dev/null
 host=$($tailscale status --json --peers=false | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
