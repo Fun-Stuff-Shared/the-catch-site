@@ -170,7 +170,7 @@ The sides: opens on what was in those warehouses
 4. Was it legal? The UN chief says no [unsc-transcript-2026-12-29: "I condemn these strikes as a violation of international law."], and UN experts say having weapons is no basis for a strike [reuters-un-experts-2026-12-30: "has no basis"]. Rubio says the president had an obligation to act [rev-trump-presser-2026-12-28: "He has the obligation to protect this country from any threats that it faces"]
 
 What happens next: opens on whether there will be more
-1. Will there be more strikes? Trump told the Journal hours afterward, "we are not looking for that", unless Cuba hits back [wsj-not-looking-2026-12-28: "Well, we are not looking for that"], then told reporters "we may go all the way" [rev-trump-presser-2026-12-28: "we may go all the way"]. Cuba says its forces are ready [unsc-transcript-2026-12-29: "in a state of full combat readiness"]
+1. Will there be more strikes? Johnson called it "a one-time strike" [beast-warner-2026-12-28: "a one-time strike to eliminate the imminent threat of an attack drone manufacturing facility in Cuba"]. Trump told the Journal hours afterward, "we are not looking for that", unless Cuba hits back [wsj-not-looking-2026-12-28: "Well, we are not looking for that"], then told reporters "we may go all the way" [rev-trump-presser-2026-12-28: "we may go all the way"]. Cuba says its forces are ready [unsc-transcript-2026-12-29: "in a state of full combat readiness"]
 2. Are they talking? One brief call is known [nyt-rubio-castro-2026-12-29: "The conversation was brief and not very substantive"]; people familiar with the talks say the strike may have made them harder [wsj-harder-2026-12-30: "might have complicated the very negotiations Trump said the attack was meant to advance"]. Panama has offered to host [wh-latam-leaders-2026-12: "offer its territory for the purpose of hosting a negotiation with Cuba"]
 3. Will the pressure work? US intelligence, as CNN reported it, sees no sign Cuba's government is near collapse [cnn-entrenched-2026-12-30: "shows no signs of being at risk of collapse"]
 4. Can Congress stop it? House Democrats plan a vote next week [nyt-vote-2026-12-30: "House Democrats plan next week to push through a measure to halt U.S. military action in Cuba"]; Rep. Gregory Meeks believes it will be January 5, and expects a veto [hill-warpowers-2026-12-29: "we expect him to veto it"]. The Senate blocked a similar measure in April on a procedural vote, 51 to 47, before there had been any strike [senate-vote-108-2026-04-28: "YEAs51"]. Democrats also threaten to withhold money [reuters-congress-2026-12-28: "threatening to withhold funding for military operations"]
@@ -264,6 +264,13 @@ House Democrats plan to vote the week after the strike on a resolution; Rep. Gre
 - Who the Axios and Journal sources are. The finding on why Trump struck leans on people neither outlet names.
 
 - Rubio's own words when asked about the drones in May. Two searches did not find them; the Journal's account is used, and named as the Journal's.
+
+## Rulings
+
+The lead ruled on the two points still disputed after review round 3, on December 30, after reading the passages.
+
+- Question 5: the December 22 and December 28 accounts conflict. The first doubts that Cuba had weapons of any kind; the second claims proof of them about two months old. December 24 stays open. Politico did not print its question, only the answers, and reports that Trump later said they referred to "nothing specific" [politico-cuba-2026-12-22: “he was referring to "nothing specific" when discussing Cuba's weaponry”]. The page prints both quotes with their setting and says the record does not show which was wrong.
+- Question 1: the administration's own account does not support calling the threat imminent. The page gives Johnson's words in full, then what officials told Congress and what Warner and Himes said. It does not say this proves Cuba would never have attacked.
 
 ## Leads not admitted
 

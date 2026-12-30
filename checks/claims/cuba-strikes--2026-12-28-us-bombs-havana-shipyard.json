@@ -87,6 +87,42 @@
       ]
     },
     {
+      "id": "trump-dec22-nobody-sure",
+      "says": "On December 22, Trump told Politico of Cuba, \"we have to find out whether or not they have weapons, and nobody’s sure about that yet.\"",
+      "short": "Trump: \"nobody’s sure about that yet\"",
+      "status": "fact",
+      "load": [
+        "catch",
+        "spine",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "politico-cuba-2026-12-22",
+          "passage": "we have to find out whether or not they have weapons, and nobody's sure about that yet"
+        },
+        {
+          "record": "politico-cuba-2026-12-22",
+          "passage": "President Donald Trump said in an interview Tuesday"
+        }
+      ]
+    },
+    {
+      "id": "trump-dec22-nothing-specific",
+      "says": "In a later conversation, Trump told Politico the comments about Cuba’s weapons referred to \"nothing specific.\"",
+      "status": "fact",
+      "load": [
+        "catch",
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "politico-cuba-2026-12-22",
+          "passage": "In a later conversation, Trump said he was referring to \"nothing specific\" when discussing Cuba's weaponry"
+        }
+      ]
+    },
+    {
       "id": "trump-dec22-no-immediate",
       "says": "On December 22, Trump also said there was no \"immediate situation\" that called for military action in Cuba.",
       "status": "fact",
@@ -210,16 +246,15 @@
     },
     {
       "id": "trump-accounts-differ",
-      "says": "Trump’s accounts conflict: six days and four days before the strike, Trump said the US did not know whether Cuba had weapons or was making them, and after it Trump said the US had proof about two months earlier.",
+      "says": "Trump’s accounts conflict: on December 22 Trump said nobody was sure whether Cuba had weapons, and on December 28 that the US had got proof of them probably two months earlier.",
       "status": "finding",
       "load": [
         "catch"
       ],
       "rests_on": [
+        "trump-dec22-nobody-sure",
         "trump-dec22-not-fact",
-        "trump-dec24-not-known",
-        "trump-proof-two-months",
-        "strike-0157"
+        "trump-proof-two-months"
       ]
     },
     {
@@ -256,7 +291,7 @@
     },
     {
       "id": "johnson-imminent",
-      "says": "House Speaker Mike Johnson said the strike was meant to eliminate \"the imminent threat of an attack drone manufacturing facility in Cuba.\"",
+      "says": "House Speaker Mike Johnson called it \"a one-time strike to eliminate the imminent threat of an attack drone manufacturing facility in Cuba.\"",
       "status": "said",
       "by": "Mike Johnson",
       "load": [
@@ -316,7 +351,8 @@
         "johnson-imminent",
         "officials-not-imminent",
         "trump-no-statement",
-        "waltz-no-letter"
+        "waltz-no-letter",
+        "warner-himes"
       ]
     },
     {
@@ -715,7 +751,7 @@
     },
     {
       "id": "trump-drive-communism",
-      "says": "The day after the strike, Trump said the mission was to \"drive communism out of our hemisphere.\"",
+      "says": "The evening after the strike, meeting Latin American and Caribbean leaders at Trump’s Florida home, Trump said the mission was to \"drive communism out of our hemisphere,\" and suggested that this was a reason for the attack, Reuters reported.",
       "status": "said",
       "by": "Donald Trump",
       "load": [
@@ -725,7 +761,7 @@
       "evidence": [
         {
           "record": "reuters-questions-2026-12-29",
-          "passage": "saying his mission was to \"drive communism out of our hemisphere.\""
+          "passage": "convened a pre-scheduled meeting of leaders and ambassadors from largely supportive Latin American and Caribbean nations at his Florida home on Tuesday evening where he suggested his cause for war was ideological"
         }
       ]
     },
