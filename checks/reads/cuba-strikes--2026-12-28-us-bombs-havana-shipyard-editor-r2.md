@@ -174,7 +174,7 @@ Trump claims Cuba has missiles and the page never returns to it. A reader will e
 
 > "They have drones, they have missiles," he said, and Cuba was building more.
 
-Disposition: declined: the memos, Trump's letter to Congress and the finding rest on the drones, and the record holds no outside test of the missile claim to report; for the human
+Disposition: fixed: the page now says the government claims missiles too, that three published reviews of the released photos report none, and that officials and experts doubt Cuba's missiles could reach the US; the memos passage names missiles
 
 ### E3 (question 4, gap, impact 4)
 
