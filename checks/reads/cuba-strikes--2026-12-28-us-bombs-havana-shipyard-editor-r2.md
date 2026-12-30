@@ -2,7 +2,7 @@
 
 - must fix: 11
 - page: sha256:0d87809a5d56fa051beea35f6c036fdf1300d3a7c2929d39521ff707dd28b4f1
-- closed: sha256:9e14d02ac4b49d278d19f3772b58a3e6de4b2ecbede8d0861ac529a791e0f5e7
+- closed: sha256:7985b0c1d6356e0de633671dcf19b8d979cccb471a856e73e810b6562d24d650
 - lead: sha256:116fed3a0d81065f62d6d9acbbd03591590b02e2f61c37b2abb014cc8e56a6b7
 - read: 2026-12-30T20:34:28+00:00
 - model: opus
@@ -340,7 +340,7 @@ What the story view says now that it did not when it was read (- before, + now).
 +July
 +State Department: reports suggest Cuba has attack drones from Iran
 +Weeks before the strike
-+Talks stall and Trump grows impatient, the Journal reports
++With talks stalled, Trump grows impatient, the Journal reports
 +White House memos use the drones as the simplest way to justify acting without Congress, officials say
 +Dec. 22
 +Trump: "nobody’s sure about that yet"
@@ -397,6 +397,138 @@ What the story view says now that it did not when it was read (- before, + now).
 -In Washington, the House vote could come on January 5. It would bar further hostilities against Cuba without Congress's approval, and Rep. Gregory Meeks, the incoming Democratic chair of the Foreign Affairs Committee, expects Trump to veto it. In April the Senate blocked a similar measure, 51 to 47. The evidence itself goes before senators behind closed doors next week, when the heads of the CIA and national intelligence are due to answer the Intelligence Committee. The public may see less: Trump says there are more pictures of the weapons, and that reporters will "never have" them.
 +Trump has pointed both ways on more bombs. Early on December 28, after the bombs fell, asked whether more strikes were imminent, he said "we are not looking for that," but that this could change if Cuba tried to retaliate. At his press conference after the strike he said "phase one is not the end." Of Cuba's leaders he said, "the bottom line is they'll do as we say."
 +Cuba's leaders aren't bending in public. Díaz-Canel said on December 30 that Cuba would not "surrender and kneel before the empire." Cuba has suspended flights returning its migrants from the US, and says it will set a firm deadline for American diplomats to leave. More than a day after it announced it was breaking relations, both countries' diplomats were still at work.
-+Whether anyone is negotiating is disputed. Trump says Rubio is talking to the Cubans on a "daily basis, an hourly basis." People familiar with it describe one brief call, between Rubio and Castro's grandson the night after the strike, and no other as of December 29. Cuba's foreign minister, Bruno Rodríguez, denies there were any conversations at all.
++Whether anyone is negotiating is disputed. Trump says Rubio is talking to the Cubans on a "daily basis, an hourly basis." People familiar with it describe one brief call between Rubio and Castro's grandson the night after the strike, and say the two hadn't spoken again as of December 29.
++Cuba's foreign minister, Bruno Rodríguez, denied there were any conversations before, during or after the strike. On December 30 the deputy foreign minister, Carlos Fernández de Cossío, wrote that there was no negotiation or structured dialogue at that moment, but that there had been communication between the two sides, as there always has been. The post doesn't say when.
 +As of December 29 the administration hadn't said publicly what concessions it would require. US intelligence agencies see no sign that Cuba's government is at risk of collapse, CNN reported. And the bombing may have complicated the very negotiations it was meant to advance, people familiar with the talks say.
++16 Post on talks with the United States · posted 2026-12-30
+-16 The Singju Post, Transcript: UN Security Council Meeting on US Strikes in Cuba · published 2026-12-29
+-17 The New York Times, Rubio Spoke on Phone to Castro’s Grandson After U.S. Attack on Cuba · published 2026-12-29
+-18 The New York Times, U.S. Ramps Up Planning for Possible Strikes on Cuba · published 2026-12-22
+-19 The New York Times, Trump Administration Escalates Pressure on Cuba’s Leadership to Take Exile · published 2026-12-11
+-20 The New York Times, Cuban Drones Photos Posted by Trump Don’t Indicate Immediate Security Risk, Weapons Experts Say · published 2026-12-28
+-21 The New York Times, Satellite Images of Cuba Naval Facility Reveal More About Damage From Strikes · published 2026-12-28
+-22 The New York Times, He Was Injured in the Cuba Strike. He’s Feeling Better Now · published 2026-12-29
+-23 The New York Times, In Striking Cuba, Trump Defies Post-Midterm Politics · published 2026-12-28
+-24 The New York Times, Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress · published 2026-12-28
+-25 The Wall Street Journal, How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign · published 2026-12-29
+-26 The Wall Street Journal, Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution · published 2026-12-24
+-27 The Wall Street Journal, Trump’s Strike on Cuba Has Made It Harder to Negotiate the Deal He Wants · published 2026-12-30
+-28 The Wall Street Journal, U.S. Notified ‘Gang of Eight’ Before Strikes, White House Official Says · published 2026-12-28
+-29 Associated Press, Trump, officials offer variety of reasons to justify Cuban airstrikes · published 2026-12-29
+-30 Associated Press, Fear grips Havana's Casablanca neighborhood after US military attack · published 2026-12-29
+-31 Associated Press, AP’s coverage of the US airstrikes on Cuba · published 2026-12-30
+-32 Associated Press, Doubts emerge about a Cuban drone threat · published 2026-12-28
+-33 Associated Press, Democrats vow to quickly restrain Trump on Cuba · published 2026-12-28
+-34 Foreign Policy, Trump's Cuba Threats Raise Alarm in Washington · published 2026-12-23
+-35 The Hill, House to vote Tuesday on Cuba war powers resolution limiting Trump · published 2026-12-29
+-36 The Hill, Trump says Rubio is holding extremely good talks with Cuban government · published 2026-12-29
+-37 ABC News, Cuba live updates: Trump says Rubio has delivered the US 'terms' to Cuba · published 2026-12-28
+-38 CNN, Democrats, unsatisfied with administration briefing on Cuba strikes, vow to rein in Trump’s military power · published 2026-12-28
+-39 CNN report, relayed by Ukrainska Pravda, CNN: Cuban-made drones are rudimentary, amateur-level systems · published 2026-12-28
+-40 NBC News, Mike Waltz declines to say Cuba posed an imminent threat to U.S. · published 2026-12-29
+-41 UPI, Democrats say Trump admin. failed to show Cuba posed imminent threat · published 2026-12-28
+-42 The Daily Beast, Gang of Eight Member Spills on Missing Marco Rubio’s Call · published 2026-12-28
+-43 Reuters, Israeli intelligence informed US that Iran delivered drones to Cuba · published 2026-12-29
+-44 USA TODAY, Trump's US-Cuba talks collapsed over 'extortion' demands | Exclusive · published 2026-12-15
+-45 USA TODAY, Trump wanted Cuba's billions. When talks failed, he sent F-35s · published 2026-12-28
+-46 Law Commentary, Marco Rubio Informally Agrees to Testify on Cuba Strikes, Sen. Chris Coons Says · published 2026-12-29
+-47 France 24, Real threat or bluff? What images of alleged Cuban drones shared by Trump reveal · published 2026-12-30
+-48 Air & Space Forces Magazine, Experts Divided on Risk of Escalation Following US Cuba Strike · published 2026-12-29
+-49 FactCheck.org, Did Trump Need Congressional Authorization for Military Strike on Cuba? · published 2026-12-28
+-50 BBC News, What reasons are US leaders giving for Cuba strikes? · published 2026-12-30
+-51 BBC News, President Díaz-Canel says Cuba 'will not kneel before the empire' · published 2026-12-30
+-52 Defense One, US intelligence flagged Cuba’s drone program before Havana strike, DNI says · published 2026-12-28
+-53 Politico, Trump downplays immediate Cuba operation · published 2026-12-22
+-54 WLRN, President Trump says he will review Cuba military action within weeks, NBC News reports · published 2026-12-24
+-55 Fox News, Trump floats chance to 'free Cuba' as he warns Iran on 'dangerous' path · published 2026-12-27
+-56 Axios, "He got a taste for blood": Inside Trump's Cuba attack plans · published 2026-12-29
+-57 NBC News, Trump 'did his duty' with Cuba strike, U.S. ambassador tells U.N. · published 2026-12-29
+-58 The Wall Street Journal, via To Vima, How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign (full text) · published 2026-12-29
+-59 The Wall Street Journal, via To Vima, Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution (full text) · published 2026-12-24
+-60 The Wall Street Journal, via To Vima, Trump's Rationale That Cuba Posed Drone Threat to U.S. Draws Scrutiny · published 2026-12-29
+-61 Axios, US eyes attack-drone threat from Cuba · published 2026-05-17
+-62 Miami Herald, via ArcaMax, Photos of Cuban drones used to justify US strike came from regime insiders · published 2026-12-30
+-63 Miami Herald, via ArcaMax, Cuba breaks diplomatic ties with US, suspends deportation flights after strike · published 2026-12-28
+-64 Granma, La filosofía del buen hacer · published 2026-04-13
+-65 To Vima, relaying CNN, US Intel Finds Cuban Regime Entrenched Despite Trump Pressure · published 2026-12-30
+-66 Reuters, China joins global condemnation of US attack as Trump vows a 'free Cuba' · published 2026-12-30
+-67 The New York Times, via GV Wire, Congress Plans to Vote Next Week on Halting Military Action in Cuba · published 2026-12-30
+-68 Associated Press, Cuban government seeks to intimidate opposition figures in wake of US strike · published 2026-12-30
+-69 Agence France-Presse, Cuba vows never to 'kneel' before US in wake of airstrike · published 2026-12-30
+-70 Reuters, UN experts condemn US military strikes on Cuba · published 2026-12-30
+-71 Reuters, How Cuba's military compares with that of the United States · published 2026-12-30
+-72 Reuters, Trump pressured to justify Cuba attack as US vows to drive out communism · published 2026-12-29
+-73 ABC News, Waltz says CIA director warned Cuba's government about drone capabilities during May visit · published 2026-12-29
+-74 The Wall Street Journal, Trump Says U.S. 'Not Looking' to Strike Cuba Again · published 2026-12-28
+-75 Reuters, Cuba strikes spur Democrats to seek limits on Trump's war powers · published 2026-12-28
+-76 Agencia Cubana de Noticias, Recuerdan en Cuba continuidad de horario de verano · published 2026-11-01
+-77 ABC News, White House sends war powers notification on Cuba to Congress · published 2026-12-30
+-78 The Hill, Donald Trump defends Cuba strikes in formal letter to Congress · published 2026-12-30
+-79 NBC 6 South Florida, Cuba orders American diplomats to leave as it severs remaining ties with U.S. · published 2026-12-28
++17 The Singju Post, Transcript: UN Security Council Meeting on US Strikes in Cuba · published 2026-12-29
++18 The New York Times, Rubio Spoke on Phone to Castro’s Grandson After U.S. Attack on Cuba · published 2026-12-29
++19 The New York Times, U.S. Ramps Up Planning for Possible Strikes on Cuba · published 2026-12-22
++20 The New York Times, Trump Administration Escalates Pressure on Cuba’s Leadership to Take Exile · published 2026-12-11
++21 The New York Times, Cuban Drones Photos Posted by Trump Don’t Indicate Immediate Security Risk, Weapons Experts Say · published 2026-12-28
++22 The New York Times, Satellite Images of Cuba Naval Facility Reveal More About Damage From Strikes · published 2026-12-28
++23 The New York Times, He Was Injured in the Cuba Strike. He’s Feeling Better Now · published 2026-12-29
++24 The New York Times, In Striking Cuba, Trump Defies Post-Midterm Politics · published 2026-12-28
++25 The New York Times, Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress · published 2026-12-28
++26 The Wall Street Journal, How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign · published 2026-12-29
++27 The Wall Street Journal, Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution · published 2026-12-24
++28 The Wall Street Journal, Trump’s Strike on Cuba Has Made It Harder to Negotiate the Deal He Wants · published 2026-12-30
++29 The Wall Street Journal, U.S. Notified ‘Gang of Eight’ Before Strikes, White House Official Says · published 2026-12-28
++30 Associated Press, Trump, officials offer variety of reasons to justify Cuban airstrikes · published 2026-12-29
++31 Associated Press, Fear grips Havana's Casablanca neighborhood after US military attack · published 2026-12-29
++32 Associated Press, AP’s coverage of the US airstrikes on Cuba · published 2026-12-30
++33 Associated Press, Doubts emerge about a Cuban drone threat · published 2026-12-28
++34 Associated Press, Democrats vow to quickly restrain Trump on Cuba · published 2026-12-28
++35 Foreign Policy, Trump's Cuba Threats Raise Alarm in Washington · published 2026-12-23
++36 The Hill, House to vote Tuesday on Cuba war powers resolution limiting Trump · published 2026-12-29
++37 The Hill, Trump says Rubio is holding extremely good talks with Cuban government · published 2026-12-29
++38 ABC News, Cuba live updates: Trump says Rubio has delivered the US 'terms' to Cuba · published 2026-12-28
++39 CNN, Democrats, unsatisfied with administration briefing on Cuba strikes, vow to rein in Trump’s military power · published 2026-12-28
++40 CNN report, relayed by Ukrainska Pravda, CNN: Cuban-made drones are rudimentary, amateur-level systems · published 2026-12-28
++41 NBC News, Mike Waltz declines to say Cuba posed an imminent threat to U.S. · published 2026-12-29
++42 UPI, Democrats say Trump admin. failed to show Cuba posed imminent threat · published 2026-12-28
++43 The Daily Beast, Gang of Eight Member Spills on Missing Marco Rubio’s Call · published 2026-12-28
++44 Reuters, Israeli intelligence informed US that Iran delivered drones to Cuba · published 2026-12-29
++45 USA TODAY, Trump's US-Cuba talks collapsed over 'extortion' demands | Exclusive · published 2026-12-15
++46 USA TODAY, Trump wanted Cuba's billions. When talks failed, he sent F-35s · published 2026-12-28
++47 Law Commentary, Marco Rubio Informally Agrees to Testify on Cuba Strikes, Sen. Chris Coons Says · published 2026-12-29
++48 France 24, Real threat or bluff? What images of alleged Cuban drones shared by Trump reveal · published 2026-12-30
++49 Air & Space Forces Magazine, Experts Divided on Risk of Escalation Following US Cuba Strike · published 2026-12-29
++50 FactCheck.org, Did Trump Need Congressional Authorization for Military Strike on Cuba? · published 2026-12-28
++51 BBC News, What reasons are US leaders giving for Cuba strikes? · published 2026-12-30
++52 BBC News, President Díaz-Canel says Cuba 'will not kneel before the empire' · published 2026-12-30
++53 Defense One, US intelligence flagged Cuba’s drone program before Havana strike, DNI says · published 2026-12-28
++54 Politico, Trump downplays immediate Cuba operation · published 2026-12-22
++55 WLRN, President Trump says he will review Cuba military action within weeks, NBC News reports · published 2026-12-24
++56 Fox News, Trump floats chance to 'free Cuba' as he warns Iran on 'dangerous' path · published 2026-12-27
++57 Axios, "He got a taste for blood": Inside Trump's Cuba attack plans · published 2026-12-29
++58 NBC News, Trump 'did his duty' with Cuba strike, U.S. ambassador tells U.N. · published 2026-12-29
++59 The Wall Street Journal, via To Vima, How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign (full text) · published 2026-12-29
++60 The Wall Street Journal, via To Vima, Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution (full text) · published 2026-12-24
++61 The Wall Street Journal, via To Vima, Trump's Rationale That Cuba Posed Drone Threat to U.S. Draws Scrutiny · published 2026-12-29
++62 Axios, US eyes attack-drone threat from Cuba · published 2026-05-17
++63 Miami Herald, via ArcaMax, Photos of Cuban drones used to justify US strike came from regime insiders · published 2026-12-30
++64 Miami Herald, via ArcaMax, Cuba breaks diplomatic ties with US, suspends deportation flights after strike · published 2026-12-28
++65 Granma, La filosofía del buen hacer · published 2026-04-13
++66 To Vima, relaying CNN, US Intel Finds Cuban Regime Entrenched Despite Trump Pressure · published 2026-12-30
++67 Reuters, China joins global condemnation of US attack as Trump vows a 'free Cuba' · published 2026-12-30
++68 The New York Times, via GV Wire, Congress Plans to Vote Next Week on Halting Military Action in Cuba · published 2026-12-30
++69 Associated Press, Cuban government seeks to intimidate opposition figures in wake of US strike · published 2026-12-30
++70 Agence France-Presse, Cuba vows never to 'kneel' before US in wake of airstrike · published 2026-12-30
++71 Reuters, UN experts condemn US military strikes on Cuba · published 2026-12-30
++72 Reuters, How Cuba's military compares with that of the United States · published 2026-12-30
++73 Reuters, Trump pressured to justify Cuba attack as US vows to drive out communism · published 2026-12-29
++74 ABC News, Waltz says CIA director warned Cuba's government about drone capabilities during May visit · published 2026-12-29
++75 The Wall Street Journal, Trump Says U.S. 'Not Looking' to Strike Cuba Again · published 2026-12-28
++76 Reuters, Cuba strikes spur Democrats to seek limits on Trump's war powers · published 2026-12-28
++77 Agencia Cubana de Noticias, Recuerdan en Cuba continuidad de horario de verano · published 2026-11-01
++78 ABC News, White House sends war powers notification on Cuba to Congress · published 2026-12-30
++79 The Hill, Donald Trump defends Cuba strikes in formal letter to Congress · published 2026-12-30
++80 NBC 6 South Florida, Cuba orders American diplomats to leave as it severs remaining ties with U.S. · published 2026-12-28
++81 Telemundo 51, Cuba rechaza ataque de EEUU y niega negociaciones formales · published 2026-12-30
++82 Reuters, via U.S. News, Cuba Says No Talks Happening With US Even as Trump Administration Ramps up Pressure · published 2026-12-16
 ```
