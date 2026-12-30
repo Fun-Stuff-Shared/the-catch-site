@@ -32,7 +32,7 @@ export const buildup = [
 
 // Claim ids by question: the US account, Cuba's account, what has been shown.
 export const sides = [
-  { key: "The yard", cells: [["trump-says-site"], ["diaz-canel-kitchen"], ["yard-military-role", "hulls-at-site"]] },
+  { key: "The yard", cells: [["trump-says-site"], ["diaz-canel-kitchen"], ["yard-military-role", "hulls-at-site", "torpedo-located"]] },
   { key: "The weapons", cells: [["strike-aim-missiles"], ["cuba-denies"], ["photo-reviews-no-missile"]] },
   { key: "The threat to the US", cells: [["trump-says-direct-threat"], ["cuba-not-threat"], ["photos-experts", "luckey-disagrees"]] },
 ];
