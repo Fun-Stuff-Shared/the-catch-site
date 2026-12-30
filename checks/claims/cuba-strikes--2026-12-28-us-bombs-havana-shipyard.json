@@ -405,19 +405,221 @@
       ]
     },
     {
-      "id": "threat-not-whole-reason",
-      "says": "A newly discovered threat does not explain the strike by itself: the plans to hit the drone sites were made months earlier, as part of a push to change Cuba’s government.",
+      "id": "wsj-sought-justify",
+      "says": "As talks with Cuba stalled, senior US officials looked for ways to justify using military force, The Wall Street Journal reported.",
+      "status": "said",
+      "by": "The Wall Street Journal",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-warning-shot-full-2026-12-29",
+          "passage": "As negotiations with Havana stalled and Trump grew impatient with efforts to extract concessions, senior officials sought to find ways to justify the use of military force."
+        }
+      ]
+    },
+    {
+      "id": "wsj-memos",
+      "says": "In the weeks before the strike, White House aides wrote memos using Cuba’s drones as \"the simplest way to justify Trump’s actions without seeking congressional approval,\" according to US officials.",
+      "status": "said",
+      "by": "US officials, to The Wall Street Journal",
+      "load": [
+        "catch",
+        "spine"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-warning-shot-full-2026-12-29",
+          "passage": "In recent weeks, aides drafted White House memos using Cuba’s small drone fleet as the simplest way to justify Trump’s actions without seeking congressional approval, U.S. officials said."
+        }
+      ]
+    },
+    {
+      "id": "wsj-memos-legal",
+      "says": "A US official described the drones and missiles as the core of White House memos that gave a legal justification for a strike without approval from Congress.",
+      "status": "said",
+      "by": "a US official, to The Wall Street Journal",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-rationale-2026-12-29",
+          "passage": "A U.S. official said the drones-and-missiles case was the core of certain White House memos in recent weeks, providing a legal justification for why the president needed to use his Article II constitutional powers to launch an attack without congressional authorization."
+        }
+      ]
+    },
+    {
+      "id": "papers-no-drones-order",
+      "says": "Trump’s January order declaring Cuba a threat to national security does not mention drones or missiles.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wh-cuba-order-2026-01-29",
+          "passage": "I find that the policies, practices, and actions of the Government of Cuba constitute an unusual and extraordinary threat"
+        }
+      ]
+    },
+    {
+      "id": "papers-no-drones-ata",
+      "says": "The US intelligence agencies’ yearly list of threats, published in March, mentions Cuba twice, on hardship and on its ties to Russia, and says nothing of Cuban drones.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "ata-2026-03-18",
+          "passage": "Instability and significant hardships for the populaces in several countries, particularly Cuba"
+        },
+        {
+          "record": "ata-2026-03-18",
+          "passage": "probably wants to expand its current security and diplomatic ties with Cuba, Nicaragua,"
+        }
+      ]
+    },
+    {
+      "id": "papers-no-drones-april",
+      "says": "In April, the White House set out its concerns about Cuba in a statement against a war powers resolution and did not mention drones or missiles.",
+      "status": "fact",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "omb-cuba-2026-04-28",
+          "passage": "Cuba openly hosts dangerous adversaries of the United States as a platform for military and intelligence capabilities just 90 miles from our homeland."
+        }
+      ]
+    },
+    {
+      "id": "warned-since-spring",
+      "says": "The administration began warning Cuba’s leaders against expanding their weapons program in the spring and had briefed Trump on it over several months, according to a senior White House official.",
+      "status": "said",
+      "by": "a senior White House official, to The Wall Street Journal",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-warning-shot-full-2026-12-29",
+          "passage": "A senior White House official said the administration began warning Cuban leaders against expanding their weapons program in the spring and had briefed Trump on intelligence about its capabilities over the past several months."
+        }
+      ]
+    },
+    {
+      "id": "drones-became-the-case",
+      "says": "The drones do not explain the strike by themselves: the campaign against Cuba’s government came first, and the drones became the case for using force.",
       "status": "finding",
       "load": [
         "spine",
         "catch"
       ],
       "rests_on": [
+        "wsj-sought-justify",
+        "wsj-memos",
         "plans-spring",
-        "trump-proof-two-months",
         "wsj-options-political",
         "wsj-rattle",
-        "wsj-concessions"
+        "papers-no-drones-order",
+        "papers-no-drones-ata",
+        "papers-no-drones-april"
+      ]
+    },
+    {
+      "id": "photos-from-insiders",
+      "says": "The photos the US released came from insiders in Cuba’s government, according to a senior State Department official.",
+      "status": "said",
+      "by": "a senior State Department official, to the Miami Herald",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "herald-photos-2026-12-30",
+          "passage": "came from insiders in the Cuban regime, a senior State Department official confirmed to the Miami Herald"
+        }
+      ]
+    },
+    {
+      "id": "yard-military-role",
+      "says": "The yard’s director said in April that it keeps Cuba’s armed forces and navy ready for combat, and that it also makes kitchenware.",
+      "status": "said",
+      "by": "the yard’s director, to Granma",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "granma-yard-2026-04-13",
+          "passage": "el mantenimiento, el restablecimiento y la garantía de la disposición combativa de las Fuerzas Armadas Revolucionarias (FAR), y de la Marina de Guerra"
+        },
+        {
+          "record": "granma-yard-2026-04-13",
+          "passage": "la fabricación de menajes de cocina"
+        }
+      ]
+    },
+    {
+      "id": "wh-told-before-order",
+      "says": "A senior White House official said congressional leaders were told before Trump ordered the strike.",
+      "status": "said",
+      "by": "a senior White House official, to The Wall Street Journal",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-gang-2026-12-28",
+          "passage": "The Trump administration notified congressional leaders before President Trump ordered strikes in Cuba"
+        }
+      ]
+    },
+    {
+      "id": "rubio-dialed-after-order",
+      "says": "Rubio began calling lawmakers after Trump gave the order, The Wall Street Journal reported.",
+      "status": "said",
+      "by": "The Wall Street Journal",
+      "load": [
+        "catch"
+      ],
+      "evidence": [
+        {
+          "record": "wsj-warning-shot-full-2026-12-29",
+          "passage": "After Trump gave the order, Rubio began to dial lawmakers, some of whom were asleep."
+        }
+      ]
+    },
+    {
+      "id": "intel-entrenched",
+      "says": "US intelligence agencies have concluded that Cuba’s government shows no signs of being at risk of collapse, CNN reported.",
+      "status": "said",
+      "by": "CNN, citing sources familiar with the intelligence",
+      "load": [
+        "person"
+      ],
+      "evidence": [
+        {
+          "record": "cnn-entrenched-2026-12-30",
+          "passage": "US intelligence agencies have concluded that Cuba’s government remains deeply entrenched and shows no signs of being at risk of collapse"
+        }
+      ]
+    },
+    {
+      "id": "migrant-flights",
+      "says": "Cuba has suspended flights returning Cuban migrants from the US.",
+      "status": "fact",
+      "load": [],
+      "evidence": [
+        {
+          "record": "herald-break-2026-12-28",
+          "passage": "suspending flights returning Cuban migrants from the United States to the island"
+        }
       ]
     },
     {
@@ -713,12 +915,13 @@
     },
     {
       "id": "more-than-kitchenware",
-      "says": "More than kitchenware was at the shipyard.",
+      "says": "The yard did military work as well as making kitchenware.",
       "status": "finding",
       "load": [
         "catch"
       ],
       "rests_on": [
+        "yard-military-role",
         "hulls-at-site",
         "diaz-canel-kitchen",
         "appliances-at-site"
@@ -982,8 +1185,8 @@
           "passage": "I believe it’s going to be on January the 5"
         },
         {
-          "record": "hill-warpowers-2026-12-29",
-          "passage": "Next week, House Democrats will advance a war powers resolution to prohibit military hostilities against Cuba"
+          "record": "nyt-vote-2026-12-30",
+          "passage": "House Democrats plan next week to push through a measure to halt U.S. military action in Cuba"
         },
         {
           "record": "hill-warpowers-2026-12-29",
