@@ -343,9 +343,10 @@ The held ones are recorded, and the next round reads only what changed or failed
 Judge each finding against the record's words, as with the review. One that is right is fixed in
 the ledger to say what the record says, or the claim is dropped. One that is wrong is declined:
 send the lead the claim, the finding and the passage that answers it, and the lead rules on it
-(`claims.py rule`). A claim gets two rounds. One that failed both waits: reword it to what the
-record says and it is checked again, drop it, or get the lead's ruling on the words as they are. This is the only check of the
-page's facts against the records: stage two checks the page against the claims. A claim added or
+(`claims.py rule`). A claim gets two rounds, however it is
+reworded between them. One that failed both waits: drop it, get the lead's ruling on the words as
+they are, or reword it to what the record says, which gets that wording one more check. This is the
+only check of the page's facts against the records: stage two checks the page against the claims. A claim added or
 changed later, in either stage, is checked the same way before the page that cites it publishes;
 only that claim is sent.
 
