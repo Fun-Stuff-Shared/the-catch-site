@@ -98,9 +98,9 @@ Survives: A, B and D, all unproven. Ruled out: C. None of the three makes the st
 
 ## The story
 
-Early on December 28, American jets bombed a naval shipyard in Havana that President Trump says was building attack drones, four days after Trump said the US didn't know if Cuba was making weapons.
+Early on December 28, American jets bombed a naval shipyard in Havana that President Trump says was building drones that could attack the US.
 Trump had spent a year pressing Cuba's communist leaders to give in; officials say Trump feared the drones, and people involved in the decision say Trump also wanted to rattle those leaders.
-One man was hurt, Cuba says it is cutting ties, Trump says the US may go further, and House Democrats plan a vote on January 5 to stop it.
+One man was hurt, Cuba says it is cutting ties, Trump says the US may go further, and House Democrats plan a vote next week to stop it.
 
 ## The plan
 
@@ -123,15 +123,17 @@ The story: opens on how a year of pressure ended in bombs
 2. What did Cuba do? It refused [nyt-exile-2026-12-11: "Cuban leaders have not wanted to leave"]
 3. How did that become a strike? Plans were ready by spring; in December Trump asked for options, and settled on a warning shot [wsj-warning-shot-2026-12-29: "In the end, Trump settled for a warning shot."]
 4. What happened that night? The order at 1:25, the bombs 32 minutes later, and the guard walking out on a bleeding leg [nyt-injured-2026-12-29: "He suffered an injury to his right leg"]
-5. What is it like beside the yard? [ap-havana-2026-12-29: "The residents of Casablanca are panicked that their roofs might collapse"]
+5. Who lives beside the yard, and what was that night and the day after like for them? [ap-havana-2026-12-29: "The residents of Casablanca are panicked that their roofs might collapse"]
 
-The Catch: opens on what Trump knew, and when
-1. What did Trump say before? On December 22 and again on December 24, that the US did not know [politico-cuba-2026-12-22: "We don't know that for a fact yet."] [wlrn-nbc-2026-12-24: "We don’t know if they are making weapons or anything, but we’ll figure it out."]
-2. What changed? On December 27 the doubt was gone [fox-yingst-2026-12-27: "They have drones, they have missiles."]; the bombs fell the next morning
-3. When did the proof come? Asked that on December 28, Trump said about two months ago [rev-trump-presser-2026-12-28: "we got proof probably two months ago"]
-4. Has anyone explained it? A senior official says the program was recently found to be further along, with no date or evidence [axios-inside-2026-12-29: "at some point recently it was discovered they were further along than we had initially anticipated"]. Trump may have been keeping a strike quiet; nobody in the government has said so. The accounts conflict, and the record does not show which was wrong
-5. Was an attack coming? The Speaker called the threat imminent; the administration told Congress it was not [cnn-briefing-2026-12-28: "administration officials explicitly argued that while there was no imminent threat against the United States"]
-6. The finding: the drones were a target and a stated fear, and the threat does not explain the strike by itself. The plans date from the spring and were part of a push for regime change [axios-inside-2026-12-29: "were finalized in the spring"]
+The Catch: opens on December 22, when Trump said nobody was sure Cuba had weapons
+1. What did Trump say before? On December 22, that it was not known whether Cuba had weapons at all [politico-cuba-2026-12-22: "we have to find out whether or not they have weapons, and nobody's sure about that yet"] [politico-cuba-2026-12-22: "If they have weapons of any kind, we'd probably do something"]
+2. And after the bombs? Asked when the US learned of them, Trump said proof came about two months ago [rev-trump-presser-2026-12-28: "we got proof probably two months ago"]
+3. What came between? On December 24 the US still did not know if Cuba was making weapons [wlrn-nbc-2026-12-24: "We don’t know if they are making weapons or anything, but we’ll figure it out."]; on December 27 Trump had no doubt [fox-yingst-2026-12-27: "They have drones, they have missiles."]. The 24th is the weaker of the two doubts: it is about making weapons, and on the 28th Trump said some were delivered [rev-trump-presser-2026-12-28: "We also see that some of the weapons were delivered there. They weren't made by Cuba."]
+4. Were there plans already? Yes: unnamed sources say plans to hit Cuba's drone sites were finalized in the spring [axios-inside-2026-12-29: "The plans to attack Cuba's drone facilities were finalized in the spring"], months before Trump said nobody was sure. A plan is not proof: militaries plan for what they only suspect
+5. Has anyone explained it? A senior official says the program was recently found to be further along, with no date or evidence [axios-inside-2026-12-29: "at some point recently it was discovered they were further along than we had initially anticipated"]. The accounts conflict, and the record does not show which was wrong
+6. Was the fear real? Two US officials say Trump worried that Cuba's sea drones could hit commercial ships, and that this was part of the reason [nbc-sea-drones-2026-12-29: "in part fueled by his growing concern that the island nation could potentially disrupt commercial shipping traffic"]
+7. Was an attack coming? The Speaker called the threat imminent; the administration told Congress it was not [cnn-briefing-2026-12-28: "administration officials explicitly argued that while there was no imminent threat against the United States"]
+8. The finding, in our voice: the threat does not explain the strike by itself. It stands on unnamed people in Axios and The Wall Street Journal, and on Trump's own words
 
 The sides: opens on what was in those warehouses
 1. The US case [usun-waltz-2026-12-29: "a growing offensive military threat just 90 miles off of my home state of Florida"]
@@ -141,7 +143,7 @@ The sides: opens on what was in those warehouses
 
 What happens next: opens on whether there will be more
 1. Are they talking? One brief call is known [nyt-rubio-castro-2026-12-29: "The conversation was brief and not very substantive"]
-2. Can Congress stop it? A House vote on January 5, and a veto expected [hill-warpowers-2026-12-29: "we expect him to veto it"]
+2. Can Congress stop it? House Democrats plan a vote next week; Rep. Gregory Meeks believes it will be January 5, and expects a veto [hill-warpowers-2026-12-29: "we expect him to veto it"]
 3. What would settle the evidence? The closed Senate session with the CIA director and the intelligence chief; Rubio's hearing, requested for January 27.
 
 Just the facts: the timeline, the numbers, who was told when.
@@ -155,6 +157,8 @@ On December 28, 2026, Trump gave the order at 1:25 a.m. Eastern [rev-trump-press
 ## The people it happens to
 
 Armando Iznaga Pérez, a security guard at the yard, was hurt in the right leg and left the hospital on Tuesday [nyt-injured-2026-12-29: "Armando Iznaga Pérez, is a security guard at the naval facility"]. In Casablanca, the neighborhood beside it, some residents have gone to stay with relatives [ap-havana-2026-12-29: "Some are choosing to spend a few days with relatives"].
+
+Caridad Montes de Oca, a 68-year-old retiree, hid under the bed at the second blast and ran outside at the third [ap-havana-2026-12-29: "When the second blast went off, I crawled under my bed, but by the third, I ran outside because I thought I would be killed if I stayed trapped in here"]. The next day Montes de Oca left for a daughter's house [ap-havana-2026-12-29: "to seek refuge and peace at her daughter’s house"]. Yuliet Valdés Pérez, 44, a mother of three, lives next to the bombed storage buildings [ap-havana-2026-12-29: "whose home sits next to the bombed-out storage facilities"] and doubts any neighbor slept [ap-havana-2026-12-29: "I don’t think a single neighbor managed to get any sleep last night"]. Casablanca is a former fishing village of about 6,000 people [ap-havana-2026-12-29: "In this seaside community of some 6,000 people"].
 
 ## How it came to this
 
@@ -201,7 +205,7 @@ Both governments agree that the site was run by Cuba's military and that the US 
 
 ## What is next
 
-A House vote expected January 5 on a joint resolution [hill-warpowers-2026-12-29: "I believe it’s going to be on January the 5"]. A closed Senate Intelligence session the week after the strike, and Rubio asked to testify on January 27 [lawcommentary-coons-2026-12-29: "Coons asked Rubio to appear on January 27, 2027"]. Trump says talks are daily, even hourly [hill-talks-2026-12-29: "daily basis, an hourly basis"]; the Times knows of one brief call [nyt-rubio-castro-2026-12-29: "The two have not spoken since that call, the people said."]. More than a day after Cuba announced the break, both embassies were still staffed [ap-airstrikes-2026-12-30: "U.S. and Cuban diplomats remained at work in the two countries’ embassies"].
+House Democrats plan to vote the week after the strike on a resolution; Rep. Gregory Meeks, the incoming Foreign Affairs chair, believes it will be on January 5 [hill-warpowers-2026-12-29: "I believe it’s going to be on January the 5"]. A closed Senate Intelligence session the week after the strike, and Rubio asked to testify on January 27 [lawcommentary-coons-2026-12-29: "Coons asked Rubio to appear on January 27, 2027"]. Trump says talks are daily, even hourly [hill-talks-2026-12-29: "daily basis, an hourly basis"]; the Times knows of one brief call [nyt-rubio-castro-2026-12-29: "The two have not spoken since that call, the people said."]. More than a day after Cuba announced the break, both embassies were still staffed [ap-airstrikes-2026-12-30: "U.S. and Cuban diplomats remained at work in the two countries’ embassies"].
 
 ## Reactions
 
@@ -216,6 +220,9 @@ A House vote expected January 5 on a joint resolution [hill-warpowers-2026-12-29
 - Whether Havana was warned of this strike, as opposed to the program. Coons says Rubio described warnings of military action over the program [lawcommentary-coons-2026-12-29: "U.S. officials had warned Havana that it risked military action if it failed to shut down the program"]. CBS reported advance warning from unnamed officials; no record gives its date or words.
 - What, if anything, the US learned between December 24 and 27. Searched the captured index and the web for an official's explanation; only the unnamed official in Axios comes close.
 - The full text of Rubio's messages to lawmakers: none published that the searches found.
+
+- The full text of the three Wall Street Journal reports. Only their opening paragraphs are held, so anything further down that qualifies them is unseen.
+- Who the Axios and Journal sources are. The finding on why Trump struck leans on people neither outlet names.
 
 ## Leads not admitted
 
