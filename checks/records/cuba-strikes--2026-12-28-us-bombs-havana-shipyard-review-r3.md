@@ -1,3 +1,4 @@
+<!-- em-dash-disable-file: reviewer output kept verbatim -->
 ## What is missing
 
 - **Trump publicly tied the strike to political change.** At the December 29 Shield of the Americas summit, Trump described his mission as driving communism out of the hemisphere. Rubio said the administration wanted Cubans to be able to elect their leaders. That puts a political objective on the public record. The precise weight it carried in the strike decision still depends on reporting from people familiar with the deliberations. [The White House](https://www.whitehouse.gov/videos/president-trump-participates-in-a-meeting-with-leaders-of-the-shield-of-the-americas/?utm_source=chatgpt.com) [White House video](https://www.whitehouse.gov/videos/president-trump-participates-in-a-meeting-with-leaders-of-the-shield-of-the-americas/) · [Reuters](https://www.reuters.com/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/)
