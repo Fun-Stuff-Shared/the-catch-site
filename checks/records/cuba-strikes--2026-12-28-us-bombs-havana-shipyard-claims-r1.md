@@ -1,3 +1,4 @@
+<!-- em-dash-disable-file: reviewer output kept verbatim -->
 **C2.** Four US F-35A jets bombed the site in Havana at 1:57 a.m. Eastern, 2:57 a.m. in Havana, on December 28.  
 `rev-trump-presser-2026-12-28` gives both “At 02:48 Eastern Time” for the bomb drop and “struck the weapons facility at 01:57 Eastern Time. That's 02:57 local Havana time.” Havana and US Eastern time were both UTC−5 that day. Cuba’s declaration, `x-cuba-declaration-2026-12-28`, puts the attack “aproximadamente a las 3:10 de esta madrugada.” The claim presents a disputed time as settled and gives two clock times that cannot describe the same instant.
 
