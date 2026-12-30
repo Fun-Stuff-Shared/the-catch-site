@@ -667,7 +667,7 @@ def find(story, text, only=None):
     _, texts = record_texts(story)
     texts = {rid: t for rid, t in texts.items() if not only or rid == only}
     exact = [{"record": rid, "passage": m[0], "at": m.start(), "match": "exact"}
-             for rid, t in texts.items() if quotes.fold(text) for m in quotes.pattern(text, re.IGNORECASE).finditer(t)]
+             for rid, t in texts.items() if quotes.fold(text) for m in quotes.pattern(text, ignore_case=True).finditer(t)]
     if exact:
         return exact
     needle = quotes.fold(text).lower()

@@ -40,19 +40,21 @@ export function storyScope(root, story) {
 }
 
 // The files a story page is rendered from: its source, its manifest, its claim ledger, and every
-// repository file those name in a string, followed through the code under src. Saved with their hashes beside the
+// repository file those name in a string (a chart reads the saved text its record names),
+// followed through the code under src. Saved with their hashes beside the
 // build, they tell bind whether the built page still shows what the source says. The records file
 // every build regenerates from the pulled state is left out: it holds no story's words.
 const REGENERATED = "src/data/news-records.json";
 export function storyInputs(root, story) {
   const { subject, slug } = storyScope(root, story);
   const found = new Set();
-  const queue = [`src/pages/events/${subject}/${slug}.astro`, `checks/manifests/${story}.json`, `checks/claims/${story}.json`];
+  const manifest = `checks/manifests/${story}.json`;
+  const queue = [`src/pages/events/${subject}/${slug}.astro`, manifest, `checks/claims/${story}.json`];
   while (queue.length) {
     const file = queue.pop();
     if (found.has(file) || file === REGENERATED || !existsSync(join(root, file)) || !statSync(join(root, file)).isFile()) continue;
     found.add(file);
-    if (!/^src\/.*\.(?:astro|[cm]?js|ts)$/.test(file)) continue;
+    if (file !== manifest && !/^src\/.*\.(?:astro|[cm]?js|ts)$/.test(file)) continue;
     for (const [, name] of readFileSync(join(root, file), "utf8").matchAll(/["'`]([\w@./-]+\.[a-z0-9]{2,5})["'`]/g)) {
       const path = name.startsWith(".") ? relative(root, resolve(root, dirname(file), name)) : name;
       if (/^(?:src|data|checks)\//.test(path)) queue.push(path);

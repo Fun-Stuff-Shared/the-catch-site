@@ -97,6 +97,28 @@ test('a worktree is closed only with a story written in it, and only when it is 
   assert.ok(existsSync(f.wt) && existsSync(f.other));
 });
 
+test('a revision that leaves its manifest alone is closed by the story it changed, and by no other', (t) => {
+  for (const file of ['src/pages/events/storms/2026-12-01-flood.astro', `checks/claims/${story}.json`, 'src/data/storms-flood.mjs']) {
+    const f = fixture(t, [{ id: 'author' }]);
+    f.put(join(f.site, 'src/pages/events/storms/2026-12-01-flood.astro'), 'import { event } from "../../../data/storms-flood.mjs";');
+    f.git(f.site, 'add', 'src');
+    f.git(f.site, 'commit', '-qm', 'page');
+    const revision = join(f.site, '.worktrees/revision');
+    f.git(f.site, 'worktree', 'add', '-q', revision, '-b', 'author/revision');
+    f.put(join(revision, file), 'import { event } from "../../../data/storms-flood.mjs"; // revised');
+    f.git(revision, 'add', '.');
+    f.git(revision, 'commit', '-qm', 'revise');
+    const other = f.close(revision, 'fires--2026-12-03-fire');
+    assert.notEqual(other.status, 0);
+    assert.equal(f.log(), '');
+    assert.ok(existsSync(revision));
+    const r = f.close(revision, story);
+    assert.equal(r.status, 0, `${file}: ${r.stderr}`);
+    assert.ok(!existsSync(revision));
+    assert.match(f.log(), /Published: Storm floods the camp/);
+  }
+});
+
 test('a worktree whose commits are on no branch is left alone', (t) => {
   const f = fixture(t, [{ id: 'author' }]);
   f.git(f.wt, 'checkout', '-q', '--detach');
@@ -141,15 +163,19 @@ test('every uncommitted change can be put back from what closing saves', (t) => 
 const previewSh = new URL('../skills/catch-orchestrate/scripts/preview.sh', import.meta.url).pathname;
 function preview(t) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'catch-preview-')));
-  const calls = join(root, 'calls'), home = join(root, 'previews', story);
+  const calls = join(root, 'calls'), serving = join(root, 'serving.json'), home = join(root, 'previews', story);
   mkdirSync(join(root, 'bin'), { recursive: true });
   mkdirSync(join(root, 'wt/dist/events/storms/2026-12-01-flood'), { recursive: true });
   writeFileSync(join(root, 'wt/dist/events/storms/2026-12-01-flood/index.html'), 'the page');
-  writeFileSync(join(root, 'bin/tailscale'), `#!/bin/sh\nif [ "$1" = status ]; then echo '{"Self":{"DNSName":"fixture.invalid."}}'; else echo "$*" >> '${calls}'; fi\n`, { mode: 0o755 });
+  writeFileSync(join(root, 'bin/tailscale'), `#!/bin/sh\nif [ "$1" = status ]; then echo '{"Self":{"DNSName":"fixture.invalid."}}'
+elif [ "$*" = "serve status --json" ]; then cat '${serving}'
+else echo "$*" >> '${calls}'; fi\n`, { mode: 0o755 });
   writeFileSync(join(root, 'bin/curl'), `#!/bin/sh\nfor url; do :; done\nexec /usr/bin/curl -fsS -o /dev/null --retry 10 --retry-all-errors "http://127.0.0.1:$(printf %s "$url" | sed 's/.*invalid://')"\n`, { mode: 0o755 });
+  const serve = (port, Proxy) => writeFileSync(serving, JSON.stringify(port ? { TCP: { [port]: { HTTPS: true } }, Web: { [`fixture.invalid:${port}`]: { Handlers: { '/': { Proxy } } } } } : {}));
+  serve();
   const run = (...args) => spawnSync('zsh', ['-f', previewSh, ...args], { encoding: 'utf8', env: { ...process.env, CATCH_PREVIEWS: join(root, 'previews'), CATCH_TAILSCALE: join(root, 'bin/tailscale'), PATH: [join(root, 'bin'), process.env.PATH].join(delimiter) } });
   t.after(() => { run('stop', story); rmSync(root, { recursive: true, force: true }); });
-  return { root, home, run, calls: () => (existsSync(calls) ? readFileSync(calls, 'utf8') : ''), server: () => readFileSync(join(home, 'server'), 'utf8').trim().split(' ').map(Number) };
+  return { root, home, run, serve, calls: () => (existsSync(calls) ? readFileSync(calls, 'utf8') : ''), server: () => readFileSync(join(home, 'server'), 'utf8').trim().split(' ').map(Number) };
 }
 
 test('a preview serves its copy and stopping it ends the server and its address', (t) => {
@@ -158,6 +184,7 @@ test('a preview serves its copy and stopping it ends the server and its address'
   assert.equal(r.status, 0, r.stderr);
   const [port, pid] = p.server();
   assert.equal(r.stdout.trim(), `https://fixture.invalid:${port}/events/storms/2026-12-01-flood/`);
+  p.serve(port, `http://127.0.0.1:${port}`);
   assert.equal(p.run('stop', story).status, 0);
   assert.match(p.calls(), new RegExp(`^serve --https=${port} off$`, 'm'));
   assert.notEqual(spawnSync('ps', ['-p', String(pid), '-o', 'stat=']).stdout.toString().trim().replace(/^Z.*/, ''), 'S');
@@ -172,8 +199,41 @@ test("stopping a preview whose port another service has taken leaves that servic
   const { port } = taken.address();
   mkdirSync(p.home, { recursive: true });
   writeFileSync(join(p.home, 'server'), `${port} ${process.pid}\n`);
+  p.serve(port, `http://127.0.0.1:${port}`);
   assert.equal(p.run('stop', story).status, 0);
   assert.equal(p.calls(), '');
   assert.ok(taken.listening);
   assert.ok(!existsSync(p.home));
+});
+
+test("stopping a preview leaves its port's address alone once it leads somewhere else", (t) => {
+  const p = preview(t);
+  for (const target of ['unix:/tmp/other.sock', 'http://127.0.0.1:1', undefined]) {
+    mkdirSync(p.home, { recursive: true });
+    writeFileSync(join(p.home, 'server'), `61999 ${process.pid}\n`);
+    p.serve('61999', target);
+    const r = p.run('stop', story);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(p.calls(), '');
+    assert.ok(!existsSync(p.home));
+  }
+});
+
+test('a dead preview whose address still leads to its port has it taken down', (t) => {
+  const p = preview(t);
+  mkdirSync(p.home, { recursive: true });
+  writeFileSync(join(p.home, 'server'), `61999 ${process.pid}\n`);
+  p.serve('61999', 'http://127.0.0.1:61999');
+  assert.equal(p.run('stop', story).status, 0);
+  assert.equal(p.calls(), 'serve --https=61999 off\n');
+});
+
+test('a preview takes no port that already has a tailnet address', (t) => {
+  const p = preview(t);
+  const ports = Array.from({ length: 65536 - 49152 }, (_, i) => String(49152 + i));
+  const free = ports.splice(ports.length >> 1, 2000);
+  writeFileSync(join(p.root, 'serving.json'), JSON.stringify({ TCP: Object.fromEntries(ports.map((port) => [port, { HTTPS: true }])) }));
+  const r = p.run(join(p.root, 'wt'), story);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(free.includes(String(p.server()[0])), String(p.server()[0]));
 });

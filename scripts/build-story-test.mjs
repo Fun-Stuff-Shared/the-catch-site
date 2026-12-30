@@ -59,6 +59,30 @@ test("a story's inputs are its source, its manifest and what they import, not th
   assert.ok(files.every((file) => !file.startsWith("data/state/")));
 });
 
+test("a page is stale once the saved text its chart reads has changed", () => {
+  const charted = "fuel-reserves--2026-10-02-g7-releases-100-million-barrels";
+  const saved = JSON.parse(readFileSync(join(root, `checks/manifests/${charted}.json`), "utf8")).records.find((r) => r.id === "eia-diesel-price-2026-10-06").text_path;
+  assert.ok(Object.hasOwn(storyInputs(root, charted), saved), saved);
+
+  const dir = mkdtempSync(join(tmpdir(), "chart-inputs-"));
+  try {
+    const put = (file, text) => { mkdirSync(join(dir, file, ".."), { recursive: true }); writeFileSync(join(dir, file), text); };
+    const name = "oil--2026-12-01-prices", built = "dist/events/oil/2026-12-01-prices/index.html";
+    put("src/pages/events/oil/2026-12-01-prices.astro", "a chart");
+    put(`checks/manifests/${name}.json`, JSON.stringify({ records: [{ id: "eia", text_path: "data/sources/oil/eia.txt", pinned_path: "data/sources/oil/eia.csv" }] }));
+    put(built, "<main>chart</main>");
+    for (const file of ["data/sources/oil/eia.txt", "data/sources/oil/eia.csv"]) {
+      put("data/sources/oil/eia.txt", "1");
+      put("data/sources/oil/eia.csv", "1");
+      put(`.story-build/${name}.inputs.json`, JSON.stringify({ inputs: storyInputs(dir, name), page: pageHash(join(dir, built)) }));
+      const stale = () => spawnSync("python3", ["-c", "import sys; sys.path.insert(0, sys.argv[1]); from fresh import stale; print(stale(*sys.argv[2:]))", join(root, "skills/catch-story/scripts"), name, built], { cwd: dir, encoding: "utf8" }).stdout;
+      assert.equal(stale(), "None\n");
+      put(file, "2");
+      assert.ok(stale().includes(`  ${file}\n`), stale());
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("the story build copies its pages with every asset they load", () => {
   const dir = mkdtempSync(join(tmpdir(), "build-story-"));
   try {

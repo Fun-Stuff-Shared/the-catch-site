@@ -22,7 +22,9 @@ started=$(command git -C $wt reflog show --format=%H ${branch:-HEAD} -- | tail -
 for s in $stories; do
   m=checks/manifests/$s.json
   command git -C $site cat-file -e ${base}:$m 2>/dev/null || { print "$m is not on $base; publish it first" >&2; exit 1 }
-  [[ -n $started && -n $(command git -C $wt log -1 --first-parent --no-merges --format=%H $started..HEAD -- $m) ]] || { print "$s was not written in $wt: ${branch:-its detached HEAD} has no commit to $m" >&2; exit 1 }
+  page=src/pages/events/${s%%--*}/${s#*--}.astro
+  own=($m $page checks/claims/$s.json ${(f)"$(command git -C $wt show HEAD:$page 2>/dev/null | command rg -o 'data/[a-z0-9-]+\.mjs' | sed 's|^|src/|' || true)"})
+  [[ -n $started && -n $(command git -C $wt log -1 --first-parent --no-merges --format=%H $started..HEAD -- $own) ]] || { print "$s was not written in $wt: ${branch:-its detached HEAD} has no commit to its files" >&2; exit 1 }
 done
 sessions=$(agenthail list --all --json | python3 -I -c '
 import json, sys

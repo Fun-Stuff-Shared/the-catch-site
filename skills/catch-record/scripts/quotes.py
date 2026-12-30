@@ -15,17 +15,24 @@ def fold(text):
     return re.sub(f"{SPACE}+", " ", text.translate(MARKS)).strip(" ")
 
 
-def pattern(quote, flags=0):
+def either_case(ch):
+    """A letter's other case, only where each is the other's: languages disagree about the rest (ı, ſ, K)."""
+    lower, upper = ch.lower(), ch.upper()
+    other, back = (upper, upper.lower()) if lower == ch else (lower, lower.upper())
+    return f"[{ch}{other}]" if other != ch and back == ch and len(other) == 1 else None
+
+
+def pattern(quote, ignore_case=False):
     out, previous = [], ""
     for ch in fold(quote):
         if ch.isalnum() and previous.isalnum():
             out.append(BREAK)
         out.append(rf"\u00ad?{SPACE}+" if ch == " " else f"[{DOUBLE}]" if ch == '"' else f"[{SINGLE}]" if ch == "'"
-                   else rf"-(?:{WRAP})?" if ch == "-" else re.escape(ch))
+                   else rf"-(?:{WRAP})?" if ch == "-" else ignore_case and either_case(ch) or re.escape(ch))
         previous = ch
-    return re.compile("".join(out), flags)
+    return re.compile("".join(out))
 
 
-def locate(text, quote, flags=0, start=0):
+def locate(text, quote, ignore_case=False, start=0):
     """The first match for the quote in the text, holding the text's own characters, or None."""
-    return pattern(quote, flags).search(text, start) if quote and fold(quote) else None
+    return pattern(quote, ignore_case).search(text, start) if quote and fold(quote) else None

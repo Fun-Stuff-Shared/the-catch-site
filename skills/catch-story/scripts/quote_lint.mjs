@@ -59,7 +59,7 @@ const outletMatches = (outlet, publisher) => {
   return a && b && (a.includes(b) || b.includes(a) || (a === "ap" && b.startsWith("associated")) || (a.startsWith("associated") && b === "ap"));
 };
 
-const has = (rec, span) => !!rec && locate(rec.text, span, "i") !== null;
+const has = (rec, span) => !!rec && locate(rec.text, span, { ignoreCase: true }) !== null;
 const findings = [];
 const lineOf = (idx) => page.slice(0, idx).split("\n").length;
 

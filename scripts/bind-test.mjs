@@ -115,7 +115,9 @@ test('bind preserves unread advisory findings and does not save malformed answer
   assert.equal(run(2).status, 0);
   assert.equal(readFileSync(path, 'utf8'), before);
   publish('<main><p data-claims="date">The date is definitely fixed.</p><p>It rained.</p></main>');
-  for (const answer of ['not JSON', '[]', '{"clear":[1],"findings":[]}', '{"clear":[1,2,3],"findings":[]}', '{"findings":[]}']) {
+  for (const answer of ['not JSON', '[]', '{"clear":[1],"findings":[]}', '{"clear":[1,2,3],"findings":[]}', '{"findings":[]}',
+    '{"clear":[2],"findings":[{"b":1,"claim":["date"],"kind":"status","problem":"Listed claim."}]}',
+    '{"clear":[2],"findings":[{"b":1,"claim":"date","kind":["status"],"problem":"Listed kind."}]}']) {
     put('answer.json', answer);
     const result = run(3);
     assert.notEqual(result.status, 0, answer);
