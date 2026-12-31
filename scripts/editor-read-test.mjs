@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const script = new URL("../skills/catch-story/scripts/editor_read.py", import.meta.url).pathname;
 const story = "guns--2026-12-02-court-hears-case";
-const run = (cwd, ...args) => spawnSync("python3", [script, ...args], { cwd, encoding: "utf8" });
+const run = (cwd, ...args) => spawnSync("python3", ["-I", script, ...args], { cwd, encoding: "utf8" });
 const py = (cwd, code) => spawnSync("python3", ["-c", `import sys; sys.path.insert(0, ${JSON.stringify(script.replace(/\/[^/]+$/, ""))}); sys.argv=['x']; import editor_read as e\n${code}`], { cwd, encoding: "utf8" });
 
 function site(body) {
