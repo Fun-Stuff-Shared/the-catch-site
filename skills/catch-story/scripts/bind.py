@@ -22,7 +22,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parents[1] / "catch-record/scripts"))
+sys.path[:0] = [str(here), str(here.parents[1] / "catch-record/scripts")]
 import claims as ledger
 import prebind
 from fresh import stale

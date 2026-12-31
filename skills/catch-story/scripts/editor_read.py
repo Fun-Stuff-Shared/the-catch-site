@@ -27,7 +27,7 @@ import uuid
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "catch-record", "scripts"))
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "catch-record", "scripts")]
 from fresh import stale
 from quotes import fold as norm
 
