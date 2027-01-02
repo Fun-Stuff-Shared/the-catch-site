@@ -1187,12 +1187,13 @@
   },
   {
    "id": "finding-not-first",
-   "says": "These were the first major strikes in months, not the first strikes.",
+   "says": "These were the first major joint U.S. and Israeli strikes in months, not the first American strikes: U.S. officials said American warplanes had hit Iranian missile sites almost every other day over the month to December 30.",
    "status": "finding",
    "load": [
     "catch"
    ],
    "rests_on": [
+    "joint-operation",
     "cnn-first-in-months",
     "strikes-every-other-day",
     "widest-since-july"
@@ -1427,7 +1428,8 @@
      "record": "axios-first-tranche-2027-01-01",
      "passage": "This is the first tranche of newly declassified documents by President Trump. More documents will be released publicly in the coming days."
     }
-   ]
+   ],
+   "short": "A first set of declassified pages, given to reporters on the night of January 1"
   },
   {
    "id": "release-approved",
@@ -1561,7 +1563,7 @@
   },
   {
    "id": "intel-not-imminent",
-   "says": "The same two people told CNN that U.S. intelligence had not identified any imminent threat from those weapons.",
+   "says": "Two people familiar with the intelligence told CNN that U.S. intelligence had not identified any imminent threat from Iran's chemical weapons.",
    "status": "said",
    "by": "two people familiar with the intelligence, to CNN",
    "load": [
@@ -1573,7 +1575,8 @@
      "record": "cnn-no-imminent-threat-2027-01-01",
      "passage": "US intelligence has not identified any imminent threat from such weapons, the sources added."
     }
-   ]
+   ],
+   "short": "Two people familiar with the intelligence told CNN: U.S. intelligence had not identified any imminent threat from Iran's chemical weapons"
   },
   {
    "id": "chemical-sped-up",
@@ -2438,7 +2441,7 @@
   },
   {
    "id": "no-imminent-plot",
-   "says": "CNN reported that the intelligence gathered over the last several months offered no evidence of an imminent plot.",
+   "says": "CNN reported that the intelligence gathered over the last several months on possible Iranian attacks, including inside the United States, offered no evidence of an imminent plot.",
    "status": "said",
    "by": "CNN",
    "load": [
@@ -2454,7 +2457,7 @@
   },
   {
    "id": "attack-if-escalated",
-   "says": "CNN reported that officials broadly believed Iran would likely try to attack inside the United States only if the Trump administration further escalated the war.",
+   "says": "CNN reported that officials broadly believed Iran would likely try to attack inside the United States only if the Trump administration further escalated its war against Tehran, \"something it did on Friday night.\"",
    "status": "said",
    "by": "CNN, describing the view of unnamed officials",
    "load": [
@@ -2464,6 +2467,10 @@
     {
      "record": "cnn-no-imminent-threat-2027-01-01",
      "passage": "officials broadly believed that Iran would likely try to attack inside the US only if the Trump administration further escalated its war against Tehran"
+    },
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "something it did on Friday night"
     }
    ]
   },
@@ -2489,7 +2496,7 @@
   },
   {
    "id": "finding-charges",
-   "says": "Public records support part of Trump's charges on plots, ships and the USS Cole: a jury verdict, a maritime center's reports and a judge's ruling. On the nuclear charge, Trump acknowledged the United States had seen no evidence that Iran had tried to reach its stockpile of nuclear material. The protester deaths one rights group has confirmed, which it calls a minimum, are far below the 75,000 Trump gave.",
+   "says": "Public records support part of Trump's charges on ships and the USS Cole: a maritime center's reports and a judge's ruling. On plots, a jury convicted Asif Merchant over a 2024 plot that Merchant's testimony tied to a contact in Iran's Revolutionary Guard, and an October intelligence memo reported stepped-up efforts to target Americans. On the nuclear charge, Trump acknowledged the United States had seen no evidence that Iran had tried to reach its stockpile of nuclear material. The protester deaths one rights group has confirmed, which it calls a minimum, are far below the 75,000 Trump gave.",
    "status": "finding",
    "load": [
     "catch"
@@ -2500,7 +2507,542 @@
     "cole-court",
     "no-nuclear-access",
     "protesters-verified",
-    "charge-protesters"
+    "charge-protesters",
+    "memo-plots"
+   ]
+  },
+  {
+   "id": "us-deaths",
+   "says": "By the Pentagon's count as of December 31, 2026, 15 U.S. service members had died in Operation Epic Fury, its name for the first phase of the war, and 10 more in the category it has since used for casualties in the Middle East command. That is 25 deaths, 11 of them by enemy action, and 889 wounded in action.",
+   "status": "fact",
+   "scope": "the sum of the Pentagon's two categories: 15 + 10 deaths, 7 + 4 hostile, 420 + 469 wounded; the second category covers the U.S. Central Command area",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "dcas-iran-2026-12-31",
+     "passage": "Operation Epic Fury (OEFU) GRAND TOTAL: hostile deaths 7; non-hostile/pending deaths 8; total deaths 15; wounded in action 420"
+    },
+    {
+     "record": "dcas-iran-2026-12-31",
+     "passage": "Overseas Operations (OO) GRAND TOTAL: hostile deaths 4; non-hostile/pending deaths 6; total deaths 10; wounded in action 469"
+    },
+    {
+     "record": "dcas-iran-2026-12-31",
+     "passage": "(as of December 31, 2026)"
+    },
+    {
+     "record": "crec-house-vote-2026-12-10",
+     "passage": "servicemembers have died and more than 870 have been wounded in action."
+    },
+    {
+     "record": "hill-casualty-category-2026-07-29",
+     "passage": "“classifies casualties as overseas operations” in the U.S. Central Command theater"
+    }
+   ]
+  },
+  {
+   "id": "us-cost",
+   "says": "The war had cost the U.S. military $48.3 billion as of November 13, a Pentagon budget official said. The figure does not include damage to U.S. bases in the Middle East, the Times of Israel reported.",
+   "status": "said",
+   "by": "Arthur Miller, Pentagon deputy comptroller, at a hearing",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "toi-war-cost-2026-11-19",
+     "passage": "As of November 13, it was $48.3 billion"
+    },
+    {
+     "record": "toi-war-cost-2026-11-19",
+     "passage": "Arthur Miller, the Pentagon’s deputy comptroller, tells lawmakers"
+    },
+    {
+     "record": "toi-war-cost-2026-11-19",
+     "passage": "The figure does not include damage to US bases in the Middle East"
+    }
+   ]
+  },
+  {
+   "id": "finding-why-now",
+   "says": "Among the reasons given on the record for the renewed strikes, beyond the charges in Trump's statement, are Trump's that pressure on Iran was not working fast enough and Israel's military's aim of degrading Iran's nuclear program. The reported reasons for the exact date rest on unnamed sources or on none named.",
+   "status": "finding",
+   "load": [
+    "spine",
+    "catch"
+   ],
+   "rests_on": [
+    "too-slow",
+    "israel-aims",
+    "charge-plots",
+    "charge-shipping",
+    "deadline-leverage",
+    "timing-openings"
+   ]
+  },
+  {
+   "id": "approval-30",
+   "says": "Thirty percent of U.S. adults approved of Trump's performance in December's AP-NORC poll, the lowest that poll has recorded in either of Trump's terms.",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "apnorc-trends-2026-12-14",
+     "passage": "with 30% approving of his performance and 69% disapproving"
+    },
+    {
+     "record": "msnow-approval-2026-12-15",
+     "passage": "put the president’s approval rating at 30%, the lowest the poll has recorded across his two terms"
+    }
+   ]
+  },
+  {
+   "id": "vance-war-lost",
+   "says": "Vice President JD Vance wrote after the midterm elections: \"The reason we lost is the war.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-weighs-strikes-2026-12-30",
+     "passage": "The reason we lost is the war."
+    }
+   ]
+  },
+  {
+   "id": "cuba-poll",
+   "says": "In a YouGov poll taken on December 28, the day the United States bombed Havana, 26% of U.S. adults approved of the attack and 52% disapproved.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "yougov-cuba-2026-12-29",
+     "passage": "52% of those surveyed disapprove of the U.S. attacks on Cuba, while 26% approve"
+    },
+    {
+     "record": "yougov-cuba-2026-12-29",
+     "passage": "The YouGov poll was conducted on December 28, 2026, and surveyed 3,891 U.S. adults."
+    }
+   ]
+  },
+  {
+   "id": "trump-more-popular",
+   "says": "Asked on December 28 why voters would back the Cuba strike when polls showed the Iran war was unpopular, Trump said: \"I think I’m more popular now.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "havana-nyt-lameduck-2026-12-28",
+     "passage": "I think I’m more popular now"
+    }
+   ]
+  },
+  {
+   "id": "ap-no-coincidence",
+   "says": "AP wrote that the timing of the strikes \"appeared to be no coincidence,\" with Democrats about to take control of Congress and vowing to constrain Trump, especially on Iran.",
+   "status": "said",
+   "by": "the Associated Press",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "ap-strikes-2027-01-01",
+     "passage": "The timing of the apparent attacks appeared to be no coincidence, coming a day before Democrats are set to take over control of Congress"
+    }
+   ]
+  },
+  {
+   "id": "azizi-window",
+   "says": "Hamidreza Azizi, an Iran analyst at the International Crisis Group, told CNN before the strikes that with Democrats about to take control of Congress, \"Trump may feel that his window for military action is narrowing.\"",
+   "status": "said",
+   "by": "Hamidreza Azizi, International Crisis Group",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "cnn-why-strikes-2026-12-31",
+     "passage": "with the Democrats about to take control of Congress, Trump may feel that his window for military action is narrowing"
+    }
+   ]
+  },
+  {
+   "id": "cuba-congress-denied",
+   "says": "Asked on December 28 whether there had been pressure to strike Cuba before Democrats took control of Congress, Trump said: \"No, it had no impact on us.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "havana-rev-trump-presser-2026-12-28",
+     "passage": "No, it had no impact on us."
+    },
+    {
+     "record": "havana-rev-trump-presser-2026-12-28",
+     "passage": "Did you feel any pressure to get this done before Democrats take control of Congress and potentially limit your authority?"
+    }
+   ]
+  },
+  {
+   "id": "finding-politics",
+   "says": "Trump's approval was at a low before the strikes, but the charge that they were meant to distract from it comes from an opponent, and the polls show the Cuba strike was unpopular: 52% of U.S. adults disapproved and 26% approved. The Congress deadline has more behind it, including an administration official's account that many there wanted to act before the new Congress. That shows the deadline mattered to some officials. It does not show that it decided Trump's order.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "approval-30",
+    "meeks-distract",
+    "cuba-poll",
+    "semafor-before-congress",
+    "ap-no-coincidence",
+    "azizi-window",
+    "congress-sunday"
+   ]
+  },
+  {
+   "id": "oil-profits",
+   "says": "Exxon Mobil's profit doubled to $15.4 billion in the third quarter of 2026, and Chevron's nearly tripled to $9.9 billion, compared with the same quarter of 2025, CNBC reported. It tied the jump to high diesel prices as attacks cut refining in Russia and the Middle East.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "cnbc-oil-profits-2026-10-30",
+     "passage": "ExxonMobil's profits doubled to $15.4 billion"
+    },
+    {
+     "record": "cnbc-oil-profits-2026-10-30",
+     "passage": "Chevron's net income surged nearly 200% to $9.9 billion"
+    },
+    {
+     "record": "cnbc-oil-profits-2026-10-30",
+     "passage": "to take advantage of high diesel fuel prices"
+    },
+    {
+     "record": "cnbc-oil-profits-2026-10-30",
+     "passage": "Ukraine, Iran and Houthi militants attack refineries in Russia and the Middle East, reducing global capacity by millions of barrels per day"
+    }
+   ]
+  },
+  {
+   "id": "trump-oil-fortune",
+   "says": "Before the midterms Trump said of U.S. oil company profits: \"We're making a freaking fortune.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "fortune-oil-fortune-2026-10-30",
+     "passage": "We're making a freaking fortune."
+    }
+   ]
+  },
+  {
+   "id": "russia-revenue",
+   "says": "Russia's oil and gas revenue was set to fall 6% in 2026 to its lowest since 2020, despite the surge in oil prices the Iran war set off, by Reuters calculations on December 23.",
+   "status": "expected",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "reuters-russia-oil-2026-12-23",
+     "passage": "Russia's oil and gas revenue is set to fall 6% this year to its lowest since 2020 despite a surge in global oil prices triggered by the Iran war"
+    }
+   ]
+  },
+  {
+   "id": "gas-prices-midterms",
+   "says": "Republicans suffered a wave of midterm losses amid public anger over rising prices fueled by the war, NBC News reported.",
+   "status": "said",
+   "by": "NBC News",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "nbc-live-2027-01-01",
+     "passage": "The GOP suffered a wave of Midterm losses amid public anger over rising prices fueled by the war."
+    }
+   ]
+  },
+  {
+   "id": "finding-gains",
+   "says": "On the record so far, big U.S. oil companies gained from the high fuel prices of the war year, while Russia's oil and gas revenue was set to fall and Republicans lost the midterms amid anger over prices. Who gained does not show why Trump ordered the strikes.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "oil-profits",
+    "russia-revenue",
+    "gas-prices-midterms"
+   ]
+  },
+  {
+   "id": "cuba-dec22",
+   "says": "On December 22 Trump told Politico there was no \"immediate situation\" that would require military action in Cuba, and said of whether it had weapons: \"We don't know that for a fact yet.\"",
+   "status": "fact",
+   "short": "Trump, December 22: no \"immediate situation\" that would require military action in Cuba; of weapons, \"We don't know that for a fact yet\"",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "havana-politico-cuba-2026-12-22",
+     "passage": "there is no \"immediate situation\" that will require military action in Cuba"
+    },
+    {
+     "record": "havana-politico-cuba-2026-12-22",
+     "passage": "We don't know that for a fact yet."
+    },
+    {
+     "record": "havana-politico-cuba-2026-12-22",
+     "passage": "President Donald Trump said in an interview Tuesday"
+    }
+   ]
+  },
+  {
+   "id": "cuba-proof",
+   "says": "On December 28, after the strike on Havana, Trump said the United States got proof of Cuba's weapons \"probably two months ago.\"",
+   "status": "said",
+   "by": "Trump",
+   "short": "Trump, December 28, after the strike: proof of Cuba's weapons came \"probably two months ago\"",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "havana-rev-trump-presser-2026-12-28",
+     "passage": "we got proof probably two months ago"
+    }
+   ]
+  },
+  {
+   "id": "cuba-not-imminent",
+   "says": "Administration officials told congressional leaders that Cuba was not planning an imminent attack on the United States, people with knowledge of the discussions told ABC News.",
+   "status": "said",
+   "by": "people with knowledge of the discussions, to ABC News",
+   "short": "Officials told congressional leaders that Cuba was not planning an imminent attack on the United States, people with knowledge of the discussions told ABC News",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "havana-abc-briefing-2026-12-28",
+     "passage": "Cuba was not planning an imminent attack on the U.S., according to multiple sources with knowledge of the discussions"
+    }
+   ]
+  },
+  {
+   "id": "cuba-photos",
+   "says": "The photographs the administration released to support the Cuba strike came with no details on when they were taken, the BBC reported.",
+   "status": "said",
+   "by": "the BBC",
+   "short": "Photographs, with no details on when they were taken, the BBC reported",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "havana-bbc-reasons-2026-12-30",
+     "passage": "provided no details about the photographs nor when they had been taken"
+    }
+   ]
+  },
+  {
+   "id": "cuba-justify",
+   "says": "The Wall Street Journal reported that as talks with Cuba stalled, senior officials sought ways to justify using military force.",
+   "status": "said",
+   "by": "The Wall Street Journal",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "havana-wsj-warning-shot-full-2026-12-29",
+     "passage": "senior officials sought to find ways to justify the use of military force"
+    }
+   ]
+  },
+  {
+   "id": "finding-cuba-iran",
+   "says": "The cases for striking Cuba and Iran share a pattern. On December 22 Trump said there was no \"immediate situation\" requiring military action in Cuba and \"no immediate plan\" on Iran. Both were bombed within ten days. People with knowledge of the matter said officials saw no imminent attack on the United States coming from Cuba and that U.S. intelligence had identified no imminent threat from Iran's chemical weapons. They differ too. The United States was already at war with Iran, with ships being hit in the Strait of Hormuz. On Iranian plots there is a jury verdict, over a 2024 plot that the man convicted tied to a contact in Iran's Revolutionary Guard. On Cuba, some of the administration's own current and former officials doubted its weapons could reach the United States. Those are different threats, and the verdict does not show that an attack was coming in January.",
+   "status": "finding",
+   "load": [
+    "catch",
+    "spine"
+   ],
+   "rests_on": [
+    "cuba-dec22",
+    "no-immediate-plan",
+    "cuba-not-imminent",
+    "intel-not-imminent",
+    "war-began",
+    "ships-22",
+    "strikes-began",
+    "cuba-poll",
+    "merchant",
+    "cuba-reach-doubt"
+   ]
+  },
+  {
+   "id": "semafor-before-congress",
+   "says": "An administration official told Semafor just before Christmas that \"a lot of people\" in the administration \"want to get stuff done before the new Congress.\" Semafor reported that some inside the administration had argued for military action in places like Iran and Cuba before Democrats took control.",
+   "status": "said",
+   "by": "an unnamed administration official, and Semafor",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "semafor-before-congress-2027-01-01",
+     "passage": "There are a lot of people in the admin[istration] that want to get stuff done before the new Congress"
+    },
+    {
+     "record": "semafor-before-congress-2027-01-01",
+     "passage": "one administration official told Semafor just before Christmas"
+    },
+    {
+     "record": "semafor-before-congress-2027-01-01",
+     "passage": "some inside the administration had argued for military action in places like Iran and Cuba before Democrats took control of Congress"
+    }
+   ]
+  },
+  {
+   "id": "meeks-distract",
+   "says": "Representative Gregory Meeks, the incoming House Foreign Affairs chair, accused Trump of \"escalating two wars on two continents to distract from his cratering approvals.\"",
+   "status": "alleged",
+   "by": "Gregory Meeks",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "meeks-statement-2027-01-01",
+     "passage": "escalating two wars on two continents to distract from his cratering approvals"
+    }
+   ]
+  },
+  {
+   "id": "cuba-poll-party",
+   "says": "A Washington Post poll on the day of the Cuba strike found 58% opposed and 27% in support; among Republicans 60% were in support.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "rs-cuba-poll-2026-12-31",
+     "passage": "The Post poll found that 58% of respondents said they opposed the attacks, while 27% supported them"
+    },
+    {
+     "record": "rs-cuba-poll-2026-12-31",
+     "passage": "60% of Republicans said they supported Trump’s actions"
+    }
+   ]
+  },
+  {
+   "id": "eisenkot-november",
+   "says": "In November, before taking office, Eisenkot reported seeing \"no direct and immediate threat that requires action in Iran in the coming weeks or before a government is formed.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-netanyahu-push-2026-11-24",
+     "passage": "no direct and immediate threat that requires action in Iran in the coming weeks or before a government is formed"
+    }
+   ]
+  },
+  {
+   "id": "lockheed-backlog",
+   "says": "Lockheed Martin reported a record order backlog of $292.0 billion in October, $52.5 billion of it from one award for Patriot interceptors.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "lockheed-q3-2026-10-22",
+     "passage": "Record backlog of $292.0 billion, including $52.5 billion associated with the multi-year award to produce PAC-3 Missile Segment Enhancement (MSE) interceptors"
+    }
+   ]
+  },
+  {
+   "id": "lockheed-no-iran",
+   "says": "Lockheed Martin's October results release does not mention Iran.",
+   "status": "fact",
+   "scope": "a word search of the full text of the release: no use of Iran, Iranian or war",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "lockheed-q3-2026-10-22",
+     "passage": "Record backlog of $292.0 billion, including $52.5 billion associated with the multi-year award to produce PAC-3 Missile Segment Enhancement (MSE) interceptors"
+    }
+   ]
+  },
+  {
+   "id": "russia-refinery-drones",
+   "says": "Ukrainian drone attacks on Russian refineries also contributed to the squeeze on fuel in 2026, so not all of it came from the Iran war.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "reuters-russia-oil-2026-12-23",
+     "passage": "Ukrainian drone attacks on energy infrastructure, including refineries"
+    },
+    {
+     "record": "cnbc-oil-profits-2026-10-30",
+     "passage": "Ukraine, Iran and Houthi militants attack refineries in Russia and the Middle East"
+    }
+   ]
+  },
+  {
+   "id": "cuba-reach-doubt",
+   "says": "Some current and former officials of Trump's administration doubted that Cuba's missiles and armed drones could reach or reliably damage targets in the United States, The Wall Street Journal reported.",
+   "status": "said",
+   "by": "some current and former administration officials, to The Wall Street Journal",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "havana-wsj-rationale-2026-12-29",
+     "passage": "some current and former officials from his own administration"
+    },
+    {
+     "record": "havana-wsj-rationale-2026-12-29",
+     "passage": "The officials cast doubt on the idea that the missiles and armed drones in Cuba’s possession could reach or reliably damage targets on the U.S. homeland."
+    }
    ]
   }
  ]

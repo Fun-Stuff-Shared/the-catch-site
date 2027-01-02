@@ -37,3 +37,11 @@ export const weeks = [
   { date: "Dec. 31", said: ["no-decisions-yet", "nothing-imminent"], did: ["decided-thursday", "cabinet-thursday"] },
   { date: "Jan. 1", said: ["no-deal"], did: ["goahead-friday", "strikes-began", "months-planning"] },
 ];
+
+// The case made for bombing Havana on December 28 beside the case made for Iran.
+export const havana = [
+  { label: "Days before", cuba: ["cuba-dec22"], iran: ["no-immediate-plan"] },
+  { label: "After the strike", cuba: ["cuba-proof"], iran: ["duty-to-act"] },
+  { label: "Was an attack coming?", cuba: ["cuba-not-imminent"], iran: ["intel-not-imminent"] },
+  { label: "What was shown", cuba: ["cuba-photos"], iran: ["first-release"] },
+];
