@@ -32,15 +32,19 @@
   },
   {
    "id": "joint-operation",
-   "says": "The Israeli military called it a joint Israeli and U.S. operation, named True Alliance.",
+   "says": "The United States and Israel both struck Iran on January 1. Israel's military called it a joint operation and named it True Alliance.",
    "status": "fact",
    "load": [
-    "person"
+    "spine"
    ],
    "evidence": [
     {
      "record": "idf-true-alliance-2027-01-01",
      "passage": "OPERATION TRUE ALLIANCE: JOINT ISRAELI AND U.S. MILITARY OPERATION AGAINST THE IRANIAN TERROR REGIME"
+    },
+    {
+     "record": "nbc-live-late-2027-01-01",
+     "passage": "The United States and Israel launched major strikes on Iran"
     }
    ]
   },
@@ -614,7 +618,8 @@
      "record": "dni-memo-plotting-2026-10-23",
      "passage": "have reached advanced stages in both the Middle East and certain other countries"
     }
-   ]
+   ],
+   "short": "An October 23 memo by the intelligence director, Jay Clayton: the office had received intelligence that Iran had \"substantially increased efforts to target U.S. personnel\""
   },
   {
    "id": "no-credible-threats",
@@ -1116,7 +1121,7 @@
   },
   {
    "id": "strikes-every-other-day",
-   "says": "U.S. officials told the New York Times that over the past month American warplanes had hit Iranian missile sites along the strait almost every other day.",
+   "says": "U.S. officials told the New York Times that over the past month American warplanes had hit Iranian missile sites along the Strait of Hormuz almost every other day.",
    "status": "said",
    "by": "unnamed U.S. officials, to the New York Times",
    "scope": "the month to December 30, 2026",
@@ -1127,9 +1132,13 @@
     {
      "record": "nyt-weighs-strikes-2026-12-30",
      "passage": "In the past month, American warplanes have hit Iranian air defense missile sites and cruise missile launch sites along the strait almost every other day, the officials said."
+    },
+    {
+     "record": "nyt-weighs-strikes-2026-12-30",
+     "passage": "fighting between the United States and Iran over the Strait of Hormuz has reached its highest intensity since the summer"
     }
    ],
-   "short": "U.S. officials: over the past month American warplanes had hit Iranian missile sites along the strait almost every other day"
+   "short": "U.S. officials: over the past month American warplanes had hit Iranian missile sites along the Strait of Hormuz almost every other day"
   },
   {
    "id": "leverage-congress",
@@ -1462,7 +1471,7 @@
    "id": "release-open-source",
    "says": "The plots assessment says it is \"derived primarily from open-source reporting on select disruptions that are publicly attributed to Iran.\"",
    "status": "fact",
-   "short": "\"Derived primarily from open-source reporting on select disruptions\"",
+   "short": "The assessment says it is \"derived primarily from open-source reporting on select disruptions that are publicly attributed to Iran\"",
    "load": [
     "catch"
    ],
@@ -1621,7 +1630,7 @@
   },
   {
    "id": "himes",
-   "says": "Representative Jim Himes, the incoming House intelligence chair, said they had not seen \"anything to suggest an imminent threat to justify this action.\"",
+   "says": "Representative Jim Himes, a Democrat and the incoming House intelligence chair, said they had not seen \"anything to suggest an imminent threat to justify this action.\"",
    "status": "said",
    "by": "Jim Himes",
    "load": [
@@ -1632,6 +1641,10 @@
     {
      "record": "cnn-no-imminent-threat-2027-01-01",
      "passage": "What I have not seen, despite the President’s incoherent claims, is anything to suggest an imminent threat to justify this action"
+    },
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "Democratic Rep. Jim Himes, the incoming chairman of the House Intelligence Committee"
     }
    ]
   },
@@ -1971,7 +1984,7 @@
   },
   {
    "id": "guard-after",
-   "says": "Iran's Revolutionary Guard said \"the enemy chose to start this war\" and that \"the timing and manner of its end will be in our hands.\"",
+   "says": "After the strikes began, Iran's Revolutionary Guard said: \"The enemy chose to start this war, but by the grace of God, the timing and manner of its end will be in our hands.\"",
    "status": "said",
    "by": "Iran's Revolutionary Guard",
    "load": [],
@@ -1979,6 +1992,10 @@
     {
      "record": "cbs-live-late-2027-01-01",
      "passage": "The enemy chose to start this war, but by the grace of God, the timing and manner of its end will be in our hands"
+    },
+    {
+     "record": "cbs-live-late-2027-01-01",
+     "passage": "The Guard said it was carrying out heavy missile and drone strikes against U.S. and Israeli targets in retaliation for renewed attacks on Iran"
     }
    ]
   },
@@ -2403,6 +2420,88 @@
     }
    ],
    "short": "The assessment: before the 2026 war Iran \"had more narrowly-scoped operations primarily against US officials, probably based on reciprocity\""
+  },
+  {
+   "id": "statement-duty-not-imminent",
+   "says": "Trump's January 1 statement on the strikes claims \"an absolute duty to act.\" It does not say an Iranian attack was about to happen.",
+   "status": "fact",
+   "load": [
+    "spine",
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "trump-statement-2027-01-01",
+     "passage": "it will be clear to all that I had an absolute duty to act"
+    }
+   ]
+  },
+  {
+   "id": "no-imminent-plot",
+   "says": "CNN reported that the intelligence gathered over the last several months offered no evidence of an imminent plot.",
+   "status": "said",
+   "by": "CNN",
+   "load": [
+    "spine",
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "While the intelligence gathered over the last several months offered no evidence of an imminent plot"
+    }
+   ]
+  },
+  {
+   "id": "attack-if-escalated",
+   "says": "CNN reported that officials broadly believed Iran would likely try to attack inside the United States only if the Trump administration further escalated the war.",
+   "status": "said",
+   "by": "CNN, describing the view of unnamed officials",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "officials broadly believed that Iran would likely try to attack inside the US only if the Trump administration further escalated its war against Tehran"
+    }
+   ]
+  },
+  {
+   "id": "september-strikes",
+   "says": "In September Trump told Congress that U.S. forces had struck targets in Iran in action that began September 1. The letter called the strikes limited and defensive, a response to Iranian attacks on U.S. forces in late August.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "letter-congress-sept-3-2026",
+     "passage": "military\naction commenced on September 1, 2026"
+    },
+    {
+     "record": "letter-congress-sept-3-2026",
+     "passage": "defensive strikes against targets within Iran"
+    },
+    {
+     "record": "letter-congress-sept-3-2026",
+     "passage": "These strikes were limited, measured"
+    }
+   ]
+  },
+  {
+   "id": "finding-charges",
+   "says": "Public records support part of Trump's charges on plots, ships and the USS Cole: a jury verdict, a maritime center's reports and a judge's ruling. On the nuclear charge, Trump acknowledged the United States had seen no evidence that Iran had tried to reach its stockpile of nuclear material. The protester deaths one rights group has confirmed, which it calls a minimum, are far below the 75,000 Trump gave.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "merchant",
+    "irgc-harassment",
+    "cole-court",
+    "no-nuclear-access",
+    "protesters-verified",
+    "charge-protesters"
+   ]
   }
  ]
 }

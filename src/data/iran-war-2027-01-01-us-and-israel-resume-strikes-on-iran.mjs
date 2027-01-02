@@ -19,7 +19,7 @@ export const documents = [
 
 // Trump's charges, in the order the page takes them, beside what the public record shows.
 export const charges = [
-  { name: "Assassination plots", charge: "charge-plots", record: ["merchant", "no-credible-threats"] },
+  { name: "Assassination plots", charge: "charge-plots", record: ["merchant", "memo-plots", "no-credible-threats"] },
   { name: "Chemical weapons", charge: "charge-chemical", record: ["state-chemical-2024", "chemical-sparse"] },
   { name: "Nuclear weapon", charge: "charge-nuclear", record: ["iaea-cannot-say", "no-nuclear-access"] },
   { name: "Attacks on ships", charge: "charge-shipping", record: ["ships-22", "irgc-harassment"] },
