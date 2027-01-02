@@ -1151,7 +1151,7 @@
   },
   {
    "id": "finding-planned",
-   "says": "By the Israeli military's account, the two militaries had planned for months for a possible return to war. Trump was reported to have decided the evening before the strikes. CNN reported that officials saw January 1 as a deadline to press Iran into talks; what finally set the date is not known.",
+   "says": "By the Israeli military's account, the two militaries had planned for months for a possible return to war. Trump was reported to have decided the evening before the strikes. CNN reported that officials saw January 1 as a deadline to press Iran into talks; Israeli military officials said openings in recent days helped set the timing.",
    "status": "finding",
    "load": [
     "spine",
@@ -1160,7 +1160,8 @@
    "rests_on": [
     "months-planning",
     "decided-thursday",
-    "deadline-leverage"
+    "deadline-leverage",
+    "timing-openings"
    ]
   },
   {
@@ -1237,8 +1238,8 @@
   },
   {
    "id": "gulf-missiles",
-   "says": "Saudi Arabia said it intercepted five missiles fired from Iran. Kuwaiti state media said Iranian missiles were being intercepted there, Qatar said it was intercepting \"hostile air attacks,\" and the United Arab Emirates said it had detected a threat. Jordanian state media said missiles had entered its airspace.",
-   "status": "fact",
+   "says": "Saudi Arabia said it intercepted five missiles fired from Iran. Kuwaiti state media reported that Iranian missiles were intercepted there, Qatar said it was intercepting \"hostile air attacks,\" and the United Arab Emirates said it had detected a threat. Jordanian state media reported that missiles had entered the country's airspace.",
+   "status": "said",
    "load": [
     "spine"
    ],
@@ -1263,7 +1264,8 @@
      "record": "cnn-live-late-2027-01-01",
      "passage": "missiles that have penetrated the Kingdom’s airspace"
     }
-   ]
+   ],
+   "by": "the five governments and their state media"
   },
   {
    "id": "targets-weapons",
@@ -1474,9 +1476,9 @@
   },
   {
    "id": "release-chemical",
-   "says": "A released page, whose date is not known, says Iran \"is continuing to refine its chemical and biological warfare (CBW) options and will likely have enough material to arm at least one missile\" in \"the next few weeks.\"",
+   "says": "A released page, on which no date can be read, says Iran \"is continuing to refine its chemical and biological warfare (CBW) options and will likely have enough material to arm at least one missile\" in \"the next few weeks.\"",
    "status": "fact",
-   "short": "The page, whose date is not known, says Iran \"will likely have enough material to arm at least one missile\" in \"the next few weeks\"",
+   "short": "The page, on which no date can be read, says Iran \"will likely have enough material to arm at least one missile\" in \"the next few weeks\"",
    "load": [
     "spine",
     "catch"
@@ -1954,7 +1956,7 @@
   },
   {
    "id": "finding-aim-changed",
-   "says": "Trump's side moved back and forth on a deal: no deal needed on November 12, a letter asking for direct contact \"within days\" on December 5, talks as the aim on December 30 by a U.S. official's account, and \"We're not looking for a deal\" from Trump on the night of January 1.",
+   "says": "What Trump's side said in public and to Iran about a deal went one way and then the other: Trump wrote on November 12 that no deal was needed; a December 5 letter asked Iran for direct contact \"within days\"; on December 30 a U.S. official said Trump was weighing strikes to bring Iran back to talks; on the night of January 1 Trump said \"We're not looking for a deal.\" Whether Trump's own aim changed is not known.",
    "status": "finding",
    "load": [
     "spine",
@@ -2141,7 +2143,7 @@
    "says": "At least five people were killed and nine wounded in strikes on Iraq's Popular Mobilisation Forces early Saturday, Iraqi authorities and the force said. The force did not say who was responsible.",
    "status": "said",
    "by": "Iraqi security authorities and the Popular Mobilisation Forces",
-   "scope": "as of the night of January 1, Eastern",
+   "scope": "early Saturday, January 2, in Iraq; reported by Reuters on January 2",
    "load": [
     "figure"
    ],
@@ -2158,17 +2160,21 @@
   },
   {
    "id": "sixty-days",
-   "says": "The War Powers Resolution says a president must end the use of U.S. forces within 60 days of when a report to Congress is made or due, unless Congress has declared war, authorized the action or extended the time. It allows up to 30 more days to withdraw forces safely.",
+   "says": "The War Powers Resolution says a president must end the use of U.S. forces within 60 days of when a report to Congress is made or is due, whichever is earlier, unless Congress has declared war, authorized the action, extended the time or cannot meet because of an armed attack on the United States. The president can take up to 30 more days by certifying to Congress in writing that the safety of the forces requires it while they are being withdrawn.",
    "status": "fact",
    "load": [],
    "evidence": [
     {
      "record": "usc-50-1544",
-     "passage": "Within sixty calendar days after a report is submitted or is required to be submitted"
+     "passage": "Within sixty calendar days after a report is submitted or is required to be submitted pursuant to section 1543(a)(1) of this title, whichever is earlier"
     },
     {
      "record": "usc-50-1544",
-     "passage": "Such sixty-day period shall be extended for not more than an additional thirty days"
+     "passage": "is physically unable to meet as a result of an armed attack upon the United States"
+    },
+    {
+     "record": "usc-50-1544",
+     "passage": "Such sixty-day period shall be extended for not more than an additional thirty days if the President determines and certifies to the Congress in writing that unavoidable military necessity"
     }
    ]
   },
@@ -2223,6 +2229,85 @@
     {
      "record": "crs-us-iran-conflict-2026-09",
      "passage": "The United States reinstated the naval blockade of Iran on July 14"
+    }
+   ]
+  },
+  {
+   "id": "chemical-date",
+   "says": "The Wall Street Journal dates the chemical weapons assessment to early December 2026. CNN says it is unclear when it was produced.",
+   "status": "said",
+   "by": "the Wall Street Journal and CNN",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "wsj-chemical-page-2027-01-01",
+     "passage": "Newly declassified U.S. intelligence from early December 2026 shows an assessment that Iran could have enough chemical and biological material to arm “at least one missile” within weeks."
+    },
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "it’s unclear when the report was produced"
+    }
+   ]
+  },
+  {
+   "id": "timing-openings",
+   "says": "Israeli military officials said operational opportunities that came up in recent days helped determine the timing of the attack, the Jerusalem Post reported.",
+   "status": "said",
+   "by": "Israeli military officials, to the Jerusalem Post",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "jpost-timing-2027-01-02",
+     "passage": "Operational opportunities emerged in recent days that helped determine the timing of the attack."
+    }
+   ]
+  },
+  {
+   "id": "zamir-prevent",
+   "says": "Israel's military chief, Eyal Zamir, said: \"We will not allow threats to materialize. We will neutralize them as they develop.\"",
+   "status": "said",
+   "by": "Eyal Zamir",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "idf-live-2027-01-02",
+     "passage": "we will not allow threats to materialize. We will neutralize them as they develop."
+    }
+   ]
+  },
+  {
+   "id": "us-pressed-mediators",
+   "says": "Before the strikes, an Arab diplomat told the Times of Israel that the United States had been pressing the five countries not to send their foreign ministers to Tehran on Sunday.",
+   "status": "said",
+   "by": "an Arab diplomat, to the Times of Israel",
+   "load": [],
+   "evidence": [
+    {
+     "record": "toi-us-pressed-mediators-2027-01-01",
+     "passage": "The US has been pressuring Muslim mediating countries Qatar, Turkey, Saudi Arabia, Egypt and Pakistan not to send their foreign ministers to Iran on Sunday, an Arab diplomat tells The Times of Israel."
+    }
+   ]
+  },
+  {
+   "id": "hegseth-cities",
+   "says": "Defense Secretary Pete Hegseth said recent intelligence showed Iranian plans that included \"chemical weapons in American cities.\"",
+   "status": "said",
+   "by": "Pete Hegseth",
+   "load": [
+    "person",
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "voa-hegseth-2027-01-01",
+     "passage": "recent intelligence shows Iran’s insatiable appetite for terror—plots for assassination, chemical weapons in American cities"
     }
    ]
   }
