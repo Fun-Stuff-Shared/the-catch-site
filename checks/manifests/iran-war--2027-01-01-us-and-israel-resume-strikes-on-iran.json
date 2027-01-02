@@ -7,8 +7,55 @@
   "v2_subjects": [
     "development-trump-weighs-renewed-iran-strikes"
   ],
-  "story_title": "The US and Israel launch a new round of major strikes on Iran",
-  "sub_events": [],
+  "story_title": "The US and Israel bomb Iran again. The first evidence released describes no imminent attack",
+  "sub_events": [
+    {
+      "id": "no-deal-november",
+      "date": "2026-11-12",
+      "label": "Trump: “We don’t need a deal with Iran”",
+      "section_anchor": "the-weeks",
+      "records": [
+        "cnbc-no-deal-2026-11-12"
+      ]
+    },
+    {
+      "id": "letter-within-days",
+      "date": "2026-12-05",
+      "label": "Vance and Bessent write to Iran asking for contact “within days”",
+      "section_anchor": "the-weeks",
+      "records": [
+        "nyt-letter-2026-12-28"
+      ]
+    },
+    {
+      "id": "no-immediate-plan",
+      "date": "2026-12-22",
+      "label": "Trump, beside Eisenkot: “we have no immediate plan at all”",
+      "section_anchor": "the-weeks",
+      "records": [
+        "trump-eisenkot-transcript-2026-12-22"
+      ]
+    },
+    {
+      "id": "strikes-began",
+      "date": "2027-01-01",
+      "label": "The United States and Israel resume heavy bombing of Iran",
+      "section_anchor": "what-happened",
+      "records": [
+        "almonitor-strikes-2027-01-01",
+        "idf-true-alliance-2027-01-01"
+      ]
+    },
+    {
+      "id": "first-release",
+      "date": "2027-01-01",
+      "label": "The White House gives reporters the first declassified pages",
+      "section_anchor": "the-catch",
+      "records": [
+        "axios-first-tranche-2027-01-01"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "trump-statement-2027-01-01",
@@ -842,7 +889,7 @@
     },
     {
       "id": "hill-trump-dirty-bomb-2026-11-18",
-      "title": "Trump says 'we'll wipe them out' if Iran dirty bombs US",
+      "title": "Trump says “we’ll wipe them out” if Iran dirty bombs US",
       "publisher": "The Hill",
       "date": "2026-11-18",
       "url": "https://thehill.com/homenews/administration/6229265-trump-says-well-wipe-them-out-if-iran-dirty-bombs-us/",
@@ -1167,7 +1214,7 @@
       "text_path": "data/sources/coverage/cnn-live-late-2027-01-01.txt",
       "pinned_sha256": "sha256:9ae331afebaa468112ef2cc80073375e298b60b84f15069e6bc2a9c6fc1955a7",
       "text_sha256": "sha256:c88fd879e428feaf9be74d397607721e51ea463028062768e3c497e565fec7cb",
-      "quote": "At least six people, including children have been killed in the attacks — two in Mashhad and four in Bandar Abbas — Iranian media reported.",
+      "quote": "At least six people, including children have been killed in the attacks",
       "quote_span_check": "byte_exact",
       "about": "The state of the strikes, casualties and Iran's answer late on January 1.",
       "capture_run": "capture-oneoff-20270102T034741Z",
@@ -1363,7 +1410,7 @@
     },
     {
       "id": "cnbc-no-deal-2026-11-12",
-      "title": "Trump says 'we don't need a deal with Iran'",
+      "title": "Trump says “we don’t need a deal with Iran”",
       "publisher": "CNBC",
       "date": "2026-11-12",
       "url": "https://www.cnbc.com/2026/11/12/trump-iran-deal-hormuz-strait.html",
@@ -1456,7 +1503,7 @@
       "text_path": "data/sources/coverage/voa-hegseth-2027-01-01.txt",
       "pinned_sha256": "sha256:987fdf65c95dbd8325784d26f47a3beccd41f06bdcb27f66e522d91dcf12103a",
       "text_sha256": "sha256:d0a1288425df27b12084c65fddfd2d3a802d5ef8e3ac16f51799a6811c902c68",
-      "quote": "recent intelligence shows Iran’s insatiable appetite for terror—plots for assassination, chemical weapons in American cities",
+      "quote": "recent intelligence shows Iran’s insatiable appetite for terror",
       "quote_span_check": "byte_exact",
       "about": "The defense secretary's version of the charges.",
       "capture_run": "capture-oneoff-20270102T041724Z",
@@ -1818,7 +1865,7 @@
     {
       "id": "hill-trump-dirty-bomb-2026-11-18",
       "group": "coverage",
-      "label": "Trump says 'we'll wipe them out' if Iran dirty bombs US",
+      "label": "Trump says “we’ll wipe them out” if Iran dirty bombs US",
       "meta": " · The Hill · 2026-11-18",
       "usage": "Trump and the intelligence director on the November plot reports."
     },
@@ -2035,7 +2082,7 @@
     {
       "id": "cnbc-no-deal-2026-11-12",
       "group": "coverage",
-      "label": "Trump says 'we don't need a deal with Iran'",
+      "label": "Trump says “we don’t need a deal with Iran”",
       "meta": " · CNBC · 2026-11-12",
       "usage": "Trump's November post that the time for a deal had passed."
     },
@@ -2075,5 +2122,30 @@
       "usage": "The defense secretary's version of the charges."
     }
   ],
-  "story_type": "other"
+  "story_type": "other",
+  "completed_by": "claude (author session, worktree 2027-01-01-us-and-israel-resume-strikes-on-iran)",
+  "date_completed": "2027-01-01",
+  "event_record": "iran-war--2027-01-01-us-and-israel-resume-strikes-on-iran",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "87 records pinned under data/sources with text and hash; admit.py check passes with 217 brief citations and no failures. The two released documents were saved as images and transcribed; the figures were checked against the images."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The page derives one number, the ten days from December 22 to January 1. Every other figure is stated by the record it cites."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "The page grades no outlet. CNN's report of no imminent threat is limited on the page to chemical weapons, as its sources limited it."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page dates each action and statement. The news conference set for 9 a.m. Eastern on January 2 is given as due; the record and the page are to be rechecked after it and before publishing."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "src/data/subjects/iran-war.mjs: the series summary now states the January 1 strikes."
+    }
+  }
 }
