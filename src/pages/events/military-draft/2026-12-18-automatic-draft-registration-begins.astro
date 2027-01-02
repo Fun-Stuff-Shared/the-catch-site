@@ -11,7 +11,7 @@ import StorySources from "../../../components/StorySources.astro";
 import { claim } from "../../../lib/claims.mjs";
 import { event, force, forceMarks, onList, offList, callOrder, excused, rates, timeline } from "../../../data/military-draft-2026-12-18-automatic-draft-registration-begins.mjs";
 const story = "military-draft--2026-12-18-automatic-draft-registration-begins";
-// The newest story on the war, for every mention of it on the page.
+// The newest story on the war with Iran.
 const iran = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/";
 const short = (id) => claim(story, id).short;
 const halves = (id) => short(id).split(": ");
@@ -108,7 +108,7 @@ const charts = [{ kind: "wide", W: 720, H: 310, years: [1960, 1970, 1980, 1990, 
 
       <section id="force">
         <h2 data-layer="fact">Is the military running out of people?</h2>
-        <p data-layer="narrative">It's far smaller than it was, but it has grown since 2024. The US had about 3.5 million active-duty troops at the height of the Vietnam War. In August 2026 it had about 1.31 million, up 3.2 percent from September 2024, by the website GoSoced's tables of Pentagon counts.<Cite c="force-1968" /><Cite c="force-growing" /> Most of the drop is old. It came between 1968 and the end of the draft in 1973, and again from 1987 to 2000, around the end of the Cold War.<Cite c="inductions-ended" /><Cite c="force-by-year" /><Cite c="force-1987" /></p>
+        <p data-layer="narrative">When the government fills in its draft list, it's natural to wonder whether the military needs more bodies. The force is far smaller than it was, but it has grown since 2024. The US had about 3.5 million active-duty troops at the height of the Vietnam War. In August 2026 it had about 1.31 million without the Coast Guard, up 3.2 percent from September 2024, by the website GoSoced's tables of Pentagon counts.<Cite c="force-1968" /><Cite c="force-growing" /> Most of the drop is old. It came between 1968 and the end of the draft in 1973, and again from 1987 to 2000, around the end of the Cold War.<Cite c="inductions-ended" /><Cite c="force-by-year" /><Cite c="force-1987" /></p>
         <figure class="payroll-chart draft-force" data-layer="fact">
           <figcaption><strong>Active-duty troops, 1960 to 2025</strong><span>One count a year, without the Coast Guard<Cite c="force-by-year" /></span></figcaption>
           {charts.map((k) => <svg class={`draft-${k.kind}`} viewBox={`0 0 ${k.W} ${k.H}`} role="img" aria-label="Active-duty troops by year. About 2.5 million in 1960, a peak of 3.5 million in 1968, 2.25 million in 1973 when the draft ended, 1.38 million in 2000 and 1.29 million in 2025.">
@@ -136,7 +136,7 @@ const charts = [{ kind: "wide", W: 720, H: 310, years: [1960, 1970, 1980, 1990, 
 
       <section id="steps">
         <h2 data-layer="fact">What it would take to draft anyone</h2>
-        <p data-layer="narrative">Having the list doesn't let anyone use it for a draft, and the US <a href={iran}>bombing Iran again</a> doesn't either. Congress would have to act first, and then the president.<Cite c="strikes-jan-1" /><Cite c="no-draft-without-congress" /><Cite c="president-then-uses" /></p>
+        <p data-layer="narrative">Having the list doesn't let anyone use it for a draft, and the US bombing Iran again doesn't either. Congress would have to act first, and then the president.<Cite c="strikes-jan-1" /><Cite c="no-draft-without-congress" /><Cite c="president-then-uses" /></p>
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>From today to the first draftee</strong></figcaption>
           <ol class="draft-steps">
@@ -161,7 +161,7 @@ const charts = [{ kind: "wide", W: 720, H: 310, years: [1960, 1970, 1980, 1990, 
       <section id="missing">
         <h2 data-layer="fact">What the agency hasn't explained</h2>
         <p data-layer="narrative">The agency says its information comes from "federal partners," and its FAQ page doesn't say which ones.<Cite c="federal-partners" /> In mid-December it still hadn't said publicly how it would register the men who had never signed up, Military.com reported.<Cite c="not-said-older" /> David Rogers, an 18-year-old trade school student, asked Military Times: "Who can tell us that our data is safe and protected, for as long as this repository exists?"<Cite c="rogers-data" /></p>
-        <p data-layer="narrative">The agency's proposed rule on automatic registration reached the White House for review in March, and in July it was withdrawn from that review.<Cite c="rule-withdrawn" /> The review record gives no reason, Military.com reported.<Cite c="no-reason" /></p>
+        <p data-layer="narrative">The agency's proposed rule on automatic registration reached the White House for review in March, and in July it was withdrawn from that review.<Cite c="rule-withdrawn" /> The review record gives no reason.<Cite c="review-no-reason" /></p>
         <p data-layer="narrative">A man may not even get a letter. The new law allows a notice without ordering one, and the letters that used to confirm a registration stopped in June, The Hill reported.<Cite c="not-promised-notice" /></p>
         <Facts c="hill-no-answer law-may-require-notice correction-may letters-2025 memo-letters old-rule-notice agency-said-update rule-sent" />
       </section>
