@@ -8,9 +8,11 @@ import Facts from "../../../components/Facts.astro";
 import SourcedBlock from "../../../components/SourcedBlock.astro";
 import StorySources from "../../../components/StorySources.astro";
 import { claim } from "../../../lib/claims.mjs";
-import { event, documents, charges, weeks, havana } from "../../../data/iran-war-2027-01-01-us-and-israel-resume-strikes-on-iran.mjs";
+import { event, documents, deaths, charges, weeks, havana } from "../../../data/iran-war-2027-01-01-us-and-israel-resume-strikes-on-iran.mjs";
 const story = "iran-war--2027-01-01-us-and-israel-resume-strikes-on-iran";
 const short = (id) => claim(story, id).short;
+const mostKilled = Math.max(...deaths.map((d) => d.killed ?? 0));
+const killedBy = { strikes: "U.S. and Israeli strikes", iran: "Debris from Iran's attacks", disputed: "Cause disputed" };
 const threatsStory = "/events/iran-war/2026-11-11-officials-move-to-military-bases-over-iran-threats/";
 const cubaStory = "/events/cuba-strikes/2026-12-28-us-bombs-havana-shipyard/";
 const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/";
@@ -20,15 +22,15 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
   <div class="content">
     <main class="story" id="story-root">
       <StoryKicker series="Iran war" href="/events/iran-war/" published="2027-01-01" updated={event.updated} />
-      <h1 data-layer="fact" data-claims="joint-operation finding-not-first finding-first-pages">{event.title}</h1>
-      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="duty-to-act" /><Cite c="finding-first-pages" /></p>
+      <h1 data-layer="fact" data-claims="joint-operation finding-not-first finding-growing-threat">{event.title}</h1>
+      <p class="story-dek" data-layer="fact">{event.dek}<Cite c="finding-documents" /></p>
       <ReadingModes />
       <nav class="story-toc" aria-label="In this story" data-layer="fact">
         <details class="toc-disclosure" open><summary><span>In this story</span><span class="toc-current" aria-hidden="true"></span></summary>
         <ol>
           <li><a href="#what-happened">What happened</a></li>
           <li><a href="#the-catch">The Catch</a></li>
-          <li><a href="#where">Where the strikes hit, and who died</a></li>
+          <li><a href="#where">Who was killed, and where</a></li>
           <li><a href="#the-weeks">What was said, and what was under way</a></li>
           <li><a href="#the-charges">Trump's charges, one by one</a></li>
           <li><a href="#how-it-came">How it came to this</a></li>
@@ -44,10 +46,10 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
 
       <section id="what-happened">
         <h2 data-layer="fact">What happened</h2>
-        <p data-layer="narrative" data-answer="1">The United States and Israel resumed heavy bombing of Iran on Friday, January 1, in a war that began on February 28, 2026.<Cite c="strikes-began" /><Cite c="joint-operation" /><Cite c="war-began" /> The strikes killed Saeed Jalili, who represented Iran's supreme leader on its national security council, Iranian state television confirmed.<Cite c="jalili-killed" /> The supreme leader, Mojtaba Khamenei, was also targeted, two U.S. officials told CBS News, and whether Khamenei survived was not known that night.<Cite c="khamenei-target" /><Cite c="khamenei-unknown" /> Iran fired missiles at Israel, and Saudi Arabia and Kuwait reported intercepting Iranian missiles.<Cite c="iran-fired-back" /><Cite c="gulf-missiles" /></p>
-        <p data-layer="narrative" data-answer="2">President Trump said newly declassified intelligence created a duty to act, and accused Iran of plotting to assassinate the president, other officials and lawmakers, and of rapidly developing chemical weapons.<Cite c="duty-to-act" /><Cite c="charge-plots" /><Cite c="charge-chemical" /> That night the White House gave reporters a first set of declassified pages and said more would follow in the coming days.<Cite c="first-release" /> The two documents describe growing plots and work on chemical weapons. Neither describes a specific attack about to happen.<Cite c="finding-first-pages" /></p>
-        <p data-layer="narrative" data-answer="3">Trump said the strikes have no time limit and that the United States is not looking for a deal.<Cite c="no-time-limit" /><Cite c="no-deal" /> Democrats take control of both chambers of Congress on Sunday, January 3.<Cite c="congress-sunday" /> Hakeem Jeffries, the incoming House speaker, said they would move early the next week on binding legislation to end the war.<Cite c="jeffries-binding" /></p>
-        <Facts c="trump-announced major-combat iraq-dead" />
+        <p data-layer="narrative" data-answer="1">The United States and Israel resumed major joint strikes on Iran on Friday, January 1, in a war that began on February 28, 2026.<Cite c="strikes-began" /><Cite c="joint-operation" /><Cite c="finding-not-first" /><Cite c="war-began" /> The strikes killed 161 people in Iran, a health official there said on Saturday.<Cite c="iran-dead-161" /> Iran fired back at Israel and at Gulf countries that host U.S. forces, and three U.S. embassies were hit or targeted.<Cite c="iran-fired-back" /><Cite c="iran-fired-gulf" /><Cite c="embassies-hit" /> Falling debris from Iran's attacks killed 12 people in Saudi Arabia, three in Kuwait and one in the United Arab Emirates, by official counts.<Cite c="saudi-dead-12" /><Cite c="kuwait-dead-3" /><Cite c="uae-dead-1" /> Iraq said at least 42 people were killed there, in attacks whose source is disputed.<Cite c="iraq-dead-42" /></p>
+        <p data-layer="narrative" data-answer="2">President Trump and senior U.S. officials say Iran was building chemical weapons, plotting to kill Trump and other Americans, and attacking ships, a danger they describe as growing for months.<Cite c="charge-chemical" /><Cite c="charge-plots" /><Cite c="rubio-ships" /><Cite c="finding-growing-threat" /> Iran denies trying to kill U.S. officials and says it has no chemical weapons program.<Cite c="iran-denies-plots" /><Cite c="iran-denies-chemical" /> The White House has released five declassified documents to support its case.<Cite c="five-released" /></p>
+        <p data-layer="narrative" data-answer="3">The bombing has no announced end. Trump set no time limit, and Defense Secretary Pete Hegseth said the chapter of negotiating is closed.<Cite c="no-time-limit" /><Cite c="hegseth-bombs" /> Whether Iran's supreme leader, Mojtaba Khamenei, is alive is disputed: Israeli sources say Khamenei was apparently killed, and the head of Iran's Revolutionary Guard says Khamenei is alive.<Cite c="khamenei-disputed" /> Democrats take control of both chambers of Congress on Sunday, January 3, and plan to move early the next week on a binding measure to end the war.<Cite c="congress-sunday" /><Cite c="jeffries-binding" /></p>
+        <Facts c="trump-announced major-combat khamenei-target khamenei-odds" />
       </section>
 
       <section id="the-catch">
@@ -55,51 +57,68 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
           <h2 class="tt-label">The Catch</h2>
           <ol>
             <li>
-              <h3>Was an attack coming? The first pages don't say so</h3>
-              <p data-layer="narrative">Trump asked Congress and the world to read the intelligence, and said it would make clear "that I had an absolute duty to act."<Cite c="duty-to-act" /> The statement does not say an Iranian attack was about to happen, and neither do the first two documents.<Cite c="statement-duty-not-imminent" /><Cite c="finding-first-pages" /> The chemical weapons page models what one missile could do. It puts the dead from a single missile at 3,200 if it released the nerve agent VX and 23,000 if it released anthrax.<Cite c="model-deaths" /> It is titled "Notional Effects of Iranian Chemical or Biological Weapons Attacks on Tel Aviv-Yafo."<Cite c="model-tel-aviv" /> Defense Secretary Pete Hegseth said the intelligence showed Iranian plans that included "chemical weapons in American cities."<Cite c="hegseth-cities" /> The page that was released models a city in Israel.<Cite c="model-tel-aviv" /></p>
+              <h3>Was an attack coming? The readable pages don't say so</h3>
+              <p data-layer="narrative">Trump said the intelligence would make clear "that I had an absolute duty to act."<Cite c="duty-to-act" /> Its strongest answer on timing is the newest dated document, from December 16. It says Iran's intelligence ministry was putting lethal plots against U.S. targets, Trump among them, ahead of attacking Israel, a shift from before the war.<Cite c="doc-dec16" /><Cite c="finding-dates" /> Six days later Israel's prime minister, Gadi Eisenkot, met Trump and told reporters an Iranian attack was not imminent.<Cite c="eisenkot-not-imminent" /><Cite c="finding-dates" /> Ten days after that, the strikes began.<Cite c="finding-dates" /></p>
+              <p data-layer="narrative">The documents describe serious plots and work on chemical weapons. None of the readable parts describes an attack about to happen. Much of the text is blacked out, so the public cannot see everything Trump saw.<Cite c="finding-documents" /></p>
             </li>
           </ol>
         </aside>
         <figure class="story-figure" data-layer="fact">
-          <figcaption><strong>The two documents, side by side</strong></figcaption>
-          <div class="pair-grid" role="table" aria-label="What the two released documents say and leave out">
+          <figcaption><strong>What the five released documents say</strong></figcaption>
+          <div class="pair-grid doc-grid" role="table" aria-label="What each released document says, and its limits">
             <div class="pair-head" role="row">
-              <span role="columnheader"><span class="sr-only">Question</span></span>
-              <span role="columnheader">On assassination plots</span>
-              <span role="columnheader">On chemical weapons</span>
+              <span role="columnheader">Document</span>
+              <span role="columnheader">What it says</span>
+              <span role="columnheader">Its limits</span>
             </div>
             {documents.map((d) => (
               <div class="pair-row" role="row">
-                <span class="pair-label" role="rowheader">{d.label}</span>
-                <span role="cell" data-label="Assassination plots"><ul>{d.plots.map((c) => <li>{short(c)}<Cite c={c} /></li>)}</ul></span>
-                <span role="cell" data-label="Chemical weapons"><ul>{d.chemical.map((c) => <li>{short(c)}<Cite c={c} /></li>)}</ul></span>
+                <span class="pair-label" role="rowheader">{d.name}{" "}<span class="doc-date">{d.date}</span></span>
+                <span role="cell" data-label="What it says"><ul>{d.says.map((c) => <li>{short(c)}<Cite c={c} /></li>)}</ul></span>
+                <span role="cell" data-label="Its limits"><ul>{d.limits.map((c) => <li>{short(c)}<Cite c={c} /></li>)}</ul></span>
               </div>
             ))}
           </div>
         </figure>
-        <p data-layer="narrative">Two people familiar with the intelligence told CNN that Iran is developing chemical weapons and wants to use them against U.S. and Israeli targets. They also said U.S. intelligence had not identified an imminent threat from those weapons.<Cite c="intel-real-program" /><Cite c="intel-not-imminent" /> U.S. officials told The New York Times that the sensitive intelligence showed the options Iran was considering "in the event the US military resumed its attacks on Tehran."<Cite c="intel-options" /> Representative Jim Himes, a Democrat and the incoming House intelligence chair, said they had not seen "anything to suggest an imminent threat to justify this action."<Cite c="himes" /></p>
-        <p data-layer="narrative">The plots look much the same. The intelligence of the last several months on possible Iranian attacks offered no evidence of an imminent plot, CNN reported.<Cite c="no-imminent-plot" /> Officials broadly believed Iran would likely try to attack inside the United States only if the Trump administration further escalated the war, "something it did on Friday night," CNN wrote.<Cite c="attack-if-escalated" /> Imminence matters in Congress too: the resolutions lawmakers passed in 2026 to pull U.S. forces out of the fighting left room to defend against an imminent attack.<Cite c="june-resolution" /><Cite c="house-dec10" /></p>
-        <p data-layer="narrative">The case for striking anyway is that waiting is the danger. Israel's military chief, Eyal Zamir, put it this way: "We will not allow threats to materialize. We will neutralize them as they develop."<Cite c="zamir-prevent" /> A senior U.S. official said plotting against American officials had sped up in recent months and that Iran's Revolutionary Guard had been told to weaponize chemical and biological agents.<Cite c="official-accelerated" /> The White House says more pages are coming.<Cite c="first-release" /></p>
-        <SourcedBlock source="cnn-no-imminent-threat-2027-01-01" detail>
-          <p>CNN's sources said Iranian officials had discussed a fentanyl-like agent and ways to spread it by drone. One said Iran had not figured out how best to use its limited quantities against the targets it wanted to hit.<Cite c="fentanyl-talk" /></p>
-        </SourcedBlock>
+        <p data-layer="narrative">On chemical weapons, people who know the intelligence told CNN that Iran has a real program and wants to use it against U.S. and Israeli targets, and that no imminent threat from it had been identified.<Cite c="intel-real-program" /><Cite c="intel-not-imminent" /> On January 2 Israel's military spokesman, Effie Defrin, said: "Regarding the unconventional weapons, the chemical weapons, I want to emphasize there is no real threat to Israeli civilians. The Iranians are trying to develop this capability, and we are preventing them from doing so."<Cite c="defrin-no-real-threat" /></p>
+        <p data-layer="narrative">Both governments argue for striking before a threat is complete.<Cite c="finding-prevention" /> Israel's military chief, Eyal Zamir, said of threats, "We will neutralize them as they develop."<Cite c="zamir-prevent" /> The U.S. intelligence and CIA directors said Iran was speeding up work on chemical warheads in November and aimed to have missiles ready to deliver them "within months."<Cite c="spy-chiefs-chemical" /></p>
+        <Facts c="release-approved chemical-date model-deaths hegseth-cities fentanyl-talk intel-options himes no-imminent-plot attack-if-escalated release-retaliation release-british-plots statement-duty-not-imminent" />
       </section>
 
       <section id="where">
-        <h2 data-layer="fact">Where the strikes hit, and who died</h2>
-        <p data-layer="narrative">The strikes began at about 5 p.m. Eastern, 1:30 a.m. Saturday in Iran.<Cite c="strikes-began" /> Iranian media reported explosions in Tehran, Mashhad, Isfahan and other cities.<Cite c="explosions-cities" /> Israel's military said the opening strikes were aimed at commanders, missile launch sites and air defenses, and a U.S. official said suspected chemical weapons facilities and nuclear sites were targets too.<Cite c="first-targets" /><Cite c="targets-weapons" /> Iran's atomic energy agency said its Fordow nuclear site was attacked, with no risk of contamination to residents.<Cite c="fordow-hit" /></p>
-        <p data-layer="narrative">Iranian media reported at least six people killed, children among them: two in Mashhad and four in Bandar Abbas.<Cite c="six-killed" /> The head of Iran's Medical Council said a two-year-old was killed in Tehran and eight other children were wounded.<Cite c="tehran-child" /> In Israel no direct injuries were reported, and about 80 people were reported lightly hurt in falls and other incidents on the way to shelter.<Cite c="israel-injuries" /></p>
+        <h2 data-layer="fact">Who was killed, and where</h2>
+        <figure class="story-figure" data-layer="fact">
+          <figcaption><strong>Deaths reported by country, as of the morning of January 2</strong></figcaption>
+          <div class="toll-key" aria-hidden="true">
+            {Object.entries(killedBy).map(([k, label]) => <span><i class={`toll-bar toll-${k}`}></i>{" "}{label}</span>)}
+          </div>
+          <div class="toll-grid" role="table" aria-label="Deaths reported by country, who counted them and what killed them">
+            {deaths.map((d) => (
+              <div class="toll-row" role="row">
+                <span class="toll-place" role="rowheader">{d.place}</span>
+                <span class="toll-count" role="cell">
+                  {d.killed === null
+                    ? <span class="toll-none">None reported</span>
+                    : <><i class={`toll-bar toll-${d.by}`} style={`width: ${(d.killed / mostKilled) * 78}%`}></i><b>{d.killed}</b>{" "}<span class="sr-only">killed. {killedBy[d.by]}.</span></>}
+                </span>
+                <span class="toll-notes" role="cell">{d.notes.map((c) => <span>{short(c)}.<Cite c={c} /> </span>)}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
+        <p data-layer="narrative">The strikes hit Tehran, Mashhad, Isfahan and other cities, Iranian media reported.<Cite c="explosions-cities" /> Israel's military said the first were aimed at commanders, missile launch sites and air defenses, and a U.S. official said suspected chemical weapons facilities and nuclear sites were targets too.<Cite c="first-targets" /><Cite c="targets-weapons" /> Iran confirmed the deaths of Saeed Jalili, who represented the supreme leader on its national security council, and Ali Bagheri Kani, a former nuclear negotiator.<Cite c="jalili-killed" /><Cite c="bagheri-killed" /> On Saturday Iran attacked Saudi Arabia's largest oil refinery, Ras Tanura, the Saudi defense ministry said.<Cite c="ras-tanura" /></p>
+        <Facts c="fordow-hit" />
       </section>
 
       <section id="the-weeks">
         <h2 data-layer="fact">What was said, and what was under way</h2>
-        <p data-layer="narrative">On December 5 Vice President JD Vance and Treasury Secretary Scott Bessent wrote to Iran asking for "direct contact within days."<Cite c="letter-december" /><Cite c="letter-within-days" /> On December 22 Trump stood beside Israel's prime minister, Gadi Eisenkot, and said "we have no immediate plan at all."<Cite c="no-immediate-plan" /><Cite c="eisenkot-accelerated" /> Ten days later the strikes began.<Cite c="strikes-began" /> Israel's military says it had spent months planning with the U.S. military for "the possible resumption of combat."<Cite c="months-planning" /></p>
+        <p data-layer="narrative">In public, Eisenkot and Trump were each playing down something different. Eisenkot was describing the threat: not imminent, but from leaders who "are acting irrationally, and therefore need to be dealt with."<Cite c="eisenkot-not-imminent" /><Cite c="eisenkot-dealt-with" /> Trump was describing the decision to strike: "nothing urgent" on December 23, "Nothing imminent" on December 31, along with "I wouldn't tell you if I was going to be doing it."<Cite c="trump-not-urgent" /><Cite c="nothing-imminent" /> Axios had warned that Trump would not telegraph an attack.<Cite c="trump-wouldnt-telegraph" /> All the while, by the Israeli military's account, the two militaries had been planning for months for "the possible resumption of combat."<Cite c="months-planning" /></p>
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>From "effectively over" to war, November 9 to January 1<Cite c="effectively-over" /></strong></figcaption>
-          <div class="week-grid" role="table" aria-label="What Trump and aides said, and what was under way, by day">
+          <div class="week-grid" role="table" aria-label="What U.S. and Israeli leaders said, and what was under way, by day">
             <div class="week-head" role="row">
               <span role="columnheader">Day</span>
-              <span role="columnheader">What Trump and aides said</span>
+              <span role="columnheader">What leaders and aides said</span>
               <span role="columnheader">What was under way</span>
             </div>
             {weeks.map((d) => (
@@ -115,12 +134,13 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
             ))}
           </div>
         </figure>
-        <p data-layer="narrative">In December Trump's side asked Iran for talks, and a U.S. official said strikes were being weighed to bring Iran back to them. On January 1 Trump said the United States was not looking for a deal. Trump had written in November that it did not need one. Whether Trump's own aim changed is not known.<Cite c="finding-aim-changed" /></p>
+        <p data-layer="narrative">The stated purpose moved as well. In early December Trump's side wanted talks, and on December 30 a U.S. official said strikes might bring Iran back to them. Once the bombs fell, Trump said the United States was not looking for a deal.<Cite c="finding-aim-changed" /></p>
+        <Facts c="january-decision letter-december first-release eisenkot-no-need" />
       </section>
 
       <section id="the-charges">
         <h2 data-layer="fact">Trump's charges, one by one</h2>
-        <p data-layer="narrative">Public records back part of the charges on ships and the USS Cole. On plots there is a jury verdict over one in 2024 and an October intelligence memo reporting stepped-up efforts to target Americans. The record does less for the nuclear charge, where Trump acknowledged seeing no evidence that Iran had tried to reach its stockpile, and for the count of 75,000 protesters killed, which is far above what a rights group has confirmed.<Cite c="finding-charges" /></p>
+        <p data-layer="narrative">Public records back part of the charges on ships and the USS Cole. On plots there are the declassified documents, an October intelligence memo reporting stepped-up efforts to target Americans, and a jury verdict over a 2024 plot. The record does less for the nuclear charge, where Trump acknowledged seeing no evidence that Iran had tried to reach its stockpile, and for the count of 75,000 protesters killed, which is far above what a rights group has confirmed.<Cite c="finding-charges" /></p>
         <figure class="story-figure" data-layer="fact">
           <div class="pair-grid" role="table" aria-label="Trump's charges against Iran beside the public record">
             <div class="pair-head" role="row">
@@ -149,19 +169,18 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
 
       <section id="why-now">
         <h2 data-layer="fact">Why now</h2>
-        <p data-layer="narrative">Beyond the charges in Trump's statement, Trump and Israel's military each gave a reason on the record. Trump told the Times that the blockade and sanctions were not working fast enough: "I think it would go on for a long time."<Cite c="too-slow" /> Israel's military says the aim is to degrade Iran's nuclear program and disrupt efforts to rebuild it.<Cite c="israel-aims" /> Those are better sourced than any explanation of the date.<Cite c="finding-why-now" /> Ships were still being hit, 22 of them in the strait in December, and Iran had turned down the December letter.<Cite c="ships-22" /><Cite c="iran-rejected-letter" /></p>
-        <p data-layer="narrative">Why this particular night is less certain. CNN reported that people in the administration saw January 1 as a deadline to push Iran into talks, and the Jerusalem Post reported that openings in recent days helped decide the timing.<Cite c="deadline-leverage" /><Cite c="timing-openings" /></p>
-        <p data-layer="narrative">The push came from Trump, U.S. and Israeli officials told the Times.<Cite c="trump-drove" /> Israel's last government, under Benjamin Netanyahu, had pressed Trump to return to major combat and Trump resisted, Axios reported.<Cite c="netanyahu-pressed" /> In November Gadi Eisenkot, not yet prime minister, saw "no direct and immediate threat that requires action in Iran in the coming weeks or before a government is formed."<Cite c="eisenkot-november" /> As prime minister, Eisenkot said Iran's effort to rebuild its nuclear weapons program had "recently accelerated once again."<Cite c="eisenkot-accelerated" /></p>
+        <p data-layer="narrative">Secretary of State Marco Rubio took up the question on January 2: "You want to know why now? The 'why now' is because of this." Rubio said Iran was "hyper fueling" the things it does, and that this had "crossed red lines that can no longer be accepted."<Cite c="rubio-why-now" /> No one at the news conference laid out a specific new threat that set off the strikes, NPR reported.<Cite c="no-specific-new-threat" /> Eisenkot said in a January 1 video that Iran had sped up its work on weapons of mass destruction, without offering evidence, the Associated Press reported.<Cite c="eisenkot-video" /></p>
+        <p data-layer="narrative">Trump gave another reason: the blockade and sanctions were too slow. "I think it would go on for a long time," Trump told The New York Times.<Cite c="too-slow" /> Ships were still being hit, 22 of them in the Strait of Hormuz in December, and Iran had turned down the offer of talks.<Cite c="ships-22" /><Cite c="iran-rejected-letter" /> U.S. and Israeli officials told the Times the push came from Trump.<Cite c="trump-drove" /> What set the exact date rests on unnamed sources: CNN reported a January 1 deadline meant to press Iran into talks, and the Jerusalem Post reported openings that arose in recent days.<Cite c="deadline-leverage" /><Cite c="timing-openings" /></p>
         <h3 data-layer="fact">Did Trump need a win?</h3>
-        <p data-layer="narrative">Trump's approval was low: 30% of U.S. adults in December, the lowest the AP-NORC poll has recorded in either term.<Cite c="approval-30" /> Representative Gregory Meeks, the incoming House Foreign Affairs chair, accused Trump of "escalating two wars on two continents to distract from his cratering approvals."<Cite c="meeks-distract" /> That is an opponent's charge, and the Cuba strike was unpopular.<Cite c="finding-politics" /> On the day the United States bombed Havana, 52% of adults disapproved and 26% approved.<Cite c="cuba-poll" /> Republicans were the exception: 60% supported it in a Washington Post poll.<Cite c="cuba-poll-party" /></p>
-        <p data-layer="narrative">The calendar in Congress has more behind it. Democrats take over both chambers two days after the strikes.<Cite c="congress-sunday" /> Just before Christmas an administration official told Semafor that "a lot of people" there "want to get stuff done before the new Congress," and Semafor reported that some had argued for military action in places like Iran and Cuba before then.<Cite c="semafor-before-congress" /> So the deadline mattered to some officials. Whether it decided Trump's order is not known.<Cite c="finding-politics" /> Asked whether there was pressure to strike Cuba before the handover, Trump said: "No, it had no impact on us."<Cite c="cuba-congress-denied" /></p>
+        <p data-layer="narrative">Trump's approval stood at 30% in December, the lowest the AP-NORC poll has recorded in either term.<Cite c="approval-30" /> Representative Gregory Meeks, the incoming House Foreign Affairs chair, accused Trump of "escalating two wars on two continents to distract from his cratering approvals."<Cite c="meeks-distract" /> Trump says the strikes are "not about political calculation."<Cite c="not-political" /> The polling gives the charge little help: 52% of adults disapproved of the December 28 strike on Cuba and 26% approved.<Cite c="cuba-poll" /><Cite c="finding-politics" /></p>
+        <p data-layer="narrative">The calendar in Congress has more behind it. Just before Christmas an administration official told Semafor that "a lot of people" there "want to get stuff done before the new Congress," and Semafor reported that some had argued for military action in places like Iran and Cuba before then.<Cite c="semafor-before-congress" /> So the handover mattered to some officials. Whether it decided Trump's order is not known.<Cite c="finding-politics" /> Asked about Cuba, Trump said the handover "had no impact on us."<Cite c="cuba-congress-denied" /> On Iran, Trump told Axios that Democratic opposition was hurting U.S. leverage, which is not an answer about the date.<Cite c="leverage-congress" /></p>
+        <Facts c="israel-aims netanyahu-pressed eisenkot-november eisenkot-accelerated cuba-poll-party" />
       </section>
 
       <section id="who-gains">
         <h2 data-layer="fact">Who gains from the war</h2>
-        <p data-layer="narrative">U.S. oil companies have. Exxon Mobil's profit doubled to $15.4 billion in the third quarter and Chevron's nearly tripled to $9.9 billion as diesel prices rose.<Cite c="oil-profits" /> "We're making a freaking fortune," Trump said before the midterms.<Cite c="trump-oil-fortune" /> Not all of the squeeze on fuel came from the Iran war: Ukrainian drones were hitting Russian refineries too.<Cite c="russia-refinery-drones" /> Russia's own oil and gas revenue was on course for its lowest since 2020.<Cite c="russia-revenue" /></p>
-        <p data-layer="narrative">Arms makers are less clear. Lockheed Martin reported a record order backlog of $292.0 billion in October, $52.5 billion of it from one award for Patriot interceptors.<Cite c="lockheed-backlog" /> Its results release does not mention Iran.<Cite c="lockheed-no-iran" /></p>
-        <p data-layer="narrative">Republicans suffered a wave of midterm losses amid anger over prices fueled by the war, NBC News reported.<Cite c="gas-prices-midterms" /> Who gained from the war does not show why Trump ordered these strikes.<Cite c="finding-gains" /></p>
+        <p data-layer="narrative">U.S. oil companies have. Exxon Mobil's profit doubled to $15.4 billion in the third quarter and Chevron's nearly tripled to $9.9 billion as diesel prices rose.<Cite c="oil-profits" /> "We're making a freaking fortune," Trump said before the midterms.<Cite c="trump-oil-fortune" /> Republicans did not: they lost the midterms amid anger over prices the war had pushed up, NBC News reported.<Cite c="gas-prices-midterms" /> Nor did Russia, whose oil and gas revenue was on course for its lowest since 2020.<Cite c="russia-revenue" /> None of that shows why Trump ordered these strikes.<Cite c="finding-gains" /></p>
+        <Facts c="russia-refinery-drones" />
       </section>
 
       <section id="havana">
@@ -184,21 +203,22 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
             ))}
           </div>
         </figure>
-        <p data-layer="narrative">On December 22 Trump said of whether Cuba had weapons: "We don't know that for a fact yet." Six days later, after the strike, Trump said the United States got proof "probably two months ago."<Cite c="cuba-dec22" /><Cite c="cuba-proof" /> As talks with Cuba stalled, senior officials sought ways to justify using force, The Wall Street Journal reported.<Cite c="cuba-justify" /> The cases also differ. The United States was already at war with Iran. On Iranian plots there is a jury verdict, over a 2024 plot that the man convicted tied to a Revolutionary Guard contact, though it does not show that an attack was coming in January. On Cuba, some of the administration's own current and former officials doubted its weapons could reach the United States.<Cite c="finding-cuba-iran" /></p>
+        <p data-layer="narrative">The cases also differ. The United States was already at war with Iran, and on Iranian plots there is a jury verdict, over a 2024 plot. On Cuba, some of the administration's own current and former officials doubted its weapons could reach the United States.<Cite c="finding-cuba-iran" /></p>
+        <Facts c="cuba-justify" />
       </section>
 
       <section id="the-sides">
         <h2 data-layer="fact">The sides</h2>
-        <p data-layer="narrative">Iran called the accusations a pretext before the bombing began. In November, after <a href={threatsStory}>reports of an Iranian plot in Washington</a>, its foreign ministry said those who began the war were trying "to manufacture a veneer of legitimacy for further aggression."<Cite c="iran-plot-denial" /><Cite c="no-credible-threats" /> It says it has no chemical or biological weapons program, and the ministry compared the claims to the false case for invading Iraq in 2003: "the same fraudulent script."<Cite c="iran-denies-chemical" /><Cite c="iran-iraq-script" /> It had offered in September to return to the June agreement at once if the United States did.<Cite c="pezeshkian-offer" /> After the strikes began, Iran's Revolutionary Guard said: "The enemy chose to start this war, but by the grace of God, the timing and manner of its end will be in our hands."<Cite c="guard-after" /></p>
-        <p data-layer="narrative">Trump says diplomacy "was given a chance, MANY TIMES over."<Cite c="diplomacy-chance" /> Eisenkot said Iran's effort to rebuild its nuclear weapons program had "recently accelerated once again."<Cite c="eisenkot-accelerated" /></p>
-        <p data-layer="narrative">Two U.S. partners urged Trump to look for another way before the strikes. Saudi Arabia's crown prince, Mohammed bin Salman, tried on Friday to talk Trump out of it, a person familiar with the conversation told the Times.<Cite c="saudi-dissuade" /> Britain's prime minister, Andy Burnham, pressed Trump to consider "all alternatives to military action," the British government said.<Cite c="uk-urged" /></p>
+        <p data-layer="narrative">Iran called the accusations a pretext before the bombing began. In November, after <a href={threatsStory}>reports of an Iranian plot in Washington</a>, its foreign ministry said those who began the war were trying "to manufacture a veneer of legitimacy for further aggression."<Cite c="iran-plot-denial" /><Cite c="no-credible-threats" /> It says it has no chemical or biological weapons program, and the ministry compared the claims to the false case for invading Iraq in 2003: "the same fraudulent script."<Cite c="iran-denies-chemical" /><Cite c="iran-iraq-script" /> Before the strikes it had proposed reopening the Strait of Hormuz within two days if the United States met seven conditions, including lifting sanctions and the blockade. After them, its foreign minister said, "everything is changed."<Cite c="hormuz-offer" /> After the strikes began, Iran's Revolutionary Guard said: "The enemy chose to start this war, but by the grace of God, the timing and manner of its end will be in our hands."<Cite c="guard-after" /></p>
+        <p data-layer="narrative">Trump says diplomacy "was given a chance, MANY TIMES over."<Cite c="diplomacy-chance" /></p>
+        <p data-layer="narrative">U.S. partners wanted another way. Saudi Arabia's crown prince, Mohammed bin Salman, tried on Friday to talk Trump out of the strikes, a person familiar with the conversation told the Times.<Cite c="saudi-dissuade" /> Britain's prime minister, Andy Burnham, had pressed Trump to consider alternatives, and said afterward that Britain does "not support" the strikes.<Cite c="uk-urged" /><Cite c="uk-not-support" /></p>
+        <Facts c="pezeshkian-offer" />
       </section>
 
       <section id="next">
         <h2 data-layer="fact">What happens next</h2>
-        <p data-layer="narrative">Trump, Hegseth and the CIA and intelligence directors were due to hold a news conference at 9 a.m. Eastern on Saturday, January 2.<Cite c="news-conference" /> Five sources told CNN the operation was expected to last multiple days.<Cite c="length-days" /> Trump said the goal was "victory" and did not define it.<Cite c="victory-undefined" /> An Israeli military official said changing Iran's regime was not a goal, though the supreme leader was reported to be a target.<Cite c="no-regime-change" /><Cite c="khamenei-target" /></p>
-        <p data-layer="narrative">Foreign ministers from Qatar, Turkey, Saudi Arabia, Egypt and Pakistan had planned to visit Tehran on Sunday, which two Arab officials called an attempt to break the deadlock between the U.S. and Iran.<Cite c="tehran-meeting" /></p>
-        <p data-layer="narrative">Congress can try to stop it, and Trump can veto the attempt. In June, and again in the House on December 10, lawmakers passed resolutions directing Trump to withdraw U.S. forces, except to defend against an imminent attack or where Congress has specifically authorized force; the White House says that kind of resolution lacks "the force of law."<Cite c="june-resolution" /><Cite c="house-dec10" /><Cite c="wh-concurrent" /> Democrats have signaled they will now use a kind that goes to Trump to sign or veto.<Cite c="vote-veto" /></p>
+        <p data-layer="narrative">Trump has now said what winning means: "I define a victory as Iran will never have a nuclear weapon."<Cite c="victory-defined" /> Hegseth's list of goals is longer, and runs to defeating the Revolutionary Guard's programs for weapons of mass destruction and its ability to wage war.<Cite c="hegseth-objectives" /> An Israeli military official said changing Iran's regime was not a goal.<Cite c="no-regime-change" /> Two U.S. officials told CBS News that its supreme leader was a target.<Cite c="khamenei-target" /> Five sources told CNN the operation was expected to last multiple days.<Cite c="length-days" /></p>
+        <p data-layer="narrative">Congress can try to stop it, and Trump can veto the attempt. In June, and again in the House on December 10, lawmakers passed resolutions directing Trump to withdraw U.S. forces, with exceptions that include defense against an imminent attack under the law's conditions; the White House says that kind of resolution lacks "the force of law."<Cite c="june-resolution" /><Cite c="house-dec10" /><Cite c="wh-concurrent" /> Democrats have signaled they will now use a kind that goes to Trump to sign or veto, and Reuters reports a veto is almost certain.<Cite c="vote-veto" /><Cite c="veto-near-certain" /></p>
         <p data-layer="narrative">When Trump reported the September strikes on Iran to Congress, the letter claimed "constitutional authority as Commander in Chief."<Cite c="authority-sept" /> The law also runs a clock. The 1973 War Powers Resolution requires a written report to Congress within 48 hours. That report, or the day it was due if earlier, starts a 60-day limit on fighting Congress has not authorized, with a few exceptions.<Cite c="report-48h" /><Cite c="sixty-days" /> Trump told Congress on May 1 that the first round of hostilities had "terminated."<Cite c="wh-may-terminated" /> Reuters reported then that if fighting resumed, Trump could say a new 60 days had begun.<Cite c="new-clock" /></p>
       </section>
 
@@ -222,8 +242,26 @@ const overStory = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/"
   .week-grid ul, .pair-grid ul { margin: 0; padding-left: 1rem; }
   .week-grid li, .pair-grid li { font-family: var(--sans); font-size: 0.86rem; line-height: 1.45; }
   .week-grid li + li, .pair-grid li + li { margin-top: 0.3rem; }
+  .doc-grid .pair-head, .doc-grid .pair-row { grid-template-columns: 8.5rem 1fr 1fr; }
+  .doc-date { display: block; margin-top: 0.15rem; font-weight: 400; color: var(--slate); }
+  .toll-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.2rem 0 0.6rem; font-family: var(--sans); font-size: 0.78rem; color: var(--slate); }
+  .toll-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .toll-key .toll-bar { width: 1.1rem; }
+  .toll-grid { border: 1px solid var(--rule); font-family: var(--sans); font-size: 0.86rem; }
+  .toll-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 0.75rem; align-items: start; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); }
+  .toll-row:last-child { border-bottom: none; }
+  .toll-place { font-weight: 700; color: var(--ink); }
+  .toll-count { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .toll-bar { display: inline-block; flex: none; height: 0.85rem; min-width: 3px; border-radius: 0 3px 3px 0; }
+  .toll-strikes { background: var(--ink); }
+  .toll-iran { background: var(--blue); }
+  .toll-disputed { border: 1px solid var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
+  .toll-none { padding: 0.05rem 0.45rem; border: 1px dashed var(--slate); color: var(--slate); font-size: 0.78rem; }
+  .toll-notes { line-height: 1.45; }
   .week-did li { color: var(--ink); font-weight: 600; }
   @media (max-width: 600px) {
+    .toll-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    .doc-grid .pair-row { grid-template-columns: 1fr; }
     .week-head, .pair-head { display: none; }
     .week-row, .pair-row { grid-template-columns: 1fr; gap: 0.3rem; }
     .week-date { font-weight: 700; color: var(--ink); }

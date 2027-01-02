@@ -2,7 +2,7 @@ import { table1, monthly, inflation } from "../iran-war-2026-09-15-cbo-estimates
 
 export const subject = {
   title: "Iran war cost",
-  dek: "CBO's September 15 letter puts the Pentagon's incremental cost of the Iran war at $38.1 billion through August 1. Another month would add $2 billion or $3 billion. PCE inflation in early 2027 is 0.5 percentage points higher than CBO's February forecast. The Pentagon lists 23 U.S. service members dead since the war began, four of them killed in action in July, after the first war was declared over. On November 9 Trump called the war \u201ceffectively over\u201d while the blockade of Iran's ports continues, enforced with fire. On November 13 Treasury Secretary Scott Bessent said he had moved onto a military base on Secret Service instructions after Iranian death threats. On January 1, 2027, the United States and Israel resumed heavy bombing of Iran.",
+  dek: "CBO's September 15 letter puts the Pentagon's incremental cost of the Iran war at $38.1 billion through August 1. Another month would add $2 billion or $3 billion. PCE inflation in early 2027 is 0.5 percentage points higher than CBO's February forecast. The Pentagon listed 25 U.S. service members dead as of December 31, 2026, 11 of them by enemy action. On November 9 Trump called the war \u201ceffectively over\u201d while the blockade of Iran's ports continues, enforced with fire. On November 13 Treasury Secretary Scott Bessent said he had moved onto a military base on Secret Service instructions after Iranian death threats. On January 1, 2027, the United States and Israel resumed major joint strikes on Iran.",
   current: [
     { label: "Merchant ships disabled by the blockade since July", value: "5", unit: "ships", as_of: "2026-11-07", record_id: "centcom-huda-2026-11-07", source_value: "5", source_unit: "ships", source_sentence: "Enforcement actions since July have resulted in U.S. forces redirecting 147 commercial vessels that complied and disabled five merchant ships that refused to comply." },
     { label: "U.S. troops killed in action, July 17 to 19", value: "4", unit: "deaths", as_of: "2026-11-13", record_id: "dcas-overseas-operations-2026-11-13", source_value: "4", source_unit: "deaths", source_sentence: "TOTAL HOSTILE DEATHS: Army 4, Navy 0, Marines 0, Air Force 0, Space Force 0, Total 4" },
@@ -19,6 +19,6 @@ export const listing = {
   title: "Iran war cost",
   topic: "Congress",
   keywords: "Iran war CBO Congressional Budget Office Epic Fury Boyle Hegseth munitions inflation troops killed casualties Overseas Operations",
-  description: "CBO's September 15 letter puts the Pentagon's incremental cost of the Iran war at $38.1 billion through August 1. Another month would add $2 billion or $3 billion. The Pentagon lists 23 U.S. service members dead since the war began, four killed in action in July.",
+  description: "CBO's September 15 letter puts the Pentagon's incremental cost of the Iran war at $38.1 billion through August 1. Another month would add $2 billion or $3 billion. The Pentagon listed 25 U.S. service members dead as of December 31, 2026, 11 of them by enemy action.",
   rank: 18,
 };
