@@ -1303,7 +1303,7 @@
   },
   {
    "id": "khamenei-odds",
-   "says": "Trump told the New York Times there was a \"50-50, maybe 70-30\" chance that Khamenei had been killed.",
+   "says": "Trump told the New York Times there was a \"50-50, maybe 70-30\" chance that Khamenei and the head of the Revolutionary Guard had both been killed.",
    "status": "said",
    "by": "Trump",
    "load": [
@@ -1312,8 +1312,12 @@
    ],
    "evidence": [
     {
-     "record": "toi-trump-no-deal-2027-01-01",
-     "passage": "there is a “50-50, maybe 70-30” chance that Iran’s Supreme Leader Mojtaba Khamenei and the head of the Islamic Revolutionary Guard Corps Ahmad Vahidi were killed"
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "He said that there was a “50-50, maybe 70-30” chance that both had been killed."
+    },
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Trump said on Friday night that the United States had struck what was believed to be a meeting that involved the supreme leader of Iran and the head of the Islamic Revolutionary Guard Corps"
     }
    ]
   },
@@ -1340,28 +1344,32 @@
    ],
    "evidence": [
     {
-     "record": "toi-trump-no-deal-2027-01-01",
+     "record": "nyt-trump-interview-2027-01-01",
      "passage": "I’m not really looking for negotiations. We’re not looking for a deal."
+    },
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Mr. Trump said in a 15-minute conversation with The New York Times after the U.S.-Israeli strikes"
     }
    ]
   },
   {
    "id": "victory-undefined",
-   "says": "Trump said they wanted \"victory\" and did not say what that would take.",
+   "says": "Trump said the goal was \"victory\" and did not define it.",
    "status": "fact",
    "load": [
     "person"
    ],
    "evidence": [
     {
-     "record": "toi-trump-no-deal-2027-01-01",
-     "passage": "He says he wants “victory,” but does not specify what that would entail."
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "he said he wanted “victory,” but he did not define what would constitute that outcome"
     }
    ]
   },
   {
    "id": "no-time-limit",
-   "says": "Trump said the strikes would go on \"as long as it takes. There's no time limit.\"",
+   "says": "Asked how long the strikes would go on, Trump said: \"As long as it takes. There's no time limit.\"",
    "status": "fact",
    "load": [
     "spine",
@@ -1369,8 +1377,8 @@
    ],
    "evidence": [
     {
-     "record": "cnn-live-late-2027-01-01",
-     "passage": "as long as it takes. There’s no time limit. As long as it takes to get what we need."
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Trump said: “As long as it takes. There’s no time limit. As long as it takes to get what we need.”"
     }
    ]
   },
@@ -1969,6 +1977,101 @@
     "release-plots",
     "release-chemical",
     "release-chemical-limits"
+   ]
+  },
+  {
+   "id": "too-slow",
+   "says": "Trump told the Times that the naval blockade and sanctions were not working fast enough: \"I think it would go on for a long time.\"",
+   "status": "fact",
+   "load": [
+    "spine",
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Mr. Trump also said that the naval blockade to prevent Iran from exporting oil, combined with Treasury sanctions on the country, was not working fast enough to crack Iran’s will."
+    },
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "I think it would go on for a long time"
+    }
+   ]
+  },
+  {
+   "id": "no-nuclear-access",
+   "says": "Trump acknowledged to the Times that the United States had seen no evidence that Iran had tried to reach its stockpile of nuclear material.",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Mr. Trump acknowledged that the United States had seen no evidence that Iran had tried to access the roughly 20,000 pounds of nuclear material in its stockpile"
+    }
+   ]
+  },
+  {
+   "id": "eisenkot-accelerated",
+   "says": "Israel's prime minister, Gadi Eisenkot, said Iran's effort to rebuild its nuclear weapons program had \"recently accelerated once again.\"",
+   "status": "said",
+   "by": "Gadi Eisenkot",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "which he argued Iran had “recently accelerated once again.”"
+    }
+   ]
+  },
+  {
+   "id": "no-regime-change",
+   "says": "An Israeli military official said changing Iran's regime was not a goal of the campaign.",
+   "status": "said",
+   "by": "an Israeli military official",
+   "load": [],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Regime change was not a goal of the military campaign, the official added."
+    }
+   ]
+  },
+  {
+   "id": "tehran-child",
+   "says": "A two-year-old child was killed and eight other children were wounded in Tehran, the head of Iran's Medical Council said.",
+   "status": "said",
+   "by": "the head of Iran's Medical Council",
+   "scope": "as of the night of January 1, Eastern",
+   "load": [
+    "figure"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "the head of Iran’s Medical Council said that a 2-year-old child had been killed and eight other children were wounded in Tehran during the first wave of attacks early Saturday"
+    }
+   ]
+  },
+  {
+   "id": "saudi-dissuade",
+   "says": "Saudi Arabia's crown prince, Mohammed bin Salman, tried on Friday to talk Trump out of resuming major strikes, a person familiar with the conversation told the Times.",
+   "status": "said",
+   "by": "a person familiar with the conversation, to the New York Times",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-trump-interview-2027-01-01",
+     "passage": "Crown Prince Mohammed bin Salman, tried to dissuade Mr. Trump on Friday from resuming major strikes against Iran, according to a person familiar with the conversation"
+    }
    ]
   }
  ]
