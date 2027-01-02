@@ -1154,7 +1154,7 @@
   },
   {
    "id": "law-recruiters",
-   "says": "The draft law says the agency must, when the Pentagon or the Homeland Security Department asks, hand over the names, birth dates and mailing addresses of registered men, and their emails and phone numbers if it has them. They may be used only for recruiting.",
+   "says": "The draft law says the agency must, when the Pentagon or the Homeland Security Department asks, hand over the names, birth dates and mailing addresses of registered men, and their emails and phone numbers if it has them. The details may be used “only for recruiting purposes.”",
    "status": "fact",
    "load": [
     "catch",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "law-2024-phones",
-   "says": "Congress added emails, phone numbers and birth dates to what recruiters can get in December 2024. Until then it was names and addresses.",
+   "says": "In December 2024 Congress wrote emails, phone numbers and birth dates into the law on what recruiters can get. The law had named only names and addresses, though birth dates were already being shared.",
    "status": "fact",
    "load": [
     "catch"
@@ -1187,29 +1187,70 @@
     {
      "record": "pl-118-159-sec-532",
      "passage": "Full names, email addresses, dates of birth, phone"
+    },
+    {
+     "record": "crs-r44452-2021",
+     "passage": "new registrant names, addresses, and date of birth"
     }
    ]
   },
   {
    "id": "crs-monthly",
-   "says": "In 2021 the Congressional Research Service reported that the agency was sending new registrants’ names, addresses and birth dates to the Pentagon’s recruiting research office every month.",
+   "says": "Sharing the list with recruiters has been a working practice. In 2021 the Congressional Research Service reported that the agency was sending new registrants’ names, addresses and birth dates to the Pentagon’s recruiting research office every month.",
    "status": "fact",
    "load": [
-    "catch"
+    "catch",
+    "spine"
    ],
    "scope": "as of August 2021",
    "evidence": [
     {
      "record": "crs-r44452-2021",
      "passage": "On a monthly basis, SSS provides the Joint Advertising and Market Research Studies (JAMRS,\npart of DOD) new registrant names, addresses, and date of birth"
+    },
+    {
+     "record": "crs-r44452-2021",
+     "passage": "are used by DOD for\nrecruiting purposes"
+    }
+   ]
+  },
+  {
+   "id": "pia-2025",
+   "says": "In an April 2025 privacy review of its own database, the agency listed a file of men eligible for the draft “to be used by the Department of Defense for marketing, recruiting, and drafting, when required.”",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "scope": "as of April 2025",
+   "evidence": [
+    {
+     "record": "sss-privacy-assessment-2025",
+     "passage": "List of individuals who are eligible for military draft to be used by\n                    the Department of Defense for marketing, recruiting, and drafting,\n                    when required."
+    }
+   ]
+  },
+  {
+   "id": "notice-2025-recruiting",
+   "says": "A notice the agency published in December 2025, a day before the new law was signed, still listed “identification of prospects for recruiting” among the reasons it may share records with the Defense Department.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "scope": "as of December 17, 2025",
+   "evidence": [
+    {
+     "record": "sss-privacy-notice-2025-12-17",
+     "passage": "for identification of prospects for recruiting"
     }
    ]
   },
   {
    "id": "brochures-ended",
-   "says": "The agency told the Pentagon in January 2026 that it would end the deal under which military recruiting brochures went out with its registration mail.",
+   "says": "In January 2026 the agency told the Pentagon’s recruiting research office it was ending an agreement between them because registration was becoming automatic. The memo describes recruiting brochures going out with registration mail. It does not say whether the agreement also covered the men’s details.",
    "status": "fact",
-   "load": [],
+   "load": [
+    "catch"
+   ],
    "evidence": [
     {
      "record": "pgmo-memo-26-02",
@@ -1223,7 +1264,7 @@
   },
   {
    "id": "list-has-a-use",
-   "says": "The list has a use even with no draft: military recruiters. The law lets them get registered men’s contact details, and the men now on the list include ones who never signed up. No record found shows whether newly added men’s details have been passed on.",
+   "says": "The list has a use even with no draft. A man can now be added without doing anything, may not be told, and his details are then open to military recruiters under the law. No record found shows whether the details of men added since December 18 have been passed on.",
    "status": "finding",
    "load": [
     "catch",
@@ -1232,7 +1273,9 @@
    "rests_on": [
     "law-recruiters",
     "duty-moved",
-    "recruit-leads-expected"
+    "law-may-require-notice",
+    "letters-stopped",
+    "crs-monthly"
    ]
   },
   {
@@ -1594,17 +1637,20 @@
   },
   {
    "id": "army-retention",
-   "says": "The Army is having more trouble keeping soldiers. In fiscal 2026 it kept 20,439 first-term soldiers against a goal of 22,500, or 91 percent. The year before it beat that goal by 18 percent.",
+   "says": "The Army had a mixed year keeping soldiers. In fiscal 2026 it kept 91 percent of the first-term soldiers it aimed to keep, after beating that goal the year before, and 109 percent of its goal for soldiers with more than 10 years in.",
    "status": "fact",
    "load": [
-    "figure",
-    "spine"
+    "figure"
    ],
-   "short": "Army short on keeping first-term soldiers",
+   "short": "Army: 91% of its goal for first-term soldiers, 109% for those past 10 years",
    "evidence": [
     {
      "record": "crs-retention-2026",
      "passage": "Zone A                   26,811        29,154        109%         22,442        26,556        118%        22,500        20,439         91%"
+    },
+    {
+     "record": "crs-retention-2026",
+     "passage": "Zone C                    9,791        11,052        113%         11,286        13,415        119%         7,850          8,594       109%"
     },
     {
      "record": "crs-retention-2026",

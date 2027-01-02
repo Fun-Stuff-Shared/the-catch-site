@@ -67,7 +67,7 @@ Survives: A and B as the stated reasons. C is the opponent's reading; the record
 
 Since December 18, it has been the government's job, not the young man's, to put men ages 18 to 25 on the list it would use for a military draft.
 Fewer men were signing up after Congress stopped requiring it for student aid, so the agency that keeps the list asked to fill it itself, and the lawmaker behind the change said that would save money and keep men from breaking the law by accident.
-No one can be drafted unless Congress changes the law, and the military met its recruiting goals last year, but the list has a use even without a draft: the law lets military recruiters get the contact details of the men on it.
+There is no draft, and there cannot be one unless Congress changes the law, but the list has a use without one: the law lets military recruiters get the contact details of the men on it.
 
 ## The plan
 
@@ -92,7 +92,7 @@ Who is on the list, and who would be taken (visual, a table in two parts):
 - Put off or excused: high school student, college student to the end of the term, family depends on him, minister, conscientious objector, lost a parent or sibling in service, fails the medical.
 - What to do now: look yourself up; contact the agency if the record is wrong or missing.
 
-Has the military shrunk? (visual, a chart of active-duty troops: 1968, 1973, 1987, 2000, 2010, 2021, 2024, 2025). Yes, by nearly two thirds since 1968, most of it by 2000. It has been growing since 2024. The recruiting slump of 2022 and 2023 is over; every active service met its 2026 goal. The soft spot is Army soldiers leaving after their first term. The record does not tie any of this to the change, except as timing and as the recruiting leads the agency expected.
+Is the military running out of people? (its own heading, and a clause in Why they did it that points to it; visual, a chart of active-duty troops: 1968, 1973, 1987, 2000, 2010, 2021, 2024, 2025). Yes, by nearly two thirds since 1968, most of it by 2000. It has been growing since 2024. The recruiting slump of 2022 and 2023 is over; every active service met its 2026 goal. Keeping soldiers is mixed in the Army, 91 percent of goal in the first term and 109 percent past ten years; say both or neither. The record does not tie any of this to the change, except as timing and as the recruiting leads the agency expected.
 
 Before anyone could be drafted (steps, short): Congress changes the law; the president uses it; a lottery; exams and claims; first men within 193 days.
 
@@ -104,7 +104,7 @@ What is still missing: the rule, withdrawn July 23 with no reason given; no coun
 
 The sides: no draft list at all (Wyden, Paul, Lummis, Gabbard, Greene); conscience (peace churches); legality (Military Law Task Force, Center on Conscience & War); for it (Houlahan, the agency, Duffy); women (2020 commission; the 2024 Senate version; the Supreme Court turned away a challenge in June 2026). Agreed by all: this is not itself a draft.
 
-The Catch: the list already has a job without a draft. The law lets military recruiters get names, birth dates, addresses, and since 2025 emails and phone numbers. A man who never signed up was not on it; now he is. The agency named recruiting leads as something it expected from the change. Limits that go on the page: the details go over only when the Pentagon or Homeland Security asks; no record shows newly added men's details being passed on; the agency ended the brochures in its mail in January 2026.
+The Catch: the list already has a use without a draft. A man can now be added without doing anything, may not be told, and his details are then open to military recruiters. This was a working practice: in 2021 the agency sent new registrants' names, addresses and birth dates to the Pentagon's recruiting office every month. The agency named recruiting leads as something it expected from the change. Limits that go on the page: the law says the details may be used "only for recruiting purposes"; no record shows newly added men's details being passed on; the latest evidence that recruiters may get them is the agency's own notice of December 2025; an agreement with the recruiting office ended in January 2026, and the memo mentions only brochures.
 
 What happens next: the new Congress sits January 3; the next defense bill is the usual vehicle; possible lawsuits; the agency still owes a rule or a reason.
 
@@ -174,15 +174,16 @@ On December 14 the same website still told men to register [military-com-2026-12
 - Growing: up 3.4 percent from September 2024 to August 2026, in a count that includes the Coast Guard [gosoced-strength-2026-08: "From Sep 30, 2024 to Aug 31, 2026, active duty grew by 44,341 (3.4%)"]. A website's reading of Pentagon files; the files were not reachable.
 - Allowed: 1,302,800 for fiscal 2026, 1,342,900 asked for 2027 [crs-end-strength-2026: "Total           1,302,800           1,342,900           1,342,900           1,342,900              +40,100"]. The 2027 bill is not law.
 - The slump: about 41,000 short in fiscal 2023 [vazirani-2023-12-13: "our recruiting goals by approximately 41,000 recruits, and that number understates the challenge"].
-- Now: all five services met 2026 recruiting goals [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"]; the Army kept 91 percent of the first-term soldiers it wanted, down from 118 percent [crs-retention-2026: "Zone A                   26,811        29,154        109%         22,442        26,556        118%        22,500        20,439         91%"]. The report gives no cause; do not tie it to the war.
+- Now: all five services met 2026 recruiting goals [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"]; the Army kept 91 percent of the first-term soldiers it wanted, down from 118 percent, and 109 percent of those past ten years [crs-retention-2026: "Zone A                   26,811        29,154        109%         22,442        26,556        118%        22,500        20,439         91%"]. The report gives no cause; do not tie it to the war.
 - The war: the Army's recruiting chief saw no big change [task-purpose-2026-12: "He said they haven’t seen “any big changes” in terms of recruiting since the start of the war with Iran."].
 - 77 percent of young people would need a waiver to enlist [vazirani-2023-12-13: "was significant. Additionally, 77% of youth do not qualify for military service without some"]. That is the volunteer standard; a draft could use another.
 
 ## Recruiters and the list
 
 - The law [military-selective-service-act: "Homeland Security only for recruiting purposes."]; widened in December 2024 [pl-118-159-sec-532: "Full names, email addresses, dates of birth, phone"].
-- In 2021 the details went over monthly [crs-r44452-2021: "On a monthly basis, SSS provides the Joint Advertising and Market Research Studies (JAMRS,"]. Whether that continues is not shown.
-- The brochures in registration mail ended [pgmo-memo-26-02: "brochures into outgoing SSS proof registration packages"].
+- In 2021 the details went over monthly [crs-r44452-2021: "On a monthly basis, SSS provides the Joint Advertising and Market Research Studies (JAMRS,"]. The agency's April 2025 privacy assessment lists a file for the Pentagon's recruiting [sss-privacy-assessment-2025: "the Department of Defense for marketing, recruiting, and drafting,"], and its December 2025 notice still allows it [sss-privacy-notice-2025-12-17: "for identification of prospects for recruiting"]. Nothing found shows a transfer after that date.
+- Birth dates were shared before the December 2024 law wrote them in.
+- The agreement behind the brochures in registration mail ended; the memo does not say whether it also covered the data [pgmo-memo-26-02: "brochures into outgoing SSS proof registration packages"].
 - Opting out: a Pentagon notice from 2019 describes a letter that keeps a person out of the recruiting database; the address conflicts with a newer guide and the office's site refused us [lead: https://pclt.defense.gov/Portals/140/Documents/Privacy/SORNs/OSDJS/DHRA-04.pdf]. Not used.
 
 ## What coverage says that the records do not
