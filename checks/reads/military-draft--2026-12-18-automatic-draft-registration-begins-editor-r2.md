@@ -3,6 +3,7 @@
 - must fix: 3
 - page: sha256:728fc87dc6323a7c00f540d3821f7344606b8c8cff5ee5855f447cb662719858
 - closed: sha256:008760a6e660e38be505785473c01d1b6fb5590cb2c836d3e8289e08174cb1a2
+- lead: sha256:008760a6e660e38be505785473c01d1b6fb5590cb2c836d3e8289e08174cb1a2
 - read: 2027-01-02T04:50:09+00:00
 - model: opus
 - story type: other
@@ -27,6 +28,12 @@ Could not follow:
 3. There is no draft and one would need Congress and then the president, but the Pentagon can get registered men's contact details for recruiting, while the agency has not published new rules or explained how it is adding men, and critics are weighing lawsuits and pushing repeal.
 
 About: The government now puts young men on the draft list without their doing anything, and while that does not mean a draft, it does put their contact details within reach of military recruiters.
+
+## Lead's retell
+
+1. Since December 18 the law has made it the government's job, not each young man's, to put men 18 to 25 on the list it would use for a military draft. The agency says men that age were registered automatically, but no public record found shows how many were added.
+2. Fewer men were signing up after a 2020 law stopped tying federal student aid to registration, so the agency asked Congress for automatic registration, and Congress passed it in the defense bill Trump signed in December 2025.
+3. There is no draft, and a new one would need Congress to change the law and the president to use it. A man can look himself up at sss.gov, but whether he will be told is unknown, and the Pentagon can already ask for the list for recruiting.
 
 ## Answers
 
