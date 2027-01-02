@@ -3313,11 +3313,11 @@
   "steps": {
     "sources_admitted": {
       "done": true,
-      "evidence": "129 records pinned under data/sources with text and hash; admit.py check passes with 217 brief citations and no failures. The five released documents were saved as images and transcribed; the figures were checked against the images."
+      "evidence": "145 records pinned under data/sources with text and hash; admit.py check passes with 277 brief citations and no failures. The five released documents were saved as images and transcribed; the figures were checked against the images."
     },
     "derived_numbers_computed": {
       "done": true,
-      "evidence": "The page derives the days between December 16, December 22 and January 1 (six and ten). Every other figure is stated by the record it cites."
+      "evidence": "The page derives the days between December 16, December 22 and January 1 (six and ten), the Pentagon's two casualty categories added together (25 deaths, 11 hostile, 889 wounded), and the end of a 60-day count from the strikes (about March 4). Every other figure is stated by the record it cites."
     },
     "outlet_claims_verified": {
       "done": true,
@@ -3331,5 +3331,51 @@
       "done": true,
       "evidence": "src/data/subjects/iran-war.mjs: the series summary now states the January 1 strikes."
     }
-  }
+  },
+  "figures": [
+    {
+      "figure": "killed_in_iran",
+      "label": "People killed in Iran by the January strikes, at least, by an Iranian official's count on January 2",
+      "value": "161",
+      "unit": "people",
+      "kind": "sourced",
+      "source": {
+        "source_id": "cbs-live-2027-01-02",
+        "quote_span": "At least 161 people were killed and 765 people were injured in the joint U.S.-Israeli airstrikes on Iran, the head of the country's National Emergency Organization said Saturday."
+      }
+    },
+    {
+      "figure": "us_service_members_dead",
+      "label": "U.S. service members who have died in the war, by the Pentagon's count as of December 31",
+      "value": "25",
+      "unit": "service members",
+      "kind": "computed",
+      "formula": "sum",
+      "inputs": [
+        {
+          "source_id": "dcas-iran-2026-12-31",
+          "value": "15",
+          "unit": "service members",
+          "quote_span": "Operation Epic Fury (OEFU) GRAND TOTAL: hostile deaths 7; non-hostile/pending deaths 8; total deaths 15; wounded in action 420"
+        },
+        {
+          "source_id": "dcas-iran-2026-12-31",
+          "value": "10",
+          "unit": "service members",
+          "quote_span": "Overseas Operations (OO) GRAND TOTAL: hostile deaths 4; non-hostile/pending deaths 6; total deaths 10; wounded in action 469"
+        }
+      ]
+    },
+    {
+      "figure": "us_military_cost",
+      "label": "Cost of the war to the U.S. military as of November 13, by a Pentagon budget official's count",
+      "value": "48.3",
+      "unit": "USD billions",
+      "kind": "sourced",
+      "source": {
+        "source_id": "toi-war-cost-2026-11-19",
+        "quote_span": "“As of November 13, it was $48.3 billion,” Arthur Miller, the Pentagon’s deputy comptroller, tells lawmakers."
+      }
+    }
+  ]
 }
