@@ -7,8 +7,37 @@
   "v2_subjects": [
     "development-automatic-draft-registration-rollout"
   ],
-  "story_title": "Men 18 to 25 start being registered for the military draft automatically",
-  "sub_events": [],
+  "story_title": "US now registers men 18 to 25 for the draft automatically",
+  "sub_events": [
+    {
+      "id": "signed-2025-12-18",
+      "date": "2025-12-18",
+      "label": "Automatic registration is signed into law",
+      "section_anchor": "why",
+      "records": [
+        "agenda-3240-aa09"
+      ]
+    },
+    {
+      "id": "rule-withdrawn-2026-07-23",
+      "date": "2026-07-23",
+      "label": "The agency's rule on automatic registration is withdrawn",
+      "section_anchor": "missing",
+      "records": [
+        "oira-withdrawn-2026-07-23"
+      ]
+    },
+    {
+      "id": "takes-effect-2026-12-18",
+      "date": "2026-12-18",
+      "label": "The government takes over registering men 18 to 25",
+      "section_anchor": "what-happened",
+      "records": [
+        "ndaa-2026-sec-535",
+        "sss-faq-2027-01-01"
+      ]
+    }
+  ],
   "records": [
     {
       "id": "ndaa-2026-sec-535",
@@ -1203,6 +1232,57 @@
       "capture_run": "capture-oneoff-20270102T042212Z",
       "capture_raw_sha256": "sha256:34201a1f49cc62e84a8a0a1043cd5bd48695b9a7cf3becefabbd58d25422e1b2",
       "captured_at": "2027-01-02T04:22:15.685717Z"
+    },
+    {
+      "id": "ap-strikes-2027-01-01",
+      "title": "Trump says US and Israel have launched joint campaign against Iran",
+      "publisher": "Associated Press",
+      "date": "2027-01-01",
+      "url": "https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a",
+      "pinned_path": "data/sources/military-draft/ap-strikes-2027-01-01.html",
+      "text_path": "data/sources/military-draft/ap-strikes-2027-01-01.txt",
+      "pinned_sha256": "sha256:af03ebd1823aa13a7020e82e23b6e722aff26e7b51cd8577b3bd06a66451e235",
+      "text_sha256": "sha256:951c8988f1f2d4450a0a4c89a687c5bb30450180c0f1927ce66045ccb5a03b84",
+      "quote": "President Donald Trump said Friday that the U.S. and Israel have launched new joint strikes against Iran, marking a return to major operations after a months-long lull in the 10-month-old conflict.",
+      "quote_span_check": "byte_exact",
+      "about": "the strikes on Iran of January 1",
+      "capture_run": "capture-oneoff-20270101T235623Z",
+      "capture_raw_sha256": "sha256:af03ebd1823aa13a7020e82e23b6e722aff26e7b51cd8577b3bd06a66451e235",
+      "captured_at": "2027-01-01T23:56:26.061451Z"
+    },
+    {
+      "id": "loc-dead-bills",
+      "title": "What happens to a bill that has not become law at the end of a Congress?",
+      "publisher": "Law Library of Congress",
+      "date": "2027-01-02",
+      "url": "https://ask.loc.gov/law/faq/334496",
+      "pinned_path": "data/sources/military-draft/loc-dead-bills.html",
+      "text_path": "data/sources/military-draft/loc-dead-bills.txt",
+      "pinned_sha256": "sha256:3bc8c740006c6768d12a1c63dcd90bbc154025be6c7d245c5aa83ed1539ba021",
+      "text_sha256": "sha256:0f1f4bda1e13cf7dc7689205bcdd675ddc20d83a5d72803e415063d2d952b634",
+      "quote": "If a bill from any Congress does not become law during the Congress in which it is introduced, it is considered “dead.” For a “dead” bill to be enacted in a new Congress, it would have to be reintroduced with a new number",
+      "quote_span_check": "byte_exact",
+      "about": "what happens to unpassed bills",
+      "capture_run": "capture-oneoff-20270102T043340Z",
+      "capture_raw_sha256": "sha256:3bc8c740006c6768d12a1c63dcd90bbc154025be6c7d245c5aa83ed1539ba021",
+      "captured_at": "2027-01-02T04:33:43.531946Z"
+    },
+    {
+      "id": "repeal-bill-text",
+      "title": "S. 4537, a bill to repeal the Military Selective Service Act",
+      "publisher": "US Senate",
+      "date": "2026-05-14",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4537is/html/BILLS-119s4537is.htm",
+      "pinned_path": "data/sources/military-draft/repeal-bill-text.html",
+      "text_path": "data/sources/military-draft/repeal-bill-text.txt",
+      "pinned_sha256": "sha256:b7cd73bac53776dd58e070753af19b6a77f7df3aa0346df07f1f8fe149ebadfc",
+      "text_sha256": "sha256:a0eabf0a62df633c8ea71b8e35d4a9b18bc43e4466f48500a00968e9178a3cbf",
+      "quote": "(a) Repeal.--The Military Selective Service Act (50 U.S.C. 3801 et\nseq.) is repealed.",
+      "quote_span_check": "byte_exact",
+      "about": "what the repeal bill would do",
+      "capture_run": "capture-oneoff-20270102T043404Z",
+      "capture_raw_sha256": "sha256:b7cd73bac53776dd58e070753af19b6a77f7df3aa0346df07f1f8fe149ebadfc",
+      "captured_at": "2027-01-02T04:34:06.693810Z"
     }
   ],
   "story_sources": [
@@ -1226,13 +1306,6 @@
       "label": "Frequently asked questions (saved January 1, 2027)",
       "meta": " · last changed 2026-12-09",
       "usage": "What the agency says it has done and what it tells men to do"
-    },
-    {
-      "id": "sss-faq-page-data",
-      "group": "official",
-      "label": "Page data for the frequently asked questions",
-      "meta": " · 2026-12-09",
-      "usage": "When the agency's wording was last changed"
     },
     {
       "id": "oira-withdrawn-2026-07-23",
@@ -1709,7 +1782,77 @@
       "label": "Privacy notice for the military recruiting database",
       "meta": " · published 2024-12-23",
       "usage": "How to opt out of the recruiting database"
+    },
+    {
+      "id": "ap-strikes-2027-01-01",
+      "group": "coverage",
+      "label": "Trump says US and Israel have launched joint campaign against Iran",
+      "meta": " · published 2027-01-01",
+      "usage": "Whether the renewed war changes anything about a draft"
+    },
+    {
+      "id": "loc-dead-bills",
+      "group": "official",
+      "label": "What happens to a bill that has not become law at the end of a Congress?",
+      "meta": " · read 2027-01-02",
+      "usage": "Whether the repeal bill survives January 3"
+    },
+    {
+      "id": "repeal-bill-text",
+      "group": "official",
+      "label": "S. 4537, a bill to repeal the Military Selective Service Act",
+      "meta": " · published 2026-05-14",
+      "usage": "What repeal would change"
     }
   ],
-  "story_type": "other"
+  "story_type": "other",
+  "completed_by": "claude (author session @2026-12-18-automatic-draft-registration-begins)",
+  "date_completed": "2027-01-02",
+  "steps": {
+    "sources_admitted": {
+      "done": true,
+      "evidence": "71 records pinned under data/sources, led by section 535 of Public Law 119-60, the Military Selective Service Act, the agency's FAQ, annual reports and notices, the draft rules, and Congressional Research Service reports, with Military.com, Military Times, Roll Call, The Hill and others."
+    },
+    "derived_numbers_computed": {
+      "done": true,
+      "evidence": "The chart's totals before 1980 are the sum of the four branches' counts in the USAFacts table; from 1980 they are its printed totals. Every other number is printed on its record."
+    },
+    "outlet_claims_verified": {
+      "done": true,
+      "evidence": "No outlet is graded. Facts that rest on one outlet's reporting are attributed on the page or in Just the facts."
+    },
+    "live_elements_guarded": {
+      "done": true,
+      "evidence": "The page has no live data. The new Congress, the defense bill and possible lawsuits are stated as pending, and the agency's claims are stated as its own."
+    },
+    "subject_page_updated": {
+      "done": true,
+      "evidence": "A new military draft list series page and listing, with the number and share of men registered at the end of 2025."
+    }
+  },
+  "figures": [
+    {
+      "figure": "men_registered",
+      "label": "Men registered at the end of 2025, by the agency's count",
+      "value": "14.9",
+      "unit": "million men",
+      "kind": "sourced",
+      "source": {
+        "source_id": "sss-annual-report-2025",
+        "quote_span": "In total, 14.9 million men between the ages of 18\nand 26 were registered with the Selective Service\nat the close of CY 2025, representing a national\nregistration rate of 78.7 percent."
+      }
+    },
+    {
+      "figure": "share_registered",
+      "label": "Share of eligible men registered at the end of 2025",
+      "value": "78.7",
+      "unit": "percent",
+      "kind": "sourced",
+      "source": {
+        "source_id": "sss-annual-report-2025",
+        "quote_span": "In total, 14.9 million men between the ages of 18\nand 26 were registered with the Selective Service\nat the close of CY 2025, representing a national\nregistration rate of 78.7 percent."
+      }
+    }
+  ],
+  "event_record": "/events/military-draft/"
 }

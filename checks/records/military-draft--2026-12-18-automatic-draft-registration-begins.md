@@ -57,7 +57,7 @@ Evidence on E, scored by itself:
 - Consistent: the proposal came right after two years in which the Army signed up about three quarters of the soldiers it wanted [crs-recruiting-2024: "Army            57,500         57,606         100.2%       60,000             44,901          74.8%      65,500         50,181       76.6%"] [task-purpose-2024-05: "Houlahan’s proposal also comes as certain military branches like the Army face challenges recruiting new troops"].
 - Consistent: the agency told Congress it expected recruiting leads from it [sss-annual-report-2024: "military and national service recruitment leads."].
 - Inconsistent: the sponsor gave other reasons, each time [houlahan-2024-06: "preventing them from unknowingly committing a felony"] [military-times-2024-05-23: "thus help ensure that any future military draft is fair and equitable"].
-- Inconsistent: all five services had met their fiscal 2025 goals, the year that ended before Congress passed it [crs-recruiting-2026: "Army            55,000        55,150         100.3%       61,000         62,050          101.7%      61,500         61,529      100.1%"], and met them again in 2026 [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"].
+- Inconsistent: all five services had met their fiscal 2025 goals for the number of recruits, the year that ended before Congress passed it [crs-recruiting-2026: "Army            55,000        55,150         100.3%       61,000         62,050          101.7%      61,500         61,529      100.1%"], and met them again in 2026 [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"].
 - Neutral: Congress's own explanation gives no reason at all [conference-statement-2025-12-10: "authorize automatic registration in the Selective Service"].
 Result: E is not supported as the reason. It survives as timing, and as a benefit the agency named. What opened the gap was Congress's own 2020 student-aid law [sss-annual-report-2023: "This was largely driven by the loss of the"], and the agency itself proposed the fix [crs-in12450-2025: "This legislation was proposed by the SSS as a way to"].
 
@@ -87,12 +87,12 @@ What happened (all three sentences):
 Why they did it: the share registered fell from 84 to 78.7 percent in two years; the 2020 aid law; the agency's request; Houlahan's reasons; dropped in 2024, passed in 2025, before the war. Congress helped open the gap, then closed it by taking the man out of the process.
 
 Who is on the list, and who would be taken (visual, a table in two parts):
-- On the list: men 18 to 25, citizens and most immigrants, disabled men with one exception. Off it: women, men on student visas.
-- In a draft, in order: the year he turns 20, then 21 and up, then 19, then 18 and a half.
+- On the list: men 18 to 25, citizens and most immigrants, disabled men with one exception. Off it: women, men on student or other temporary visas.
+- In a draft, in order: the year he turns 20, then 21 up to 34, then 19, then 18 and a half, oldest first.
 - Put off or excused: high school student, college student to the end of the term, family depends on him, minister, conscientious objector, lost a parent or sibling in service, fails the medical.
 - What to do now: look yourself up; contact the agency if the record is wrong or missing.
 
-Is the military running out of people? (its own heading, and a clause in Why they did it that points to it; visual, a chart of active-duty troops: 1968, 1973, 1987, 2000, 2010, 2021, 2024, 2025). Yes, by nearly two thirds since 1968, most of it by 2000. It has been growing since 2024. The recruiting slump of 2022 and 2023 is over; every active service met its 2026 goal. Keeping soldiers is mixed in the Army, 91 percent of goal in the first term and 109 percent past ten years; say both or neither. The record does not tie any of this to the change, except as timing and as the recruiting leads the agency expected.
+Is the military running out of people? (its own heading, and a clause in Why they did it that points to it; visual, a chart of active-duty troops: 1968, 1973, 1987, 2000, 2010, 2021, 2024, 2025). Yes, by nearly two thirds since 1968, most of it by 2000. It has been growing since 2024. The recruiting slump of 2022 and 2023 is over; the services met their goals in 2025, the year before the change passed, and again in 2026. Keeping soldiers is mixed in the Army, 91 percent of goal in the first term and 109 percent past ten years; say both or neither. The record does not tie any of this to the change, except as timing and as the recruiting leads the agency expected.
 
 Before anyone could be drafted (steps, short): Congress changes the law; the president uses it; a lottery; exams and claims; first men within 193 days.
 
@@ -171,7 +171,7 @@ On December 14 the same website still told men to register [military-com-2026-12
 - 1968: about 3.5 million on active duty [census-century: "3.5 million men in arms, 1968"]; down 64.1 percent since [usafacts-strength: "Active-duty military figures have fallen 64.1% from their peak during the Vietnam War in 1968."].
 - 1973 to 2021, from the Pentagon's own table: 2,198,687 in 1973; 2,163,578 in 1987; 1,370,678 in 2000; 1,334,205 in 2021 [opa-strength-1973-2021: "2,198,687"] [opa-strength-1973-2021: "1,334,205"].
 - The chart uses one series, USAFacts' copy of the Defense Manpower Data Center's September 30 counts, without the Coast Guard. It runs 1 to 2.5 percent above the Pentagon table; why is not stated, so the two are never mixed. The Pentagon's own download site returned errors on January 1, 2027.
-- Growing: up 3.4 percent from September 2024 to August 2026, in a count that includes the Coast Guard [gosoced-strength-2026-08: "From Sep 30, 2024 to Aug 31, 2026, active duty grew by 44,341 (3.4%)"]. A website's reading of Pentagon files; the files were not reachable.
+- Growing: 1,308,396 in August 2026 without the Coast Guard [gosoced-strength-2026-08: "| Active duty, DoD | 1,308,396 |"], up 3.2 percent from 1,267,738 in September 2024; the same website says that figure is the Pentagon data center's count without the Coast Guard [gosoced-strength-2026-08: "its active figure equals DMDC’s DoD-only count for Sep 30, 2024"]. A website's reading of Pentagon files; the files were not opened.
 - Allowed: 1,302,800 for fiscal 2026, 1,342,900 asked for 2027 [crs-end-strength-2026: "Total           1,302,800           1,342,900           1,342,900           1,342,900              +40,100"]. The 2027 bill is not law.
 - The slump: about 41,000 short in fiscal 2023 [vazirani-2023-12-13: "our recruiting goals by approximately 41,000 recruits, and that number understates the challenge"].
 - Now: all five services met 2026 recruiting goals [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"]; the Army kept 91 percent of the first-term soldiers it wanted, down from 118 percent, and 109 percent of those past ten years [crs-retention-2026: "Zone A                   26,811        29,154        109%         22,442        26,556        118%        22,500        20,439         91%"]. The report gives no cause; do not tie it to the war.
@@ -197,10 +197,15 @@ On December 14 the same website still told men to register [military-com-2026-12
 
 ## What is next
 
-- The new Congress is sworn in January 3 [stripes-2026-12-21: "until the new Democrat-led Congress is sworn in Jan. 3"]. The repeal bill has to be introduced again. The yearly defense bill, which carried this change, failed in December for the first time in 65 years [stripes-2026-12-21: "failed to advance Sunday morning in a Senate procedural vote, 56-42"]; a short version may come in January [stripes-2026-12-21: "has floated the idea of the new Congress quickly passing a so-called “skinny NDAA”"].
+- The new Congress is sworn in January 3 [stripes-2026-12-21: "until the new Democrat-led Congress is sworn in Jan. 3"]. The repeal bill dies with this Congress and has to be introduced again [loc-dead-bills: "it would have to be reintroduced with a new number"]. It would also bar denying men federal jobs or benefits for having failed to register [repeal-bill-text: "may not be denied a right, privilege, benefit, or employment"]. The yearly defense bill, which carried this change, failed in December for the first time in 65 years [stripes-2026-12-21: "failed to advance Sunday morning in a Senate procedural vote, 56-42"]; a short version may come in January [stripes-2026-12-21: "has floated the idea of the new Congress quickly passing a so-called “skinny NDAA”"].
 - A lawsuit is being weighed, not filed [mltf-2026-12-22: "to evaluate possible Federal and state litigation"].
 - A new rule could not take effect until 30 days after it is published [military-selective-service-act: "no regulation issued under this Act shall become effective until the expiration of thirty days following the date on which such regulation has been published in the Federal Register"].
-- The January 1 strikes on Iran are another story; link it when it is live.
+- The US and Israel launched major strikes on Iran again on January 1 [ap-strikes-2027-01-01: "marking a return to major operations after a months-long lull in the 10-month-old conflict"]. A draft still needs Congress. The strikes are another story; link it when it is live.
+
+## Two questions readers ask
+
+- Men without legal status are covered [ndaa-2026-sec-535: "every other male person residing in the United States"] [newsweek-2026-12-15: "includes both documented and undocumented immigrants"].
+- Only men: in 1980 a Senate report gave the ban on women in combat as the main reason [crs-r44452-2021: "the most important reason for not including women in a"]. Women have been eligible for all combat jobs since 2016 [stripes-2026-12-16: "who became eligible for all combat jobs in 2016"].
 
 ## Reactions
 
