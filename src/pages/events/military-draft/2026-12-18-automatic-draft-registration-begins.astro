@@ -11,8 +11,9 @@ import StorySources from "../../../components/StorySources.astro";
 import { claim } from "../../../lib/claims.mjs";
 import { event, force, forceMarks, onList, offList, callOrder, excused, rates, timeline } from "../../../data/military-draft-2026-12-18-automatic-draft-registration-begins.mjs";
 const story = "military-draft--2026-12-18-automatic-draft-registration-begins";
-// The newest story on the war with Iran.
+// The war with Iran, and the strikes that resumed on January 1.
 const iran = "/events/iran-war/2026-11-09-trump-iran-war-effectively-over/";
+const strikes = "/events/iran-war/2027-01-01-us-and-israel-resume-strikes-on-iran/";
 const short = (id) => claim(story, id).short;
 const halves = (id) => short(id).split(": ");
 const entries = timeline.map(({ date, c, current }) => ({ date, title: short(c), current, cites: [{ c }] }));
@@ -138,7 +139,7 @@ const charts = [{ kind: "wide", W: 720, H: 310, years: [1960, 1970, 1980, 1990, 
 
       <section id="steps">
         <h2 data-layer="fact">What it would take to draft anyone</h2>
-        <p data-layer="narrative">Having the list doesn't let anyone use it for a draft, and the US bombing Iran again doesn't either. Congress would have to act first, and then the president.<Cite c="strikes-jan-1" /><Cite c="no-draft-without-congress" /><Cite c="president-then-uses" /></p>
+        <p data-layer="narrative">Having the list doesn't let anyone use it for a draft, and the US <a href={strikes}>bombing Iran again</a> doesn't either. Congress would have to act first, and then the president.<Cite c="strikes-jan-1" /><Cite c="no-draft-without-congress" /><Cite c="president-then-uses" /></p>
         <figure class="story-figure" data-layer="fact">
           <figcaption><strong>From today to the first draftee</strong></figcaption>
           <ol class="draft-steps">

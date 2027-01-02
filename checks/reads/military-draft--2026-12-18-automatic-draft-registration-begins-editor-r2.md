@@ -2,7 +2,7 @@
 
 - must fix: 3
 - page: sha256:728fc87dc6323a7c00f540d3821f7344606b8c8cff5ee5855f447cb662719858
-- closed: sha256:008760a6e660e38be505785473c01d1b6fb5590cb2c836d3e8289e08174cb1a2
+- closed: sha256:adfa847f0e5474734a89c5e03955d565ddafcadab4074537b31e7ff8585347c5
 - lead: sha256:008760a6e660e38be505785473c01d1b6fb5590cb2c836d3e8289e08174cb1a2
 - read: 2027-01-02T04:50:09+00:00
 - model: opus
@@ -237,7 +237,7 @@ What the story view says now that it did not when it was read (- before, + now).
 +The recent scare was about recruiting, when the Army fell about a quarter short two years running. That has turned around: in fiscal 2025 and again in 2026, the Army, Navy, Marine Corps, Air Force and Space Force all got the number of first-time active-duty enlisted recruits they wanted.
 +Lt. Gen. Johnny Davis, the head of Army recruiting, said in December that the Army hadn't seen "any big changes" in recruiting since the war with Iran began.
 -Having the list doesn't let anyone use it for a draft, and the US bombing Iran again [link: /events/iran-war/2026-11-09-trump-iran-war-effectively-over/] doesn't either. Congress would have to act first, and then the president.
-+Having the list doesn't let anyone use it for a draft, and the US bombing Iran again doesn't either. Congress would have to act first, and then the president.
++Having the list doesn't let anyone use it for a draft, and the US bombing Iran again [link: /events/iran-war/2027-01-01-us-and-israel-resume-strikes-on-iran/] doesn't either. Congress would have to act first, and then the president.
 -The law no longer tells a man under 26 to register himself. That's the agency's job now, though rules could still require him to give it information, and dodging registration on purpose is still a crime. The new law doesn't mention men who missed it before December 18, so what happens to them isn't settled. Nobody had been prosecuted for failing to register since 1986, Congress's researchers reported in 2021.
 +Getting a man under 26 onto the list is the agency's job now, though rules could still require him to give it information. Dodging registration on purpose is still a crime. But the new law doesn't mention men who missed it before December 18, so which old penalties still apply isn't settled. Nobody had been prosecuted for failing to register since 1986, Congress's researchers reported in 2021.
 -The agency says its information comes from "federal partners," and its FAQ page doesn't say which ones. In mid-December it still hadn't said publicly how it would register the men who had never signed up, Military.com reported. David Rogers, an 18-year-old trade school student, asked Military Times: "Who can tell us that our data is safe and protected, for as long as this repository exists?"
