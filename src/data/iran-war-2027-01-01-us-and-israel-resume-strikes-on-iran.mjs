@@ -25,7 +25,7 @@ export const deaths = [
   { place: "Kuwait", killed: 3, by: "iran", notes: ["kuwait-dead-3"] },
   { place: "United Arab Emirates", killed: 1, by: "iran", notes: ["uae-dead-1"] },
   { place: "Israel", killed: null, notes: ["israel-hurt"] },
-  { place: "Three U.S. embassies", killed: null, notes: ["us-hurt-unknown"] },
+  { place: "Four U.S. embassies", killed: null, notes: ["us-hurt-unknown"] },
 ];
 
 // Trump's main charges, in the order the page takes them, beside what the public record shows.
