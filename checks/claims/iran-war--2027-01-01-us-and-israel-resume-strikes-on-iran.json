@@ -132,6 +132,23 @@
    ]
   },
   {
+   "id": "khamenei-mashhad",
+   "says": "Israel's military said it struck Iran's supreme leader, Mojtaba Khamenei, in the city of Mashhad, and was still following the results of the strike.",
+   "status": "said",
+   "by": "Effie Defrin, the Israeli military's spokesman",
+   "load": [],
+   "evidence": [
+    {
+     "record": "toi-khamenei-2027-01-02",
+     "passage": "we struck the supreme leader of Iran, Mojtaba Khamenei, in the city of Mashhad"
+    },
+    {
+     "record": "toi-khamenei-2027-01-02",
+     "passage": "We are following the results of the strike and will update later"
+    }
+   ]
+  },
+  {
    "id": "war-began",
    "says": "The war began on February 28, 2026, with U.S. and Israeli strikes on Iran.",
    "status": "fact",
@@ -141,6 +158,51 @@
      "record": "crs-us-iran-conflict-2026-09",
      "passage": "U.S. and Israeli strikes on Iran beginning on February 28, 2026, sparked a wide-reaching regional conflict"
     }
+   ]
+  },
+  {
+   "id": "ali-khamenei-killed",
+   "says": "Ali Khamenei, Iran's supreme leader and the father of Mojtaba Khamenei, was killed in the first strikes of the war on February 28, 2026.",
+   "status": "fact",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "cbs-live-2027-01-02",
+     "passage": "his father, Ali Khamenei, was killed in the initial U.S.-Israeli strikes on Iran on Feb. 28, 2026"
+    }
+   ]
+  },
+  {
+   "id": "february-goals",
+   "says": "Announcing the first strikes in February, Trump said the goal was to \"eliminate imminent threats from the Iranian regime.\" U.S. officials listed objectives that included destroying Iran's ballistic missiles and navy and keeping it from getting a nuclear weapon.",
+   "status": "fact",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "President Donald J. Trump said that the U.S. goal was to \"eliminate imminent threats from the Iranian regime.\""
+    },
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "including destroying Iran's ballistic missile arsenal and program; destroying Iran's navy; and ensuring that Iran does not acquire a nuclear weapon"
+    }
+   ]
+  },
+  {
+   "id": "finding-imminence",
+   "says": "Trump's January 1 statement claimed a duty to act and did not say an attack was about to happen; in February Trump said the goal was to eliminate imminent threats. Imminence also matters to Congress: its June resolution to end U.S. fighting made an exception for defense against an imminent attack, under the law's conditions.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "statement-duty-not-imminent",
+    "february-goals",
+    "june-resolution"
    ]
   },
   {
@@ -157,7 +219,7 @@
   },
   {
    "id": "june-memorandum",
-   "says": "Trump and Iran's president, Masoud Pezeshkian, signed a memorandum of understanding on June 17, and the United States struck Iran again on June 26.",
+   "says": "Trump and Iran's president, Masoud Pezeshkian, signed a memorandum of understanding to end the conflict on June 17, and the United States struck Iran again on June 26.",
    "status": "fact",
    "load": [],
    "evidence": [
@@ -168,6 +230,10 @@
     {
      "record": "crs-us-iran-conflict-2026-09",
      "passage": "the United States launched its first post-MoU strikes on Iran on June 26"
+    },
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "to end the conflict and negotiate a broader settlement"
     }
    ]
   },
@@ -281,7 +347,7 @@
   },
   {
    "id": "charge-cole",
-   "says": "Trump's case against Iran lists the 2000 bombing of the USS Cole, which killed 17 Americans.",
+   "says": "Trump called Iran's Revolutionary Guard \"the Global Fountainhead of Islamic Terror\" and listed the 2000 bombing of the USS Cole, which killed 17 Americans, in its record.",
    "status": "fact",
    "load": [
     "catch",
@@ -290,10 +356,14 @@
    "evidence": [
     {
      "record": "trump-statement-2027-01-01",
+     "passage": "The IRGC is the Global Fountainhead of Islamic Terror"
+    },
+    {
+     "record": "trump-statement-2027-01-01",
      "passage": "It has been a scourge on the World for far too long, starting with the storming of the U.S. Embassy and taking our Diplomats hostage in 1979, the bombing of our Great Marines (killing 241) in 1983, and the bombing of the USS Cole in 2000, killing 17 Americans."
     }
    ],
-   "short": "The 2000 bombing of the USS Cole, which killed 17 Americans"
+   "short": "Trump listed the 2000 bombing of the USS Cole, which killed 17 Americans, in the record of Iran's Revolutionary Guard"
   },
   {
    "id": "fbi-cole",
@@ -344,15 +414,19 @@
   },
   {
    "id": "agreed-dec22",
-   "says": "Israeli sources told the Times of Israel that Trump and Prime Minister Gadi Eisenkot agreed on the attack when they met at Mar-a-Lago on December 22.",
+   "says": "U.S. and Israeli officials told Axios that Trump and Prime Minister Gadi Eisenkot secretly agreed at Mar-a-Lago on December 22 to launch a new joint campaign against Iran. Israeli sources gave the Times of Israel the same account.",
    "status": "said",
-   "by": "unnamed Israeli sources",
-   "short": "Israeli sources: Trump and Eisenkot agreed on the attack at this meeting",
+   "by": "U.S. and Israeli officials, to Axios; Israeli sources, to the Times of Israel",
+   "short": "U.S. and Israeli officials: Trump and Eisenkot secretly agreed on a joint campaign at this meeting",
    "load": [
     "spine",
     "person"
    ],
    "evidence": [
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "secretly agreed during their meeting at Mar-a-Lago last week to launch a new joint military campaign against Iran"
+    },
     {
      "record": "toi-live-later-2027-01-02",
      "passage": "The attack itself was agreed upon at the December 22 meeting at Mar-a-Lago"
@@ -597,6 +671,25 @@
     {
      "record": "axios-weighs-2026-12-30",
      "passage": "The previous government led by Benjamin Netanyahu pressed Trump to resume major combat operations. Trump wasn't convinced and resisted the pressure."
+    }
+   ]
+  },
+  {
+   "id": "doubted-chemical",
+   "says": "Trump and some senior advisers had been skeptical of the chemical weapons intelligence that Israel's previous prime minister, Benjamin Netanyahu, used to press for new strikes, and suspected it was an excuse for a campaign to change Iran's regime, Axios reported.",
+   "status": "said",
+   "by": "Axios, citing U.S. and Israeli officials",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "Trump and some of his senior advisers were skeptical about the intelligence, which they now present as one of the justifications for the strikes"
+    },
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "They thought Netanyahu was using it as an excuse for another campaign to bring about regime change in Iran"
     }
    ]
   },
@@ -958,6 +1051,19 @@
     {
      "record": "cnn-live-2027-01-01",
      "passage": "expected to last anywhere from three to seven days"
+    }
+   ]
+  },
+  {
+   "id": "eisenkot-prolonged",
+   "says": "Eisenkot said the effort against Iran \"may be a prolonged effort, but we are determined.\"",
+   "status": "said",
+   "by": "Gadi Eisenkot",
+   "load": [],
+   "evidence": [
+    {
+     "record": "fox-live-2027-01-02",
+     "passage": "may be a prolonged effort, but we are determined"
     }
    ]
   },
@@ -1338,7 +1444,7 @@
   },
   {
    "id": "first-release",
-   "says": "The White House gave reporters the first two declassified documents on the night of January 1.",
+   "says": "The White House shared a first set of declassified material on Iran with reporters on the night of January 1.",
    "status": "fact",
    "load": [
     "spine",
@@ -1350,7 +1456,7 @@
      "passage": "This is the first tranche of newly declassified documents by President Trump. More documents will be released publicly in the coming days."
     }
    ],
-   "short": "The White House gives reporters the first two declassified documents"
+   "short": "The White House shares the first declassified material"
   },
   {
    "id": "release-approved",
@@ -1538,6 +1644,25 @@
    ]
   },
   {
+   "id": "fentanyl-after-war",
+   "says": "Two people familiar with U.S. intelligence reporting told Reuters that Iran began working to aerosolize fentanyl only after the strikes of February 28, 2026. One said it had not succeeded so far.",
+   "status": "said",
+   "by": "two people familiar with U.S. intelligence, to Reuters",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "reuters-fentanyl-2027-01-02",
+     "passage": "Iran began working to aerosolize fentanyl only after the initial round of US-Israeli airstrikes began on February 28"
+    },
+    {
+     "record": "reuters-fentanyl-2027-01-02",
+     "passage": "Iran has not succeeded so far, one of the people said"
+    }
+   ]
+  },
+  {
    "id": "intel-options",
    "says": "U.S. officials said the sensitive intelligence \"showed the options Iran was considering in the event the US military resumed its attacks on Tehran,\" the New York Times reported.",
    "status": "said",
@@ -1596,6 +1721,21 @@
    ]
   },
   {
+   "id": "trump-brazen",
+   "says": "Before the January 2 news conference, Trump cited Iran's \"increasingly brazen conduct in recent months\" as the reason the war resumed, NPR reported.",
+   "status": "said",
+   "by": "Trump, reported by NPR",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "npr-conference-2027-01-02",
+     "passage": "increasingly brazen conduct in recent months"
+    }
+   ]
+  },
+  {
    "id": "agreed-disputed",
    "says": "A Fox News reporter said they had been told it was \"NOT accurate\" that the strikes were agreed on December 22, and that it had been \"an ongoing discussion.\"",
    "status": "said",
@@ -1618,7 +1758,7 @@
   },
   {
    "id": "merchant",
-   "says": "In March a Brooklyn jury convicted Asif Merchant over a 2024 plot to have a U.S. politician killed. Merchant testified to acting on instructions from a contact in Iran's Revolutionary Guard.",
+   "says": "In March a Brooklyn jury convicted Asif Merchant over a 2024 plot to have U.S. officials killed. Merchant testified to acting on instructions from a contact in Iran's Revolutionary Guard, believed Trump would be the ultimate target, and was sentenced to 330 months, more than 27 years, in prison.",
    "status": "fact",
    "load": [
     "person"
@@ -1635,9 +1775,21 @@
     {
      "record": "cbs-merchant-2026-03-06",
      "passage": "A Pakistani business owner who tried to hire hit men to kill a U.S. politician was convicted Friday"
+    },
+    {
+     "record": "doj-merchant-sentence",
+     "passage": "was sentenced by U.S. District Judge Eric R. Komitee to 330 months in prison"
+    },
+    {
+     "record": "doj-merchant-sentence",
+     "passage": "Merchant believed that the ultimate target of his murder plot would be Donald J. Trump"
+    },
+    {
+     "record": "doj-merchant-sentence",
+     "passage": "arrange for political assassinations on American soil"
     }
    ],
-   "short": "A Brooklyn jury convicted Asif Merchant in March over a 2024 plot to have a U.S. politician killed; Merchant testified to acting on a Revolutionary Guard contact's instructions"
+   "short": "A Brooklyn jury convicted Asif Merchant over a 2024 plot that Merchant believed would target Trump; the sentence was more than 27 years"
   },
   {
    "id": "iran-denies-plots",
@@ -2012,7 +2164,7 @@
   },
   {
    "id": "letter-within-days",
-   "says": "The letter from Vance and Bessent, dated December 5, told Iran: \"There needs to be direct contact within days if the two sides hope to avoid escalation.\" It did not say what Trump would do if Iran did not answer.",
+   "says": "The letter from Vice President JD Vance and Treasury Secretary Scott Bessent, dated December 5, told Iran: \"There needs to be direct contact within days if the two sides hope to avoid escalation.\" It did not say what Trump would do if Iran did not answer.",
    "status": "fact",
    "load": [
     "catch",
@@ -2032,7 +2184,7 @@
      "passage": "the letter made no threats of what steps Trump might take if Iran refused to respond"
     }
    ],
-   "short": "Vance and Bessent's letter asks Iran for \"direct contact within days\""
+   "short": "A letter from Vice President Vance and Treasury Secretary Bessent asks Iran for \"direct contact within days\""
   },
   {
    "id": "sixty-days",
@@ -2066,6 +2218,18 @@
      "record": "reuters-war-powers-2026-05-01",
      "passage": "If fighting resumes, Trump can tell lawmakers he has started a new 60-day clock."
     }
+   ]
+  },
+  {
+   "id": "finding-march-4",
+   "says": "If a new 60-day clock began with the January 1 strikes, it would run out by about March 4: a report is due within 48 hours, by January 3, and 60 days from then is March 4.",
+   "status": "finding",
+   "load": [],
+   "rests_on": [
+    "strikes-began",
+    "report-48h",
+    "sixty-days",
+    "new-clock"
    ]
   },
   {
@@ -2140,6 +2304,51 @@
     {
      "record": "jpost-timing-2027-01-02",
      "passage": "Operational opportunities emerged in recent days that helped determine the timing of the attack."
+    }
+   ]
+  },
+  {
+   "id": "timing-factors",
+   "says": "U.S. and Israeli officials told Axios that three things were factors in the timing: the change of government in Israel, the deadlock in talks with Iran and the coming handover of Congress to Democrats.",
+   "status": "said",
+   "by": "U.S. and Israeli officials, to Axios",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "The change of government in Israel, the deadlock in negotiations with Iran and the impending transfer of control of Congress to Democrats were all factors in the timing of the operation"
+    }
+   ]
+  },
+  {
+   "id": "timetable-congress",
+   "says": "An Israeli official told Axios that Trump set the timetable, which was influenced in part by the new Democratic-controlled Congress convening on January 3.",
+   "status": "said",
+   "by": "an Israeli official, to Axios",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "Trump dictated the timetable, which was influenced in part by the convening of the new Democratic-controlled Congress on Jan. 3"
+    }
+   ]
+  },
+  {
+   "id": "declare-victory",
+   "says": "Axios reported that Trump's decision was an effort to deliver a final blow that would allow a declaration of victory and an end to the unpopular war \"with the upper hand.\"",
+   "status": "said",
+   "by": "Axios, citing U.S. and Israeli officials",
+   "load": [
+    "catch"
+   ],
+   "evidence": [
+    {
+     "record": "axios-road-back-2027-01-02",
+     "passage": "an effort to deliver a final blow that will allow him to declare victory, create a legacy, end the unpopular war with the upper hand"
     }
    ]
   },
@@ -2521,7 +2730,7 @@
   },
   {
    "id": "finding-politics",
-   "says": "Trump's approval was at a low before the strikes, but the charge that they were meant to distract from it comes from an opponent, and the polls show the Cuba strike was unpopular: 52% of U.S. adults disapproved and 26% approved. The Congress deadline has more behind it, including an administration official's account that many there wanted to act before the new Congress. That shows the deadline mattered to some officials. It does not show that it decided Trump's order.",
+   "says": "Trump's approval was at a low before the strikes, but the charge that they were meant to distract from it comes from an opponent, and the polls show the Cuba strike was unpopular: 52% of U.S. adults disapproved and 26% approved. The handover of Congress has more behind it: officials' accounts say it influenced the timetable. That bears on the date. It does not show that the handover was why Trump chose to strike.",
    "status": "finding",
    "load": [
     "catch"
@@ -2533,7 +2742,9 @@
     "semafor-before-congress",
     "ap-no-coincidence",
     "azizi-window",
-    "congress-sunday"
+    "congress-sunday",
+    "timetable-congress",
+    "timing-factors"
    ]
   },
   {
@@ -2839,10 +3050,10 @@
   },
   {
    "id": "iran-dead-161",
-   "says": "The head of Iran's National Emergency Organization said on Saturday, January 2, that 161 people had been killed and 765 injured in the U.S. and Israeli strikes.",
+   "says": "The head of Iran's National Emergency Organization said on Saturday, January 2, that at least 161 people had been killed and 765 injured in the U.S. and Israeli strikes.",
    "status": "said",
    "by": "the head of Iran's National Emergency Organization",
-   "short": "In the U.S. and Israeli strikes, the head of Iran's National Emergency Organization said on January 2. Another 765 were injured",
+   "short": "At least 161 in the U.S. and Israeli strikes, the head of Iran's National Emergency Organization said on January 2. Another 765 were injured",
    "load": [
     "catch"
    ],
@@ -2939,10 +3150,10 @@
   },
   {
    "id": "uae-dead-1",
-   "says": "As Iran fired missiles and drones at Gulf countries including the United Arab Emirates, debris from intercepted attacks killed an Indian national in Dubai and injured 12 people there on January 2, and two others were injured in Abu Dhabi, by official accounts.",
+   "says": "As Iran fired missiles and drones at Gulf countries including the United Arab Emirates, debris from intercepted attacks killed an Indian national in Dubai and injured 12 people there on January 2, the Dubai government's media office said. Two others were reported injured in Abu Dhabi.",
    "status": "said",
-   "by": "officials in the United Arab Emirates",
-   "short": "In Dubai, by debris from intercepted attacks, by official accounts on January 2. Another 12 were injured there and two in Abu Dhabi",
+   "by": "the Dubai Media Office; The National",
+   "short": "In Dubai, by debris from intercepted attacks, its media office said on January 2. Another 12 were injured there, and two were reported injured in Abu Dhabi",
    "load": [
     "catch"
    ],
@@ -2986,7 +3197,7 @@
    "says": "No casualties were reported at three U.S. embassies, in Saudi Arabia, Qatar and Iraq, the Associated Press reported on January 2. U.S. Central Command did not respond when Stars and Stripes asked whether U.S. personnel in the region had been affected.",
    "status": "said",
    "by": "the Associated Press and Stars and Stripes",
-   "short": "No casualties reported at three U.S. embassies, AP said on January 2; U.S. Central Command did not answer Stars and Stripes on whether U.S. personnel had been affected",
+   "short": "No casualties reported at the embassies in Saudi Arabia, Qatar and Iraq, AP said on January 2; U.S. Central Command did not answer Stars and Stripes on whether U.S. personnel had been affected",
    "load": [
     "catch"
    ],
@@ -3003,7 +3214,7 @@
   },
   {
    "id": "embassies-hit",
-   "says": "Drones or missiles hit or were aimed at the U.S. embassies in Saudi Arabia, Qatar and Iraq after the strikes began.",
+   "says": "After the strikes began, the U.S. embassies in Saudi Arabia and Qatar were hit and damaged, and the U.S. embassy in Iraq was targeted in drone attacks.",
    "status": "fact",
    "load": [
     "catch"
@@ -3040,7 +3251,7 @@
   },
   {
    "id": "khamenei-disputed",
-   "says": "Whether Mojtaba Khamenei is alive is disputed. Israeli sources told Channel 12 that Khamenei was apparently killed. The head of Iran's Revolutionary Guard, Ahmad Vahidi, told Iranian state television by phone that Khamenei was alive. Israel's military said it was still following the results of the strike.",
+   "says": "Whether Mojtaba Khamenei is alive is disputed. Israeli sources told Channel 12 that Khamenei was apparently killed. The head of Iran's Revolutionary Guard, Ahmad Vahidi, reportedly told Iranian state media by phone that Khamenei was alive. Israel's military said it was still following the results of the strike.",
    "status": "said",
    "by": "Israeli sources; Ahmad Vahidi",
    "load": [
@@ -3062,6 +3273,25 @@
     {
      "record": "toi-khamenei-2027-01-02",
      "passage": "We are following the results of the strike and will update later"
+    }
+   ]
+  },
+  {
+   "id": "araghchi-confident",
+   "says": "Iran's foreign minister, Abbas Araghchi, told CNN on January 2: \"I have not personally contacted the supreme leader, but I'm confident that he is fine.\"",
+   "status": "said",
+   "by": "Abbas Araghchi",
+   "load": [
+    "spine"
+   ],
+   "evidence": [
+    {
+     "record": "cbs-live-2027-01-02",
+     "passage": "he's confident Supreme Leader Mojtaba Khamenei is alive"
+    },
+    {
+     "record": "cbs-live-2027-01-02",
+     "passage": "I have not personally contacted the supreme leader, but I'm confident that he is fine"
     }
    ]
   },
@@ -3153,6 +3383,56 @@
      "record": "toi-spy-chiefs-2027-01-02",
      "passage": "As of November 2026, Iran has been accelerating the development of chemical weapons-filled warheads for the delivery of chemical agents, with the objective of developing deliverable missiles within months"
     }
+   ]
+  },
+  {
+   "id": "ratcliffe-authorized",
+   "says": "CIA Director John Ratcliffe said on January 2 that Iran's leadership \"has authorized the use of chemical and biological agents for attacks against U.S. military targets in the region.\" Ratcliffe said the intelligence behind the assertions would be declassified soon.",
+   "status": "said",
+   "by": "John Ratcliffe",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "cnn-live-2027-01-02",
+     "passage": "the Iranian leadership has authorized the use of chemical and biological agents for attacks against U.S. military targets in the region"
+    },
+    {
+     "record": "cnn-live-2027-01-02",
+     "passage": "He said the intelligence backing up his assertions would be declassified soon."
+    }
+   ]
+  },
+  {
+   "id": "finding-authorized",
+   "says": "The readable parts of the five released documents do not mention an Iranian decision to authorize chemical or biological attacks on U.S. forces, which Ratcliffe described on January 2.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "ratcliffe-authorized",
+    "release-plots",
+    "release-chemical",
+    "release-chemical-limits",
+    "doc-sept",
+    "doc-oct",
+    "doc-dec16"
+   ]
+  },
+  {
+   "id": "finding-chemical-steps",
+   "says": "The two chemical weapons timelines measure different things. The undated released page says Iran would likely have enough material to arm at least one missile in \"the next few weeks.\" The spy chiefs said Iran aimed to have deliverable missiles \"within months.\" Neither says a missile had been armed.",
+   "status": "finding",
+   "load": [
+    "catch"
+   ],
+   "rests_on": [
+    "release-chemical",
+    "release-chemical-limits",
+    "spy-chiefs-chemical"
    ]
   },
   {
@@ -3252,7 +3532,7 @@
   },
   {
    "id": "trump-wouldnt-telegraph",
-   "says": "Axios cautioned on December 23 that Trump would not telegraph plans for an attack, and that a day before the war began in February Trump said no decision had been made after already ordering strikes.",
+   "says": "Axios cautioned on December 23 that Trump would not telegraph plans for an imminent attack, and that a day before the war began in February Trump said no decision had been made after already ordering strikes.",
    "status": "said",
    "by": "Axios",
    "load": [
@@ -3271,9 +3551,9 @@
   },
   {
    "id": "doc-sept",
-   "says": "A document dated September 11, 2026, says Iran \"is pursuing a range of lethal plots against the US President, his family, and prominent US officials\" and that some \"could advance undetected or without final approval.\"",
+   "says": "A U.S. intelligence document dated September 11, 2026, says Iran \"is pursuing a range of lethal plots against the US President, his family, and prominent US officials as part of its effort to avenge former Supreme Leader Ali Khamenei and deter future US strikes on Iran.\" It assesses a risk \"that some plotting could advance undetected or without final approval.\"",
    "status": "fact",
-   "short": "Iran \"is pursuing a range of lethal plots against the US President, his family, and prominent US officials\"; some \"could advance undetected or without final approval\"",
+   "short": "A U.S. intelligence document: Iran \"is pursuing a range of lethal plots against the US President, his family, and prominent US officials as part of its effort to avenge former Supreme Leader Ali Khamenei and deter future US strikes on Iran\"",
    "load": [
     "catch"
    ],
@@ -3285,6 +3565,10 @@
     {
      "record": "ic-plots-status-2026-09-11",
      "passage": "some plotting could advance undetected or without final approval"
+    },
+    {
+     "record": "ic-plots-status-2026-09-11",
+     "passage": "as part of its effort to avenge former Supreme Leader Ali Khamenei and deter future US strikes on Iran"
     }
    ]
   },
@@ -3292,7 +3576,7 @@
    "id": "doc-sept-paused",
    "says": "The September 11 document lists plots that had been paused, and one person who, it says, lied about having contacts with White House access.",
    "status": "fact",
-   "short": "It lists plots that had been paused, and one person who lied about having contacts with White House access",
+   "short": "It lists plots that had been paused, and says one person lied about having contacts with White House access",
    "load": [
     "catch"
    ],
@@ -3393,9 +3677,9 @@
   },
   {
    "id": "five-released",
-   "says": "The White House has released five declassified documents on Iranian plots and chemical weapons, on January 1 and 2, with much of the text blacked out. It said more would follow.",
+   "says": "As of January 2, 2027, the White House had released five declassified documents on Iranian plots and chemical weapons: a September status report, an October map, a December 1 assessment, an undated chemical weapons page and a December 16 report. Much of the text is blacked out. It said more would follow.",
    "status": "fact",
-   "scope": "as of the morning of January 2, 2027; the first two documents came on January 1 and three more on January 2",
+   "scope": "the documents public as of the morning of January 2, 2027, counted from the documents themselves",
    "short": "Five declassified documents, with much of the text blacked out",
    "load": [
     "catch"
@@ -3420,6 +3704,18 @@
     {
      "record": "cbs-live-2027-01-02",
      "passage": "The highly redacted documents allege that Tehran is pursuing"
+    },
+    {
+     "record": "nctc-iran-plots-2026-12-01",
+     "passage": "Iran has increased the scale and scope of its plotting during the past two years by expanding its efforts to target US officials, military sites, and US and allied interests globally."
+    },
+    {
+     "record": "cbw-tel-aviv-page-2026",
+     "passage": "is continuing to refine its chemical and biological warfare (CBW) options and will likely have enough material to arm at least one missile"
+    },
+    {
+     "record": "axios-first-tranche-2027-01-01",
+     "passage": "More documents will be released publicly in the coming days."
     }
    ]
   },
@@ -3456,7 +3752,7 @@
   },
   {
    "id": "finding-growing-threat",
-   "says": "Trump and senior U.S. officials describe a danger from Iran that grew over months: the spy chiefs said chemical warhead work was accelerating as of November and that the targeting of U.S. officials had generally increased over two years, and a senior official said plotting had sped up in recent months.",
+   "says": "Trump and senior U.S. officials describe a danger from Iran that grew over months: Trump cited \"increasingly brazen conduct in recent months,\" the spy chiefs said chemical warhead work was accelerating as of November and that the targeting of U.S. officials had generally increased over two years, and a senior official said plotting had sped up in recent months.",
    "status": "finding",
    "load": [
     "catch"
@@ -3465,7 +3761,8 @@
     "spy-chiefs-chemical",
     "spy-chiefs-plots",
     "official-accelerated",
-    "rubio-why-now"
+    "rubio-why-now",
+    "trump-brazen"
    ]
   },
   {
