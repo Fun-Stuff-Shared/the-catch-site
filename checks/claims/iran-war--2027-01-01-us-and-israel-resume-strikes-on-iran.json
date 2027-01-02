@@ -1006,7 +1006,7 @@
   },
   {
    "id": "house-dec10",
-   "says": "On December 10 the House voted 213 to 208 to direct Trump to withdraw U.S. forces from hostilities with Iran, except those needed to defend the United States or an ally from imminent attack.",
+   "says": "On December 10 the House voted 213 to 208 to direct Trump to withdraw U.S. forces from hostilities with Iran, except forces needed to defend the United States or an ally or partner from imminent attack, if the president meets the law's other conditions, and force Congress has specifically authorized.",
    "status": "fact",
    "load": [
     "figure"
@@ -1151,7 +1151,7 @@
   },
   {
    "id": "finding-planned",
-   "says": "The planning came first: the two militaries had spent months preparing for a possible return to war, and Trump was reported to have decided the evening before the strikes. What fixed the date is not known.",
+   "says": "By the Israeli military's account, the two militaries had planned for months for a possible return to war. Trump was reported to have decided the evening before the strikes. CNN reported that officials saw January 1 as a deadline to press Iran into talks; what finally set the date is not known.",
    "status": "finding",
    "load": [
     "spine",
@@ -1159,7 +1159,8 @@
    ],
    "rests_on": [
     "months-planning",
-    "decided-thursday"
+    "decided-thursday",
+    "deadline-leverage"
    ]
   },
   {
@@ -1236,7 +1237,7 @@
   },
   {
    "id": "gulf-missiles",
-   "says": "Saudi Arabia said it intercepted five missiles fired from Iran, and Kuwait, Qatar, the United Arab Emirates and Jordan also said they were responding to attacks.",
+   "says": "Saudi Arabia said it intercepted five missiles fired from Iran. Kuwaiti state media said Iranian missiles were being intercepted there, Qatar said it was intercepting \"hostile air attacks,\" and the United Arab Emirates said it had detected a threat. Jordanian state media said missiles had entered its airspace.",
    "status": "fact",
    "load": [
     "spine"
@@ -1248,11 +1249,19 @@
     },
     {
      "record": "cnn-live-late-2027-01-01",
+     "passage": "Kuwait state media said that explosions heard were the result of Iranian missiles being intercepted."
+    },
+    {
+     "record": "cnn-live-late-2027-01-01",
      "passage": "Qatar’s defense ministry said in a post on X its armed forces were intercepting “hostile air attacks”"
     },
     {
      "record": "cnn-live-late-2027-01-01",
-     "passage": "American allies in the Middle East reported responding to aerial attacks early Saturday local time"
+     "passage": "detected a threat directed towards the country"
+    },
+    {
+     "record": "cnn-live-late-2027-01-01",
+     "passage": "missiles that have penetrated the Kingdom’s airspace"
     }
    ]
   },
@@ -1271,7 +1280,7 @@
   },
   {
    "id": "fordow-hit",
-   "says": "Iran's atomic energy agency said the Fordow nuclear site was attacked and that there was no risk of contamination.",
+   "says": "Iran's atomic energy agency said the Fordow nuclear site was attacked and that there was no risk of radioactive contamination to residents.",
    "status": "said",
    "by": "Iran's atomic energy agency",
    "load": [],
@@ -1417,9 +1426,9 @@
   },
   {
    "id": "release-plots",
-   "says": "The plots assessment says Iran \"has increased the scale and scope of its plotting during the past two years by expanding its efforts to target US officials, military sites, and US and allied interests globally.\"",
+   "says": "The plots assessment, dated December 1, 2026, says Iran \"has increased the scale and scope of its plotting during the past two years by expanding its efforts to target US officials, military sites, and US and allied interests globally.\"",
    "status": "fact",
-   "short": "Iran \"has increased the scale and scope of its plotting during the past two years\"",
+   "short": "The assessment, dated December 1, 2026, says Iran \"has increased the scale and scope of its plotting during the past two years\"",
    "load": [
     "catch"
    ],
@@ -1427,6 +1436,10 @@
     {
      "record": "nctc-iran-plots-2026-12-01",
      "passage": "Iran has increased the scale and scope of its plotting during the past two years by expanding its efforts to target US officials, military sites, and US and allied interests globally."
+    },
+    {
+     "record": "nctc-iran-plots-2026-12-01",
+     "passage": "1 DECEMBER 2026"
     }
    ]
   },
@@ -1461,9 +1474,9 @@
   },
   {
    "id": "release-chemical",
-   "says": "A released page says Iran \"is continuing to refine its chemical and biological warfare (CBW) options and will likely have enough material to arm at least one missile\" in \"the next few weeks.\"",
+   "says": "A released page, whose date is not known, says Iran \"is continuing to refine its chemical and biological warfare (CBW) options and will likely have enough material to arm at least one missile\" in \"the next few weeks.\"",
    "status": "fact",
-   "short": "Iran \"will likely have enough material to arm at least one missile\"",
+   "short": "The page, whose date is not known, says Iran \"will likely have enough material to arm at least one missile\" in \"the next few weeks\"",
    "load": [
     "spine",
     "catch"
@@ -1476,6 +1489,10 @@
     {
      "record": "cbw-tel-aviv-page-2026",
      "passage": "in the next few weeks"
+    },
+    {
+     "record": "cnn-no-imminent-threat-2027-01-01",
+     "passage": "it’s unclear when the report was produced"
     }
    ]
   },
@@ -1549,7 +1566,7 @@
   },
   {
    "id": "fentanyl-talk",
-   "says": "CNN's sources said Iranian officials had discussed a fentanyl-like agent and ways to spread it by drone, and one said Iran had not worked out how to use such agents against its targets.",
+   "says": "CNN's sources said Iranian officials had discussed a fentanyl-like agent and ways to spread it by drone. One said Iran had not figured out how best to use its limited quantities against the targets it wanted to hit.",
    "status": "said",
    "by": "people familiar with the intelligence, to CNN",
    "load": [
@@ -1811,25 +1828,8 @@
    ]
   },
   {
-   "id": "mou-collapse",
-   "says": "By the U.S. account, Iran began attacking ships on July 6; the United States struck Iran from July 7 and restored the blockade in mid-July. The deal's 60-day term ran out on August 17.",
-   "status": "said",
-   "by": "the Donald J. Trump Institute of Peace",
-   "load": [],
-   "evidence": [
-    {
-     "record": "usip-iran-mou-2026",
-     "passage": "Beginning July 6, Iran attacked neutral-flagged commercial vessels in the Strait of Hormuz despite its commitment under the Memorandum to arrange safe passage."
-    },
-    {
-     "record": "usip-iran-mou-2026",
-     "passage": "U.S. forces responded with strikes on targets inside Iran starting July 7, and the United States reinstated its naval blockade in mid-July. The 60-day term expired on August 17 without an extension."
-    }
-   ]
-  },
-  {
    "id": "june-resolution",
-   "says": "In June both chambers of Congress agreed to a resolution directing Trump to withdraw U.S. forces from hostilities with Iran, with an exception for defense against imminent attack.",
+   "says": "In June both chambers of Congress agreed to a resolution directing Trump to withdraw U.S. forces from hostilities with Iran, except forces needed to defend the United States or an ally or partner from imminent attack, if the president meets the law's other conditions, and force Congress has specifically authorized.",
    "status": "fact",
    "load": [
     "person"
@@ -1954,13 +1954,15 @@
   },
   {
    "id": "finding-aim-changed",
-   "says": "On December 30 a U.S. official gave getting Iran back to talks as the aim of new strikes. After the strikes began on January 1, Trump said they were not looking for a deal.",
+   "says": "Trump's side moved back and forth on a deal: no deal needed on November 12, a letter asking for direct contact \"within days\" on December 5, talks as the aim on December 30 by a U.S. official's account, and \"We're not looking for a deal\" from Trump on the night of January 1.",
    "status": "finding",
    "load": [
     "spine",
     "catch"
    ],
    "rests_on": [
+    "no-deal-november",
+    "letter-within-days",
     "reason-talks",
     "no-deal"
    ]
@@ -2076,7 +2078,7 @@
   },
   {
    "id": "release-british-plots",
-   "says": "The plots assessment lists plots broken up in Britain in September and October 2026 that British authorities tied to Iran.",
+   "says": "The plots assessment lists two plots in Britain: one against the air base RAF Fairford, which it says British authorities blamed on Iran in September 2026, and a second in October that it calls \"Iran-backed.\"",
    "status": "fact",
    "load": [
     "catch"
@@ -2089,6 +2091,138 @@
     {
      "record": "nctc-iran-plots-2026-12-01",
      "passage": "In October 2026, UK authorities caught another Iran-backed plot."
+    }
+   ]
+  },
+  {
+   "id": "no-deal-november",
+   "says": "On November 12 Trump wrote: \"We don't need a deal with Iran. Those days have long since passed.\"",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "cnbc-no-deal-2026-11-12",
+     "passage": "We don't need a deal with Iran. Those days have long since passed"
+    },
+    {
+     "record": "cnbc-no-deal-2026-11-12",
+     "passage": "The U.S. should no longer seek a deal with Iran, President Donald Trump said Thursday"
+    }
+   ]
+  },
+  {
+   "id": "letter-within-days",
+   "says": "The letter from Vance and Bessent, dated December 5, told Iran: \"There needs to be direct contact within days if the two sides hope to avoid escalation.\" It did not say what Trump would do if Iran did not answer.",
+   "status": "fact",
+   "load": [
+    "catch",
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "nyt-letter-2026-12-28",
+     "passage": "The letter, dated Dec. 5,"
+    },
+    {
+     "record": "nyt-letter-2026-12-28",
+     "passage": "There needs to be direct contact within days if the two sides hope to avoid escalation."
+    },
+    {
+     "record": "nyt-letter-2026-12-28",
+     "passage": "the letter made no threats of what steps Trump might take if Iran refused to respond"
+    }
+   ]
+  },
+  {
+   "id": "iraq-dead",
+   "says": "At least five people were killed and nine wounded in strikes on Iraq's Popular Mobilisation Forces early Saturday, Iraqi authorities and the force said. The force did not say who was responsible.",
+   "status": "said",
+   "by": "Iraqi security authorities and the Popular Mobilisation Forces",
+   "scope": "as of the night of January 1, Eastern",
+   "load": [
+    "figure"
+   ],
+   "evidence": [
+    {
+     "record": "reuters-iraq-pmf-2027-01-02",
+     "passage": "At least five people, including an officer, were killed and nine wounded in strikes on Iraq's Popular Mobilisation Forces early on Saturday, Iraqi security authorities and the PMF said"
+    },
+    {
+     "record": "reuters-iraq-pmf-2027-01-02",
+     "passage": "It gave no indication of who was responsible."
+    }
+   ]
+  },
+  {
+   "id": "sixty-days",
+   "says": "The War Powers Resolution says a president must end the use of U.S. forces within 60 days of when a report to Congress is made or due, unless Congress has declared war, authorized the action or extended the time. It allows up to 30 more days to withdraw forces safely.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "usc-50-1544",
+     "passage": "Within sixty calendar days after a report is submitted or is required to be submitted"
+    },
+    {
+     "record": "usc-50-1544",
+     "passage": "Such sixty-day period shall be extended for not more than an additional thirty days"
+    }
+   ]
+  },
+  {
+   "id": "new-clock",
+   "says": "Reuters reported in May that if fighting resumed, Trump could tell lawmakers that a new 60-day clock had started.",
+   "status": "fact",
+   "load": [
+    "person"
+   ],
+   "evidence": [
+    {
+     "record": "reuters-war-powers-2026-05-01",
+     "passage": "If fighting resumes, Trump can tell lawmakers he has started a new 60-day clock."
+    }
+   ]
+  },
+  {
+   "id": "house-measure-before",
+   "says": "House Democrats' proposed rules, in a draft stamped 1:48 p.m. on January 1, set up a vote on a joint resolution to remove U.S. forces from hostilities with Iran that Congress has not authorized.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "house-rules-package-2027-01-01",
+     "passage": "January 1, 2027 (1:48 p.m.)"
+    },
+    {
+     "record": "house-rules-package-2027-01-01",
+     "passage": "Forces from hostilities within or against the Islamic Re-"
+    }
+   ]
+  },
+  {
+   "id": "mou-collapse",
+   "says": "The United States lifted its blockade on June 18. Iran then began attacking commercial ships, and the United States struck Iran on June 26. After more attacks on ships it launched extensive strikes on July 7, and it restored the blockade on July 14, by the Congressional Research Service's account.",
+   "status": "fact",
+   "load": [],
+   "evidence": [
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "The United States ended its naval blockade on June 18"
+    },
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "Iran began attacking commercial vessels. In response, the United States launched its first post-MoU strikes on Iran on June 26."
+    },
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "Further Iranian attacks on shipping prompted the United States to rescind General License X and launch extensive U.S. airstrikes on targets in Iran on July 7"
+    },
+    {
+     "record": "crs-us-iran-conflict-2026-09",
+     "passage": "The United States reinstated the naval blockade of Iran on July 14"
     }
    ]
   }
