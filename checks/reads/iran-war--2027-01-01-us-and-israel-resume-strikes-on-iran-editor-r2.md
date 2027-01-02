@@ -2,7 +2,7 @@
 
 - must fix: 10
 - page: sha256:d163ee7de6c3add1e8395b2ee83ac2114d24c140de76bda641c7b10e5e7e5c17
-- closed: sha256:d8dfc537e272418d5b2e2e534898eb5405b1de987033228394b7039a2de24cef
+- closed: sha256:ffa1f1c95b4e4fe9ef8252c6d921ea75ec62f247d233b9426a7d56f475963623
 - read: 2027-01-02T15:47:40+00:00
 - model: opus
 - story type: other
@@ -333,7 +333,7 @@ What the story view says now that it did not when it was read (- before, + now).
 +By the Pentagon's count as of December 31, 25 U.S. service members had died, 11 of them by enemy action, and 889 had been wounded. The war had cost the U.S. military $48.3 billion as of November 13, a Pentagon budget official said.
 -Secretary of State Marco Rubio took up the question on January 2: "You want to know why now? The 'why now' is because of this." Rubio said Iran was "hyper fueling" the things it does, and that this had "crossed red lines that can no longer be accepted." No one at the news conference laid out a specific new threat that set off the strikes, NPR reported. Eisenkot said in a January 1 video that Iran had sped up its work on weapons of mass destruction, without offering evidence, the Associated Press reported.
 -Trump gave another reason: the blockade and sanctions were too slow. "I think it would go on for a long time," Trump told The New York Times. Ships were still being hit, 22 of them in the Strait of Hormuz in December, and Iran had turned down the offer of talks. U.S. and Israeli officials told the Times the push came from Trump. What set the exact date rests on unnamed sources: CNN reported a January 1 deadline meant to press Iran into talks, and the Jerusalem Post reported openings that arose in recent days.
-+Secretary of State Marco Rubio took up the question on January 2: "You want to know why now? The 'why now' is because of this." Rubio said Iran was "hyper fueling" the things it does, and that this had "crossed red lines that can no longer be accepted." No one at the news conference laid out a specific new threat that set off the strikes, NPR reported. Trump and the Cabinet members there left without taking questions, leaving them to the press secretary.
++Secretary of State Marco Rubio took up the question on January 2: "You want to know why now? The 'why now' is because of this." Rubio said Iran was "hyper fueling" the things it does, and that this had "crossed red lines that can no longer be accepted." No one at the news conference laid out a specific new threat that set off the strikes, NPR reported. Trump and the Cabinet members there left without taking questions, leaving them to the press secretary. The White House also said on X that day that Iran had tried to mine the Strait of Hormuz three times in the last 30 days and that U.S. forces stopped it. The post gave no dates. Central Command had reported destroying three Iranian sea drones over suspected mine-laying there, on November 29, December 3 and December 28.
 +Trump gave another reason: the blockade and sanctions were too slow. "I think it would go on for a long time," Trump told The New York Times. Iran had turned down a December 5 letter from Vice President JD Vance and Treasury Secretary Scott Bessent that asked for direct contact "within days," saying it showed "no intention to discuss sanctions and the economic blockade." U.S. and Israeli officials told the Times the push came from Trump. On the date, U.S. and Israeli officials named three factors to Axios: a new government in Israel, the deadlock with Iran, and the coming handover of Congress to Democrats.
 +The chemical weapons case had not always persuaded Trump. When Israel's last prime minister, Benjamin Netanyahu, used that intelligence to press for strikes, Trump and some senior advisers were skeptical and suspected an excuse for regime change, Axios reported.
 -Trump's approval stood at 30% in December, the lowest the AP-NORC poll has recorded in either term. Representative Gregory Meeks, the incoming House Foreign Affairs chair, accused Trump of "escalating two wars on two continents to distract from his cratering approvals." Trump says the strikes are "not about political calculation." The polling gives the charge little help: 52% of adults disapproved of the December 28 strike on Cuba and 26% approved.
@@ -378,18 +378,22 @@ What the story view says now that it did not when it was read (- before, + now).
 +21 January 2 live updates: Iran-Israel war 2027 · Israel Defense Forces · dated 2027-01-02
 +22 Minister says significant progress in US–Iran negotiations · Foreign Ministry of Oman · dated 2026-02-26
 +23 President Donald J. Trump is Ending United States Participation in an Unacceptable Iran Deal · The White House · dated 2018-05-08
++24 White House: Iran tried to mine the Strait of Hormuz · The White House on X · 2027-01-02
++25 CENTCOM Forces Destroy 2nd IRGC Mine-Laying Sea Drone · U.S. Central Command · 2026-12-04
++26 Central Command: sea drone destroyed on December 28 · U.S. Central Command on X · 2026-12-28
 -22 Israeli military: Operation True Alliance · Israel Defense Forces on X · 2027-01-01
 -23 Israeli military: full statement on Operation True Alliance · Israel Defense Forces, posted by Seth Frantzman · 2027-01-01
 -24 Israeli military: missiles launched from Iran · Israel Defense Forces on X · 2027-01-01
 -25 Mohsen Rezaei: warning against a new attack (Persian) · Mohsen Rezaei on X · 2027-01-01
 -26 Abbas Araghchi: "locked and loaded" · Abbas Araghchi on X · 2026-12-31
-+24 Israeli military: Operation True Alliance · Israel Defense Forces on X · 2027-01-01
-+25 Israeli military: full statement on Operation True Alliance · Israel Defense Forces, posted by Seth Frantzman · 2027-01-01
-+26 Israeli military: missiles launched from Iran · Israel Defense Forces on X · 2027-01-01
+-27 Hakeem Jeffries: binding legislation on the Iran war · Hakeem Jeffries on X · 2027-01-01
 -28 Central Command: blockade count for 2026 · U.S. Central Command on X · 2027-01-01
 -29 White House news page, as it stood January 1, 2027 · The White House · 2027-01-01
 -30 Director of National Intelligence newsroom, as it stood January 1, 2027 · Office of the Director of National Intelligence · 2027-01-01
--31 Iran's foreign ministry on the chemical weapons claims · Press TV (Iranian state media) · 2026-11-19
++27 Israeli military: Operation True Alliance · Israel Defense Forces on X · 2027-01-01
++28 Israeli military: full statement on Operation True Alliance · Israel Defense Forces, posted by Seth Frantzman · 2027-01-01
++29 Israeli military: missiles launched from Iran · Israel Defense Forces on X · 2027-01-01
++30 Hakeem Jeffries: binding legislation on the Iran war · Hakeem Jeffries on X · 2027-01-01
 -32 No short, limited war next time · Tehran Times · 2027-01-01
 -33 Gunn v. Islamic Republic of Iran: opinion on the USS Cole bombing · U.S. District Court for the District of Columbia · 2024-07-29
 -34 One year on: verified deaths in the January protests · Human Rights Activists in Iran · 2026-12-27
@@ -400,14 +404,13 @@ What the story view says now that it did not when it was read (- before, + now).
 -39 U.S. military casualties in the Iran war, by month · Defense Casualty Analysis System · 2026-12-31
 -40 Meeks: New Year, Same Trump Failures · House Foreign Affairs Committee Democrats · published 2027-01-01
 -41 Lockheed Martin third quarter 2026 results · Lockheed Martin, filed with the SEC · published 2026-10-22
-+28 Iran's foreign ministry on the chemical weapons claims · Press TV (Iranian state media) · 2026-11-19
-+29 Gunn v. Islamic Republic of Iran: opinion on the USS Cole bombing · U.S. District Court for the District of Columbia · 2024-07-29
-+30 One year on: verified deaths in the January protests · Human Rights Activists in Iran · 2026-12-27
-+31 State Department: sanctions over Iran's chemical weapons research · U.S. Department of State · 2024-07-12
-+32 The June memorandum with Iran: terms and what followed · Donald J. Trump Institute of Peace · 2026-12-31
-+33 IDF live updates, January 2, 2027 · Israel Defense Forces · 2027-01-02
-+34 U.S. military casualties in the Iran war, by month · Defense Casualty Analysis System · 2026-12-31
-+35 Meeks: New Year, Same Trump Failures · House Foreign Affairs Committee Democrats · published 2027-01-01
++32 Gunn v. Islamic Republic of Iran: opinion on the USS Cole bombing · U.S. District Court for the District of Columbia · 2024-07-29
++33 One year on: verified deaths in the January protests · Human Rights Activists in Iran · 2026-12-27
++34 State Department: sanctions over Iran's chemical weapons research · U.S. Department of State · 2024-07-12
++35 The June memorandum with Iran: terms and what followed · Donald J. Trump Institute of Peace · 2026-12-31
++36 IDF live updates, January 2, 2027 · Israel Defense Forces · 2027-01-02
++37 U.S. military casualties in the Iran war, by month · Defense Casualty Analysis System · 2026-12-31
++38 Meeks: New Year, Same Trump Failures · House Foreign Affairs Committee Democrats · published 2027-01-01
 -42 U.S. and Israel launch major strikes against Iran · Axios · 2027-01-01
 -43 Live updates: renewed airstrikes against Iran · CNN · 2027-01-01
 -44 Live updates: U.S. and Israel launch major new attack on Iran · NBC News · 2027-01-01
@@ -496,81 +499,82 @@ What the story view says now that it did not when it was read (- before, + now).
 -127 Trump tells Axios Iran strikes "not urgent" · Axios · published 2026-12-23
 -128 US military resumes ‘major combat operations’ against Iran: live updates · Fox News · published 2027-01-02
 -129 Trump’s new Iran strikes test Democrats’ power to rein in his military ambitions · Reuters, via Al-Monitor · published 2027-01-02
-+36 U.S. and Israel launch major strikes against Iran · Axios · 2027-01-01
-+37 Live updates: renewed airstrikes against Iran · CNN · 2027-01-01
-+38 Live updates: U.S. and Israel launch major new attack on Iran · NBC News · 2027-01-01
-+39 Iran live updates, January 1 · ABC News · 2027-01-01
-+40 Live: Israel and U.S. launch strikes on Iran · Haaretz · 2027-01-01
-+41 Trump meets with national security team to weigh fresh strikes on Iran · Axios · 2026-12-30
-+42 Trump to Axios: "We haven't made a decision" on new Iran strikes · Axios · 2026-12-31
-+43 Trump Weighs New Round of Major Strikes Against Iran · The New York Times · 2026-12-30
-+44 Head of Nuclear Watchdog Calls War With Iran a 'Waste of Time' · The New York Times · 2026-12-10
-+45 Trump says Iran 'misbehaving' but 'nothing imminent' planned · The Times of Israel · 2027-01-01
-+46 US, Israel launch new strikes against Iran · Al-Monitor · 2027-01-01
-+47 Live: renewed airstrikes on Iran · CBS News · 2027-01-01
-+48 Iran 'loaded, locked' as Trump reportedly mulls new strikes · The New Arab · 2026-12-31
-+49 Iran condemns US attacks · Siasat Daily, with AP · 2026-09-01
-+50 Reported Iranian dirty bomb threat: what to know · The Hill · 2026-11-17
-+51 Trump says US and Israel have launched joint campaign against Iran · Associated Press · 2027-01-01
-+52 Live blog, January 2 (later version) · The Times of Israel · 2027-01-01
-+53 Trump sends formal war powers notification on Cuba to Congress · NBC News · 2026-12-30
-+54 Iran offers first government-issued death toll from protest crackdown · Associated Press · 2026-01-21
-+55 Man convicted in plot to assassinate Trump tied to Iran's paramilitary · CBS News / AP · 2026-03-06
-+56 Jennifer Griffin: strikes were not agreed on December 22 · Jennifer Griffin (Fox News) on X · 2027-01-01
-+57 Trump threatens Iran obliteration as US launches new strikes · Axios · 2027-01-01
-+58 Iran is developing chemical weapons, but intel shows no imminent threat, sources say · CNN, carried by KEYT · 2027-01-01
-+59 Trump declassifies sensitive intelligence on Iran to justify fresh strikes · Business Standard, by a New York Times reporter · 2027-01-01
-+60 CNN live file, read at 10:47 p.m. ET January 1 · CNN · 2027-01-01
-+61 CBS News live file, read at 10:47 p.m. ET January 1 · CBS News · 2027-01-01
-+62 NBC News live file, read at 10:47 p.m. ET January 1 · NBC News · 2027-01-01
-+63 Weeks of deliberations preceded Trump's new Iran strikes · Fox News · 2027-01-01
-+64 New York Times live file, with the Trump interview, read at 10:54 p.m. ET January 1 · The New York Times · 2027-01-01
-+65 Trump says Iran war 'terminated,' as war powers deadline arrives · Reuters · 2026-05-01
-+66 Vance and Bessent Sent Letter to Iran's Leaders Seeking Direct Talks · The New York Times, carried by GV Wire · 2026-12-28
-+67 Trump says “we don’t need a deal with Iran” · CNBC · 2026-11-12
-+68 U.S. Intel Cited Iran's Ability to Put Chemical Weapons on Missiles · The Wall Street Journal · 2027-01-01
-+69 IDF targets Iran's chemical weapons program, weighs strikes on energy sites · The Jerusalem Post · 2027-01-02
-+70 Hegseth Cites Iranian Attack Plots as US, Israel Launch Strikes on Iran · Voice of America · 2027-01-01
-+71 Iran war has cost US more than $48 billion, Pentagon official says · The Times of Israel · 2026-11-19
-+72 AP-NORC Public Opinion Trends · AP-NORC Center · published 2026-12-14
-+73 Joe Scarborough reacts to Trump’s record-low 30% approval · MS NOW · published 2026-12-15
-+74 Majority of Americans Disapprove of Cuba Strikes: Poll · MeidasTouch, via Yahoo · published 2026-12-29
-+75 Chevron and Exxon third-quarter 2026 earnings · CNBC · published 2026-10-30
-+76 Exxon and Chevron report massive profits after Trump brags U.S. energy companies are ‘making a freaking fortune’ · Fortune, via Yahoo · published 2026-10-30
-+77 Russia’s oil and gas revenue seen at six-year low despite price surge · Reuters, via Euronext · published 2026-12-23
-+78 Trump downplays immediate Cuba operation · Politico · published 2026-12-22
-+79 Trump Holds Press Conference on Cuba Strikes · Rev · published 2026-12-28
-+80 Cuba live updates: Trump says Rubio has delivered the US 'terms' to Cuba · ABC News · published 2026-12-28
-+81 How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign (full text) · The Wall Street Journal, via To Vima · published 2026-12-29
-+82 What reasons are US leaders giving for Cuba strikes? · BBC News · published 2026-12-30
-+83 Trump strikes Iran before Democratic takeover · Semafor · published 2027-01-01
-+84 Netanyahu accused of pushing for new strikes on Iran in effort to keep grip on power · The New York Times, via The Irish Times · published 2026-11-24
-+85 Attacks on Cuba even less popular than first days of Iran war · Responsible Statecraft · published 2027-01-01
-+86 Pentagon says new Iran war casualties category tied to end of Operation Epic Fury · The Hill · published 2026-07-29
-+87 Trump's Rationale That Cuba Posed Drone Threat to U.S. Draws Scrutiny · The Wall Street Journal, via To Vima · published 2026-12-29
-+88 Trump holds news conference on Iran attacks · NPR · published 2027-01-02
-+89 Live updates: Trump touts US-Israeli strikes as Iran retaliates across region · CNN · published 2027-01-02
-+90 Live updates: U.S. and Israel resume strikes on Iran · CBS News · published 2027-01-02
-+91 US-Israeli strikes on Iran leave death toll near 100, 389 wounded · Daily Sabah · published 2027-01-02
-+92 Iraq Says Attacks Across Country Killed 42, Without Naming Culprit · The Defense Post, with AFP · published 2027-01-02
-+93 Twelve killed in Riyadh as Gulf again caught in crossfire of war · The National · published 2027-01-02
-+94 Iran strikes across Middle East, damaging US embassies as war reignites · Stars and Stripes · published 2027-01-02
-+95 Hegseth says US will ‘negotiate with bombs’ · Associated Press, via WHEC · published 2027-01-02
-+96 Over 100 lightly injured as Israelis run to shelters, two wounded from missile debris · The Jerusalem Post, via Yahoo · published 2027-01-02
-+97 Israeli sources say Mojtaba Khamenei, IRGC chief killed in overnight strike; Iran denies it · The Times of Israel · published 2027-01-02
-+98 US spy chiefs say Iran was accelerating chemical weapons program before new strikes · The Times of Israel · published 2027-01-02
-+99 Trump cites threat of chemical weapons and aerosolized fentanyl in justifying new Iran strikes · Associated Press, via PBS News · published 2027-01-02
-+100 Gadi Eisenkot, Donald Trump agree to prevent Iran from developing chemical weapons · The Jerusalem Post · published 2026-12-23
-+101 Eisenkot says Trump meet focused on Iranian nukes · The Times of Israel · published 2026-12-23
-+102 Trump tells Axios Iran strikes "not urgent" · Axios · published 2026-12-23
-+103 US military resumes ‘major combat operations’ against Iran: live updates · Fox News · published 2027-01-02
-+104 Trump’s new Iran strikes test Democrats’ power to rein in his military ambitions · Reuters, via Al-Monitor · published 2027-01-02
-+105 The road back to war: Inside Trump's decision to strike Iran again · Axios · published 2027-01-02
-+106 Iran's effort to weaponize fentanyl started after February US-Israeli attacks, sources say · Reuters · published 2027-01-02
-+107 Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit · Reuters · published 2027-01-02
-+108 Full transcript: Omani foreign minister says a U.S.-Iran deal is "within our reach" · CBS News · published 2026-02-27
-+109 US hit more than 1,000 targets in first two waves of resumed strikes against Iran: Caine · Fox News · published 2027-01-02
-+110 Trump departs news conference without taking questions · CNN · published 2027-01-02
-+111 Donald Trump reveals Iran targeted American politicians, considered striking G7 summit · The Jerusalem Post · published 2027-01-02
-+112 Iran's security chiefs poised to steer war as Khamenei's fate unclear · Reuters · published 2027-01-02
++39 U.S. and Israel launch major strikes against Iran · Axios · 2027-01-01
++40 Live updates: renewed airstrikes against Iran · CNN · 2027-01-01
++41 Live updates: U.S. and Israel launch major new attack on Iran · NBC News · 2027-01-01
++42 Iran live updates, January 1 · ABC News · 2027-01-01
++43 Live: Israel and U.S. launch strikes on Iran · Haaretz · 2027-01-01
++44 Trump meets with national security team to weigh fresh strikes on Iran · Axios · 2026-12-30
++45 Trump to Axios: "We haven't made a decision" on new Iran strikes · Axios · 2026-12-31
++46 Trump Weighs New Round of Major Strikes Against Iran · The New York Times · 2026-12-30
++47 Head of Nuclear Watchdog Calls War With Iran a 'Waste of Time' · The New York Times · 2026-12-10
++48 Trump says Iran 'misbehaving' but 'nothing imminent' planned · The Times of Israel · 2027-01-01
++49 US, Israel launch new strikes against Iran · Al-Monitor · 2027-01-01
++50 Live: renewed airstrikes on Iran · CBS News · 2027-01-01
++51 Iran 'loaded, locked' as Trump reportedly mulls new strikes · The New Arab · 2026-12-31
++52 Iran condemns US attacks · Siasat Daily, with AP · 2026-09-01
++53 Reported Iranian dirty bomb threat: what to know · The Hill · 2026-11-17
++54 Trump says US and Israel have launched joint campaign against Iran · Associated Press · 2027-01-01
++55 Live blog, January 2 (later version) · The Times of Israel · 2027-01-01
++56 Trump sends formal war powers notification on Cuba to Congress · NBC News · 2026-12-30
++57 Iran offers first government-issued death toll from protest crackdown · Associated Press · 2026-01-21
++58 Man convicted in plot to assassinate Trump tied to Iran's paramilitary · CBS News / AP · 2026-03-06
++59 Jennifer Griffin: strikes were not agreed on December 22 · Jennifer Griffin (Fox News) on X · 2027-01-01
++60 Trump threatens Iran obliteration as US launches new strikes · Axios · 2027-01-01
++61 Iran is developing chemical weapons, but intel shows no imminent threat, sources say · CNN, carried by KEYT · 2027-01-01
++62 Trump declassifies sensitive intelligence on Iran to justify fresh strikes · Business Standard, by a New York Times reporter · 2027-01-01
++63 CNN live file, read at 10:47 p.m. ET January 1 · CNN · 2027-01-01
++64 CBS News live file, read at 10:47 p.m. ET January 1 · CBS News · 2027-01-01
++65 NBC News live file, read at 10:47 p.m. ET January 1 · NBC News · 2027-01-01
++66 Weeks of deliberations preceded Trump's new Iran strikes · Fox News · 2027-01-01
++67 New York Times live file, with the Trump interview, read at 10:54 p.m. ET January 1 · The New York Times · 2027-01-01
++68 Trump says Iran war 'terminated,' as war powers deadline arrives · Reuters · 2026-05-01
++69 Vance and Bessent Sent Letter to Iran's Leaders Seeking Direct Talks · The New York Times, carried by GV Wire · 2026-12-28
++70 Trump says “we don’t need a deal with Iran” · CNBC · 2026-11-12
++71 U.S. Intel Cited Iran's Ability to Put Chemical Weapons on Missiles · The Wall Street Journal · 2027-01-01
++72 IDF targets Iran's chemical weapons program, weighs strikes on energy sites · The Jerusalem Post · 2027-01-02
++73 Hegseth Cites Iranian Attack Plots as US, Israel Launch Strikes on Iran · Voice of America · 2027-01-01
++74 Iran war has cost US more than $48 billion, Pentagon official says · The Times of Israel · 2026-11-19
++75 AP-NORC Public Opinion Trends · AP-NORC Center · published 2026-12-14
++76 Joe Scarborough reacts to Trump’s record-low 30% approval · MS NOW · published 2026-12-15
++77 Majority of Americans Disapprove of Cuba Strikes: Poll · MeidasTouch, via Yahoo · published 2026-12-29
++78 Chevron and Exxon third-quarter 2026 earnings · CNBC · published 2026-10-30
++79 Exxon and Chevron report massive profits after Trump brags U.S. energy companies are ‘making a freaking fortune’ · Fortune, via Yahoo · published 2026-10-30
++80 Russia’s oil and gas revenue seen at six-year low despite price surge · Reuters, via Euronext · published 2026-12-23
++81 Trump downplays immediate Cuba operation · Politico · published 2026-12-22
++82 Trump Holds Press Conference on Cuba Strikes · Rev · published 2026-12-28
++83 Cuba live updates: Trump says Rubio has delivered the US 'terms' to Cuba · ABC News · published 2026-12-28
++84 How Trump Landed on Cuba Warning Shot After 12-Month Pressure Campaign (full text) · The Wall Street Journal, via To Vima · published 2026-12-29
++85 What reasons are US leaders giving for Cuba strikes? · BBC News · published 2026-12-30
++86 Trump strikes Iran before Democratic takeover · Semafor · published 2027-01-01
++87 Netanyahu accused of pushing for new strikes on Iran in effort to keep grip on power · The New York Times, via The Irish Times · published 2026-11-24
++88 Attacks on Cuba even less popular than first days of Iran war · Responsible Statecraft · published 2027-01-01
++89 Pentagon says new Iran war casualties category tied to end of Operation Epic Fury · The Hill · published 2026-07-29
++90 Trump's Rationale That Cuba Posed Drone Threat to U.S. Draws Scrutiny · The Wall Street Journal, via To Vima · published 2026-12-29
++91 Trump holds news conference on Iran attacks · NPR · published 2027-01-02
++92 Live updates: Trump touts US-Israeli strikes as Iran retaliates across region · CNN · published 2027-01-02
++93 Live updates: U.S. and Israel resume strikes on Iran · CBS News · published 2027-01-02
++94 US-Israeli strikes on Iran leave death toll near 100, 389 wounded · Daily Sabah · published 2027-01-02
++95 Iraq Says Attacks Across Country Killed 42, Without Naming Culprit · The Defense Post, with AFP · published 2027-01-02
++96 Twelve killed in Riyadh as Gulf again caught in crossfire of war · The National · published 2027-01-02
++97 Iran strikes across Middle East, damaging US embassies as war reignites · Stars and Stripes · published 2027-01-02
++98 Hegseth says US will ‘negotiate with bombs’ · Associated Press, via WHEC · published 2027-01-02
++99 Over 100 lightly injured as Israelis run to shelters, two wounded from missile debris · The Jerusalem Post, via Yahoo · published 2027-01-02
++100 Israeli sources say Mojtaba Khamenei, IRGC chief killed in overnight strike; Iran denies it · The Times of Israel · published 2027-01-02
++101 US spy chiefs say Iran was accelerating chemical weapons program before new strikes · The Times of Israel · published 2027-01-02
++102 Trump cites threat of chemical weapons and aerosolized fentanyl in justifying new Iran strikes · Associated Press, via PBS News · published 2027-01-02
++103 Gadi Eisenkot, Donald Trump agree to prevent Iran from developing chemical weapons · The Jerusalem Post · published 2026-12-23
++104 Eisenkot says Trump meet focused on Iranian nukes · The Times of Israel · published 2026-12-23
++105 Trump tells Axios Iran strikes "not urgent" · Axios · published 2026-12-23
++106 US military resumes ‘major combat operations’ against Iran: live updates · Fox News · published 2027-01-02
++107 Trump’s new Iran strikes test Democrats’ power to rein in his military ambitions · Reuters, via Al-Monitor · published 2027-01-02
++108 The road back to war: Inside Trump's decision to strike Iran again · Axios · published 2027-01-02
++109 Iran's effort to weaponize fentanyl started after February US-Israeli attacks, sources say · Reuters · published 2027-01-02
++110 Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit · Reuters · published 2027-01-02
++111 Full transcript: Omani foreign minister says a U.S.-Iran deal is "within our reach" · CBS News · published 2026-02-27
++112 US hit more than 1,000 targets in first two waves of resumed strikes against Iran: Caine · Fox News · published 2027-01-02
++113 Trump departs news conference without taking questions · CNN · published 2027-01-02
++114 Donald Trump reveals Iran targeted American politicians, considered striking G7 summit · The Jerusalem Post · published 2027-01-02
++115 Iran's security chiefs poised to steer war as Khamenei's fate unclear · Reuters · published 2027-01-02
++116 Live updates: White House says Iran attempted to place mines · CBS News · published 2027-01-02
 ```
