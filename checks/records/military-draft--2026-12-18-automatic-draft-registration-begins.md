@@ -21,7 +21,7 @@ Survives: A and C. B is ruled out only on the agency's own word; nobody outside 
 Question 2: what does it mean for a man of 18 to 25, and his family?
 - A. A draft is coming, or is closer. At its strongest: the United States has been at war with Iran since February, the White House would not rule a draft out in March, and the government has now put every young man's name on the list a draft would use. If true: a bill to allow drafting, or an official asking for one. Should not find: a law that forbids it and nobody moving to change it.
 - B. It is a list, and a draft needs Congress (the agency, every outlet read). If true: a law barring induction.
-- C. It matters without a draft. He has no choice about it, may never be told, and does not know which agencies supplied his details (peace churches, the Military Law Task Force, privacy critics). If true: no duty in the new law to tell him, and no published list of sources.
+- C. It matters without a draft. The law already lets military recruiters get the contact details of men on the list [military-selective-service-act: "Homeland Security only for recruiting purposes."]; he has no choice about being on it, may never be told, and does not know which agencies supplied his details (peace churches, the Military Law Task Force, privacy critics). If true: no duty in the new law to tell him, and no published list of sources.
 - D. It helps him. Men who never knew about the form could be charged with a felony, lose a federal job or training, or be refused citizenship (Houlahan; Jon Duffy, a Navy veteran). If true: penalties that turned on registering.
 - E. The list should not exist at all (Wyden, Paul and Lummis; Gabbard; Greene). A position, not a fact to score; it goes to The sides.
 - F. Women should be on it too (the 2020 commission). A position; it goes to The sides.
@@ -42,6 +42,7 @@ Question 3: why did Congress do this?
 - A. Fewer men were registering, and men were being punished for a form they missed (Houlahan). If true: falling rates before the vote.
 - B. Readiness: a fuller list would make a draft faster (the agency; Houlahan). If true: the agency says so.
 - C. The agency was protecting itself (Edward Hasbrouck, a leading opponent). If true: the proposal came from the agency, when its existence was in question.
+- E. The military is short of troops, or of recruits (the worry behind "has the US forces dwindled"). If true: the sponsor, the agency or Congress says so; a shortage at the time. Should not find: other reasons given, and recruiting goals met when it passed.
 - D. The Iran war. If true: the proposal dates from the war. Should not find: the same proposal before it.
 
 | Evidence | A | B | C | D |
@@ -52,47 +53,62 @@ Question 3: why did Congress do this?
 | The agency worked with Congress on "the automated legislative proposal" [sss-strategic-plan: "engaged with Congress throughout the NDAA process regarding the automated legislative proposal"] | | C | C | |
 | Proposed in 2024, signed December 18, 2025 [agenda-3240-aa09: "On December 18, 2025, President Donald J. Trump signed Public Law 119-60."]; the war began in February 2026 [stripes-2026-12-21: "U.S. troops have been engaged in hostilities with Iran since February"] | | | | I: the law came first |
 
+Evidence on E, scored by itself:
+- Consistent: the proposal came right after two years in which the Army signed up about three quarters of the soldiers it wanted [crs-recruiting-2024: "Army            57,500         57,606         100.2%       60,000             44,901          74.8%      65,500         50,181       76.6%"] [task-purpose-2024-05: "Houlahan’s proposal also comes as certain military branches like the Army face challenges recruiting new troops"].
+- Consistent: the agency told Congress it expected recruiting leads from it [sss-annual-report-2024: "military and national service recruitment leads."].
+- Inconsistent: the sponsor gave other reasons, each time [houlahan-2024-06: "preventing them from unknowingly committing a felony"] [military-times-2024-05-23: "thus help ensure that any future military draft is fair and equitable"].
+- Inconsistent: recruiting had recovered by the time it passed and took effect [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"].
+- Neutral: Congress's own explanation gives no reason at all [conference-statement-2025-12-10: "authorize automatic registration in the Selective Service"].
+Result: E is not supported as the reason. It survives as timing, and as a benefit the agency named. What opened the gap was Congress's own 2020 student-aid law [sss-annual-report-2023: "This was largely driven by the loss of the"], and the agency itself proposed the fix [crs-in12450-2025: "This legislation was proposed by the SSS as a way to"].
+
 Survives: A and B as the stated reasons. C is the opponent's reading; the record confirms the agency pushed for it, not why. Ruled out: D, as the origin only. It does not settle whether the war shaped how quietly the agency rolled it out or how people took it; no record speaks to that.
 
 ## The story
 
 Since December 18, it has been the government's job, not the young man's, to put men ages 18 to 25 on the list it would use for a military draft.
-Fewer men were signing up on their own, and the lawmaker behind the change said it would save money and keep men from being punished for a form they missed.
-There is no draft, and there can't be one unless Congress changes the law; the agency says the men are already on the list, but it has not said how many it added, and the new law does not make it tell them.
+Fewer men were signing up after Congress stopped requiring it for student aid, so the agency that keeps the list asked to fill it itself, and the lawmaker behind the change said that would save money and keep men from breaking the law by accident.
+No one can be drafted unless Congress changes the law, and the military met its recruiting goals last year, but the list has a use even without a draft: the law lets military recruiters get the contact details of the men on it.
 
 ## The plan
 
 Working label: The government now registers men for the draft itself
 
+The reader arrives asking: why did they do this, who is on the list and who would be taken, and is the military running out of people? Those three lead. Notices and penalties follow.
+
 What a stranger needs first:
 - There has been no draft since 1973; men have had to register since 1980: What happened, one clause; the timeline [military-com-2026-09-14: "Inductions ended in 1973, registration stopped in 1975, and President Jimmy Carter restored registration without conscription in 1980 after the Soviet invasion of Afghanistan."]
 - The Selective Service System is the small agency that keeps the list: where first named [sss-strategic-plan: "transfers responsibility for registration from individual men to SSS"]
-- What missing the form used to cost: Why now [sss-faq-2027-01-01: "Conviction for such a violation may result in imprisonment for up to five years"]
-- The change was passed in December 2025, before the war with Iran: Why now
 
 What happened (all three sentences):
-1. What changed? The agency must now register men itself, as of December 18 [ndaa-2026-sec-535: "shall be automatically registered under this Act by the Director of the Selective Service System."]
-2. Is this a draft? No. The law bars one until Congress changes it [military-selective-service-act: "no person shall be inducted for training and service in the Armed Forces after July 1, 1973"]
-3. Am I on the list? The agency says every eligible man born on or after December 18, 2000 is; look yourself up at sss.gov [sss-faq-2027-01-01: "You can check your registration, view your registrant number, and download a copy for your personal files at any time after turning 18 years old."]
-4. Will I be told? The law doesn't require it.
+1. What changed? The agency must register men itself, as of December 18 [ndaa-2026-sec-535: "shall be automatically registered under this Act by the Director of the Selective Service System."]
+2. Why? Sign-ups fell after the student-aid link went, and the agency asked for this.
+3. Is this a draft? No. The law bars one until Congress changes it [military-selective-service-act: "no person shall be inducted for training and service in the Armed Forces after July 1, 1973"]
 
-What it means for you (table): who is on it and what to do. Born on or after December 18, 2000; turning 18 later; born before that; student visa; disabled; women; wrongly listed.
+Why they did it: the share registered fell from 84 to 78.7 percent in two years; the 2020 aid law; the agency's request; Houlahan's reasons; dropped in 2024, passed in 2025, before the war. Congress helped open the gap, then closed it by taking the man out of the process.
 
-Before anyone could be drafted (visual, steps): Congress changes the law; the president uses it; a lottery by birthday, age 20 first; exams and claims for exemption; first men due within 193 days.
+Who is on the list, and who would be taken (visual, a table in two parts):
+- On the list: men 18 to 25, citizens and most immigrants, disabled men with one exception. Off it: women, men on student visas.
+- In a draft, in order: the year he turns 20, then 21 and up, then 19, then 18 and a half.
+- Put off or excused: high school student, college student to the end of the term, family depends on him, minister, conscientious objector, lost a parent or sibling in service, fails the medical.
+- What to do now: look yourself up; contact the agency if the record is wrong or missing.
 
-Why now: the rate fell from 84 to 78.7 percent in two years; penalties; readiness; dropped in 2024 after false posts about a draft; passed in 2025; before the war.
+Has the military shrunk? (visual, a chart of active-duty troops: 1968, 1973, 1987, 2000, 2010, 2021, 2024, 2025). Yes, by nearly two thirds since 1968, most of it by 2000. It has been growing since 2024. The recruiting slump of 2022 and 2023 is over; every active service met its 2026 goal. The soft spot is Army soldiers leaving after their first term. The record does not tie any of this to the change, except as timing and as the recruiting leads the agency expected.
 
-How it came to this (timeline, visual): 1973, 1975, 1980, 2020, 2024, December 18 2025, March 30, June 30, July 23, December 18 2026.
+Before anyone could be drafted (steps, short): Congress changes the law; the president uses it; a lottery; exams and claims; first men within 193 days.
 
-What is still missing: the rule, withdrawn July 23 with no reason given; the agency's own statement that its rules needed updating; the unnamed partners; no count.
+How it came to this (timeline, visual): 1973, 1975, 1980, 2020, 2024, December 18 2025, July 23, December 18 2026.
 
-The sides: no draft list at all (Wyden, Paul, Lummis, Gabbard, Greene); conscience (peace churches); legality (Military Law Task Force, Center on Conscience & War); for it (Houlahan, the agency, Duffy); women (2020 commission). Agreed by all: this is not itself a draft.
+If you never signed up: a few sentences. Nothing to fill out now; dodging on purpose is still a crime; nobody had been charged since 1986 when last reported; the cost was federal jobs, training and citizenship.
 
-The Catch: readers were told a notice is required. The law only allows one. The letters the old system sent stopped in June. The old rule, still on the books, promises a notice, but to men who filled out a form.
+What is still missing: the rule, withdrawn July 23 with no reason given; no count of men added; the unnamed partners; whether anyone will be told.
+
+The sides: no draft list at all (Wyden, Paul, Lummis, Gabbard, Greene); conscience (peace churches); legality (Military Law Task Force, Center on Conscience & War); for it (Houlahan, the agency, Duffy); women (2020 commission; the 2024 Senate version; the Supreme Court turned away a challenge in June 2026). Agreed by all: this is not itself a draft.
+
+The Catch: the list already has a job without a draft. The law lets military recruiters get names, birth dates, addresses, and since 2025 emails and phone numbers. A man who never signed up was not on it; now he is. The agency named recruiting leads as something it expected from the change. Limits that go on the page: the details go over only when the Pentagon or Homeland Security asks; no record shows newly added men's details being passed on; the agency ended the brochures in its mail in January 2026.
 
 What happens next: the new Congress sits January 3; the next defense bill is the usual vehicle; possible lawsuits; the agency still owes a rule or a reason.
 
-Background held: the 30-day wait for rules; the Social Security notice, whose Selective Service clause is not new; reassigned numbers; the records on prosecutions; states' license programs; the strategic plan's fiscal 2027 milestones (that year began October 1, 2026, so they fit every answer to question 1).
+Background held: the 30-day wait for rules, which the president can waive; the Social Security notice, whose Selective Service clause is not new; reassigned numbers; old liability under 1 U.S.C. 109; the $250,000 general fines law; the older notice rule; states' license programs; the strategic plan's fiscal 2027 milestones (that year began October 1, 2026, so they fit every answer to question 1).
 
 ## The event
 
@@ -150,13 +166,30 @@ On December 14 the same website still told men to register [military-com-2026-12
 | 1,850,443 | letters confirming registration | 2025 | [sss-annual-report-2025: "Acknowledgment Letters 1,850,443"] |
 | 193 days | planned time to the first men in uniform once a draft is authorized | agency plan | [military-com-2026-09-14: "delivering the first inductees within 193 days"] |
 
+## The size of the military
+
+- 1968: about 3.5 million on active duty [census-century: "3.5 million men in arms, 1968"]; down 64.1 percent since [usafacts-strength: "Active-duty military figures have fallen 64.1% from their peak during the Vietnam War in 1968."].
+- 1973 to 2021, from the Pentagon's own table: 2,198,687 in 1973; 2,163,578 in 1987; 1,370,678 in 2000; 1,334,205 in 2021 [opa-strength-1973-2021: "2,198,687"] [opa-strength-1973-2021: "1,334,205"].
+- The chart uses one series, USAFacts' copy of the Defense Manpower Data Center's September 30 counts, without the Coast Guard. It runs 1 to 2.5 percent above the Pentagon table; why is not stated, so the two are never mixed. The Pentagon's own download site returned errors on January 1, 2027.
+- Growing: up 3.4 percent from September 2024 to August 2026, in a count that includes the Coast Guard [gosoced-strength-2026-08: "From Sep 30, 2024 to Aug 31, 2026, active duty grew by 44,341 (3.4%)"]. A website's reading of Pentagon files; the files were not reachable.
+- Allowed: 1,302,800 for fiscal 2026, 1,342,900 asked for 2027 [crs-end-strength-2026: "Total           1,302,800           1,342,900           1,342,900           1,342,900              +40,100"]. The 2027 bill is not law.
+- The slump: about 41,000 short in fiscal 2023 [vazirani-2023-12-13: "our recruiting goals by approximately 41,000 recruits, and that number understates the challenge"].
+- Now: all five services met 2026 recruiting goals [crs-recruiting-2026: "FY2026, all services met or exceeded their quantitative"]; the Army kept 91 percent of the first-term soldiers it wanted, down from 118 percent [crs-retention-2026: "Zone A                   26,811        29,154        109%         22,442        26,556        118%        22,500        20,439         91%"]. The report gives no cause; do not tie it to the war.
+- The war: the Army's recruiting chief saw no big change [task-purpose-2026-12: "He said they haven’t seen “any big changes” in terms of recruiting since the start of the war with Iran."].
+- 77 percent of young people would need a waiver to enlist [vazirani-2023-12-13: "was significant. Additionally, 77% of youth do not qualify for military service without some"]. That is the volunteer standard; a draft could use another.
+
+## Recruiters and the list
+
+- The law [military-selective-service-act: "Homeland Security only for recruiting purposes."]; widened in December 2024 [pl-118-159-sec-532: "Full names, email addresses, dates of birth, phone"].
+- In 2021 the details went over monthly [crs-r44452-2021: "On a monthly basis, SSS provides the Joint Advertising and Market Research Studies (JAMRS,"]. Whether that continues is not shown.
+- The brochures in registration mail ended [pgmo-memo-26-02: "brochures into outgoing SSS proof registration packages"].
+- Opting out: a Pentagon notice from 2019 describes a letter that keeps a person out of the recruiting database; the address conflicts with a newer guide and the office's site refused us [lead: https://pclt.defense.gov/Portals/140/Documents/Privacy/SORNs/OSDJS/DHRA-04.pdf]. Not used.
+
 ## What coverage says that the records do not
 
-- TIME: men "will then receive written notice that they have been registered, per the NDAA" [time-2026-04-09: "They will then receive written notice that they have been registered, per the NDAA"]. The law says rules "may require" it [ndaa-2026-sec-535: "Regulations prescribed pursuant to this section (a) may require--"].
-- Military.com, September: "Congress required notice and a correction process" [military-com-2026-09-14: "Congress required notice and a correction process"]. Same passage of the law. Its December story says the agency has not said whether men will be told.
-- Roll Call: the agency "would also be tasked with notifying men" [roll-call-2025-12-08: "The Selective Service System would also be tasked with notifying men they have been registered"]. Same.
-- Right: Military Times [military-times-2026-12-14: "The law passed last year leaves it to the agency to decide whether to issue rules requiring written notice."] and The Hill [the-hill-2026-12-21: "It appears unlikely that individuals will be notified once they’ve been registered"].
-- The qualifier: a 1980 rule still on the books says the director "will furnish to each registrant a verification notice" [cfr-1615: "The Director of Selective Service will furnish to each registrant a verification notice"], and defines registration as filling out a form [cfr-1615: "Completing a registration card or other method of registration prescribed by the Director of Selective Service by a person required to register"]. The agency said that part needed updating [agenda-3240-aa09: "In particular, updates are required in 32 C.F.R. Part 1615 (Administration of Registration)."].
+- TIME, in April 2026, said men will be notified, and Military.com, in September, said Congress required notice [time-2026-04-09: "They will then receive written notice that they have been registered, per the NDAA"] [military-com-2026-09-14: "Congress required notice and a correction process"]. The law allows rules to require it [ndaa-2026-sec-535: "Regulations prescribed pursuant to this section (a) may require--"]. Roll Call described the bill before it was signed [roll-call-2025-12-08: "The Selective Service System would also be tasked with notifying men they have been registered"]. Later reports have it right [military-times-2026-12-14: "The law passed last year leaves it to the agency to decide whether to issue rules requiring written notice."]. Not the catch, and no outlet is named on the page.
+- An older rule still on the books promises "each registrant" a notice [cfr-1615: "The Director of Selective Service will furnish to each registrant a verification notice"], and defines registration as filling out a form [cfr-1615: "Completing a registration card or other method of registration prescribed by the Director of Selective Service by a person required to register"]. The agency said that part needed updating [agenda-3240-aa09: "In particular, updates are required in 32 C.F.R. Part 1615 (Administration of Registration)."]. Whether it covers men registered automatically is unsettled.
+- The Hill calls the old penalties moot. Too far: evading registration is still a crime [military-selective-service-act: "fuses registration or service in the armed forces"], and a general law keeps old liability unless the new one says otherwise [usc-1-109: "The repeal of any statute shall not have the effect to release or extinguish any penalty, forfeiture, or liability incurred under such statute, unless the repealing Act shall so expressly provide"]. No court or lawyer was found addressing it for this law; one limited search.
 - Globe: "Millions of young men are now registered" [globe-2026-12-29: "Millions of young men are now registered for the U.S. military draft without having to do anything."]. That is the agency's claim; no count has been published.
 
 ## What is next
@@ -178,7 +211,9 @@ On December 14 the same website still told men to register [military-com-2026-12
 - Which agencies supply the data. The law lets the president require federal agencies to hand it over [military-selective-service-act: "The President may require Federal agencies to furnish to the Director"]. Social Security may share its number files to enforce registration [ssa-notice-2026-11-03: "To the Selective Service System, for the purpose of enforcing draft registration pursuant to the provisions of the Military Selective Service Act"]; that clause was already in its February 2025 notice, so it does not show a new flow.
 - Why the rule was withdrawn. The record gives no reason [oira-withdrawn-2026-07-23: "Concluded Action: Withdrawn"].
 - Whether a replacement rule exists. The Federal Register's index listed nothing from the agency after December 17, 2025, when searched January 1, 2027 [lead: https://www.federalregister.gov/agencies/selective-service-system; a search result, not a document].
-- When the FAQ's wording was written. The page's own date is December 9, but its answers are separate items that may have changed later, and the agency's site refused the request that would show it. Not used.
+- When the FAQ's wording was written. The page shell is dated December 9; its answers are separate items and may be newer. The Military Law Task Force says the claim was up the moment the law took effect [mltf-2026-12-22: "the SSS website claimed, at the moment the change in the law took effect, that all eligible individuals had already been registered"].
+- Whether recruiters have been given newly added men's details. No record found.
+- A successful lookup does not show a first-time entry: the agency already had records from earlier sign-ups and licenses.
 - Whether any official has spoken of a draft since January 1. Web and X searches that evening found nothing; the search was limited.
 
 ## Leads not admitted
@@ -187,5 +222,4 @@ On December 14 the same website still told men to register [military-com-2026-12
 - [lead: https://www.archyde.com/december-18-male-citizens-legal-immigrants/]: an unnamed agency spokesperson, third hand. Not verifiable.
 - [lead: https://hasbrouck.org/draft/FOIA/]: the agency's draft rule, architecture and FAQs, released almost wholly blacked out. They show nothing beyond that plans existed.
 - [lead: https://hasbrouck.org/draft/automatic/data-sharing.html]: California's license data agreement lapsed in September. One state; background.
-- The Supreme Court's refusal of a men's-rights group's case in June 2026: seen only in search excerpts.
 - Archived copies of the agency's website: the archive refused our requests; not pursued.
