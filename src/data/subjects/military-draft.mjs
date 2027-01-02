@@ -12,6 +12,6 @@ export const listing = {
   title: "The military draft list",
   topic: "War and diplomacy",
   keywords: "draft Selective Service registration automatic men 18 25 military recruiters conscription Houlahan Pentagon JAMRS",
-  description: "The government now puts men 18 to 25 on the draft list itself. Why it took over, who would be called, and who else can use the list.",
+  description: "Putting men 18 to 25 on the draft list is now the government's job. Why it took over, who would be called, and who else can use the list.",
   rank: 1,
 };

@@ -2,7 +2,7 @@ export const event = {
   slug: "military-draft/2026-12-18-automatic-draft-registration-begins",
   title: "US now registers men 18 to 25 for the draft automatically",
   dek: "There is no draft, and only Congress could open the way to one, but the law already lets the Pentagon use the list to recruit.",
-  name: "Automatic draft registration begins",
+  name: "Automatic draft registration takes effect",
   date: "2026-12-18",
   updated: "2027-01-02",
   kpis: [],
@@ -52,7 +52,8 @@ export const timeline = [
   { date: "2024", c: "dropped-2024" },
   { date: "December 18, 2025", c: "signed" },
   { date: "July 23, 2026", c: "rule-withdrawn" },
-  { date: "December 18, 2026", c: "duty-moved", current: true },
+  { date: "December 18, 2026", c: "duty-moved" },
+  { date: "January 1, 2027", c: "agency-says-registered", current: true },
 ];
 
 // Share of eligible men registered, each year with its claim.

@@ -2,7 +2,7 @@
 
 - must fix: 3
 - page: sha256:728fc87dc6323a7c00f540d3821f7344606b8c8cff5ee5855f447cb662719858
-- closed: sha256:0d17d67967acfb87083f92ce7cff8f5cae79ca02efe25c0e2d91dfc997ca0a5c
+- closed: sha256:008760a6e660e38be505785473c01d1b6fb5590cb2c836d3e8289e08174cb1a2
 - read: 2027-01-02T04:50:09+00:00
 - model: opus
 - story type: other
@@ -207,11 +207,20 @@ What the story view says now that it did not when it was read (- before, + now).
 
 ```
 -Since December 18, it has been the government's job, not the young man's, to put men ages 18 to 25 on the list it would use for a military draft. Congress passed that change a year earlier in the yearly defense bill, and President Trump signed it. The Selective Service System, the agency that keeps the list, says men of that age have already been registered. At the end of 2025 about 4 million who should have been on it weren't, Military.com estimated from the agency's figures. In mid-December, the site reported, the agency still hadn't said how it would add them.
-+Since December 18, it has been the government's job, not the young man's, to put men ages 18 to 25 on the list it would use for a military draft. Congress passed that change a year earlier in the yearly defense bill, and President Trump signed it. The Selective Service System, the agency that keeps the list, says it has already registered men of that age, but whether that means all of them is unclear. About 4 million who should have been on the list weren't at the end of 2025, Military.com estimated from the agency's figures, and in mid-December, the site reported, the agency hadn't said how it would add them.
++Since December 18, the law has made it the government's job, not the young man's, to put men ages 18 to 25 on the list it would use for a military draft. Congress passed that change a year earlier in the yearly defense bill, and President Trump signed it.
++A man of 18 to 25 who wants to know if he's on the list can look himself up at sss.gov, says the Selective Service System, the agency that keeps it. Whether he'll be told is unknown. The law allows a notice but doesn't require one, and in mid-December the agency hadn't said whether it would send any, Military.com reported.
++The agency's website says men born on or after December 18, 2000, "were registered automatically," with exceptions such as men on student visas. Anyone born after that date was still under 26 when the law took effect. But no public record found shows how many have been added, or that everyone who should be on the list is. About 4 million who should have been on it weren't at the end of 2025, Military.com estimated from the agency's figures, and in mid-December, the site reported, the agency hadn't said how it would add them.
+-There is no draft, and the war with Iran [link: /events/iran-war/2026-11-09-trump-iran-war-effectively-over/] hasn't changed that. The US and Israel launched major new strikes on Iran on January 1, after a lull of months. But the last draft ended in 1973, and a new one would need Congress to change the law and the president to use it. The list does have a use without a draft: when the Pentagon asks, the agency has to hand over registered men's names and contact details for recruiting.
++There is no draft, and the war with Iran [link: /events/iran-war/2026-11-09-trump-iran-war-effectively-over/] hasn't changed that, even after the new US and Israeli strikes President Trump announced on January 1. The last draft ended in 1973, and a new one would need Congress to change the law and the president to use it. The list does have a use without a draft: when the Pentagon asks, the agency has to hand over registered men's names and contact details for recruiting. Whether it has done that with anyone added since December 18 is unknown.
 -Houlahan took up the idea in 2024. A man who didn't register could face up to five years in prison, a fine and the loss of jobs and job training, the agency says. Her office said automatic registration would keep young men from "unknowingly committing a felony." She also argued that a complete list would make any future draft "fair and equitable." The agency made a military case, telling Congress the change "strengthens national readiness."
-+Houlahan took up the idea in 2024. A man who didn't register could face up to five years in prison, a fine and the loss of jobs and job training, the agency says. In practice nobody had been prosecuted for it since 1986, Congress's researchers reported in 2021. Her office said automatic registration would keep young men from "unknowingly committing a felony." She also argued that a complete list would make any future draft "fair and equitable." The agency made a military case, telling Congress the change "strengthens national readiness."
+-The 2024 attempt fell apart online. Influencers, among them the rapper Cardi B, spread false claims that it meant Congress was bringing back the draft, and it was dropped, Roll Call reported. A year later it went through in the yearly defense bill, which Trump signed in December 2025. That was two months before the war with Iran began in February, so the war isn't where the law came from.
 -A shortage of troops isn't shown to be the reason either, though the proposal came during a recruiting slump. The Army got only about three of every four soldiers it wanted in fiscal 2022 and 2023. Houlahan made her proposal in 2024, while it was still struggling, and the agency said automatic registration would bring recruiting leads. By the time Congress passed it, the slump had eased: the services got as many active-duty enlisted recruits as they wanted in fiscal 2025. Houlahan argued for it on cost, penalties, fairness and the falling registration rate.
++Houlahan took up the idea in 2024. A man who didn't register could face up to five years in prison, a fine and the loss of jobs and job training, the agency says. In practice nobody had been prosecuted for it since 1986, Congress's researchers reported in 2021. Her office said automatic registration would keep young men from "unknowingly committing a felony." She also argued that a complete list would make any future draft "fair and equitable." The agency made a military case, telling Congress the change "strengthens national readiness."
++The 2024 attempt fell apart online. Influencers, among them the rapper Cardi B, spread false claims that it meant Congress was bringing back the draft, and it was dropped, Roll Call reported. In 2025 Rep. Jack Bergman, a Michigan Republican, brought it back with Houlahan as a cosponsor, and the House Armed Services Committee added it to the next defense bill by voice vote. The Senate's version didn't have it, but the final bill did. The official explanation printed with that bill doesn't say why. Trump signed it in December 2025. That was two months before the war with Iran began in February, so the war isn't where the law came from.
 +The agency did see something in it for recruiters: it said automatic registration would bring recruiting leads. And Houlahan made her proposal during a slump, after the Army got only about three of every four soldiers it wanted in fiscal 2022 and 2023. But nothing in the record shows that a shortage of troops is why Congress acted. Houlahan argued from cost, penalties, fairness and the falling registration rate. By the time Congress passed the change, the services were getting as many active-duty enlisted recruits as they wanted.
+-December 18, 2026 The government must register men itself
++December 18, 2026 The law makes registering men the government’s job
++January 1, 2027 The agency’s website says men 18 to 25 who belong on the list “were registered automatically”
 +A man under 26 no longer has to register himself. The agency says a man of 18 to 25 can look himself up at sss.gov. If he isn't there, or is there by mistake, it says to contact it.
 -The agency says a man of 18 to 25 can look himself up at sss.gov. If he isn't there, or is there by mistake, it says to contact it.
 -It's far smaller than it was, but it has grown since 2024. The US had about 3.5 million active-duty troops at the height of the Vietnam War. In August 2026 it had about 1.31 million, up 3.2 percent from September 2024, by one website's tables of Pentagon counts. Most of the drop is old. It came between 1968 and the end of the draft in 1973, and again from 1987 to 2000, around the end of the Cold War.
@@ -223,11 +232,125 @@ What the story view says now that it did not when it was read (- before, + now).
 -Having the list doesn't let anyone use it for a draft, and the US bombing Iran again [link: /events/iran-war/2026-11-09-trump-iran-war-effectively-over/] doesn't either. Congress would have to act first, and then the president.
 +Having the list doesn't let anyone use it for a draft, and the US bombing Iran again doesn't either. Congress would have to act first, and then the president.
 -The law no longer tells a man under 26 to register himself. That's the agency's job now, though rules could still require him to give it information, and dodging registration on purpose is still a crime. The new law doesn't mention men who missed it before December 18, so what happens to them isn't settled. Nobody had been prosecuted for failing to register since 1986, Congress's researchers reported in 2021.
-+Getting a man under 26 onto the list is the agency's job now, though rules could still require him to give it information, and dodging registration on purpose is still a crime. The new law doesn't mention men who missed it before December 18, so what happens to them isn't settled.
++Getting a man under 26 onto the list is the agency's job now, though rules could still require him to give it information. Dodging registration on purpose is still a crime. But the new law doesn't mention men who missed it before December 18, so which old penalties still apply isn't settled. Nobody had been prosecuted for failing to register since 1986, Congress's researchers reported in 2021.
+-The agency says its information comes from "federal partners," and its FAQ page doesn't say which ones. In mid-December it still hadn't said publicly how it would register the men who had never signed up, Military.com reported. David Rogers, an 18-year-old trade school student, asked Military Times: "Who can tell us that our data is safe and protected, for as long as this repository exists?"
 -The agency's proposed rule on automatic registration reached the White House for review in March, and in July it was withdrawn from that review. The review record gives no reason, Military.com reported.
++The agency says its information comes from "federal partners," and its FAQ page doesn't say which ones. In mid-December it still hadn't said publicly when the men it registers would show up in its database, or how it would add those who had never signed up, Military.com reported. David Rogers, an 18-year-old trade school student, asked Military Times: "Who can tell us that our data is safe and protected, for as long as this repository exists?"
 +The agency's proposed rule on automatic registration reached the White House for review in March, and in July it was withdrawn from that review. The review record gives no reason.
 -Lawyers and counselors who help objectors question how it was done. The Center on Conscience & War says registration appears to have begun without the required rules, "which is likely against the law." The National Lawyers Guild's Military Law Task Force says the rollout "may have violated" privacy laws and is weighing lawsuits. Even the task force agrees that no draft has been activated, though it calls the change "a step in preparing for a draft."
 +Lawyers and counselors who help objectors question how it was done. The Center on Conscience & War says registration appears to have begun without the required rules, "which is likely against the law." The National Lawyers Guild's Military Law Task Force says the rollout "may have violated" privacy laws. Even the task force agrees that no draft has been activated, though it calls the change "a step in preparing for a draft."
+-The agency saw the recruiting benefit coming. Its 2024 annual report said automatic registration would bring "additional military and national service recruitment leads." What the record doesn't show is whether the details of men added since December 18 have been passed on. In January 2026 the agency told the recruiting office it was ending an agreement between them. The memo describes brochures tucked into registration mail and doesn't say whether the men's details were part of it.
 -What a man can stop. He can have his details taken out of the Pentagon's own recruiting database, known as JAMRS, so that office doesn't contact him. It doesn't take him off the draft list. Under a December 2024 Pentagon notice, he has to ask in writing, with his full name, date of birth and current address. The request lasts ten years, and he has to send a new one if he moves. It goes to JAMRS, Attn: Opt-Out, Suite 06J25, 4800 Mark Center Drive, Alexandria, VA 22350-4000.
++The agency saw the recruiting benefit coming. Its 2024 annual report said automatic registration would bring "additional military and national service recruitment leads." Whether the details of anyone added since December 18 have been passed on is unknown. In January 2026 the agency told the recruiting office it was ending an agreement between them. The memo describes brochures tucked into registration mail and doesn't say whether the men's details were part of it.
 +What a man can stop. He can have his details taken out of the Pentagon's own recruiting database, known as JAMRS, so that office doesn't contact him. That covers only the one database, and it doesn't take him off the draft list. Under a December 2024 Pentagon notice, he has to ask in writing, with his full name, date of birth and current address. The request lasts ten years, and he has to send a new one if he moves. It goes to JAMRS, Attn: Opt-Out, Suite 06J25, 4800 Mark Center Drive, Alexandria, VA 22350-4000.
+-Repeal. The bill to end the Selective Service would cancel the draft law and stop men from being denied federal jobs or benefits for having failed to register. It dies when this Congress ends, so someone would have to introduce it again in the new one, due to be sworn in January 3 with Democrats in control [link: /events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/].
++Repeal. The bill to end the Selective Service would cancel the draft law and stop men from being denied federal jobs or benefits for having failed to register. Opponents also tried to attach repeal to the yearly defense bill for fiscal 2027. Rep. Warren Davidson, an Ohio Republican, filed an amendment in the House, but it wasn't cleared for a vote. The three senators behind the repeal bill filed theirs in June, and neither version of the defense bill released in December included it, according to Edward Hasbrouck, who campaigns against the draft. The defense bill itself then stalled in the Senate.
++The repeal bill dies when this Congress ends, so someone would have to introduce it again in the new one, due to be sworn in January 3 with Democrats in control [link: /events/midterms-2026/2026-11-03-why-voters-turned-on-republicans/].
++23 House Armed Services Committee: amendments offered to the fiscal 2026 defense bill · published 2025-07-15
++24 House Rules Committee: amendments to the fiscal 2027 defense bill · read 2027-01-02
++25 Congressional Record: Senate Amendment 6151 · published 2026-06-24
+-23 Frequently asked questions (saved January 1, 2027) · last changed 2026-12-09
+-24 Strategic plan, fiscal years 2026 to 2030 · posted 2026-12-11
+-25 Annual report to Congress, 2025 · file dated 2026-07-28
+-26 Policy manual: citizenship and draft registration · saved 2027-01-01
+-27 Statement on the fiscal 2026 defense law · published 2025-12-10
+-28 Bill to abolish the Selective Service · published 2026-05-14
+-29 Historic peace church statement · published 2026-12-18
+-30 Statement questioning the legality of automatic registration · published 2026-12-22
+-31 Automatic draft registration · last changed 2026-12-30
+-32 Post on automatic draft registration · 2026-12-18
+-33 Post on the start of automatic registration · 2026-12-19
+-34 The Selective Service System and draft registration: issues for Congress · published 2021-08-18
+-35 Compliance with draft registration · last changed 2026-12-27
+-36 Annual report to Congress, 2023 · published 2024-07-11
+-37 Annual report to Congress, 2024 · published 2025-06-04
+-38 FY2025 defense bill: Selective Service registration proposals · published 2025-01-29
+-39 Houlahan statement on Selective Service modernization · published 2024-06-28
+-40 Defense Primer: Active Component Enlisted Recruiting · published 2026-11-19
+-41 Defense Primer: Active Component Enlisted Recruiting, 2024 version · published 2024-06-04
+-42 Defense Primer: Active Component Enlisted Retention · published 2026-11-30
+-43 FY2027 defense bill: active component end-strength · published 2026-08-12
+-44 Statement on recruiting shortfalls · published 2023-12-13
+-45 A century of serving: size of the armed forces since 1915 · 2027-01-01
+-46 Memo 26-02 on automatic registration · published 2026-02-18
+-47 Privacy assessment of the registration database · published 2025-04-17
+-48 Direct Marketing · read 2027-01-01
+-49 Privacy notice for the military recruiting database · published 2024-12-23
+-50 What happens to a bill that has not become law at the end of a Congress? · read 2027-01-02
+-51 S. 4537, a bill to repeal the Military Selective Service Act · published 2026-05-14
++26 Frequently asked questions (saved January 1, 2027) · last changed 2026-12-09
++27 Strategic plan, fiscal years 2026 to 2030 · posted 2026-12-11
++28 Annual report to Congress, 2025 · file dated 2026-07-28
++29 Policy manual: citizenship and draft registration · saved 2027-01-01
++30 Statement on the fiscal 2026 defense law · published 2025-12-10
++31 Bill to abolish the Selective Service · published 2026-05-14
++32 Historic peace church statement · published 2026-12-18
++33 Statement questioning the legality of automatic registration · published 2026-12-22
++34 Automatic draft registration · last changed 2026-12-30
++35 Post on automatic draft registration · 2026-12-18
++36 Post on the start of automatic registration · 2026-12-19
++37 The Selective Service System and draft registration: issues for Congress · published 2021-08-18
++38 Compliance with draft registration · last changed 2026-12-27
++39 Annual report to Congress, 2023 · published 2024-07-11
++40 Annual report to Congress, 2024 · published 2025-06-04
++41 FY2025 defense bill: Selective Service registration proposals · published 2025-01-29
++42 Houlahan statement on Selective Service modernization · published 2024-06-28
++43 Defense Primer: Active Component Enlisted Recruiting · published 2026-11-19
++44 Defense Primer: Active Component Enlisted Recruiting, 2024 version · published 2024-06-04
++45 Defense Primer: Active Component Enlisted Retention · published 2026-11-30
++46 FY2027 defense bill: active component end-strength · published 2026-08-12
++47 Statement on recruiting shortfalls · published 2023-12-13
++48 A century of serving: size of the armed forces since 1915 · 2027-01-01
++49 Memo 26-02 on automatic registration · published 2026-02-18
++50 Privacy assessment of the registration database · published 2025-04-17
++51 Direct Marketing · read 2027-01-01
++52 Privacy notice for the military recruiting database · published 2024-12-23
++53 What happens to a bill that has not become law at the end of a Congress? · read 2027-01-02
++54 S. 4537, a bill to repeal the Military Selective Service Act · published 2026-05-14
+-52 American men are set to be automatically registered for the draft · published 2026-04-09
+-53 Automatic draft registration, recruiting tweaks included in NDAA · published 2025-12-08
+-54 Automatic draft registration questions after rule withdrawal · published 2026-09-14
+-55 Automatic draft registration takes effect Dec. 18; no rule in place · published 2026-12-16
+-56 Automatic draft registration is set to begin Friday · published 2026-12-14
+-57 Millions are to be enrolled in the draft. Here's what to know · published 2026-12-20
+-58 Millions of men to be added to draft registry: five questions · published 2026-12-21
+-59 Who's eligible for new automatic military draft registration? · published 2026-12-23
+-60 Young men automatically registered for U.S. military draft · published 2026-12-29
+-61 Gabbard, Greene blast automatic draft registration · published 2026-12-25
+-62 Is a new military draft coming after Karoline Leavitt's comments? · published 2026-03-09
+-63 Automatic registration for military draft takes effect this week · published 2026-12-16
+-64 Automatic registration starts this week: who is impacted? · published 2026-12-15
+-65 Automatic military draft registration raises questions · published 2026-12-29
+-66 Congress fails to pass annual Pentagon policy bill · published 2026-12-21
+-67 Lawmakers move to automate Selective Service registration for all men · published 2024-05-23
+-68 Congress is weighing automatic registration for wartime draft · published 2024-05-29
+-69 How many people are in the US military? · published 2027-01-01
+-70 Active-duty troops each September 30, 1980 to 2025 · 2027-01-01
+-71 Active-duty troops by branch each September 30, 1954 to 2025 · 2027-01-01
++55 American men are set to be automatically registered for the draft · published 2026-04-09
++56 Automatic draft registration, recruiting tweaks included in NDAA · published 2025-12-08
++57 Automatic draft registration questions after rule withdrawal · published 2026-09-14
++58 Automatic draft registration takes effect Dec. 18; no rule in place · published 2026-12-16
++59 Automatic draft registration is set to begin Friday · published 2026-12-14
++60 Millions are to be enrolled in the draft. Here's what to know · published 2026-12-20
++61 Millions of men to be added to draft registry: five questions · published 2026-12-21
++62 Who's eligible for new automatic military draft registration? · published 2026-12-23
++63 Young men automatically registered for U.S. military draft · published 2026-12-29
++64 Gabbard, Greene blast automatic draft registration · published 2026-12-25
++65 Is a new military draft coming after Karoline Leavitt's comments? · published 2026-03-09
++66 Automatic registration for military draft takes effect this week · published 2026-12-16
++67 Automatic registration starts this week: who is impacted? · published 2026-12-15
++68 Automatic military draft registration raises questions · published 2026-12-29
++69 Congress fails to pass annual Pentagon policy bill · published 2026-12-21
++70 Lawmakers move to automate Selective Service registration for all men · published 2024-05-23
++71 Congress is weighing automatic registration for wartime draft · published 2024-05-29
+-73 Army recruiting is moving from volume to precision · published 2026-12-02
+-74 Trump says US and Israel have launched joint campaign against Iran · published 2027-01-01
++73 Active-duty troops each September 30, 1980 to 2025 · 2027-01-01
++74 Active-duty troops by branch each September 30, 1954 to 2025 · 2027-01-01
++75 How many people are in the US military? · published 2027-01-01
++76 Army recruiting is moving from volume to precision · published 2026-12-02
++77 Trump says US and Israel have launched joint campaign against Iran · published 2027-01-01
++78 House Committee Revives Proposal for 'Automatic' Draft Registration · published 2025-08-01
++79 'Automatic' registration for US military draft slated for Dec. 18 · published 2026-12-10
 ```
