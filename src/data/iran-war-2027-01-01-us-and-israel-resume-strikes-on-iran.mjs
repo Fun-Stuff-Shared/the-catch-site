@@ -5,14 +5,13 @@ export const event = {
   dek: "The readable parts of five declassified documents describe serious Iranian plots. None describes an attack about to happen.",
   name: "US and Israeli strikes on Iran, January 1, 2027",
   date: "2027-01-01",
-  updated: "2027-01-02",
   kpis: [],
 };
 
 // The declassified documents the White House has released, in the order they are dated.
 export const documents = [
-  { name: "Plots against officials", date: "Sept. 11, 2026", says: ["doc-sept"], limits: ["doc-sept-paused"] },
-  { name: "Plots worldwide", date: "October 2026", says: ["doc-oct"], limits: ["doc-oct-limits"] },
+  { name: "Plots against officials", date: "Sept. 11, 2026", says: ["doc-sept", "doc-sept-entries", "doc-sept-g7"], limits: ["finding-g7", "doc-sept-paused"] },
+  { name: "Plots worldwide", date: "October 2026", says: ["doc-oct", "doc-oct-motive"], limits: ["doc-oct-limits"] },
   { name: "Terrorist operations", date: "Dec. 1, 2026", says: ["release-plots"], limits: ["release-open-source"] },
   { name: "Chemical weapons", date: "No date can be read", says: ["release-chemical"], limits: ["model-tel-aviv", "release-chemical-limits"] },
   { name: "Iran's intelligence ministry", date: "Dec. 16, 2026", says: ["doc-dec16"], limits: ["doc-dec16-detail"] },
@@ -29,14 +28,12 @@ export const deaths = [
   { place: "Three U.S. embassies", killed: null, notes: ["us-hurt-unknown"] },
 ];
 
-// Trump's charges, in the order the page takes them, beside what the public record shows.
+// Trump's main charges, in the order the page takes them, beside what the public record shows.
 export const charges = [
   { name: "Assassination plots", charge: "charge-plots", record: ["merchant", "memo-plots", "no-credible-threats"] },
   { name: "Chemical weapons", charge: "charge-chemical", record: ["state-chemical-2024", "chemical-sparse"] },
   { name: "Nuclear weapon", charge: "charge-nuclear", record: ["iaea-cannot-say", "no-nuclear-access"] },
   { name: "Attacks on ships", charge: "charge-shipping", record: ["ships-22", "irgc-harassment"] },
-  { name: "Killing protesters", charge: "charge-protesters", record: ["protesters-verified", "protesters-official"] },
-  { name: "USS Cole", charge: "charge-cole", record: ["fbi-cole", "cole-court"] },
 ];
 
 // What U.S. and Israeli leaders said about Iran, beside what was under way.
@@ -44,7 +41,6 @@ export const weeks = [
   { date: "Nov. 9", said: ["effectively-over"], did: [] },
   { date: "Nov. 12", said: ["no-deal-november"], did: [] },
   { date: "Dec. 5", said: ["letter-within-days"], did: [] },
-  { date: "Dec. 16", said: [], did: ["doc-dec16"] },
   { date: "Dec. 22", said: ["no-immediate-plan", "eisenkot-not-imminent"], did: ["agreed-dec22", "agreed-disputed"] },
   { date: "Dec. 23", said: ["trump-not-urgent"], did: [] },
   { date: "Dec. 30", said: ["reason-talks"], did: ["strikes-every-other-day"] },
