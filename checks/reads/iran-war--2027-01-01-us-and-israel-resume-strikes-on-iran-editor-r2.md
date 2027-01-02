@@ -3,6 +3,7 @@
 - must fix: 10
 - page: sha256:d163ee7de6c3add1e8395b2ee83ac2114d24c140de76bda641c7b10e5e7e5c17
 - closed: sha256:ffa1f1c95b4e4fe9ef8252c6d921ea75ec62f247d233b9426a7d56f475963623
+- lead: sha256:ffa1f1c95b4e4fe9ef8252c6d921ea75ec62f247d233b9426a7d56f475963623
 - read: 2027-01-02T15:47:40+00:00
 - model: opus
 - story type: other
@@ -31,6 +32,12 @@ Could not follow:
 3. The bombing is still going with no end date, it is disputed whether Iran's supreme leader is alive, and Democrats taking over Congress plan a binding measure to stop the war that Trump can veto.
 
 About: Whether the evidence the White House released supports Trump's claim that there was a duty to bomb Iran now, when it shows a serious danger but no attack about to happen.
+
+## Lead's retell
+
+1. The US and Israel resumed major joint strikes on Iran on January 1; Iran hit back at Israel, Gulf countries, US embassies and Gulf oil, and people were reported killed in Iran, Iraq, Saudi Arabia, Kuwait and the UAE.
+2. Trump and senior US officials say Iran was building chemical weapons, plotting to kill Americans and attacking ships, a danger that grew for months; the readable parts of five released documents describe serious plots but no attack about to happen, and Iran denies the charges.
+3. The bombing has no announced end, whether Khamenei is alive is disputed, and Democrats who take over Congress on January 3 plan a binding measure to end the war.
 
 ## Answers
 
